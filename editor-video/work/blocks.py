@@ -48,6 +48,27 @@ def person_left(t0, t1, y0, y1, pct=4):
         if best < 99999: vals.append(best)
     if not vals: return 380
     vals.sort(); return vals[min(len(vals) - 1, int(len(vals) * pct / 100))]
+def person_right(t0, t1, y0, y1, pct=4):
+    """Right-most x of the speaker on screen for rows y0..y1 during [t0,t1]; free space is x > this."""
+    rows = SIL["rows"]; vals = []
+    for smp in SIL["samples"]:
+        if smp["t"] < t0 - 0.15 or smp["t"] > t1 + 0.15: continue
+        s, ax = zoom_sa(smp["t"]); best = -99999
+        for y, xr, xl in zip(rows, smp["right"], smp["left"]):
+            if xr < 0: continue
+            ys = AY + s * (y - AY); xs = (W_ - xl) if HFLIP else xr
+            if y0 - 10 <= ys <= y1 + 10: best = max(best, ax + s * (xs - ax))
+        if best > -99999: vals.append(best)
+    if not vals: return W_ - 380
+    vals.sort(reverse=True); return vals[min(len(vals) - 1, int(len(vals) * pct / 100))]
+SIDE = "left"                          # plan.py may set SIDE = "auto": each card goes to the side with more room next to the speaker
+def slot(t_in, t_out, y0, y1, w_max=300):
+    """(left x, width) of the slim slot for an element that is up during [t_in, t_out] on rows y0..y1."""
+    fl = person_left(t_in, t_out, y0, y1) - 18 - LEFT
+    fr = W_ - LEFT - 18 - person_right(t_in, t_out, y0, y1) if SIDE != "left" else -1
+    right = SIDE == "right" or (SIDE == "auto" and fr > fl + 24)
+    w = max([w for w in WIDTHS if w <= min(fr if right else fl, w_max)] or [WIDTHS[0]])
+    return (W_ - LEFT - w if right else LEFT), w
 LEFT, TOP = 34, 292                    # inside Instagram's 4:5 feed crop (y >= 285) as well as the full-screen safe area
 WIDTHS = [212, 240, 270, 300]          # the slot has four widths only, so card edges do not wander
 LAYOUT = []
@@ -62,8 +83,8 @@ def out_on_cut(t_out, outdur=0.20):
 def card(t_in, t_out, inner, h_est, y=TOP, cls="glass pad", layer="back", w_max=300, instant=False, name=""):
     """Slim glass card, top-left, behind the speaker; width follows the free column next to him for the time it is up."""
     t_out = out_on_cut(t_out)
-    w = column(t_in, t_out, y, y + h_est, w_max=w_max)
-    body = f'<div class="abs {cls}" style="left:{LEFT}px;top:{y}px;width:{w}px" {d(in_=t_in, anim="none" if instant else "up", dur=0.36, dist=30, out=t_out, outanim="down", outdur=0.20)}>{inner}</div>'
+    x, w = slot(t_in, t_out, y, y + h_est, w_max=w_max)
+    body = f'<div class="abs {cls}" style="left:{x}px;top:{y}px;width:{w}px" {d(in_=t_in, anim="none" if instant else "up", dur=0.36, dist=30, out=t_out, outanim="down", outdur=0.20)}>{inner}</div>'
     item(t_in, t_out + 0.3, body, layer=layer)
     LAYOUT.append((name, round(t_in, 2), round(t_out, 2), w))
     return w, t_out
@@ -145,13 +166,13 @@ def medal(img, kick, name, t, t_out, slot, pan=-0.3, sound="pop_soft"):
     """Round note picture with a glass label (kicker: Salida / Corazón / Fondo). slot 0 = top, 1 = under it."""
     src = asset(img)
     if not src: return
-    w = column(t, t_out, TOP_M + slot * PITCH, TOP_M + slot * PITCH + 290, w_max=300)
-    x = LEFT + max(0, (min(w, 270) - MED) // 2); y = TOP_M + slot * PITCH
+    x0, w = globals()["slot"](t, t_out, TOP_M + slot * PITCH, TOP_M + slot * PITCH + 290, w_max=300)
+    x = (x0 + w - min(w, 270) if x0 > LEFT else LEFT) + max(0, (min(w, 270) - MED) // 2); y = TOP_M + slot * PITCH
     item(t - 0.08, t_out + 0.3, f"""<div class="abs medal" style="left:{x}px;top:{y}px" {d(in_=t - 0.05, anim="pop", dur=0.36, out=t_out, outanim="shrink", outdur=0.18)}>
         <img src="{src}" style="transform:scale(1.06)" {d(in_=t - 0.05, anim="none", drift="0,0,0.014")}></div>""", layer="back")
     item(t - 0.08, t_out + 0.3, f"""<div class="abs note-lab" style="left:{x - 44}px;top:{y + MED + 10}px;width:{MED + 88}px" {d(in_=t + 0.06, anim="up", dist=16, dur=0.3, out=t_out, outanim="fade", outdur=0.14)}>
         <div class="note-chip"><div class="kicker gold">{kick}</div><div class="note-name">{name}</div></div></div>""", layer="back")
-    snd(t - 0.05, sound, POP_SND, pan=pan)
+    snd(t - 0.05, sound, POP_SND, pan=-pan if x0 > LEFT else pan)
 
 def _li(ic, txt, ti, t_card):
     return (f'<div class="li"><div class="li-dim" {d(in_=t_card + 0.18, anim="fade", dur=0.3)}>{icon(ic, 24)}<span>{txt}</span></div>'
