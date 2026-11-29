@@ -78,7 +78,11 @@ dueño que lo haga: resolverlo solo.
    - mirar una hoja de contactos de todo el video (un cuadro por segundo);
    - ortografía rioplatense (aplicás, animás, ananá) y datos en pantalla correctos.
 9. **Entregar**: remux a `editado.mov`; enviarlo por el chat (el conector de Drive solo sube hasta 10 MB, así que
-   la copia a la carpeta la hace el dueño). Sugerir un cuadro de portada con mirada a cámara y el título visible.
+   la copia a la carpeta la hace el dueño). **Siempre** publicar además la página de descarga (Artifact con
+   `capabilities: {downloads: true}`): partir `out.mp4` en partes de 14 MiB (`split -b 14680064`), publicarlas en
+   `v/<clave>.partNN.mp4` de a 4 por publicación (tope 64 MB por envío) y reusar la página de
+   «Videos Home Sprays» / «Top 3 frescos de lujo» (une las partes y guarda el MP4 completo con `downloads.save`).
+   Sugerir un cuadro de portada con mirada a cámara y el título visible.
    Resumen: duración, frases quitadas (ofreciendo reponerlas), qué escuchar una vez, de dónde salió cada imagen.
 
 ## Límites conocidos
