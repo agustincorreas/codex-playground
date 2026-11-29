@@ -1,0 +1,22 @@
+/* Theme "lima": lime-yellow accent (fresh / fruity / summer) on white + very dark blue glass. */
+:root {
+  --white: #ffffff;
+  --gold: #e9f26a;            /* on dark glass */
+  --gold-cap: #e6f03c;        /* accent words that sit directly on the light-blue shirt */
+  --gold-grad: linear-gradient(175deg, #f8fcc0 0%, #e9f26a 38%, #b9c82a 82%, #e2ec6a 100%);
+  --ink: #0b0b0c;
+  --bar-grad: linear-gradient(90deg, #b9c82a, #f8fcc0);
+  --sans: 'Inter Tight', 'Inter', sans-serif;
+  --serif: 'DM Serif Display', 'Playfair Display', serif;
+
+  --cap-left: 90px; --cap-width: 900px; --cap-top: 1172px; --cap-box: 122px;
+  --cap-size: 82px; --cap-weight: 800; --cap-track: -0.014em; --cap-gap: 0.25em;
+  --cap-shadow: 0 0 5px rgba(0,0,0,.42), 0 2px 3px rgba(0,0,0,.60), 0 5px 18px rgba(0,0,0,.50), 0 0 44px rgba(0,0,0,.38);
+  --em-shadow: 0 0 2px rgba(0,0,0,.95), 0 0 6px rgba(0,0,0,.70), 0 2px 3px rgba(0,0,0,.72), 0 5px 18px rgba(0,0,0,.55), 0 0 44px rgba(0,0,0,.42);
+
+  --kicker-size: 24px;
+  --glass-bg: rgba(8, 16, 30, 0.84);
+  --glass-border: rgba(233, 242, 106, 0.50);
+  --radius: 28px;
+  --medal: 190px;
+}

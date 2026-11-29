@@ -9,8 +9,8 @@ segs = E["segments"]; FPS = 30; W, H = 1080, 1920
 acc = [0.0]
 for s in segs: acc.append(acc[-1] + s["out"] - s["in"])
 def src_frame(t):
-    i = min(len(segs) - 1, max(0, int(np.searchsorted(acc, t, side="right") - 1)))
-    return int(math.floor((segs[i]["in"] + (t - acc[i])) * FPS + 1e-6))
+    i = min(len(segs) - 1, max(0, int(np.searchsorted(acc, t + 2e-3, side="right") - 1)))     # cut times are rounded to 0.1 ms: the cut frame belongs to the new segment
+    return int(math.floor((segs[i]["in"] + max(0.0, t - acc[i])) * FPS + 0.1))
 times = [round(k * step, 3) for k in range(int(acc[-1] / step) + 1)]
 need = {}
 for t in times: need.setdefault(src_frame(min(t, acc[-1] - 0.02)), []).append(t)

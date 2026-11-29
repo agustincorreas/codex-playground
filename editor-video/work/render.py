@@ -34,8 +34,8 @@ N = int(round(P.get("duration", total) * FPS)) if FRZ else int(round(total * FPS
 
 def src_frame_for(k):
     t = k / FPS
-    i = min(len(segs) - 1, max(0, int(np.searchsorted(acc, t, side="right") - 1)))
-    return int(math.floor((segs[i]["in"] + (t - acc[i])) * FPS + 1e-6))
+    i = min(len(segs) - 1, max(0, int(np.searchsorted(acc, t + 2e-3, side="right") - 1)))     # cut times are rounded to 0.1 ms: the cut frame belongs to the new segment
+    return int(math.floor((segs[i]["in"] + max(0.0, t - acc[i])) * FPS + 0.1))
 
 src_idx = [src_frame_for(min(k, int(round(FRZ["at"] * FPS))) if FRZ else k) for k in range(N)]
 

@@ -1,0 +1,90 @@
+[
+ {
+  "file": "note_vanilla.jpg",
+  "kind": "note",
+  "name": "Vainilla",
+  "fragrantica_note_id": 74,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.74.jpg",
+  "verified_by_eye": true
+ },
+ {
+  "file": "note_oud.jpg",
+  "kind": "note",
+  "name": "Oud (agarwood)",
+  "fragrantica_note_id": 114,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.114.jpg",
+  "verified_by_eye": true
+ },
+ {
+  "file": "note_rose.jpg",
+  "kind": "note",
+  "name": "Rosa",
+  "fragrantica_note_id": 105,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.105.jpg",
+  "verified_by_eye": true
+ },
+ {
+  "file": "note_mango.jpg",
+  "kind": "note",
+  "name": "Mango",
+  "fragrantica_note_id": 179,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.179.jpg",
+  "verified_by_eye": true
+ },
+ {
+  "file": "note_pineapple.jpg",
+  "kind": "note",
+  "name": "Piña",
+  "fragrantica_note_id": 170,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.170.jpg",
+  "verified_by_eye": true
+ },
+ {
+  "file": "note_coconut.jpg",
+  "kind": "note",
+  "name": "Coco",
+  "fragrantica_note_id": 138,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.138.jpg",
+  "verified_by_eye": true
+ },
+ {
+  "file": "note_peach.jpg",
+  "kind": "note",
+  "name": "Durazno",
+  "fragrantica_note_id": 117,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.117.jpg",
+  "verified_by_eye": true
+ },
+ {
+  "file": "note_red-berries.jpg",
+  "kind": "note",
+  "name": "Grosella roja (usada como «frutos rojos»)",
+  "fragrantica_note_id": 134,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.134.jpg",
+  "verified_by_eye": true
+ },
+ {
+  "file": "note_pear.jpg",
+  "kind": "note",
+  "name": "Pera",
+  "fragrantica_note_id": 182,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.182.jpg",
+  "verified_by_eye": true
+ },
+ {
+  "file": "note_jasmine.jpg",
+  "kind": "note",
+  "name": "Jazmín",
+  "fragrantica_note_id": 14,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.14.jpg",
+  "verified_by_eye": true
+ },
+ {
+  "file": "note_musk.jpg",
+  "kind": "note",
+  "name": "Almizcle",
+  "fragrantica_note_id": 4,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.4.jpg",
+  "verified_by_eye": true
+ }
+]

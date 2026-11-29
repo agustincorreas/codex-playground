@@ -1,0 +1,2 @@
+{"drop": [[39,51,"la idea vuelve en el cierre"],[79,90,"adjetivos redundantes"],[160,190,"detalle prescindible"],[226,235,"muletilla de arranque"],[325,381,"repite fábrica, puesto y estigma"]],
+ "pause": {"sentence": 0.24, "clause": 0.17, "inner": 0.12}, "min_removal": 0.24, "tail_share": 0.58, "thr_db": -46.0, "lead_in": 0.08, "lead_out": 0.2, "manual": {}}
