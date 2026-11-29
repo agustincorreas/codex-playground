@@ -2,12 +2,15 @@
 HFLIP = True
 END_WORD = (29, "este", 1)
 EMPH = {"vainilla", "tonka", "cuero", "cedro", "lavanda", "ambar", "magistral", "perfumon", "noche", "marzo", "complementan", "historias", "comentarios", "verano"}
-HIDE = {2: "vainilla es el ingrediente clave", 3: "Burberry Hero Elixir para él", 4: "Burberry Goddess Amber Vanilla para ella"}
+HIDE = {2: "vainilla es el ingrediente clave"}
+LABELS = "labels_b.json"             # los subtítulos esquivan la etiqueta de los frascos
+CAP_FS = 76
+CAP_POS = {s: (1450, 210) for s in (4, 13, 14, 16)}             # primer plano del Goddess: el subtítulo va a la derecha, lejos de "Amber Vanilla"
 CAPTIONS = {
  0: "la mayoría | de~ las parejas | suelen usar | perfumes | que~ no tienen | nada~ que~ ver | entre sí",
  2: "mirá | [vainilla es el ingrediente clave] | en~ estos dos | perfumes",
- 3: "uno~ es~ el | [Burberry Hero Elixir para él]",
- 4: "y~ el~ otro | es~ el | [Burberry Goddess Amber Vanilla para ella]",
+ 3: "uno~ es~ el | *Burberry* | *Hero Elixir* | para él",
+ 4: "y~ el~ otro | es~ el | *Burberry* | *Goddess* | *Amber* | *Vanilla* | para ella",
  18: "ahora~ la pregunta | que~ tengo es",
  20: "porque~ te~ lo digo | con total | *sinceridad*",
  24: "como regalo | de pareja | creo~ que | funcionan | muy bien | porque juntos | no chocan | sino que | se *complementan*",
@@ -27,12 +30,10 @@ def plan():
     zkey(ts(29, "cuál"), 1.0, "cut"); zkey(DUR, 1.05, "inout")
     # gancho
     big_title(ts(2, "vainilla"), title_out(2, "en estos"), '<span style="font-size:.6em">Vainilla</span>', "El ingrediente clave", cx=C)
-    # los dos perfumes
+    # los dos perfumes: sin título grande, el nombre se lee en el frasco
     SIDE = "right"
     brand_badge(ts(3, "Burberry") - 0.05, sent_span(4)[1] + 0.20, '<span style="font-size:.74em">Burberry</span>')
     SIDE = "auto"
-    lockup(ts(3, "Hero"), ts(3, "Elixir"), ts(3, "Elixir") + 0.20, title_out(4, "y"), "HERO", "Elixir", "Elixir de Parfum&nbsp;·&nbsp;<b>Para él</b>", cx=C - 80)
-    lockup(ts(4, "Goddess"), ts(4, "Amber"), ts(4, "Vanilla"), min(sent_span(4)[1] + 0.12, next_cut(ts(4, "Goddess")) - 0.20), "GODDESS", '<span style="font-size:.62em;white-space:nowrap">Amber Vanilla</span>', "EDP Intense&nbsp;·&nbsp;<b>Para ella</b>", cx=C - 80)
     # notas del Hero
     SIDE = "right"
     t_to, t_va, t_cu, t_ce = ts(9, "tonka"), ts(10, "vainilla"), ts(10, "cuero"), ts(12, "cedro")

@@ -49,6 +49,9 @@ HFLIP = True      # the source is a mirrored selfie (set HFLIP = False in plan.p
 END_HOLD, END_DIM = 0.45, 0.0     # no closing plate by default: the video ends on his last word (set 1.25 / 0.20 only if a plate is wanted)
 EMPH = set()      # words shown in the accent colour when captions are grouped automatically
 HIDE = {}         # {sentence: "phrase"}: spoken words covered by a title (no caption)
+LABELS = None     # analysis/<file> from work/label_map.py: captions then move so they never sit on the product's label
+CAP_POS = {}      # {sentence: (top, dx)}: fixed caption spot for a sentence (close-ups where small print must stay readable)
+CAP_TOPS, CAP_DX, CAP_FS, CAP_CX = [1450, 1520], [0, -210, 210], 82, 540     # candidate caption positions (first = default) when LABELS is set
 exec(open(f"{VIDEO}/plan.py").read())
 # the picture holds on a clean frame under the end card, just after the last word has finished
 _last_e = te(*END_WORD) if END_WORD else WORDS[-1]["e"]
@@ -163,10 +166,28 @@ def asset(rel):
 
 # ---------------------------------------------------------------- CAPTIONS -> items
 CAPS = build_captions()
+if LABELS:
+    _L = json.load(open(f"{S}/analysis/{LABELS}"))["samples"]
+    def _hit(c, top, dx):
+        w = len(c["text"]) * CAP_FS * 0.5 + 10; x0, x1 = CAP_CX + dx - w / 2, CAP_CX + dx + w / 2; y0, y1 = top + 122 - CAP_FS * 0.95, top + 122
+        if x0 < 30 or x1 > 1050: return 1.0
+        ss = [s for s in _L if c["t0"] - 0.05 <= s["t"] <= c["t1"] + 0.05]
+        return sum(any(b[0] - 6 < x1 and b[2] + 6 > x0 and b[1] - 6 < y1 and b[3] + 6 > y0 for b in s["boxes"]) for s in ss) / max(1, len(ss))
+    _G = [(t, x) for t in CAP_TOPS for x in CAP_DX]; _cur = 0; _sw = 0; _bad = []; _prev = None
+    for c in CAPS:
+        m = [_hit(c, t, x) for t, x in _G]
+        if c["sent"] != _prev and m[0] <= 0.15 and _cur != 0: _cur = 0; _sw += 1          # back to the default spot only when a new sentence starts
+        if m[_cur] > 0.15:
+            j = min(range(len(_G)), key=lambda k: (round(m[k], 2), k))
+            if m[j] < m[_cur] - 0.1: _cur = j; _sw += 1
+            if m[_cur] > 0.15: _bad.append((c["text"], round(c["t0"], 1), round(m[_cur], 2)))
+        c["top"], c["dx"] = CAP_POS.get(c["sent"], _G[_cur]); _prev = c["sent"]
+    print(f"captions vs. product label: {_sw} position changes; cards still touching a label part of the time: {_bad or 'none'}")
 if OPT["captions"] == "on":
     for c in CAPS:
         spans = "".join(f'<span class="w{" em" if w["em"] else ""}" {d(in_=max(0.0, w["t"]), anim="none" if w.get("instant") else "word", dur=0.10)}>{esc(w["text"])}</span>' for w in c["words"])
-        item(c["t0"], c["t1"], f'<div class="cap">{spans}</div>', cls="capitem")
+        pos = f' style="top:{c["top"]}px;margin-left:{c["dx"]}px"' if "top" in c else ""
+        item(c["t0"], c["t1"], f'<div class="cap"{pos}>{spans}</div>', cls="capitem")
 
 exec(open(f"{S}/work/blocks.py").read())          # reusable blocks (titles, cards, zoom gestures, sounds)
 plan()                                            # the video's own sequence of blocks

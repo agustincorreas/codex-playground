@@ -10,7 +10,7 @@
 
   /* captions: one line, centred on x=490 (after un-mirroring the footage the speaker and the bottle sit right of centre), sans baseline ~y=1290 */
   --cap-left: 90px; --cap-width: 900px; --cap-top: 1172px; --cap-box: 122px;
-  --cap-size: 82px; --cap-weight: 800; --cap-track: -0.014em; --cap-gap: 0.25em;
+  --cap-size: 76px; --cap-weight: 800; --cap-track: -0.014em; --cap-gap: 0.25em;
   --cap-shadow: 0 0 5px rgba(0,0,0,.42), 0 2px 3px rgba(0,0,0,.60), 0 5px 18px rgba(0,0,0,.50), 0 0 44px rgba(0,0,0,.38);
   --em-shadow: 0 0 2px rgba(0,0,0,.95), 0 0 6px rgba(0,0,0,.70), 0 2px 3px rgba(0,0,0,.72), 0 5px 18px rgba(0,0,0,.55), 0 0 44px rgba(0,0,0,.42);
 

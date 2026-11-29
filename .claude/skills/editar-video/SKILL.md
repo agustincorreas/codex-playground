@@ -34,6 +34,10 @@ dueño que lo haga: resolverlo solo.
   última palabra (no usar `end_plate`).
 - **Otros perfumes que nombra**: el frasco recortado sin fondo pasa rápido por detrás de él (`flyby`, menos de 1 s),
   nunca fijo en pantalla ni con su nombre, para no dar protagonismo a otras marcas.
+- **Nunca tapar el nombre en el frasco**: ni subtítulos ni títulos pueden caer sobre la etiqueta de la botella que
+  muestra. Correr `work/label_map.py <edl> analysis/labels_<v>.json` y poner `LABELS = "labels_<v>.json"` en `plan.py`:
+  los subtítulos bajan y se corren solos (`CAP_POS` fija el lugar en un primer plano). Si el frasco ya muestra el
+  nombre en grande, no usar `lockup` encima.
 - **Listas con checks**: un clic por cada ítem que se enciende (ya lo hacen `check_list` y `pros_cons`).
 
 ## Pasos
