@@ -26,7 +26,6 @@ def plan():
     gesture(ts(24, "se complementan") - 0.05, 1.09, until_cut=True, ax=C)
     zkey(ts(29, "cuál"), 1.0, "cut"); zkey(DUR, 1.05, "inout")
     # gancho
-    hook_tag(ts(2, "vainilla") - 0.24, "Él y ella", "¿Qué<br>los une?")
     big_title(ts(2, "vainilla"), title_out(2, "en estos"), '<span style="font-size:.6em">Vainilla</span>', "El ingrediente clave", cx=C)
     # los dos perfumes
     SIDE = "right"
