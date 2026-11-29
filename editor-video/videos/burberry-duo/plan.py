@@ -3,7 +3,7 @@ HFLIP = True
 END_WORD = (29, "este", 1)
 EMPH = {"vainilla", "tonka", "cuero", "cedro", "lavanda", "ambar", "magistral", "perfumon", "noche", "marzo", "complementan", "historias", "comentarios", "verano"}
 HIDE = {2: "vainilla es el ingrediente clave"}
-LABELS = "labels_b.json"             # los subtítulos esquivan la etiqueta de los frascos
+LABELS = "labels_c.json"             # los subtítulos esquivan la etiqueta de los frascos
 CAP_FS = 76
 CAP_POS = {s: (1450, 210) for s in (4, 13, 14, 16)}             # primer plano del Goddess: el subtítulo va a la derecha, lejos de "Amber Vanilla"
 CAPTIONS = {
@@ -56,5 +56,4 @@ def plan():
     # duración
     scoreboard(ts(25, "el Hero") - 0.05, sent_span(25)[1] + 0.40, "En mi piel",
                [("Hero", "+7 h", ts(25, "7 horas") - 0.04, 100, False), ("Goddess", "6 h", ts(25, "6 horas") - 0.04, 86, False)])
-    medal("notes/note_maple.jpg", "Declarada", "Arce", ts(26, "arce"), sent_span(26)[1] + 0.25, 0)
     cta_card(ts(29, "en comentarios") - 0.06, 3.4, "Comenten", "¿Cuál<br><i>regalarías</i>?")
