@@ -109,6 +109,8 @@ dueño que lo haga: resolverlo solo.
      las partes tienen que llevar una extensión servida, `.bin` se rechaza) y un `poster.jpg`;
    - ajustar en la página `PARTS`, `TOTAL` (bytes exactos), título y datos; publicar con `capabilities: {"downloads": true}` y las partes
      como `files`, de a no más de 4 por publicación (tope de 64 MB por llamada); listar los archivos para confirmar que están todas;
+     el total de una página no puede pasar de 256 MB: por eso `render.py` limita el 4K a 17 Mb/s (unos 225 MB por 1:45);
+     incluir también `portada.jpg` (la página tiene un botón para bajarla);
    - la página une las partes, muestra el video y lo guarda con el botón. Pasarle el link.
    El conector de Drive solo sube hasta 10 MB, así que la copia a la carpeta la hace el dueño. Entregar también la **portada**: el cuadro en que aparece el título
    (el `lockup` del gancho, ya completo en pantalla), exportado como `portada.jpg` a la resolución del video. Resumen: duración, frases quitadas (ofreciendo reponerlas), qué escuchar una vez, de dónde salió cada imagen.
