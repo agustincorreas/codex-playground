@@ -164,13 +164,99 @@ def asset(rel):
 
 # ---------------------------------------------------------------- CAPTIONS -> items
 CAPS = build_captions()
-if OPT["captions"] == "on":
+
+# Captions never cover the product's label plate (the perfume's name on the bottle). analysis/<labels>.json comes from label_track.py:
+# where the plate is on screen every 0.2 s. He holds the bottle on one side, so on camera the captions live in ONE steady column on the
+# other side (long cards wrap to two lines) instead of jumping around; over an insert clip they stay centred and step below the plate.
+CAP_CX, CAP_Y0, CAP_Y1, CAP_EM, COL_W = 490, 1186, 1304, 82, 560
+def _cap_w(text):
+    em = 0.0
+    for ch in text:
+        em += 0.25 if ch == " " else 0.30 if ch in "iljtfrí1.,'¿?¡!" else 0.86 if ch in "mwMW" else 0.68 if ch.isupper() else 0.56
+    return em * CAP_EM * 1.06 + 16
+def _avoid_labels():
+    fn = f"{S}/analysis/{OPT['labels']}"
+    if not os.path.exists(fn): print("  (no label track: captions keep their place)"); return
+    in_broll = lambda t: any(b["t0"] - 0.02 <= t < b["t1"] for b in BROLL)
+    LB = [(r["t"], r["box"]) for r in json.load(open(fn)) if r["box"]]
+    cam = sorted(b[0] + b[2] / 2 for t, b in LB if not in_broll(t))
+    if len(cam) < 10: return
+    right = cam[len(cam) // 2] < 540                       # bottle on the left -> captions in the right column
+    col_cx = (1056 - COL_W / 2) if right else (24 + COL_W / 2)
+    M = 22
+    def boxes(c): return [(b[0] - M, b[1] - M, b[0] + b[2] + M, b[1] + b[3] + M) for t, b in LB if c["t0"] - 0.25 <= t <= c["t1"] + 0.25]
+    for c in CAPS: c["_bs"] = boxes(c); c["_w"] = _cap_w(c["text"]); c["col"] = not in_broll(c["t0"] + 0.05)
+    def rect(c, dx, dy, k=1.0):
+        w = c["_w"] * k; lines = 1; cx = CAP_CX
+        if c["col"]: lines = 2 if w > COL_W else 1; w = min(w, COL_W); cx = col_cx
+        h = (CAP_Y1 - CAP_Y0) * k
+        return cx + dx - w / 2, cx + dx + w / 2, CAP_Y1 + dy - h * lines, CAP_Y1 + dy
+    def ok(c, dx, dy, k=1.0):
+        x0, x1, y0, y1 = rect(c, dx, dy, k)
+        if (x0 < 20 or x1 > 1060) and (dx or dy): return False
+        return not any(x0 < b[2] and x1 > b[0] and y0 < b[3] and y1 > b[1] for b in c["_bs"])
+    # from the steady place: a little sideways, or down to just above the app's own texts, only a touch upwards (never onto his face)
+    CANDS = sorted([(dx, dy) for dx in range(-330, 340, 10) for dy in list(range(-60, 0, 10)) + list(range(0, 270, 10))], key=lambda c: abs(c[0]) + 1.5 * abs(c[1]))
+    def solve(g, k=1.0):
+        for dx, dy in CANDS:
+            if all(ok(c, dx, dy, k) for c in g): return dx, dy
+        return None
+    edges = sorted(set(CUTS) | {b["t0"] for b in BROLL} | {b["t1"] for b in BROLL})
+    groups = {}
+    for c in CAPS: groups.setdefault(bisect.bisect_right(edges, c["t0"] + 0.05), []).append(c)
+    stuck = []
+    LOW = sorted([(0, dy) for dy in range(0, 340, 10)], key=lambda c: c[1])      # over an insert: straight down, as one block
+    def place(g, level=0):
+        sol = solve(g)
+        if sol is None and level == 0 and not g[0]["col"]:
+            for k in (1.0, 0.86, 0.8):
+                low = next((c for c in LOW if all(ok(x, c[0], c[1], k) for x in g)), None)
+                if low is not None:
+                    for c in g:
+                        c["dx"], c["dy"] = low
+                        if k < 1: c["k"] = k
+                    return
+        if sol is not None:
+            for c in g: c["dx"], c["dy"] = sol
+        elif level == 0:                                  # no single place for the whole shot: sentence by sentence
+            sents = {}
+            for c in g: sents.setdefault(c["sent"], []).append(c)
+            for sg in sents.values(): place(sg, 1)
+        elif level == 1:                                  # card by card
+            for c in g: place([c], 2)
+        else:                                             # last resort: the same card a little smaller
+            c = g[0]
+            for k in (0.86, 0.74):
+                sol = solve(g, k)
+                if sol is not None: c["dx"], c["dy"], c["k"] = sol[0], sol[1], k; return
+            stuck.append((c["text"], round(c["t0"], 2)))
+    for g in groups.values(): place(g)
     for c in CAPS:
-        spans = "".join(f'<span class="w{" em" if w["em"] else ""}" {d(in_=max(0.0, w["t"]), anim="none" if w.get("instant") else "word", dur=0.10)}>{esc(w["text"])}</span>' for w in c["words"])
-        item(c["t0"], c["t1"], f'<div class="cap">{spans}</div>', cls="capitem")
+        c.pop("_bs"); c.pop("_w")
+        if c["col"]: c["col"] = int(col_cx - COL_W / 2)
+        else: c.pop("col")
+    moved = sum(1 for c in CAPS if c.get("dx") or c.get("dy"))
+    print(f"captions vs label plate: column at x={int(col_cx - COL_W / 2)}; {moved} of {len(CAPS)} cards nudged from their steady place; smaller: {sum(1 for c in CAPS if c.get('k'))}; no free place: {stuck or 'none'}")
+def _cap_style(c):
+    st = ""
+    if "col" in c: st += f"left:{c['col']}px;width:{COL_W}px;top:auto;bottom:{1920 - CAP_Y1 + 10}px;height:auto;flex-wrap:wrap;line-height:1.06;"
+    if c.get("dx") or c.get("dy") or c.get("k"): st += f"transform:translate({c.get('dx', 0)}px,{c.get('dy', 0)}px) scale({c.get('k', 1)});transform-origin:50% 100%;"
+    return f' style="{st}"' if st else ""
+import math
 
 exec(open(f"{S}/work/blocks.py").read())          # reusable blocks (titles, cards, zoom gestures, sounds)
+_n_items = len(ITEMS)
 plan()                                            # the video's own sequence of blocks
+if OPT["captions"] == "on":
+    if OPT.get("labels"): _avoid_labels()
+    _plan_items = ITEMS[:]; ITEMS.clear()
+    _under = [it for it in _plan_items if 'class="abs cutaway"' in it]      # full-screen photos sit under the captions
+    ITEMS.extend(_under)
+    for c in CAPS:
+        spans = "".join(f'<span class="w{" em" if w["em"] else ""}" {d(in_=max(0.0, w["t"]), anim="none" if w.get("instant") else "word", dur=0.10)}>{esc(w["text"])}</span>' for w in c["words"])
+        mv = _cap_style(c)
+        item(c["t0"], c["t1"], f'<div class="cap"{mv}>{spans}</div>', cls="capitem")
+    ITEMS.extend(it for it in _plan_items if it not in _under)
 print("slot layout (name, in, out, width):"); [print("   ", l) for l in LAYOUT]
 
 # ---------------------------------------------------------------- sanity: no element may start leaving before it has finished entering

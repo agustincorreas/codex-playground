@@ -37,6 +37,14 @@ dueño que lo haga: resolverlo solo.
   nunca fijo en pantalla ni con su nombre, para no dar protagonismo a otras marcas.
 - **Sin recuadritos al principio**: nada de cartelitos arriba a la izquierda en el gancho (tipo "¿Lo conocés?"); el arranque
   lleva solamente el título. No usar `hook_tag`.
+- **Los subtítulos y títulos nunca tapan la etiqueta del frasco** (la placa con el nombre del perfume). Antes de renderizar:
+  sacar cuadros limpios (`render.py --no-overlay --stills <dir>` cada 0,2 s), correr `work/label_track.py <dir> analysis/label_<v>.json`
+  y armar el proyecto con `--set labels=label_<v>.json`: los subtítulos pasan a una columna fija del lado opuesto al frasco
+  y, sobre un insert, bajan por debajo de la placa. Mirar en la vista previa que el título del producto tampoco la tape.
+- **Ningún texto se sale de su recuadro**: mirar SIEMPRE cada cuadro (título incluido) en la vista previa antes del render. El
+  runtime achica solo lo que no entra, pero si un título queda chico, acortarlo.
+- **Inserts**: no usar tramos donde se vea algo que no corresponde (por ejemplo, él de cuerpo entero en shorts); ante la duda,
+  recortar con `crop=` o elegir otro tramo.
 - **Listas con checks**: un clic por cada ítem que se enciende (ya lo hacen `check_list` y `pros_cons`).
 
 ## Pasos

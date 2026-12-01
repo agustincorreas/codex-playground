@@ -38,6 +38,24 @@
         base: (() => { const f = getComputedStyle(k).filter; return f && f !== 'none' ? f : ''; })(),
       })),
     }));
+    // No text may stick out of its card: any single-line text wider than the card's inner width is scaled down until it fits.
+    window.fitted = [];
+    for (const cardEl of document.querySelectorAll('.glass, .note-chip, .cut-lab, .pill')) {
+      const cs = getComputedStyle(cardEl);
+      const inner = cardEl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const left = cardEl.getBoundingClientRect().left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth);
+      if (!(inner > 20)) continue;
+      for (const el of cardEl.querySelectorAll('*')) {
+        if (el.children.length && ![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+        if (!el.textContent.trim() || el.closest('svg')) continue;
+        const range = document.createRange(); range.selectNodeContents(el);
+        let guard = 0, size = parseFloat(getComputedStyle(el).fontSize);
+        const over = () => { const r = range.getBoundingClientRect(); return r.width > 0 && (r.right > left + inner + 0.5); };
+        const was = size;
+        while (over() && size > 11 && guard++ < 60) { size *= 0.96; el.style.fontSize = size.toFixed(2) + 'px'; }
+        if (size !== was) window.fitted.push(el.textContent.trim().slice(0, 30) + ' ' + was + '->' + size.toFixed(1));
+      }
+    }
     for (const it of items) if (!it.keep) it.el.style.display = 'none';
     return items.length;
   };

@@ -36,9 +36,9 @@ def plan():
     big_title(t, title_out(0, "y estoy"), '<span style="display:inline-block;font-size:.60em;line-height:.9">Modo<br>bestia</span>', "Perfume árabe", cx=C, top=1070)
 
     # ---- producto
-    lockup(ts(5, "Amber"), ts(5, "Wood"), ts(5, "de Ajmal"), title_out(6, "Esto", 0.10), "AMBER", "Wood", "Ajmal&nbsp;·&nbsp;<b>2014</b>", cx=C)
+    lockup(ts(5, "Amber"), ts(5, "Wood"), ts(5, "de Ajmal"), title_out(6, "Esto", 0.10), "AMBER", "Wood", "Ajmal&nbsp;·&nbsp;<b>2014</b>", cx=720)      # a la derecha: no tapa la placa del frasco
     broll(ts(6, "Esto") - 0.06, ts(6, "y de los") - 0.04, "ins_6988.mov", 2.3)              # el frasco en la mano, placa al frente
-    broll(sent_span(7)[0] - 0.06, sent_span(7)[1] + 0.12, "ins_6986.mov", 5.35)              # "una joya total, lujo": la tapa dorada
+    broll(sent_span(7)[0] - 0.06, sent_span(7)[1] + 0.12, "ins_6986.mov", 5.35, crop=1.15)  # "una joya total, lujo": la tapa dorada (recortado abajo: no se ven los shorts)
 
     # ---- por qué va a otro nivel
     check_list(ts(8, "no es dupe") - 0.05, sent_span(8)[1] + 0.20, "Otro nivel",
@@ -51,7 +51,7 @@ def plan():
     brand_badge(ts(11, "el nivel") - 0.05, sent_span(11)[1] + 0.20, "Ajmal", logo="extra/logo_ajmal_2x.png", kicker="Desde 1951")
 
     # ---- a qué huele
-    broll(sent_span(13)[0] - 0.10, ts(15, "aromática") - 0.06, "ins_6986.mov", 8.15)          # atomizador y aplicación
+    broll(sent_span(13)[0] - 0.10, ts(15, "aromática") - 0.06, "ins_6986.mov", 1.9, crop=1.15)   # el frasco de cerca (el tramo de la aplicación no va: se ven los shorts)
     t_la, t_ma, t_ca = ts(15, "lavanda"), ts(15, "manzana"), ts(15, "cardamomo")
     t_end15 = ts(16, "tiene un corazón") - 0.10
     medal("fragrantica/note_lavender.jpg", "Salida", "Lavanda", t_la, t_ca - 0.14, 0)
@@ -62,7 +62,7 @@ def plan():
     # ---- cuándo usarlo (+ dato que no dice: todo el año)
     t = ts(21, "para ocasiones") - 0.05; t_year = ts(22, "donde") - 0.02
     items = [("Oficina elegante", ts(21, "oficina")), ("Ocasiones especiales", ts(22, "ocasiones"))]
-    card(t, sent_span(22)[1] + 0.30, '<div class="kicker gold pk">Cuándo usarlo</div>' + "".join(_li("check", x, ti, t) for x, ti in items) +
+    card(t, sent_span(22)[1] + 0.30, '<div class="kicker gold pk">Ocasiones</div>' + "".join(_li("check", x, ti, t) for x, ti in items) +
          f'<div class="sec"><div class="kslot"><div class="kicker kick-dim" {d(in_=t + 0.18, anim="fade", dur=0.3, out=t_year, outanim="fade", outdur=0.12)}>Estación</div><div class="kicker gold" {d(in_=t_year, anim="fade", dur=0.2)}>Estación</div></div>'
          f'<div class="allyear" {d(in_=t_year, anim="up", dist=12, dur=0.3)}>Todo el año</div></div>', 330, name="ocasiones")
     snd(t, "whoosh_short", CARD_SND, pre=0.16)

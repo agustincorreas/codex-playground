@@ -228,18 +228,19 @@ def brand_badge(t, t_out, name, logo=None, kicker="Marca"):
 
 # ===================================================================================================================== INSERTS
 import subprocess as _sp
-def broll(t0, t1, clip, ss, push=0.012, sound=True):
+def broll(t0, t1, clip, ss, push=0.012, sound=True, crop=1.0):
     """Insert clip (dl/src/<clip>) that replaces the picture from t0 to t1 while the voice keeps running; ss = where to start inside the clip.
+    crop > 1 enlarges the clip keeping its top edge (cuts off the bottom of the picture, e.g. something that should not be seen).
     Frames are extracted once to build/broll/. Keep back-layer cards out of this stretch (there is no speaker to hide behind)."""
     for c in CUTS:                                   # an insert never straddles a hard cut by a few frames: snap its edges to a cut that is close
         if abs(c - t0) < 0.12: t0 = c + 0.002
         if abs(c - t1) < 0.12: t1 = c + 0.002
     k0 = int(round(t0 * 30)); k1 = int(round(t1 * 30)); n = k1 - k0; t0 = k0 / 30; t1 = k1 / 30
-    dname = f"{S}/build/broll/{os.path.splitext(clip)[0]}_{int(ss * 1000):06d}_{n:04d}"
+    dname = f"{S}/build/broll/{os.path.splitext(clip)[0]}_{int(ss * 1000):06d}_{n:04d}_{int(crop * 100)}"
     if not os.path.exists(f"{dname}/f_{n - 1:06d}.jpg"):
         os.makedirs(dname, exist_ok=True)
         _sp.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{ss:.3f}", "-i", f"{S}/dl/src/{clip}", "-an", "-frames:v", str(n),
-                 "-vf", "fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920", "-q:v", "2", "-start_number", "0", f"{dname}/f_%06d.jpg"], check=True)
+                 "-vf", f"fps=30,crop=iw/{crop}:ih/{crop}:(iw-iw/{crop})/2:0,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920", "-q:v", "2", "-start_number", "0", f"{dname}/f_%06d.jpg"], check=True)
     BROLL.append({"t0": t0, "t1": t1, "k0": k0, "k1": k1, "dir": dname, "push": push})
     if sound: snd(t0, "whoosh_short", CARD_SND - 2.0, pre=0.12)
     return t0, t1
