@@ -50,7 +50,9 @@ END_HOLD, END_DIM = 0.45, 0.0     # no closing plate by default: the video ends 
 SRC_DUPS = []    # source frame numbers that repeat the previous frame (see render.py)
 EMPH = set()      # words shown in the accent colour when captions are grouped automatically
 HIDE = {}         # {sentence: "phrase"}: spoken words covered by a title (no caption)
-exec(open(f"{VIDEO}/plan.py").read())
+CAP_SCALE = 1.0   # size of every caption (translated subtitles run longer: e.g. 0.86)
+CAP_TR = {}       # {sentence: [(spoken phrase where the card starts, translated card text or None for "covered by a title"), ...]}: subtitles in another language
+exec(open(f"{VIDEO}/{OPT.get('plan', 'plan.py')}").read())
 # the picture holds on a clean frame under the end card, just after the last word has finished
 _last_e = te(*END_WORD) if END_WORD else WORDS[-1]["e"]
 FREEZE_AT = min(_last_e + 0.05, SPEECH_END - 0.04)
@@ -99,6 +101,25 @@ def build_captions():
     cards = []; lint = []
     for s in sorted({w["sent"] for w in WORDS}):
         ws = [w for w in WORDS if w["sent"] == s]; k = 0
+        if s in CAP_TR:                                  # translated subtitles: whole cards timed on the spoken phrase they translate
+            seq = CAP_TR[s]; starts = [find(s, a)[0]["s"] - LEAD for a, _ in seq] + [min(ws[-1]["e"] + HOLD, next_cut(ws[-1]["e"] - 0.05))]
+            for n, (_, text) in enumerate(seq):
+                if text is None: continue
+                t0, t1 = max(0.0, starts[n]), starts[n + 1]
+                spans = []
+                while True:                              # a card never straddles a hard cut: it is shown again right after it
+                    cut = next_cut(t0 + 0.05)
+                    if cut < t1 - 0.15: spans.append((t0, cut)); t0 = cut + 0.004
+                    else: spans.append((t0, t1)); break
+                for a, b in spans:
+                    if b - a < 0.25 and len(spans) > 1: continue
+                    wl = []; em = False
+                    for tok in text.split():
+                        if tok.startswith("*"): em = True
+                        wl.append({"text": tok.strip("*"), "t": a, "e": b - 0.02, "em": em})
+                        if tok.endswith("*"): em = False
+                    cards.append({"t0": a, "t1": b, "last_e": b - 0.02, "words": wl, "sent": s, "hidden": False, "text": " ".join(w["text"] for w in wl)})
+            continue
         script = CAPTIONS.get(s) or auto_script(ws)
         for raw in [c.strip() for c in script.split("|")]:
             hidden = raw.startswith("[") and raw.endswith("]")
@@ -197,7 +218,8 @@ def _avoid_labels():
         return not any(x0 < b[2] and x1 > b[0] and y0 < b[3] and y1 > b[1] for b in c["_bs"])
     # from the steady place: a little sideways, or down to just above the app's own texts, only a touch upwards (never onto his face)
     CANDS = sorted([(dx, dy) for dx in range(-330, 340, 10) for dy in list(range(-60, 0, 10)) + list(range(0, 270, 10))], key=lambda c: abs(c[0]) + 1.5 * abs(c[1]))
-    def solve(g, k=1.0):
+    def solve(g, k=None):
+        k = CAP_SCALE if k is None else k
         for dx, dy in CANDS:
             if all(ok(c, dx, dy, k) for c in g): return dx, dy
         return None
@@ -209,12 +231,12 @@ def _avoid_labels():
     def place(g, level=0):
         sol = solve(g)
         if sol is None and level == 0 and not g[0]["col"]:
-            for k in (1.0, 0.86, 0.8):
+            for k in (CAP_SCALE, 0.86 * CAP_SCALE, 0.8 * CAP_SCALE):
                 low = next((c for c in LOW if all(ok(x, c[0], c[1], k) for x in g)), None)
                 if low is not None:
                     for c in g:
                         c["dx"], c["dy"] = low
-                        if k < 1: c["k"] = k
+                        if k < CAP_SCALE: c["k"] = k
                     return
         if sol is not None:
             for c in g: c["dx"], c["dy"] = sol
@@ -226,7 +248,7 @@ def _avoid_labels():
             for c in g: place([c], 2)
         else:                                             # last resort: the same card a little smaller
             c = g[0]
-            for k in (0.86, 0.74):
+            for k in (0.86 * CAP_SCALE, 0.74 * CAP_SCALE):
                 sol = solve(g, k)
                 if sol is not None: c["dx"], c["dy"], c["k"] = sol[0], sol[1], k; return
             stuck.append((c["text"], round(c["t0"], 2)))
@@ -240,7 +262,7 @@ def _avoid_labels():
 def _cap_style(c):
     st = ""
     if "col" in c: st += f"left:{c['col']}px;width:{COL_W}px;top:auto;bottom:{1920 - CAP_Y1 + 10}px;height:auto;flex-wrap:wrap;line-height:1.06;"
-    if c.get("dx") or c.get("dy") or c.get("k"): st += f"transform:translate({c.get('dx', 0)}px,{c.get('dy', 0)}px) scale({c.get('k', 1)});transform-origin:50% 100%;"
+    if c.get("dx") or c.get("dy") or c.get("k") or CAP_SCALE != 1: st += f"transform:translate({c.get('dx', 0)}px,{c.get('dy', 0)}px) scale({c.get('k', CAP_SCALE):.3f});transform-origin:50% 100%;"
     return f' style="{st}"' if st else ""
 import math
 
