@@ -2483,5 +2483,13 @@
   "page": "https://mixkit.co/free-sound-effects/click/",
   "license": "Mixkit Sound Effects Free License",
   "notes": "Real mouse press + release; trimmed by work/fetch_clicks.py."
+ },
+ {
+  "file": "build/sfx/swoosh_in.wav, swoosh_out.wav, swoosh_card.wav, swoosh_title.wav, build/sfx/bank/*.wav",
+  "kind": "sound",
+  "name": "Mixkit swoosh / sweep transitions (ids 168, 175, 166, 174 in use; bank of 12)",
+  "page": "https://mixkit.co/free-sound-effects/swoosh/",
+  "license": "Mixkit Sound Effects Free License",
+  "notes": "Downloaded and trimmed by work/fetch_bank.py; list with titles in build/sfx/bank/manifest.json."
  }
 ]

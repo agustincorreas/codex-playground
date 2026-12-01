@@ -122,13 +122,13 @@ def lockup(t, t_script, t_pill, t_out, main, script, pill_html, cx=410, top=1056
    <div class="lk-script goldtext" {d(in_=t_script - 0.03, anim="up", dist=30, dur=0.36, out=t_out, outanim="down", outdur=0.18)}>{script}</div>
    <div class="lk-kick pill" {d(in_=t_pill - 0.03, anim="up", dist=14, dur=0.30, out=t_out, outanim="fade", outdur=0.16)}>{pill_html}</div>
  </div>""", cls="lk")
-    snd(t - 0.05, "whoosh_soft", -24.0, pre=0.22)
+    snd(t - 0.05, "swoosh_title", -24.0, pre=0.20)
 
 def bottle_card(t, t_out, img, name, sub, snd_db=None):
     """A bottle cut-out with its name (e.g. the original of the line)."""
     card(t, t_out, f"""<div class="saga1"><img src="{asset(img)}" {d(in_=t + 0.08, anim="none", drift="0,-2,0.010")}>
    <div class="saga-name">{name}</div><div class="saga-yr">{sub}</div></div>""", 470, w_max=240, name="saga")
-    snd(t, "whoosh_short", CARD_SND - 1.5 if snd_db is None else snd_db, pre=0.16)
+    snd(t, "swoosh_card", CARD_SND - 1.5 if snd_db is None else snd_db, pre=0.19)
 
 def rating_card(t, t_out, value, votes, source="Fragrantica", snd_db=None):
     """Community rating out of 5 with stars; value like 4.3, votes like '+1.800 votos'."""
@@ -138,7 +138,7 @@ def rating_card(t, t_out, value, votes, source="Fragrantica", snd_db=None):
    <div class="rate"><span class="rate-num goldtext" {d(in_=t + 0.12, anim="fade", dur=0.34, count=f"{value - 0.7:.1f},{value:.1f}")}>{txt}</span><span class="rate-of">/ 5</span></div>
    {stars(value, t + 0.22)}
    <div class="rate-votes" {d(in_=t + 0.45, anim="fade", dur=0.3)}>{votes}</div>""", 300, name="rating")
-    snd(t, "whoosh_short", CARD_SND - 1.5 if snd_db is None else snd_db, pre=0.16)
+    snd(t, "swoosh_card", CARD_SND - 1.5 if snd_db is None else snd_db, pre=0.19)
 
 MED = 190; TOP_M = 240; PITCH = 306      # medallions start a little higher than the cards (pictures, not text) so two fit above his shoulder
 def medal(img, kick, name, t, t_out, slot, pan=-0.3, sound="click", right=False):
@@ -163,7 +163,7 @@ def pros_cons(t, t_out, t_cons, pros, cons, head_pro="A favor", head_con="En con
     card(t, t_out, f"""<div class="kicker gold pk">{head_pro}</div>{p}
    <div class="sec"><div class="kslot"><div class="kicker kick-dim" {d(in_=t + 0.18, anim="fade", dur=0.3, out=t_cons, outanim="fade", outdur=0.12)}>{head_con}</div><div class="kicker" {d(in_=t_cons, anim="fade", dur=0.2)}>{head_con}</div></div>
    {c}</div>""", 520, name="pros/cons")
-    snd(t, "whoosh_short", CARD_SND, pre=0.16)
+    snd(t, "swoosh_card", CARD_SND, pre=0.19)
     for _, ti in pros + cons: snd(ti - 0.04, "click_soft", TICK_SND, pan=-0.3)
 
 def photo_tiles(t, t_out, tiles):
@@ -173,7 +173,7 @@ def photo_tiles(t, t_out, tiles):
                                         f'<div class="shade"></div><div class="txt"><b>{big}</b><span>{small}</span></div></div>')
     item(t, t_out + 0.3, f'<div class="abs tiles" style="left:{LEFT}px;top:{TOP}px;width:{w}px">{"".join(tile(*x) for x in tiles)}</div>', layer="back")
     LAYOUT.append(("when", round(t, 2), round(t_out, 2), w))
-    snd(t, "whoosh_short", CARD_SND, pre=0.16)
+    snd(t, "swoosh_card", CARD_SND, pre=0.19)
 
 def scoreboard(t, t_out, title, rows):
     """Two-row answer card. rows = [(label, value, time it is revealed, bar %, gold?)]; values start as '?'."""
@@ -186,7 +186,7 @@ def scoreboard(t, t_out, title, rows):
       <div class="bar-track"><div class="bar-fill {'gold ' if gold else ''}grow" style="width:{pct}%" {d(in_=tv, anim="grow", dur=0.9 if gold else 0.6)}></div></div></div>"""
     card(t, t_out, f"""
    <div class="kicker gold pk">{title}</div>{body}""", 360, name="48h card")
-    snd(t, "whoosh_short", CARD_SND, pre=0.16); snd(rows[0][2], "click", POP_SND, pan=-0.3)
+    snd(t, "swoosh_card", CARD_SND, pre=0.19); snd(rows[0][2], "click", POP_SND, pan=-0.3)
 
 def cta_card(t, dur, kicker, lines_html):
     """Comment prompt; lines_html uses <br> and <i> for the accent word."""
@@ -194,7 +194,7 @@ def cta_card(t, dur, kicker, lines_html):
     w_cta = column(t, out_on_cut(t_out), TOP, TOP + 280, w_max=270)
     card(t, t_out, f"""<div class="cta-row">{icon("bubble", 40)}<div class="kicker gold pk" style="margin:0">{kicker}</div></div>
    <div class="cta-q" style="font-size:{44 if w_cta >= 240 else 37}px">{lines_html}</div>""", 280, w_max=270, name="cta")
-    snd(t, "whoosh_short", CARD_SND, pre=0.16)
+    snd(t, "swoosh_card", CARD_SND, pre=0.19)
 
 def end_plate(t, t_word_end, word, pill_html, cx=400, top=1098):
     """Closing verdict plate held over the frozen last frame; its sound waits for the end of the last word."""
@@ -208,7 +208,7 @@ def end_plate(t, t_word_end, word, pill_html, cx=400, top=1098):
 def check_list(t, t_out, title, items):
     """One glass card with a title and ticked lines that light up as he says them. items = [(text, time)]."""
     card(t, t_out, f'<div class="kicker gold pk">{title}</div>' + "".join(_li("check", x, ti, t) for x, ti in items), 120 + 62 * len(items), name="list")
-    snd(t, "whoosh_short", CARD_SND, pre=0.16)
+    snd(t, "swoosh_card", CARD_SND, pre=0.19)
     for _, ti in items: snd(ti - 0.04, "click_soft", TICK_SND, pan=-0.3)
 
 def flyby(img, t, y=330, h=520, dur=0.85, rtl=False, opacity=0.92):
@@ -218,18 +218,18 @@ def flyby(img, t, y=330, h=520, dur=0.85, rtl=False, opacity=0.92):
     if not src: return
     x0 = W_ + 40 if rtl else -h; v = (-(W_ + h + 80) if rtl else (W_ + h + 80)) / dur
     item(t - 0.02, t + dur + 0.05, f"""<img class="abs" src="{src}" style="left:{x0}px;top:{y}px;height:{h}px;width:auto;opacity:{opacity};filter:drop-shadow(0 14px 22px rgba(0,0,0,.35))" {d(in_=t, anim="none", drift=f"{v:.0f},0,0", out=t + dur, outanim="cut")}>""", layer="back")
-    snd(t, "whoosh_short", CARD_SND - 3.0, pre=0.10, pan=0.3 if rtl else -0.3)
+    snd(t, "swoosh_card", CARD_SND - 3.0, pre=0.19, pan=0.3 if rtl else -0.3)
 
 def brand_badge(t, t_out, name, logo=None, kicker="Marca"):
     """The brand on screen when he names it: its logo if we have the file, otherwise the name set as a wordmark."""
     src = asset(logo) if logo else None
     inner = f'<img src="{src}" style="display:block;width:100%;height:auto;opacity:1 !important">' if src else f'<div class="brand-word">{name}</div>'
     card(t, t_out, f'<div class="kicker gold pk">{kicker}</div>{inner}', 150, w_max=240, name="brand")
-    snd(t, "whoosh_short", CARD_SND - 2.5, pre=0.16)
+    snd(t, "swoosh_card", CARD_SND - 2.5, pre=0.19)
 
 # ===================================================================================================================== TECHNICAL SHEETS ("fichas técnicas")
 # A wide HUD panel across the chest, in FRONT of the speaker and just above the caption line (his face and the captions stay clear).
-# It opens like a hologram (a line draws across, then the panel unfolds), a light bar scans it once, and it folds away the same way.
+# It opens like a hologram (a line draws across, then the panel unfolds) on a recorded swoosh, a light bar scans it once, and it folds away the same way.
 FX_LEFT, FX_TOP, FX_W, FX_H = 34, 784, 1012, 390
 FX_SND = -21.5
 ACCORD = {  # Fragrantica's accord colours (bar colour, text colour)
@@ -247,7 +247,7 @@ def _fx_panel(t, t_out, accent, inner, name, top=None, h=None, sound=True):
    {inner}
  </div>""", cls="fxitem")
     LAYOUT.append((name, round(t, 2), round(t_out, 2), FX_W))
-    if sound: snd(t, "holo_in", FX_SND, pre=0.27); snd(t_out, "holo_out", FX_SND - 5.0, pre=0.02)
+    if sound: snd(t, "swoosh_in", FX_SND, pre=0.17); snd(t_out, "swoosh_out", FX_SND - 4.0, pre=0.20)
     return t_out
 def _fx_head(t, bottle, name, sub, tag="Ficha técnica", x=222):
     return f"""

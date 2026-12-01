@@ -23,8 +23,9 @@ dueño que lo haga: resolverlo solo.
 - Cortar silencios **sin cortar palabras**. Sacar muletillas, repeticiones y frases redundantes o prescindibles.
 - Duración: en general **hasta 1:30**; solo si el video lo amerita puede pasar, y **nunca más de 3:00**.
 - Estilo elegante, moderno y minimalista. No sobre-editar, pero con ritmo.
-- **Sin música.** Efectos de sonido: los sintetizados por `work/sfx.py`, salvo los clics, que son una grabación real de mouse
-  (Mixkit, la baja `work/fetch_clicks.py`; los sintetizados sonaban artificiales). Todo al menos 8 dB bajo la voz.
+- **Sin música.** Efectos de sonido de banco, no sintetizados (los sintetizados sonaban artificiales): swoosh grabado cuando aparece o se va
+  una infografía, tarjeta o título, y clic real de mouse para lo chico. Salen de Mixkit (licencia gratuita) con `work/fetch_bank.py` y
+  `work/fetch_clicks.py`; en `build/sfx/bank/` quedan alternativas para probar. Todo al menos 8 dB bajo la voz.
 - Imágenes: Fragrantica (botellas, notas, puntaje) y stock con licencia libre. No saltear bloqueos anti-bots.
 - Entender de qué perfume o tema se habla antes de editar; verificar cada dato que aparezca en pantalla.
 - Resolver solo; preguntar únicamente si es imprescindible. Avisar al terminar.
@@ -38,7 +39,7 @@ dueño que lo haga: resolverlo solo.
   nunca fijo en pantalla ni con su nombre, para no dar protagonismo a otras marcas.
 - **Fichas técnicas** (cuando las pida, o en comparativas): `ficha_olfativa` (acordes + pirámide de Fragrantica), `ficha_rendimiento`
   (casillas que se encienden cuando lo dice: clima, género, estela, duración), `ficha_versus`, `ficha_pick` y `ficha_duo`. Son un panel ancho
-  **delante** de él, sobre el pecho (y 784–1174), con apertura y cierre tipo holograma y sonido `holo_in` / `holo_out`; pueden cruzar un corte.
+  **delante** de él, sobre el pecho (y 784–1174), con apertura y cierre tipo holograma y un swoosh de banco (`swoosh_in` / `swoosh_out`); pueden cruzar un corte.
   Fragrantica bloquea la lectura directa: acordes, notas y puntaje salen del buscador; los votos de duración y estela no se pueden leer, así que
   esas casillas llevan lo que él dice en el video. Las imágenes de notas se identifican a ojo en `fimgs.net/mdimg/sastojci/t.<id>.jpg`.
 - **Voz con eco o ruido de fondo**: si la toma tiene sala o zumbido (celular lejos), limpiar el crudo antes de la cadena con
