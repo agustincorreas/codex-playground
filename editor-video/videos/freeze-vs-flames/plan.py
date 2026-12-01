@@ -5,6 +5,12 @@ END_WORD = (19, "estilo")
 EMPH = {"citrico", "fresco", "mentolado", "hielo", "dura", "proyecta", "veredicto", "frutal", "dulce", "noche", "dia", "unisex", "vainilla"}
 HIDE = {0: "Freeze versus Freeze in Flames", 8: "Freeze in Flames es el último lanzamiento"}
 ICE, FIRE = "#7fdcff", "#ff6a4d"
+# Voz: la toma tiene sala (celular lejos). Se limpia la reverberación (work/dereverb.py -> audio/src_48k_dry.wav) y se usa una cadena más suave:
+# la cadena por defecto comprime fuerte y levantaba la cola de la sala unos 5 dB (sonaba con eco).
+AUDIO = {"voice_src": f"{S}/audio/src_48k_dry.wav"}
+OPT.setdefault("voice_chain", "pan=mono|c0=c0,highpass=f=85:poles=2,equalizer=f=140:t=q:w=1.0:g=-2.5,equalizer=f=1300:t=q:w=0.8:g=1.5,"
+               "agate=threshold=-36dB:ratio=1.6:range=-10dB:attack=4:release=200:knee=8dB:detection=rms,"
+               "acompressor=threshold=-22dB:ratio=2.2:attack=12:release=350:knee=8dB:makeup=4dB")
 B_FZ, B_FL = "fragrantica/bottle_freeze.png", "fragrantica/bottle_flames.png"
 
 def plan():

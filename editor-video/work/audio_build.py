@@ -3,7 +3,7 @@
 3) static gain to the loudness target, 4) place SFX levelled by K-weighted 100 ms loudness, 5) mix-bus limiter, 6) report.
 
 usage: audio_build.py <project.json> <outdir>
-project.json: src, segments[{in,out}], audio_cfg{xfade_ms, voice_chain, target_lufs, true_peak, sfx_dir}, sfx[{t, name, k100 (LUFS target) | gain_db, pan, pre, max_peak_db}]
+project.json: src, segments[{in,out}], audio_cfg{xfade_ms, voice_src (optional pre-cleaned wav, e.g. from dereverb.py), voice_chain, target_lufs, true_peak, sfx_dir}, sfx[{t, name, k100 (LUFS target) | gain_db, pan, pre, max_peak_db}]
 """
 import sys, json, os, subprocess, re
 import numpy as np, soundfile as sf
@@ -17,7 +17,7 @@ chain = A.get("voice_chain") or "pan=mono|c0=c0,highpass=f=85:poles=2"
 # 1) full-file voice processing (mono in, mono out)
 key = re.sub(r"[^a-z0-9]", "", chain.lower())[-40:] + f"_{abs(hash(chain)) % 10**8}"
 proc = f"{outdir}/src_processed.wav"
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", proj["src"], "-vn", "-af", f"aresample={SR},{chain}", "-ac", "1", "-c:a", "pcm_f32le", proc], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", A.get("voice_src") or proj["src"], "-vn", "-af", f"aresample={SR},{chain}", "-ac", "1", "-c:a", "pcm_f32le", proc], check=True)
 x, _ = sf.read(proc); x = x.astype(np.float64)
 if x.ndim > 1: x = x.mean(1)
 
@@ -118,6 +118,10 @@ def k100(sig):
     c = np.convolve(p, np.ones(n) / n, mode="valid")
     return -0.691 + 10 * np.log10(c.max() + 1e-12)
 voice_k = k100(v)
+def ktrack(sig):
+    k = kweight(sig); n = int(0.1 * SR); p = (k ** 2).sum(1) if k.ndim == 2 else k ** 2 * 2
+    return -0.691 + 10 * np.log10(np.convolve(p, np.ones(n) / n, mode="same") + 1e-12)
+vtrack = ktrack(v)
 mix = v.copy(); placed = []
 for e in proj.get("sfx", []):
     s, _ = sf.read(f"{A['sfx_dir']}/{e['name']}.wav"); s = s.astype(np.float64)
@@ -135,6 +139,10 @@ for e in proj.get("sfx", []):
     if p < 0: s = s[-p:]; p = 0
     n = min(len(s), len(mix) - p)
     if n <= 0: continue
+    # keep every cue at least `sfx_margin_db` under the voice that is actually sounding at the cue's loudest moment (never raises a cue)
+    ks = ktrack(s[:n]); i = int(np.argmax(ks)); vk = vtrack[min(p + i, len(vtrack) - 1)]
+    need = A.get("sfx_margin_db", 8.0) - (vk - ks[i])
+    if vk > -30 and need > 0: s = s * 10 ** (-min(need, 9.0) / 20)
     mix[p:p + n] += s[:n]
     placed.append({"t": e["t"], "name": e["name"], "k100_lufs": round(float(k100(s[:n])), 1), "peak_db": round(float(20 * np.log10(np.abs(s[:n]).max() + 1e-12)), 1)})
 sf.write(f"{outdir}/mix_pre.wav", mix.astype(np.float32), SR, subtype="FLOAT")
