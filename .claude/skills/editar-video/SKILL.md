@@ -19,6 +19,8 @@ si no existe, y hacer `git pull` si existe) y trabajar con `~/Documents/codex-pl
 dueño que lo haga: resolverlo solo.
 
 ## Reglas del dueño (no negociables)
+- **Portada = el cuadro del título**: la portada del video es siempre el fotograma en que aparece el título (el `lockup` del inicio,
+  con todas sus líneas ya en pantalla). No proponer otro cuadro. Se entrega como `portada.jpg` junto con el video.
 - **Nunca bajar la resolución**: el editado sale a la resolución del crudo (si viene en 2160×3840 se entrega en 2160×3840; si viene en
   1080×1920, en 1080×1920). `build_project.py` lo detecta solo (`px` en `project.json`); comprobarlo con `ffprobe` antes de entregar.
 - **Sonidos de clic en todos los videos**: lo chico que aparece y las palabras destacadas suenan con clic de mouse (ver **Clics** más abajo); es el estándar, no una opción por video.
@@ -108,8 +110,8 @@ dueño que lo haga: resolverlo solo.
    - ajustar en la página `PARTS`, `TOTAL` (bytes exactos), título y datos; publicar con `capabilities: {"downloads": true}` y las partes
      como `files`, de a no más de 4 por publicación (tope de 64 MB por llamada); listar los archivos para confirmar que están todas;
    - la página une las partes, muestra el video y lo guarda con el botón. Pasarle el link.
-   El conector de Drive solo sube hasta 10 MB, así que la copia a la carpeta la hace el dueño. Sugerir un cuadro de portada con mirada a
-   cámara y el título visible. Resumen: duración, frases quitadas (ofreciendo reponerlas), qué escuchar una vez, de dónde salió cada imagen.
+   El conector de Drive solo sube hasta 10 MB, así que la copia a la carpeta la hace el dueño. Entregar también la **portada**: el cuadro en que aparece el título
+   (el `lockup` del gancho, ya completo en pantalla), exportado como `portada.jpg` a la resolución del video. Resumen: duración, frases quitadas (ofreciendo reponerlas), qué escuchar una vez, de dónde salió cada imagen.
 
 ## Límites conocidos
 - No se puede escuchar el audio: todo control de sonido es por medición; pedir siempre una escucha.
