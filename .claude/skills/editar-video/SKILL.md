@@ -98,9 +98,15 @@ dueño que lo haga: resolverlo solo.
    No usar revisores automáticos (subagentes) salvo un único repaso visual final si algo queda en duda. Además:
    - mirar una hoja de contactos de todo el video (un cuadro por segundo);
    - ortografía rioplatense (aplicás, animás, ananá) y datos en pantalla correctos.
-9. **Entregar**: remux a `editado.mov`; enviarlo por el chat (el conector de Drive solo sube hasta 10 MB, así que
-   la copia a la carpeta la hace el dueño). Sugerir un cuadro de portada con mirada a cámara y el título visible.
-   Resumen: duración, frases quitadas (ofreciendo reponerlas), qué escuchar una vez, de dónde salió cada imagen.
+9. **Entregar**: remux a `editado.mov` y enviarlo por el chat. **Además, siempre, publicar una página de descarga (Artifact)**: el dueño
+   no puede bajar archivos pesados desde la tarjeta del chat. Receta (plantilla en `editor-video/entrega/descarga.html`):
+   - remux a `editado.mp4` (una página no puede guardar `.mov`), `split -b 14000000` en partes `v/pNN.mp4` (tope de 15 MB por archivo;
+     las partes tienen que llevar una extensión servida, `.bin` se rechaza) y un `poster.jpg`;
+   - ajustar en la página `PARTS`, `TOTAL` (bytes exactos), título y datos; publicar con `capabilities: {"downloads": true}` y las partes
+     como `files`, de a no más de 4 por publicación (tope de 64 MB por llamada); listar los archivos para confirmar que están todas;
+   - la página une las partes, muestra el video y lo guarda con el botón. Pasarle el link.
+   El conector de Drive solo sube hasta 10 MB, así que la copia a la carpeta la hace el dueño. Sugerir un cuadro de portada con mirada a
+   cámara y el título visible. Resumen: duración, frases quitadas (ofreciendo reponerlas), qué escuchar una vez, de dónde salió cada imagen.
 
 ## Límites conocidos
 - No se puede escuchar el audio: todo control de sonido es por medición; pedir siempre una escucha.
