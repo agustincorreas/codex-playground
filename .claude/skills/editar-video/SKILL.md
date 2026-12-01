@@ -49,6 +49,10 @@ dueño que lo haga: resolverlo solo.
   `audio_build.py` baja solo cada efecto que quede a menos de 8 dB de la voz que suena en ese momento.
 - **Clics**: todo objeto chico que aparece (medallones, ítems de lista, datos que se encienden en una ficha) suena con `click` (clic de mouse) o
   `click_soft`, y cada palabra destacada de los subtítulos lleva un clic suave (lo hace solo `build_project.py`). Nada de pops ni blips.
+- **Recuadros al ancho del título**: una tarjeta (lista, a favor/en contra, pregunta del gancho) tiene que ser al menos tan ancha como su
+  título; el título nunca sobresale ni queda apretado contra el borde. `card()` ya lo respeta con `min_w=title_w(...)`. Mirarlo en `preview.py`.
+- **Swoosh aprobado por el dueño** (dic. 2026): "Fast air sweep transition" de Mixkit (id 168) cuando aparece una infografía; es la referencia,
+  no cambiarlo sin que lo pida. Cierre 175, tarjetas 166, títulos 174.
 - **Listas con checks**: un clic por cada ítem que se enciende (ya lo hacen `check_list` y `pros_cons`).
 
 ## Pasos

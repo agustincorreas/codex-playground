@@ -59,10 +59,14 @@ def out_on_cut(t_out, outdur=0.20):
     for c in CUTS:
         if t_out - 0.45 < c < t_out + outdur + 0.02: return c - outdur - 0.005
     return t_out
-def card(t_in, t_out, inner, h_est, y=TOP, cls="glass pad", layer="back", w_max=300, instant=False, name=""):
+def title_w(*texts):
+    """Narrowest slot width whose inside holds these one-line titles (kicker caps, 25 px, tracking .06em) without clipping."""
+    need = max(len(re.sub(r"<[^>]+>|&nbsp;", " ", x)) for x in texts) * 17.5 + 48
+    return next((w for w in WIDTHS if w >= need), WIDTHS[-1])
+def card(t_in, t_out, inner, h_est, y=TOP, cls="glass pad", layer="back", w_max=300, instant=False, name="", min_w=0):
     """Slim glass card, top-left, behind the speaker; width follows the free column next to him for the time it is up."""
     t_out = out_on_cut(t_out)
-    w = column(t_in, t_out, y, y + h_est, w_max=w_max)
+    w = max(column(t_in, t_out, y, y + h_est, w_max=w_max), min(min_w, w_max))   # the box is never narrower than its own title
     body = f'<div class="abs {cls}" style="left:{LEFT}px;top:{y}px;width:{w}px" {d(in_=t_in, anim="none" if instant else "up", dur=0.36, dist=30, out=t_out, outanim="down", outdur=0.20)}>{inner}</div>'
     item(t_in, t_out + 0.3, body, layer=layer)
     LAYOUT.append((name, round(t_in, 2), round(t_out, 2), w))
@@ -99,7 +103,7 @@ def _dx(cx): return int(cx - 540)
 
 def hook_tag(t_out, kicker, question):
     """Small tag with the open question, on screen from frame 0."""
-    card(0.0, t_out, f'<div class="kicker gold pk" style="margin-bottom:6px">{kicker}</div><div class="tag-q">{question}</div>', 150, instant=True, name="hook tag")
+    card(0.0, t_out, f'<div class="kicker gold pk" style="margin-bottom:6px">{kicker}</div><div class="tag-q">{question}</div>', 150, instant=True, name="hook tag", min_w=title_w(kicker))
 
 def big_title(t, t_out, big, label, unit="", cx=CX, top=1052, hit=(-25.5, -27.0), riser=None, label_delay=0.10):
     """Big serif keyword (a number, a word) with a pill label under it; replaces the captions while it is up."""
@@ -162,7 +166,7 @@ def pros_cons(t, t_out, t_cons, pros, cons, head_pro="A favor", head_con="En con
     p = "".join(_li("check", x, ti, t) for x, ti in pros); c = "".join(_li("cross", x, ti, t) for x, ti in cons)
     card(t, t_out, f"""<div class="kicker gold pk">{head_pro}</div>{p}
    <div class="sec"><div class="kslot"><div class="kicker kick-dim" {d(in_=t + 0.18, anim="fade", dur=0.3, out=t_cons, outanim="fade", outdur=0.12)}>{head_con}</div><div class="kicker" {d(in_=t_cons, anim="fade", dur=0.2)}>{head_con}</div></div>
-   {c}</div>""", 520, name="pros/cons")
+   {c}</div>""", 520, name="pros/cons", min_w=title_w(head_pro, head_con))
     snd(t, "swoosh_card", CARD_SND, pre=0.19)
     for _, ti in pros + cons: snd(ti - 0.04, "click_soft", TICK_SND, pan=-0.3)
 
@@ -185,7 +189,7 @@ def scoreboard(t, t_out, title, rows):
       <div class="dur-slot"><b class="dur-val q" {d(in_=t_in + 0.06, anim="fade", dur=0.25, out=tv + (0.20 if gold else -0.02), outanim="fade", outdur=0.12)}>?</b><b class="dur-val {'g ' if gold else ''}on" {d(in_=tv + late, anim="up", dist=10, dur=0.26)}>{val}</b></div>
       <div class="bar-track"><div class="bar-fill {'gold ' if gold else ''}grow" style="width:{pct}%" {d(in_=tv, anim="grow", dur=0.9 if gold else 0.6)}></div></div></div>"""
     card(t, t_out, f"""
-   <div class="kicker gold pk">{title}</div>{body}""", 360, name="48h card")
+   <div class="kicker gold pk">{title}</div>{body}""", 360, name="48h card", min_w=title_w(title))
     snd(t, "swoosh_card", CARD_SND, pre=0.19); snd(rows[0][2], "click", POP_SND, pan=-0.3)
 
 def cta_card(t, dur, kicker, lines_html):
@@ -207,7 +211,7 @@ def end_plate(t, t_word_end, word, pill_html, cx=400, top=1098):
 
 def check_list(t, t_out, title, items):
     """One glass card with a title and ticked lines that light up as he says them. items = [(text, time)]."""
-    card(t, t_out, f'<div class="kicker gold pk">{title}</div>' + "".join(_li("check", x, ti, t) for x, ti in items), 120 + 62 * len(items), name="list")
+    card(t, t_out, f'<div class="kicker gold pk">{title}</div>' + "".join(_li("check", x, ti, t) for x, ti in items), 120 + 62 * len(items), name="list", min_w=title_w(title))
     snd(t, "swoosh_card", CARD_SND, pre=0.19)
     for _, ti in items: snd(ti - 0.04, "click_soft", TICK_SND, pan=-0.3)
 
