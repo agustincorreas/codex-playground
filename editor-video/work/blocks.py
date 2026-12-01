@@ -234,13 +234,13 @@ def broll(t0, t1, clip, ss, push=0.012, sound=True):
     for c in CUTS:                                   # an insert never straddles a hard cut by a few frames: snap its edges to a cut that is close
         if abs(c - t0) < 0.12: t0 = c + 0.002
         if abs(c - t1) < 0.12: t1 = c + 0.002
-    t0 = round(round(t0 * 30) / 30, 4); t1 = round(round(t1 * 30) / 30, 4); n = int(round((t1 - t0) * 30))
+    k0 = int(round(t0 * 30)); k1 = int(round(t1 * 30)); n = k1 - k0; t0 = k0 / 30; t1 = k1 / 30
     dname = f"{S}/build/broll/{os.path.splitext(clip)[0]}_{int(ss * 1000):06d}_{n:04d}"
     if not os.path.exists(f"{dname}/f_{n - 1:06d}.jpg"):
         os.makedirs(dname, exist_ok=True)
         _sp.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{ss:.3f}", "-i", f"{S}/dl/src/{clip}", "-an", "-frames:v", str(n),
                  "-vf", "fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920", "-q:v", "2", "-start_number", "0", f"{dname}/f_%06d.jpg"], check=True)
-    BROLL.append({"t0": t0, "t1": t1, "dir": dname, "push": push})
+    BROLL.append({"t0": t0, "t1": t1, "k0": k0, "k1": k1, "dir": dname, "push": push})
     if sound: snd(t0, "whoosh_short", CARD_SND - 2.0, pre=0.12)
     return t0, t1
 

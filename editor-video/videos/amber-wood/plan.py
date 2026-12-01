@@ -2,6 +2,7 @@
 # Usa dos inserts del dueño (dl/src/ins_6986.mov: frasco, tapa, atomizador; ins_6988.mov: frasco en mano) y dos fotos de la madera de agar.
 HFLIP = False                           # la toma no está espejada (la placa del frasco se lee bien)
 END_WORD = (33, "opiniones")
+SRC_DUPS = [1988, 6172]                 # cuadros repetidos al pasar el crudo (4K) a 1080p / 30 fps constantes
 EMPH = {"bestia", "joya", "lujo", "aromatica", "frutal", "terroso", "oscuridad", "elegancia", "sofisticacion", "elegante", "sofisticado",
         "masculino", "dulce", "agresivo", "duracion", "calidad", "nicho", "perfumazo", "comentarios", "locura"}
 HIDE = {0: "modo bestia", 5: "Amber Wood de Ajmal", 28: "Más de 8 horas"}

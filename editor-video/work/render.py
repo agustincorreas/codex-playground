@@ -34,8 +34,8 @@ N = int(round(P.get("duration", total) * FPS)) if FRZ else int(round(total * FPS
 
 def src_frame_for(k):
     t = k / FPS
-    i = min(len(segs) - 1, max(0, int(np.searchsorted(acc, t, side="right") - 1)))
-    return int(math.floor((segs[i]["in"] + (t - acc[i])) * FPS + 1e-6))
+    i = min(len(segs) - 1, max(0, int(np.searchsorted(acc, t + 1e-6, side="right") - 1)))     # the cut lands on its own frame even when the running sum is a hair above it
+    return int(math.floor((segs[i]["in"] + max(0.0, t - acc[i])) * FPS + 1e-6))
 
 src_idx = [src_frame_for(min(k, int(round(FRZ["at"] * FPS))) if FRZ else k) for k in range(N)]
 
@@ -125,17 +125,13 @@ def matte_src(frame, k):
     return m
 
 # ---- b-roll: insert clips that replace the picture for a stretch of output time (the voice keeps running underneath)
-BROLL = P.get("broll") or []     # [{"t0", "t1", "dir" (JPEG frames f_%06d.jpg at 30 fps, 1080x1920), "push" (scale gained per second)}]
+BROLL = P.get("broll") or []     # [{"k0", "k1" (output frames), "dir" (JPEG frames f_%06d.jpg at 30 fps, 1080x1920), "push" (scale gained per second)}]
 def broll_frame(k):
-    t = k / FPS
     for b in BROLL:
-        if b["t0"] - 1e-6 <= t < b["t1"] - 1e-6:
-            n = int(round((t - b["t0"]) * FPS))
-            fn = os.path.join(b["dir"], f"f_{n:06d}.jpg")
-            if not os.path.exists(fn): fn = os.path.join(b["dir"], f"f_{max(0, n - 1):06d}.jpg")     # rounding at the very end of the stretch: hold the last frame
-            im = cv2.imread(fn)
+        if b["k0"] <= k < b["k1"]:
+            im = cv2.imread(os.path.join(b["dir"], f"f_{k - b['k0']:06d}.jpg"))
             if im is None: return None
-            s = 1.0 + b.get("push", 0.0) * (t - b["t0"])
+            s = 1.0 + b.get("push", 0.0) * (k - b["k0"]) / FPS
             if s > 1.0005: im = cv2.warpAffine(im, affine(s, W / 2, H / 2), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
             return im
     return None
@@ -233,9 +229,13 @@ class Reader:
         return self.buf.get(f)
 rd = Reader(seek_frame)
 DEFECT = int(P.get("chroma_defect_period", 0))
+DUPS = set(P.get("dup_frames") or [])        # source frames that repeat the previous one (frame-rate conversion): shown as the mean of their neighbours
 def fixed_frame(f):
     fr = rd.get(f)
     if fr is None: return None
+    if f in DUPS:
+        prev = rd.buf.get(f - 1); nxt = rd.peek(f + 1)
+        if prev is not None and nxt is not None: return cv2.addWeighted(prev, 0.5, nxt, 0.5, 0)
     if DEFECT and f > 0 and f % DEFECT == 0:
         prev = rd.buf.get(f - 1); nxt = rd.peek(f + 1); fr = rd.buf.get(f)
         if prev is not None and nxt is not None:
@@ -250,7 +250,7 @@ for k in range(k0, k1):
     if still_ks is not None and k not in still_ks:
         continue
     if need != last_f:
-        if DEFECT and need % DEFECT == 0 and need > 0: rd.get(need - 1)       # make sure the previous frame is buffered
+        if (need in DUPS or (DEFECT and need % DEFECT == 0)) and need > 0: rd.get(need - 1)       # make sure the previous frame is buffered
         frame = fixed_frame(need); last_f = need
     if frame is None: raise SystemExit(f"decode ended early at output frame {k} (need src {need}, at {rd.idx})")
     out = compose(frame, k)
