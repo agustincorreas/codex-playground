@@ -77,8 +77,8 @@ Lo propio de cada video vive en `videos/<nombre>/plan.py`; el estilo no se toca:
 
 - `CAPTIONS`: solo las frases que necesitan acentos (`*palabra*`) o texto oculto bajo un título (`[...]`); el resto se
   agrupa solo (1 a 3 palabras, sin palabras función sueltas).
-- `plan()`: la secuencia de bloques de `work/blocks.py` — `hook_tag`, `big_title`, `lockup`, `bottle_card`,
-  `rating_card`, `medal`, `pros_cons`, `photo_tiles`, `scoreboard`, `cta_card`, `end_plate` — y los zooms (`gesture`).
+- `plan()`: la secuencia de bloques de `work/blocks.py` — `big_title`, `lockup`, `bottle_card`,
+  `rating_card`, `medal`, `pros_cons`, `photo_tiles`, `scoreboard`, `cta_card`, `check_list`, `flyby`, `brand_badge`, `broll` (insert de video), `cutaway` (foto a pantalla completa) — y los zooms (`gesture`).
 - `AUDIO` y `END_WORD`: ajustes puntuales de sonido y la última palabra (donde se congela la imagen).
 
 `videos/1million-black/plan.py` sirve de ejemplo completo.

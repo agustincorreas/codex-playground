@@ -32,7 +32,6 @@ def plan():
     zkey(ts(33, "me dejen"), 1.0, "cut"); zkey(DUR, 1.05, "inout")
 
     # ---- gancho
-    hook_tag(ts(0, "modo bestia") - 0.24, "Perfume árabe", '<span style="font-size:46px">¿Lo conocés?</span>')
     t = ts(0, "modo bestia")
     big_title(t, title_out(0, "y estoy"), '<span style="display:inline-block;font-size:.60em;line-height:.9">Modo<br>bestia</span>', "Perfume árabe", cx=C, top=1070)
 

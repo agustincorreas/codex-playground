@@ -10,7 +10,8 @@ Salida: `editado.mov` (H.264 + AAC, mismo nombre que usa Meli, su editora) y un 
 
 Trabajar con el pipeline de `editor-video/` (leer su `README.md` primero). Correr `editor-video/setup.sh <carpeta>` con una
 carpeta de trabajo fuera del repositorio (scratchpad) y exportar `VIDEO_EDIT_ROOT`: deja dependencias, modelos,
-tipografías y efectos listos.
+tipografías y efectos listos. Antes de renderizar, comprobar que exista `build/fonts/fonts.css` (si falta, el video sale con
+tipografías de reemplazo).
 
 ## Dónde está el pipeline
 Los scripts viven en la carpeta `editor-video/` del repositorio `agustincorreas/codex-playground`. Si la sesión no está
@@ -34,6 +35,8 @@ dueño que lo haga: resolverlo solo.
   última palabra (no usar `end_plate`).
 - **Otros perfumes que nombra**: el frasco recortado sin fondo pasa rápido por detrás de él (`flyby`, menos de 1 s),
   nunca fijo en pantalla ni con su nombre, para no dar protagonismo a otras marcas.
+- **Sin recuadritos al principio**: nada de cartelitos arriba a la izquierda en el gancho (tipo "¿Lo conocés?"); el arranque
+  lleva solamente el título. No usar `hook_tag`.
 - **Listas con checks**: un clic por cada ítem que se enciende (ya lo hacen `check_list` y `pros_cons`).
 
 ## Pasos
@@ -58,7 +61,7 @@ dueño que lo haga: resolverlo solo.
      cuando lo dice;
    - tarjetas de datos angostas arriba a la izquierda, **detrás** del orador (matte), con `TOP ≥ 290` para entrar en
      el recorte 4:5 del feed; texto sobre fondo oscuro, nunca directo sobre la pared;
-   - una etiqueta con la pregunta del gancho desde el cuadro 0; nada cruza un corte; zooms suaves (1,07–1,13) en
+   - **sin etiqueta ni recuadro en el gancho**: al principio va solo el título (no usar `hook_tag`); nada cruza un corte; zooms suaves (1,07–1,13) en
      palabras clave, con vuelta solo en los cortes;
    - cierre: sin placa ni frase; termina en la última palabra con un respiro corto.
 6. **Paleta según el video** (variables de `work/theme_default.css`; crear `theme_<nombre>.css` y pasar `--theme`):
