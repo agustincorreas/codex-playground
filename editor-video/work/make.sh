@@ -5,7 +5,8 @@ S=${VIDEO_EDIT_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}   # working folder (hold
 P=$(realpath $1); CRF=${2:-16}; PRESET=${3:-slow}
 N=$(python3 -I -c "import json;p=json.load(open('$P/project.json'));print(int(round(p['duration']*p['fps'])))")
 echo "== audio"; python3 -I $S/work/audio_build.py $P/project.json $P/audio
-echo "== overlays ($N frames)"; rm -rf $P/ov_front $P/ov_back
+export OV_SCALE=$(python3 -I -c "import json;print(json.load(open('$P/project.json')).get('px',1))")
+echo "== overlays ($N frames, x$OV_SCALE)"; rm -rf $P/ov_front $P/ov_back
 cd $S/work
 node overlay_render.js "$P/overlay/index.html?layer=front" $P/ov_front $N 30 0 $N 3 | tail -2
 node overlay_render.js "$P/overlay/index.html?layer=back" $P/ov_back $N 30 0 $N 2 | tail -1

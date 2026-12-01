@@ -187,7 +187,12 @@ page = f"""<!doctype html><html><head><meta charset="utf-8">
 <script>{open(f"{S}/build/overlay/runtime.js").read()}</script></body></html>"""
 open(f"{OUT}/overlay/index.html", "w").write(page)
 ZOOM.sort(key=lambda z: z["t"])
-proj = {"src": f"{S}/dl/src/raw.mov", "fps": FPS, "w": 1080, "h": 1920, "segments": E["segments"], "duration": round(DUR, 4), "hflip": HFLIP,
+# the edit is delivered at the SOURCE resolution: the layout stays 1080x1920 and "px" says how many output pixels each layout unit takes
+import subprocess as _sp
+SRC = f"{S}/dl/src/raw_4k.mov" if os.path.exists(f"{S}/dl/src/raw_4k.mov") else f"{S}/dl/src/raw.mov"
+_w = int(_sp.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width", "-of", "csv=p=0", SRC], capture_output=True, text=True).stdout.strip().split(",")[0] or 1080)
+PX = int(OPT.get("px", max(1, round(_w / 1080))))
+proj = {"src": SRC, "px": PX, "fps": FPS, "w": 1080, "h": 1920, "segments": E["segments"], "duration": round(DUR, 4), "hflip": HFLIP,
         "freeze": {"at": round(FREEZE_AT, 4), "dim": float(OPT.get("end_dim", END_DIM))},
         "zoom": ZOOM, "grade": OPT.get("grade", GRADE), "sharpen": float(OPT.get("sharpen", 0.25)), "chroma_defect_period": 120,
         "matte_cache": f"{S}/build/matte_cache",

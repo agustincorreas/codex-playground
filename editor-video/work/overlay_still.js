@@ -4,7 +4,7 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
   const [html, outdir, nfS, fpsS, layer, list] = process.argv.slice(2);
   const n = parseInt(nfS), fps = parseFloat(fpsS); const ks = list.split(',').map(Number);
   fs.mkdirSync(outdir, { recursive: true });
-  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: parseInt(process.env.OV_SCALE || '1') });
   const page = await ctx.newPage();
   page.on('console', m => { if (m.type() === 'error') console.error('PAGE ERROR:', m.text()); });
   page.on('pageerror', e => console.error('PAGE EXCEPTION:', e.message));

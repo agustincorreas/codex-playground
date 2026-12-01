@@ -19,6 +19,8 @@ si no existe, y hacer `git pull` si existe) y trabajar con `~/Documents/codex-pl
 dueño que lo haga: resolverlo solo.
 
 ## Reglas del dueño (no negociables)
+- **Nunca bajar la resolución**: el editado sale a la resolución del crudo (si viene en 2160×3840 se entrega en 2160×3840; si viene en
+  1080×1920, en 1080×1920). `build_project.py` lo detecta solo (`px` en `project.json`); comprobarlo con `ffprobe` antes de entregar.
 - **Sonidos de clic en todos los videos**: lo chico que aparece y las palabras destacadas suenan con clic de mouse (ver **Clics** más abajo); es el estándar, no una opción por video.
 - Cortar silencios **sin cortar palabras**. Sacar muletillas, repeticiones y frases redundantes o prescindibles.
 - Duración: en general **hasta 1:30**; solo si el video lo amerita puede pasar, y **nunca más de 3:00**.
@@ -59,8 +61,9 @@ dueño que lo haga: resolverlo solo.
 1. **Bajar el crudo** (`https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t`) a `dl/src/raw.mov`.
    Si la red lo bloquea, usar el entorno `codex-playground-video` o pedir los hosts de Drive, fimgs.net, Mixkit,
    Wikimedia y Hugging Face.
-2. **Preparar**: si el crudo no es 1080×1920 (el iPhone graba 2160×3840), guardarlo como `raw_4k.mov` y crear `raw.mov` a 1080×1920 (x264, crf 12);
-   si el ruido de fondo es alto y `edl.py` no encuentra silencios, subir `thr_db` (−32 en vez de −46).
+2. **Preparar**: si el crudo es 2160×3840, guardarlo como `dl/src/raw_4k.mov` (es el que se renderiza) y crear además `raw.mov` a 1080×1920
+   (x264, crf 12) solo para el análisis (silueta, vistas rápidas). El diseño siempre se arma en 1080×1920 y se dibuja al doble.
+   Si el ruido de fondo es alto y `edl.py` no encuentra silencios, subir `thr_db` (−32 en vez de −46).
    Además: wav a 16 k y 48 k (`audio/src_16k.wav`, `audio/src_48k.wav`). Revisar si el crudo está espejado (texto de la botella al revés) → `hflip`.
 3. **Transcribir y alinear**: `transcribe.py` → corregir a mano una transcripción literal en `work/src_transcript.txt`
    (formato `mostrado|pronunciado`) → `falign.py` → `vad.py`.

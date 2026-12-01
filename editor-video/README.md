@@ -83,6 +83,12 @@ Lo propio de cada video vive en `videos/<nombre>/plan.py`; el estilo no se toca:
 
 `videos/1million-black/plan.py` sirve de ejemplo completo.
 
+### Resolución
+
+El diseño (subtítulos, tarjetas, zooms) siempre se escribe en 1080×1920, pero el video sale a la resolución del crudo: `build_project.py`
+mide el ancho de `dl/src/raw_4k.mov` (o `raw.mov`) y guarda `px` (1 o 2) en `project.json`; `overlay_render.js` dibuja los gráficos a
+esa densidad y `render.py` compone a 1080·px × 1920·px. Nunca se reduce la calidad del original.
+
 ### Fichas técnicas
 
 `videos/freeze-vs-flames/plan.py` (comparativa Freeze vs Freeze in Flames, Riiffs) usa los bloques de ficha: `ficha_olfativa`,

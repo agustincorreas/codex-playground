@@ -18,7 +18,7 @@ def res(ok, name, detail):
 pr = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", V], capture_output=True, text=True).stdout)
 vs = [s for s in pr["streams"] if s["codec_type"] == "video"][0]; au = [s for s in pr["streams"] if s["codec_type"] == "audio"][0]
 dv, da = float(vs["duration"]), float(au["duration"])
-res(vs["codec_name"] == "h264" and vs["pix_fmt"] == "yuv420p" and vs["r_frame_rate"] == "30/1" and (vs["width"], vs["height"]) == (1080, 1920) and abs(dv - da) < 0.06,
+res(vs["codec_name"] == "h264" and vs["pix_fmt"] == "yuv420p" and vs["r_frame_rate"] == "30/1" and (vs["width"], vs["height"]) == (1080 * int(P.get("px", 1)), 1920 * int(P.get("px", 1))) and abs(dv - da) < 0.06,
     "contenedor", f"{vs['codec_name']} {vs['width']}x{vs['height']} {vs['r_frame_rate']} {vs['pix_fmt']}; video {dv:.2f}s audio {da:.2f}s; {int(pr['format']['size']) / 1e6:.0f} MB")
 lo = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", V, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
 lo = lo[lo.rfind("Summary:"):]; I = float(re.search(r"I:\s+(-?[\d.]+) LUFS", lo).group(1)); TP = float(re.search(r"Peak:\s+(-?[\d.]+) dBFS", lo).group(1))

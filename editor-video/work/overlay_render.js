@@ -18,7 +18,7 @@ const path = require('path');
   let done = 0, shots = 0;
   const t0 = Date.now();
   async function work(a, b) {
-    const ctx = await browser.newContext({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+    const ctx = await browser.newContext({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: parseInt(process.env.OV_SCALE || '1') });
     const page = await ctx.newPage();
     page.on('console', m => { if (m.type() === 'error') console.error('PAGE ERROR:', m.text()); });
     page.on('pageerror', e => console.error('PAGE EXCEPTION:', e.message));

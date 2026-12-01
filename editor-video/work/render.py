@@ -25,6 +25,8 @@ a = ap.parse_args()
 
 P = json.load(open(a.project))
 W, H, FPS = P["w"], P["h"], P["fps"]
+K = int(P.get("px", 1))            # output pixels per layout unit: the layout is always 1080x1920, a 2160x3840 source renders at K=2 (never downscaled)
+RW, RH = W * K, H * K
 segs = P["segments"]
 acc = [0.0]
 for s in segs: acc.append(acc[-1] + (s["out"] - s["in"]))
@@ -68,7 +70,7 @@ def affine(s, cx, cy):
     # keep the crop window inside the frame
     hw, hh = W / (2 * s), H / (2 * s)
     cx = min(max(cx, hw), W - hw); cy = min(max(cy, hh), H - hh)
-    return np.array([[s, 0, W / 2 - s * cx], [0, s, H / 2 - s * cy]], dtype=np.float64)
+    return np.array([[s, 0, K * (W / 2 - s * cx)], [0, s, K * (H / 2 - s * cy)]], dtype=np.float64)
 
 ovdir = None if a.no_overlay else P.get("overlay_dir")
 manifest = None
@@ -129,16 +131,16 @@ def compose(frame, k):
     need_m = bool(manifest_b) and (has_back(k) or any(has_back(k + j) for j in range(1, 9)))
     msmall = matte_src(frame, k) if need_m else None                 # on the un-zoomed frame (also a few frames ahead, to warm the temporal state)
     if zoomed:
-        frame = cv2.warpAffine(frame, affine(s, cx, cy), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        frame = cv2.warpAffine(frame, affine(s, cx, cy), (RW, RH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     amt = P.get("sharpen", 0.0) * (1.5 if s > 1.04 else 1.0)       # a little more on punch-ins (the picture is scaled up there)
     if amt > 0:
-        blur = cv2.GaussianBlur(frame, (5, 5), 1.0)
+        blur = cv2.GaussianBlur(frame, (4 * K + 1, 4 * K + 1), 1.0 * K)
         frame = cv2.addWeighted(frame, 1 + amt, blur, -amt, 0)
     if need_m:
         ob = overlay_for(k, manifest_b, bkdir, _cache_b)
         if ob is not None:
-            m = cv2.resize(msmall, (W, H), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 255.0
-            if zoomed: m = cv2.warpAffine(m, affine(s, cx, cy), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            m = cv2.resize(msmall, (RW, RH), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 255.0
+            if zoomed: m = cv2.warpAffine(m, affine(s, cx, cy), (RW, RH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
             y0, y1, x0, x1, rgb, al = ob
             vis = (al[:, :, 0].astype(np.float32) / 255.0) * (1.0 - m[y0:y1, x0:x1])
             solid = al[:, :, 0] > 128
@@ -168,33 +170,33 @@ first_src = src_idx[k0]
 grade = P.get("grade") or "null"
 seek_frame = max(0, first_src - FPS)
 dec = ["ffmpeg", "-v", "fatal"] + (["-ss", f"{(seek_frame - 0.5) / FPS:.6f}"] if seek_frame > 0 else []) + ["-i", P["src"], "-an",
-       "-vf", f"scale=in_color_matrix=bt709:in_range=tv:out_range=pc:flags=bicubic,format=gbrp,{'hflip,' if P.get('hflip') else ''}{grade},format=bgr24",
+       "-vf", f"scale={RW}:{RH}:in_color_matrix=bt709:in_range=tv:out_range=pc:flags=bicubic,format=gbrp,{'hflip,' if P.get('hflip') else ''}{grade},format=bgr24",
        "-f", "rawvideo", "-pix_fmt", "bgr24", "-vsync", "0", "-"]
-pd = subprocess.Popen(dec, stdout=subprocess.PIPE, bufsize=W * H * 3 * 4)
+pd = subprocess.Popen(dec, stdout=subprocess.PIPE, bufsize=RW * RH * 3 * 4)
 
 enc = None
 if not still_ks:
-    ow, oh = int(W * a.scale) // 2 * 2, int(H * a.scale) // 2 * 2
-    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
+    ow, oh = int(RW * a.scale) // 2 * 2, int(RH * a.scale) // 2 * 2
+    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{RW}x{RH}", "-r", str(FPS), "-i", "-"]
     aud = P.get("audio")
     if aud and os.path.exists(aud):
         cmd += ["-ss", f"{k0 / FPS:.6f}", "-t", f"{(k1 - k0) / FPS:.6f}", "-i", aud]
     vf = f"scale={ow}:{oh}:flags=lanczos:in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p"
-    cmd += ["-vf", vf, "-c:v", "libx264", "-preset", a.preset, "-crf", str(a.crf), "-profile:v", "high", "-level", "4.2",
+    cmd += ["-vf", vf, "-c:v", "libx264", "-preset", a.preset, "-crf", str(a.crf), "-profile:v", "high", "-level", "4.2" if K == 1 else "5.1"] + ([] if K == 1 else ["-maxrate", "17M", "-bufsize", "34M"]) + [
             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv",
             "-x264-params", "keyint=60:min-keyint=30:bframes=3"]
     if aud and os.path.exists(aud): cmd += ["-c:a", "aac", "-b:a", "256k", "-ar", "48000"]
     cmd += ["-movflags", "+faststart", "-shortest", a.out]
     enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
 
-fsz = W * H * 3
+fsz = RW * RH * 3
 class Reader:
     """Sequential source-frame access with a one-frame look-ahead (needed to repair the exporter's periodic chroma glitch)."""
     def __init__(self, first): self.idx = first - 1; self.buf = {}
     def _read(self):
         b = pd.stdout.read(fsz)
         if len(b) < fsz: return False
-        self.idx += 1; self.buf[self.idx] = np.frombuffer(b, np.uint8).reshape(H, W, 3)
+        self.idx += 1; self.buf[self.idx] = np.frombuffer(b, np.uint8).reshape(RH, RW, 3)
         for old in [i for i in self.buf if i < self.idx - 3]: del self.buf[old]
         return True
     def get(self, f):
