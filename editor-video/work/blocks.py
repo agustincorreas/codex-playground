@@ -141,12 +141,13 @@ def rating_card(t, t_out, value, votes, source="Fragrantica", snd_db=None):
     snd(t, "whoosh_short", CARD_SND - 1.5 if snd_db is None else snd_db, pre=0.16)
 
 MED = 190; TOP_M = 240; PITCH = 306      # medallions start a little higher than the cards (pictures, not text) so two fit above his shoulder
-def medal(img, kick, name, t, t_out, slot, pan=-0.3, sound="pop_soft"):
-    """Round note picture with a glass label (kicker: Salida / Corazón / Fondo). slot 0 = top, 1 = under it."""
+def medal(img, kick, name, t, t_out, slot, pan=-0.3, sound="pop_soft", right=False):
+    """Round note picture with a glass label (kicker: Salida / Corazón / Fondo). slot 0 = top, 1 = under it; right=True mirrors it to the right edge."""
     src = asset(img)
     if not src: return
     w = column(t, t_out, TOP_M + slot * PITCH, TOP_M + slot * PITCH + 290, w_max=300)
     x = LEFT + max(0, (min(w, 270) - MED) // 2); y = TOP_M + slot * PITCH
+    if right: x = W_ - LEFT - MED - 10; pan = -pan
     item(t - 0.08, t_out + 0.3, f"""<div class="abs medal" style="left:{x}px;top:{y}px" {d(in_=t - 0.05, anim="pop", dur=0.36, out=t_out, outanim="shrink", outdur=0.18)}>
         <img src="{src}" style="transform:scale(1.06)" {d(in_=t - 0.05, anim="none", drift="0,0,0.014")}></div>""", layer="back")
     item(t - 0.08, t_out + 0.3, f"""<div class="abs note-lab" style="left:{x - 44}px;top:{y + MED + 10}px;width:{MED + 88}px" {d(in_=t + 0.06, anim="up", dist=16, dur=0.3, out=t_out, outanim="fade", outdur=0.14)}>
@@ -225,3 +226,117 @@ def brand_badge(t, t_out, name, logo=None, kicker="Marca"):
     inner = f'<img src="{src}" style="display:block;width:100%;height:auto;opacity:1 !important">' if src else f'<div class="brand-word">{name}</div>'
     card(t, t_out, f'<div class="kicker gold pk">{kicker}</div>{inner}', 150, w_max=240, name="brand")
     snd(t, "whoosh_short", CARD_SND - 2.5, pre=0.16)
+
+# ===================================================================================================================== TECHNICAL SHEETS ("fichas técnicas")
+# A wide HUD panel across the chest, in FRONT of the speaker and just above the caption line (his face and the captions stay clear).
+# It opens like a hologram (a line draws across, then the panel unfolds), a light bar scans it once, and it folds away the same way.
+FX_LEFT, FX_TOP, FX_W, FX_H = 34, 784, 1012, 390
+FX_SND = -21.5
+ACCORD = {  # Fragrantica's accord colours (bar colour, text colour)
+ "Fresco": ("#9be5ed", "#06222a"), "Cítrico": ("#f9ff52", "#2a2a00"), "Verde": ("#0e8c1d", "#fff"), "Especiado fresco": ("#83c928", "#102400"), "Aromático": ("#37a089", "#fff"),
+ "Frutal": ("#fc4b29", "#fff"), "Dulce": ("#ee363b", "#fff"), "Amaderado": ("#774414", "#fff"), "Almizclado": ("#e7d8ea", "#2a1830"), "Avainillado": ("#fffeC0", "#2a2a00"),
+}
+def _fx_panel(t, t_out, accent, inner, name, top=None, h=None, sound=True):
+    top = FX_TOP if top is None else top; h = FX_H if h is None else h
+    t_out = out_on_cut(t_out, 0.28)
+    item(t - 0.02, t_out + 0.32, f"""
+ <div class="abs fx" style="left:{FX_LEFT}px;top:{top}px;width:{FX_W}px;height:{h}px;--fx:{accent}" {d(in_=t, anim="holo", dur=0.46, out=t_out, outanim="holo", outdur=0.28)}>
+   <div class="fx-bg"><div class="fx-grid"></div><div class="fx-halo"></div>
+     <div class="fx-scan" {d(in_=t + 0.30, anim="none", drift="2300,0,0", out=t + 0.86, outanim="cut")}></div></div>
+   <i class="fx-c tl"></i><i class="fx-c tr"></i><i class="fx-c bl"></i><i class="fx-c br"></i>
+   {inner}
+ </div>""", cls="fxitem")
+    LAYOUT.append((name, round(t, 2), round(t_out, 2), FX_W))
+    if sound: snd(t, "holo_in", FX_SND, pre=0.27); snd(t_out, "holo_out", FX_SND - 5.0, pre=0.02)
+    return t_out
+def _fx_head(t, bottle, name, sub, tag="Ficha técnica", x=222):
+    return f"""
+   <img class="fx-bottle" src="{asset(bottle)}" style="left:22px;top:-54px;height:300px" {d(in_=t + 0.30, anim="up", dist=40, dur=0.42, drift="0,-1.2,0.004")}>
+   <div class="fx-col" style="left:{x}px;top:20px">
+     <div class="fx-k" {d(in_=t + 0.34, anim="left", dist=24, dur=0.3)}>{tag}</div>
+     <div class="fx-name" {d(in_=t + 0.40, anim="left", dist=30, dur=0.34)}>{name}</div>
+     <div class="fx-sub" {d(in_=t + 0.48, anim="left", dist=24, dur=0.3)}>{sub}</div>
+   </div>"""
+def _fx_rating(t, value, votes):
+    return f"""<div class="fx-col" style="left:22px;top:270px;width:186px;text-align:center" {d(in_=t + 0.62, anim="up", dist=16, dur=0.3)}>
+     <div class="fx-k" style="font-size:18px">Fragrantica</div>
+     <div class="fx-val acc" style="font-size:52px;margin-top:5px">{value}<small>/ 5</small></div>
+     <div class="fx-foot" style="font-size:18px;margin-top:4px">{votes}</div></div>"""
+def _meter(n, of=5):
+    full = int(n); half = n - full >= 0.5
+    return '<div class="fx-meter">' + "".join(f'<i class="{"on" if k < full else ("half" if k == full and half else "")}"></i>' for k in range(of)) + "</div>"
+
+def ficha_olfativa(t, t_out, bottle, name, sub, accords, tiers, accent, rating=None):
+    """What it smells like, straight from Fragrantica: main accords (ranked bars) + the note pyramid. accords = [name, ...] in Fragrantica's order;
+    tiers = [(kicker, 'Nota · Nota', image, time it lights or None)]."""
+    bars = ""
+    for n, a in enumerate(accords):
+        bg, fg = ACCORD[a]
+        bars += f'<div class="fx-bar grow" style="height:32px;margin-top:5px;width:{100 - n * 8}%;background:{bg};color:{fg}" {d(in_=t + 0.55 + n * 0.07, anim="grow", dur=0.42)}>{a}</div>'
+    rows = ""
+    for n, (kick, txt, img, _) in enumerate(tiers):
+        rows += f'<div class="fx-tier" style="margin-top:7px" {d(in_=t + 0.70 + n * 0.12, anim="left", dist=26, dur=0.32)}><img src="{asset(img)}" style="width:50px;height:50px"><div class="tx"><b>{kick}</b><span>{txt}</span></div></div>'
+    inner = _fx_head(t, bottle, name, sub) + (_fx_rating(t, *rating) if rating else "") + f"""
+   <div class="fx-tag" {d(in_=t + 0.5, anim="fade", dur=0.3)}>Fuente: Fragrantica</div>
+   <div class="fx-col" style="left:222px;top:156px;width:316px"><div class="fx-k dim" {d(in_=t + 0.5, anim="fade", dur=0.3)}>A qué huele</div>{bars}</div>
+   <div class="fx-col" style="left:560px;top:156px;width:436px"><div class="fx-k dim" {d(in_=t + 0.6, anim="fade", dur=0.3)}>Notas</div>{rows}</div>"""
+    t_out = _fx_panel(t, t_out, accent, inner, "ficha olfativa")
+    for n in range(3): snd(t + 0.70 + n * 0.12, "blip", TICK_SND - 2.0, pan=0.3)
+
+def ficha_rendimiento(t, t_out, bottle, name, sub, tiles, accent, tag="Ficha técnica"):
+    """How it performs. tiles = [(kicker, value_html, extra_html, time it is revealed)] (4 tiles); each one lights up as he says it."""
+    w = 181; body = ""
+    for n, (kick, val, extra, tv) in enumerate(tiles):
+        x = n * (w + 14)
+        body += f"""<div class="fx-tile" style="left:{x}px;width:{w}px" {d(in_=t + 0.52 + n * 0.06, anim="up", dist=18, dur=0.3)}><div class="fx-k dim" style="font-size:19px">{kick}</div></div>
+     <div class="fx-tile hot" style="left:{x}px;width:{w}px" {d(in_=tv - 0.04, anim="fade", dur=0.22)}><div class="fx-k" style="font-size:19px">{kick}</div>
+        <div class="fx-val" {d(in_=tv - 0.02, anim="up", dist=14, dur=0.28)}>{val}</div>{extra}</div>"""
+        snd(tv - 0.04, "blip", TICK_SND, pan=-0.2 + 0.15 * n)
+    inner = _fx_head(t, bottle, name, sub, tag=tag) + f'<div class="fx-col" style="left:222px;top:160px;width:766px;height:206px">{body}</div>'
+    _fx_panel(t, t_out, accent, inner, "ficha rendimiento")
+
+def ficha_versus(t, t_out, left, right, rows, accent_l, accent_r):
+    """Head to head. left/right = (bottle, name); rows = [(label, left_html, right_html, time, winner 'l'|'r'|None)]."""
+    body = ""
+    for n, (lab, lv, rv, tv, win) in enumerate(rows):
+        y = 92 + n * 90
+        body += f"""<div class="fx-vs-line" style="top:{y - 12}px" {d(in_=t + 0.5, anim="fade", dur=0.3)}></div>
+     <div class="fx-vs-row" style="top:{y}px"><div class="l{' win' if win == 'l' else ''}" style="color:{accent_l if win in ('l', None) else '#fff'}" {d(in_=tv - 0.03, anim="right", dist=22, dur=0.28)}>{lv}</div>
+        <div class="m" {d(in_=t + 0.55 + n * 0.07, anim="fade", dur=0.3)}>{lab}</div>
+        <div class="r{' win' if win == 'r' else ''}" style="color:{accent_r if win in ('r', None) else '#fff'}" {d(in_=tv + 0.05, anim="left", dist=22, dur=0.28)}>{rv}</div></div>"""
+        snd(tv - 0.03, "blip", TICK_SND, pan=0.0)
+    inner = f"""
+   <img class="fx-bottle" src="{asset(left[0])}" style="left:22px;top:-40px;height:280px;--fx:{accent_l}" {d(in_=t + 0.30, anim="right", dist=40, dur=0.4, drift="0,-1.2,0.004")}>
+   <img class="fx-bottle" src="{asset(right[0])}" style="right:22px;top:-40px;height:280px;--fx:{accent_r}" {d(in_=t + 0.36, anim="left", dist=40, dur=0.4, drift="0,-1.2,0.004")}>
+   <div class="fx-col" style="left:22px;top:262px;width:176px;text-align:center"><div class="fx-name" style="font-size:36px;text-shadow:0 0 18px {accent_l}" {d(in_=t + 0.45, anim="fade", dur=0.3)}>{left[1]}</div></div>
+   <div class="fx-col" style="right:22px;top:250px;width:176px;text-align:center"><div class="fx-name" style="font-size:36px;line-height:.92;white-space:normal;text-shadow:0 0 18px {accent_r}" {d(in_=t + 0.5, anim="fade", dur=0.3)}>{right[1]}</div></div>
+   <div class="fx-col" style="left:206px;top:0;width:600px;height:100%">
+     <div class="fx-k" style="position:absolute;left:0;right:0;top:24px;text-align:center;color:#fff;font-size:24px" {d(in_=t + 0.4, anim="fade", dur=0.3)}>Cara a cara</div>{body}</div>"""
+    _fx_panel(t, t_out, "#ffffff", inner, "ficha versus")
+
+def ficha_pick(t, t_out, bottle, kicker, name, sub, accent, top=900, h=250):
+    """Small sheet for a pick ("me quedo con…"): bottle, label, name, one line."""
+    inner = f"""
+   <img class="fx-bottle" src="{asset(bottle)}" style="left:40px;top:-70px;height:300px" {d(in_=t + 0.30, anim="up", dist=40, dur=0.42, drift="0,-1.2,0.004")}>
+   <div class="fx-col" style="left:262px;top:34px">
+     <div class="fx-k" style="font-size:26px" {d(in_=t + 0.34, anim="left", dist=24, dur=0.3)}>{kicker}</div>
+     <div class="fx-name" style="font-size:104px;margin-top:10px" {d(in_=t + 0.42, anim="left", dist=30, dur=0.34)}>{name}</div>
+     <div class="fx-sub" style="font-size:27px;margin-top:14px" {d(in_=t + 0.52, anim="left", dist=24, dur=0.3)}>{sub}</div>
+   </div>"""
+    _fx_panel(t, t_out, accent, inner, "ficha pick", top=top, h=h)
+
+def ficha_duo(t, t_out, halves, top=900, h=250):
+    """Two halves side by side (e.g. day / night). halves = [(bottle, kicker, name, accent, time it lights up)] x2."""
+    inner = ""
+    for n, (bottle, kick, name, acc, tv) in enumerate(halves):
+        x = n * 506
+        inner += f"""
+   <div class="fx-col" style="left:{x}px;top:0;width:506px;height:{h}px;--fx:{acc};opacity:.34" {d(in_=t + 0.4, anim="fade", dur=0.3, out=tv - 0.04, outanim="fade", outdur=0.16)}>
+     <img class="fx-bottle" src="{asset(bottle)}" style="left:30px;top:-46px;height:250px;filter:grayscale(.7)">
+     <div class="fx-col" style="left:206px;top:54px"><div class="fx-k dim" style="font-size:24px">{kick}</div><div class="fx-name" style="font-size:54px;line-height:.95;white-space:normal;width:290px;text-shadow:none;margin-top:12px">{name}</div></div></div>
+   <div class="fx-col" style="left:{x}px;top:0;width:506px;height:{h}px;--fx:{acc}" {d(in_=tv - 0.04, anim="fade", dur=0.22)}>
+     <img class="fx-bottle" src="{asset(bottle)}" style="left:30px;top:-46px;height:250px" {d(in_=tv - 0.04, anim="pop", dur=0.3)}>
+     <div class="fx-col" style="left:206px;top:54px"><div class="fx-k" style="font-size:24px">{kick}</div><div class="fx-name" style="font-size:54px;line-height:.95;white-space:normal;width:290px;margin-top:12px">{name}</div></div></div>"""
+        snd(tv - 0.04, "blip", TICK_SND, pan=-0.3 + 0.6 * n)
+    inner += f'<div class="abs" style="left:505px;top:26px;bottom:26px;width:2px;background:rgba(255,255,255,.28)" {d(in_=t + 0.4, anim="fade", dur=0.3)}></div>'
+    _fx_panel(t, t_out, "#ffffff", inner, "ficha duo", top=top, h=h)

@@ -1,0 +1,20 @@
+/* Theme "freeze": ice-blue accent (frosted bottle) on white + dark glass; the red of Freeze in Flames is passed inline to its own sheets. */
+:root {
+  --white: #ffffff;
+  --gold: #7fdcff;            /* on black glass */
+  --gold-cap: #5fd2ff;        /* accent words directly over the picture (navy blazer / white tee) */
+  --gold-grad: linear-gradient(175deg, #e3f8ff 0%, #7fdcff 40%, #2aa6e0 84%, #9fe6ff 100%);
+  --ink: #0b0b0c;
+  --bar-grad: linear-gradient(90deg, #2aa6e0, #c9f1ff);
+  --sans: 'Inter Tight', 'Inter', sans-serif;
+  --serif: 'DM Serif Display', 'Playfair Display', serif;
+  --cap-left: 90px; --cap-width: 900px; --cap-top: 1172px; --cap-box: 122px;
+  --cap-size: 82px; --cap-weight: 800; --cap-track: -0.014em; --cap-gap: 0.25em;
+  --cap-shadow: 0 0 5px rgba(0,0,0,.42), 0 2px 3px rgba(0,0,0,.60), 0 5px 18px rgba(0,0,0,.50), 0 0 44px rgba(0,0,0,.38);
+  --em-shadow: 0 0 2px rgba(0,0,0,.95), 0 0 6px rgba(0,0,0,.70), 0 2px 3px rgba(0,0,0,.72), 0 5px 18px rgba(0,0,0,.55), 0 0 44px rgba(0,0,0,.42);
+  --kicker-size: 24px;
+  --glass-bg: rgba(8, 12, 20, 0.84);
+  --glass-border: rgba(127, 220, 255, 0.52);
+  --radius: 28px;
+  --medal: 190px;
+}

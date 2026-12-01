@@ -1,0 +1,5 @@
+{"drop": [[12, 20, "redundante: 'este salió ahora, este ya salió hace un tiempo' (lo dice mejor enseguida: primero / después)"],
+          [73, 73, "muletilla 'Bueno,'"],
+          [174, 198, "toma repetida: 'Y acá es un ADN similar en cuanto a lo cítrico, lo fresco, esa vibra de colonia italiana atemporal con un agregado de frutos tropicales' (la repite completa en la frase siguiente)"],
+          [257, 265, "redundante: 'Son bastante parecidos en cuanto a su proyección. Incluso' (ya dijo que duran y proyectan lo mismo)"]],
+ "pause": {"sentence": 0.24, "clause": 0.17, "inner": 0.12}, "min_removal": 0.24, "tail_share": 0.58, "thr_db": -32.0, "lead_in": 0.08, "lead_out": 0.2}

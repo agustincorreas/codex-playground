@@ -691,5 +691,159 @@
   "height": 1200,
   "verified_by_eye": true,
   "notes": "Untouched 1200x1200 Spanish card; shows rating 4.3 (1745 votes), 8 h longevity, strong sillage at download time."
+ },
+ {
+  "file": "note_lavender.jpg",
+  "kind": "note",
+  "fragrantica_note_id": 1,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.1.jpg",
+  "verified_by_eye": true,
+  "notes": "Freeze vs Freeze in Flames (Riiffs)"
+ },
+ {
+  "file": "note_musk.jpg",
+  "kind": "note",
+  "fragrantica_note_id": 4,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.4.jpg",
+  "verified_by_eye": true,
+  "notes": "Freeze vs Freeze in Flames (Riiffs)"
+ },
+ {
+  "file": "note_bergamot.jpg",
+  "kind": "note",
+  "fragrantica_note_id": 75,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.75.jpg",
+  "verified_by_eye": true,
+  "notes": "Freeze vs Freeze in Flames (Riiffs)"
+ },
+ {
+  "file": "note_grapefruit.jpg",
+  "kind": "note",
+  "fragrantica_note_id": 76,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.76.jpg",
+  "verified_by_eye": true,
+  "notes": "Freeze vs Freeze in Flames (Riiffs)"
+ },
+ {
+  "file": "note_lemon.jpg",
+  "kind": "note",
+  "fragrantica_note_id": 77,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.77.jpg",
+  "verified_by_eye": true,
+  "notes": "Freeze vs Freeze in Flames (Riiffs)"
+ },
+ {
+  "file": "note_ginger.jpg",
+  "kind": "note",
+  "fragrantica_note_id": 62,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.62.jpg",
+  "verified_by_eye": true,
+  "notes": "Freeze vs Freeze in Flames (Riiffs)"
+ },
+ {
+  "file": "note_tea.jpg",
+  "kind": "note",
+  "fragrantica_note_id": 106,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.106.jpg",
+  "verified_by_eye": true,
+  "notes": "Freeze vs Freeze in Flames (Riiffs)"
+ },
+ {
+  "file": "note_cedar.jpg",
+  "kind": "note",
+  "fragrantica_note_id": 41,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.41.jpg",
+  "verified_by_eye": true,
+  "notes": "Freeze vs Freeze in Flames (Riiffs)"
+ },
+ {
+  "file": "note_peony.jpg",
+  "kind": "note",
+  "fragrantica_note_id": 155,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.155.jpg",
+  "verified_by_eye": true,
+  "notes": "Freeze vs Freeze in Flames (Riiffs)"
+ },
+ {
+  "file": "note_mint.jpg",
+  "kind": "note",
+  "fragrantica_note_id": 160,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.160.jpg",
+  "verified_by_eye": true,
+  "notes": "Freeze vs Freeze in Flames (Riiffs)"
+ },
+ {
+  "file": "note_ice.jpg",
+  "kind": "note",
+  "fragrantica_note_id": 165,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.165.jpg",
+  "verified_by_eye": true,
+  "notes": "Freeze vs Freeze in Flames (Riiffs)"
+ },
+ {
+  "file": "note_apple.jpg",
+  "kind": "note",
+  "fragrantica_note_id": 144,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.144.jpg",
+  "verified_by_eye": true,
+  "notes": "Freeze vs Freeze in Flames (Riiffs)"
+ },
+ {
+  "file": "note_raspberry.jpg",
+  "kind": "note",
+  "fragrantica_note_id": 174,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.174.jpg",
+  "verified_by_eye": true,
+  "notes": "Freeze vs Freeze in Flames (Riiffs)"
+ },
+ {
+  "file": "note_passionfruit.jpg",
+  "kind": "note",
+  "fragrantica_note_id": 161,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.161.jpg",
+  "verified_by_eye": true,
+  "notes": "Freeze vs Freeze in Flames (Riiffs)"
+ },
+ {
+  "file": "note_vanilla.jpg",
+  "kind": "note",
+  "fragrantica_note_id": 74,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.74.jpg",
+  "verified_by_eye": true,
+  "notes": "Freeze vs Freeze in Flames (Riiffs)"
+ },
+ {
+  "file": "note_amber.jpg",
+  "kind": "note",
+  "fragrantica_note_id": 54,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.54.jpg",
+  "verified_by_eye": true,
+  "notes": "Freeze vs Freeze in Flames (Riiffs)"
+ },
+ {
+  "file": "note_herbs.jpg",
+  "kind": "note",
+  "fragrantica_note_id": 119,
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.119.jpg",
+  "verified_by_eye": true,
+  "notes": "Freeze vs Freeze in Flames (Riiffs)"
+ },
+ {
+  "file": "bottle_freeze.png",
+  "kind": "bottle",
+  "name": "Freeze (Riiffs, 2025)",
+  "fragrantica_id": 118093,
+  "source_url": "https://fimgs.net/mdimg/perfume/375x500.118093.jpg",
+  "verified_by_eye": true,
+  "notes": "Cut-out built by difference matting between Fragrantica's white render (375x500.118093.jpg) and its dark render (perfume-thumbs/dark-375x500.118093.avif)."
+ },
+ {
+  "file": "bottle_flames.png",
+  "kind": "bottle",
+  "name": "Freeze in Flames (Riiffs, 2025)",
+  "fragrantica_id": 140063,
+  "source_url": "https://fimgs.net/mdimg/perfume/375x500.140063.jpg",
+  "verified_by_eye": true,
+  "notes": "Cut-out built by difference matting between Fragrantica's white render (375x500.140063.jpg) and its dark render (perfume-thumbs/dark-375x500.140063.avif)."
  }
 ]

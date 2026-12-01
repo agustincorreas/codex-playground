@@ -119,3 +119,33 @@ save("stamp", stamp(), -8)
 
 # 8) short chime for mid-video reveals (the long one is kept for the very end)
 save("shimmer_short", shimmer(dur=0.75) * 1.0, -10)
+
+# 9) futuristic "data sheet" cues (technical-sheet entrances/exits): a glassy FM glide + three scanning data blips + air, and its mirror for the exit
+def holo_in(dur=0.62):
+    n = int(dur * SR); t = np.arange(n) / SR; u = t / dur
+    f = 420 * (1900 / 420) ** (u ** 0.7)                                   # rising glide
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    glide = np.sin(ph + 1.6 * np.sin(2.01 * ph) * (1 - u)) * np.exp(-0.5 * ((u - 0.45) / 0.26) ** 2)
+    air = sweep_filter(pink(n) * 4, 900 * (7000 / 900) ** u, q=1.4) * np.exp(-0.5 * ((u - 0.5) / 0.22) ** 2) * 0.55
+    x = glide * 0.55 + air
+    for k, (t0, fq) in enumerate(((0.30, 1568.0), (0.37, 2093.0), (0.44, 3136.0))):      # data blips, rising fifth/octave
+        i = int(t0 * SR); m = int(0.07 * SR); tt = np.arange(m) / SR
+        b = (np.sin(2 * np.pi * fq * tt) + 0.3 * np.sign(np.sin(2 * np.pi * fq * tt)) * np.exp(-tt / 0.01)) * np.exp(-tt / 0.022)
+        x[i:i + m] += b * (0.42 + 0.08 * k)
+    pan = 0.30 + 0.40 * u
+    y = np.stack([x * np.cos(pan * np.pi / 2), x * np.sin(pan * np.pi / 2)], 1)
+    return fade(reverb(y, t60=0.6, wet=0.22, bright=10000), 0.012, 0.15)
+def holo_out(dur=0.36):
+    n = int(dur * SR); t = np.arange(n) / SR; u = t / dur
+    f = 1700 * (380 / 1700) ** (u ** 0.8)                                  # falling glide: the sheet powers down
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sin(ph + 1.2 * np.sin(2.01 * ph) * u) * np.exp(-u * 2.6) * 0.6
+    x += sweep_filter(pink(n) * 4, 5000 * (700 / 5000) ** u, q=1.4) * np.exp(-u * 3.2) * 0.5
+    m = int(0.05 * SR); tt = np.arange(m) / SR; x[:m] += np.sin(2 * np.pi * 2093.0 * tt) * np.exp(-tt / 0.016) * 0.35
+    return fade(reverb(x, t60=0.4, wet=0.18, bright=9000), 0.004, 0.10)
+def blip(fq=2349.0, dur=0.06):
+    n = int(dur * SR); t = np.arange(n) / SR
+    return fade(reverb(np.sin(2 * np.pi * fq * t) * np.exp(-t / 0.014), t60=0.18, wet=0.08), 0.0005, 0.02)
+save("holo_in", holo_in(), -9)
+save("holo_out", holo_out(), -11)
+save("blip", blip(), -12)

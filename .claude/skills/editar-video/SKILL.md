@@ -34,13 +34,20 @@ dueño que lo haga: resolverlo solo.
   última palabra (no usar `end_plate`).
 - **Otros perfumes que nombra**: el frasco recortado sin fondo pasa rápido por detrás de él (`flyby`, menos de 1 s),
   nunca fijo en pantalla ni con su nombre, para no dar protagonismo a otras marcas.
+- **Fichas técnicas** (cuando las pida, o en comparativas): `ficha_olfativa` (acordes + pirámide de Fragrantica), `ficha_rendimiento`
+  (casillas que se encienden cuando lo dice: clima, género, estela, duración), `ficha_versus`, `ficha_pick` y `ficha_duo`. Son un panel ancho
+  **delante** de él, sobre el pecho (y 784–1174), con apertura y cierre tipo holograma y sonido `holo_in` / `holo_out`; pueden cruzar un corte.
+  Fragrantica bloquea la lectura directa: acordes, notas y puntaje salen del buscador; los votos de duración y estela no se pueden leer, así que
+  esas casillas llevan lo que él dice en el video. Las imágenes de notas se identifican a ojo en `fimgs.net/mdimg/sastojci/t.<id>.jpg`.
 - **Listas con checks**: un clic por cada ítem que se enciende (ya lo hacen `check_list` y `pros_cons`).
 
 ## Pasos
 1. **Bajar el crudo** (`https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t`) a `dl/src/raw.mov`.
    Si la red lo bloquea, usar el entorno `codex-playground-video` o pedir los hosts de Drive, fimgs.net, Mixkit,
    Wikimedia y Hugging Face.
-2. **Preparar**: wav a 16 k y 48 k (`audio/src_16k.wav`, `audio/src_48k.wav`). Revisar si el crudo está espejado (texto de la botella al revés) → `hflip`.
+2. **Preparar**: si el crudo no es 1080×1920 (el iPhone graba 2160×3840), guardarlo como `raw_4k.mov` y crear `raw.mov` a 1080×1920 (x264, crf 12);
+   si el ruido de fondo es alto y `edl.py` no encuentra silencios, subir `thr_db` (−32 en vez de −46).
+   Además: wav a 16 k y 48 k (`audio/src_16k.wav`, `audio/src_48k.wav`). Revisar si el crudo está espejado (texto de la botella al revés) → `hflip`.
 3. **Transcribir y alinear**: `transcribe.py` → corregir a mano una transcripción literal en `work/src_transcript.txt`
    (formato `mostrado|pronunciado`) → `falign.py` → `vad.py`.
 4. **Decidir cortes** (`build/edl/cfg_*.json` + `edl.py`):

@@ -2,8 +2,8 @@
 // (absolute seconds on the OUTPUT timeline); renderFrame(t) computes all styles from t alone.
 //
 // Item root:      <div class="item" data-t0 data-t1 data-layer="front|back">  (display:none outside [t0,t1))
-// Animated child: data-in="12.40" [data-anim="up|fade|pop|word|grow|wipe|scale|none"] [data-dur="0.33"] [data-dist="36"]
-//                 [data-out="15.2"] [data-outanim="fade|down|up|cut|shrink"] [data-outdur="0.16"]
+// Animated child: data-in="12.40" [data-anim="up|fade|pop|word|grow|wipe|scale|holo|none"] [data-dur="0.33"] [data-dist="36"]
+//                 [data-out="15.2"] [data-outanim="fade|down|up|cut|shrink|holo"] [data-outdur="0.16"]
 //                 [data-count="0,48"]   (text counts between two numbers during the entrance)
 //                 [data-drift="dx,dy,ds"] (px/s, px/s, scale/s continuous motion while visible, relative to data-in)
 (function () {
@@ -43,7 +43,7 @@
   };
 
   function styleFor(k, t) {
-    let op = 1, tx = 0, ty = 0, sc = 1, sx = 1, blur = 0, clip = null, text = null;
+    let op = 1, tx = 0, ty = 0, sc = 1, sx = 1, sy = 1, blur = 0, clip = null, text = null;
     const u = clamp01((t - k.tin) / Math.max(EPS, k.dur));
     if (t < k.tin - EPS) op = 0;
     else {
@@ -58,6 +58,8 @@
         case 'word': { const e = E[k.ease || 'outCubic'](u); op = clamp01(u * 1.6); ty = (1 - e) * 10; sc = 0.94 + 0.06 * e; break; }
         case 'grow': { sx = E[k.ease || 'inOut'](u); break; }
         case 'wipe': { const e = E[k.ease || 'outQuart'](u); clip = `inset(0 ${((1 - e) * 100).toFixed(2)}% 0 0)`; break; }
+        // hologram: a bright line draws across, then the panel opens vertically
+        case 'holo': { const a = clamp01(u / 0.34), b = clamp01((u - 0.34) / 0.66); op = clamp01(u * 6); sx = 0.04 + 0.96 * E.outCubic(a); sy = 0.012 + 0.988 * E.outQuart(b); break; }
         case 'none': default: break;
       }
       if (k.count) { const e = E.outCubic(u); const v = k.count[0] + (k.count[1] - k.count[0]) * e; text = (k.count[1] % 1 === 0 && k.count[0] % 1 === 0 ? Math.round(v).toString() : v.toFixed(1).replace('.', ',')) + k.countFmt; }
@@ -69,11 +71,12 @@
         case 'cut': op = 0; break;
         case 'down': { const e = E.inCubic(v); op *= 1 - v; ty += e * 26; break; }
         case 'up': { const e = E.inCubic(v); op *= 1 - v; ty -= e * 26; break; }
+        case 'holo': { const a = clamp01(v / 0.6), b = clamp01((v - 0.6) / 0.4); sy *= 1 - 0.988 * E.inCubic(a); sx *= 1 - 0.96 * E.inCubic(b); op *= 1 - E.inCubic(v) * 0.9; if (v >= 1) op = 0; break; }
         case 'shrink': { const e = E.inCubic(v); op *= 1 - e; sc *= 1 - 0.14 * e; break; }
         case 'fade': default: op *= 1 - E.outCubic(v); break;
       }
     }
-    return { op, tx, ty, sc, sx, blur, clip, text };
+    return { op, tx, ty, sc, sx, sy, blur, clip, text };
   }
 
   window.renderFrame = function (t) {
@@ -89,12 +92,12 @@
       for (let j = 0; j < it.kids.length; j++) {
         const k = it.kids[j];
         const st = styleFor(k, t);
-        const key = `${st.op.toFixed(3)}|${st.tx.toFixed(2)}|${st.ty.toFixed(2)}|${st.sc.toFixed(4)}|${st.sx.toFixed(4)}|${st.blur.toFixed(2)}|${st.clip || ''}|${st.text || ''}`;
+        const key = `${st.op.toFixed(3)}|${st.tx.toFixed(2)}|${st.ty.toFixed(2)}|${st.sc.toFixed(4)}|${st.sx.toFixed(4)}|${st.sy.toFixed(4)}|${st.blur.toFixed(2)}|${st.clip || ''}|${st.text || ''}`;
         if (st.op > 0.001) any = true;
         if (key !== k.last) {
           const e = k.el.style;
           e.opacity = st.op.toFixed(3);
-          e.transform = `translate(${st.tx.toFixed(2)}px, ${st.ty.toFixed(2)}px) scale(${(st.sc * st.sx).toFixed(4)}, ${st.sc.toFixed(4)})`;
+          e.transform = `translate(${st.tx.toFixed(2)}px, ${st.ty.toFixed(2)}px) scale(${(st.sc * st.sx).toFixed(4)}, ${(st.sc * st.sy).toFixed(4)})`;
           e.filter = st.blur > 0.05 ? `blur(${st.blur.toFixed(2)}px) ${k.base}`.trim() : k.base;
           if (st.clip !== null) e.clipPath = st.clip;
           if (st.text !== null && k.el.textContent !== st.text) k.el.textContent = st.text;

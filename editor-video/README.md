@@ -82,3 +82,10 @@ Lo propio de cada video vive en `videos/<nombre>/plan.py`; el estilo no se toca:
 - `AUDIO` y `END_WORD`: ajustes puntuales de sonido y la última palabra (donde se congela la imagen).
 
 `videos/1million-black/plan.py` sirve de ejemplo completo.
+
+### Fichas técnicas
+
+`videos/freeze-vs-flames/plan.py` (comparativa Freeze vs Freeze in Flames, Riiffs) usa los bloques de ficha: `ficha_olfativa`,
+`ficha_rendimiento`, `ficha_versus`, `ficha_pick` y `ficha_duo`. Son paneles anchos delante del orador, sobre el pecho y justo arriba de
+los subtítulos, que se abren y cierran como un holograma (animación `holo` de `runtime.js`) con los sonidos `holo_in`, `holo_out` y `blip`
+de `sfx.py`. El tema es `theme_freeze.css` y la lista de cortes `build/edl/cfg_freeze.json` (103 s).

@@ -110,3 +110,47 @@ body { width: 1080px; height: 1920px; overflow: hidden; -webkit-font-smoothing: 
 .endk { margin-top: 18px; }
 
 .brand-word { font: 800 38px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--white); white-space: nowrap; }
+
+/* ---------- technical sheet ("ficha técnica"): wide HUD panel across the chest, in FRONT of the speaker, just above the captions ---------- */
+.fx { --fx: var(--gold); transform-origin: 50% 50%; }
+.fx-bg { position: absolute; inset: 0; border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, rgba(8,13,22,.93), rgba(5,8,14,.95)); border: 2px solid var(--fx);
+         box-shadow: 0 0 0 1px rgba(255,255,255,.05) inset, 0 0 34px -4px var(--fx), 0 22px 60px rgba(0,0,0,.55); }
+.fx-grid { position: absolute; inset: 0; opacity: .10; background-image: linear-gradient(var(--fx) 1px, transparent 1px), linear-gradient(90deg, var(--fx) 1px, transparent 1px); background-size: 44px 44px; }
+.fx-halo { position: absolute; left: -60px; top: -80px; width: 420px; height: 420px; background: radial-gradient(closest-side, var(--fx), transparent); opacity: .22; }
+.fx-scan { position: absolute; top: 0; bottom: 0; left: -140px; width: 120px; background: linear-gradient(90deg, transparent, var(--fx) 70%, #fff 100%); opacity: .55 !important; filter: blur(2px); }
+.fx-c { position: absolute; width: 30px; height: 30px; border: 4px solid #fff; }
+.fx-c.tl { left: -7px; top: -7px; border-right: 0; border-bottom: 0; border-radius: 10px 0 0 0; } .fx-c.tr { right: -7px; top: -7px; border-left: 0; border-bottom: 0; border-radius: 0 10px 0 0; }
+.fx-c.bl { left: -7px; bottom: -7px; border-right: 0; border-top: 0; border-radius: 0 0 0 10px; } .fx-c.br { right: -7px; bottom: -7px; border-left: 0; border-top: 0; border-radius: 0 0 10px 0; }
+.fx-bottle { position: absolute; width: auto; filter: drop-shadow(0 0 22px var(--fx)) drop-shadow(0 12px 16px rgba(0,0,0,.6)); }
+.fx-k { font: 800 21px/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--fx); white-space: nowrap; }
+.fx-k.dim { color: rgba(255,255,255,.62); }
+.fx-tag { position: absolute; right: 22px; top: 20px; padding: 7px 12px 8px; border-radius: 8px; border: 1.5px solid var(--fx); font: 800 18px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fx); background: rgba(0,0,0,.35); }
+.fx-name { font: italic 400 66px/0.95 var(--serif); color: #fff; white-space: nowrap; text-shadow: 0 0 22px var(--fx); margin-top: 8px; }
+.fx-sub { margin-top: 8px; font: 700 23px/1 var(--sans); letter-spacing: 0.10em; text-transform: uppercase; color: rgba(255,255,255,.86); white-space: nowrap; }
+.fx-sub b { color: var(--fx); font-weight: 800; }
+.fx-col { position: absolute; }
+.fx-bar { position: relative; height: 31px; margin-top: 5px; border-radius: 6px; transform-origin: left center; display: flex; align-items: center; padding-left: 12px; box-sizing: border-box;
+          font: 800 22px/1 var(--sans); letter-spacing: 0.01em; white-space: nowrap; }
+.fx-tier { display: flex; align-items: center; gap: 12px; margin-top: 9px; }
+.fx-tier img { flex: none; width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 2px solid var(--fx); opacity: 1 !important; background: #111; }
+.fx-tier .tx b { display: block; font: 800 18px/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--fx); }
+.fx-tier .tx span { display: block; margin-top: 3px; font: 700 22px/1.08 var(--sans); color: #fff; letter-spacing: -0.005em; }
+.fx-tile { position: absolute; top: 0; height: 100%; box-sizing: border-box; padding: 13px 14px 0; border-radius: 14px; background: rgba(255,255,255,.055); border: 1.5px solid rgba(255,255,255,.14); }
+.fx-tile.hot { border-color: var(--fx); background: rgba(255,255,255,.09); }
+.fx-val { margin-top: 12px; font: 400 66px/0.95 var(--serif); color: #fff; white-space: nowrap; letter-spacing: -0.01em; }
+.fx-val small { font: 700 26px/1 var(--sans); letter-spacing: 0; margin-left: 4px; color: rgba(255,255,255,.85); }
+.fx-val.acc { color: var(--fx); }
+.fx-foot { margin-top: 10px; font: 700 22px/1.1 var(--sans); color: rgba(255,255,255,.78); white-space: nowrap; }
+.fx-meter { display: flex; gap: 5px; margin-top: 10px; }
+.fx-meter i { flex: 1; height: 12px; border-radius: 3px; background: rgba(255,255,255,.16); }
+.fx-meter i.on { background: var(--fx); box-shadow: 0 0 10px var(--fx); }
+.fx-meter i.half { background: linear-gradient(90deg, var(--fx) 50%, rgba(255,255,255,.16) 50%); }
+/* versus sheet */
+.fx-vs-row { position: absolute; left: 0; right: 0; height: 60px; display: flex; align-items: center; }
+.fx-vs-row .l, .fx-vs-row .r { flex: 1; font: 400 44px/1 var(--serif); color: #fff; white-space: nowrap; }
+.fx-vs-row .l { text-align: right; } .fx-vs-row .r { text-align: left; }
+.fx-vs-row .m { flex: none; width: 190px; text-align: center; font: 800 20px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,.72); }
+.fx-vs-row .win { text-shadow: 0 0 18px currentColor; }
+.fx-vs-row small { font: 700 22px/1 var(--sans); margin-left: 4px; }
+.fx-vs-line { position: absolute; left: 0; right: 0; height: 1.5px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent); }
+.fx-vs-name { position: absolute; top: 20px; font: italic 400 38px/1 var(--serif); white-space: nowrap; }
