@@ -66,4 +66,3 @@ def plan():
         (B_FZ, "Para el día", "Freeze", ICE, ts(18, "día") - 0.1),
         (B_FL, "Para la noche", "Freeze in Flames", FIRE, ts(18, "noche") - 0.1)])
     cta_card(ts(19, "en los") - 0.06, 3.3, "Comenten", "¿Cuál es<br>más tu<br><i>estilo</i>?")
-    caption_clicks()                    # clic suave en cada palabra destacada de los subtítulos

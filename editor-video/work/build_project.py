@@ -170,6 +170,7 @@ if OPT["captions"] == "on":
 
 exec(open(f"{S}/work/blocks.py").read())          # reusable blocks (titles, cards, zoom gestures, sounds)
 plan()                                            # the video's own sequence of blocks
+if OPT.get("caption_clicks", "on") == "on": caption_clicks()   # every video: a soft click on each accent word of the captions
 print("slot layout (name, in, out, width):"); [print("   ", l) for l in LAYOUT]
 
 # ---------------------------------------------------------------- sanity: no element may start leaving before it has finished entering

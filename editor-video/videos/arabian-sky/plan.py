@@ -31,8 +31,8 @@ def plan():
     # a qué huele
     t_ci, t_ma = ts(13, "cítrico"), ts(13, "amaderado")
     medal("fragrantica/note_blood-orange.png", "Salida", "Cítricos", t_ci, t_ma - 0.14, 0)
-    medal("extra/note_lavender.jpg", "Corazón", "Lavanda", ts(13, "lavanda"), t_ma - 0.14, 1, sound="pop_high")
-    medal("fragrantica/note_ebony-wood.png", "Fondo", "Maderas", t_ma, sent_span(13)[1] + 0.30, 0, sound="pop_high")
+    medal("extra/note_lavender.jpg", "Corazón", "Lavanda", ts(13, "lavanda"), t_ma - 0.14, 1)
+    medal("fragrantica/note_ebony-wood.png", "Fondo", "Maderas", t_ma, sent_span(13)[1] + 0.30, 0)
     # los perfumes que nombra pasan un instante por detrás, sin fondo
     flyby("extra/bottle_invictus.png", ts(14, "Invictus") - 0.05)
     flyby("extra/bottle_hawas.png", ts(16, "Hawas") - 0.05, rtl=True)

@@ -53,9 +53,9 @@ def plan():
     # ---- notas
     t_an, t_va, t_co, t_ma = ts(6, "ananá"), ts(6, "vainilla"), ts(6, "coco"), ts(6, "madera")
     medal("fragrantica/note_pineapple.png", "Salida", "Ananá", t_an, t_va - 0.14, 0)
-    medal("fragrantica/note_vanilla.png", "Corazón", "Vainilla", t_va, t_ma - 0.14, 0, sound="pop_high")
+    medal("fragrantica/note_vanilla.png", "Corazón", "Vainilla", t_va, t_ma - 0.14, 0)
     medal("fragrantica/note_coconut.png", "Corazón", "Coco", t_co, ts(6, "que lo hacen") - 0.05, 1)
-    medal("fragrantica/note_ebony-wood.png", "Fondo", "Madera", t_ma, sent_span(6)[1] + 0.30, 0, sound="pop_high")
+    medal("fragrantica/note_ebony-wood.png", "Fondo", "Madera", t_ma, sent_span(6)[1] + 0.30, 0)
     # ---- a favor / en contra
     pros_cons(ts(8, "dicen que") - 0.05, sent_span(9)[1] + 0.30, ts(9, "le critican") - 0.05,
               [("Adictivo", ts(8, "adictivo")), ("Trae cumplidos", ts(8, "cumplidos"))],

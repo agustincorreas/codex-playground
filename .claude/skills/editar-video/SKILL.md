@@ -19,6 +19,7 @@ si no existe, y hacer `git pull` si existe) y trabajar con `~/Documents/codex-pl
 dueño que lo haga: resolverlo solo.
 
 ## Reglas del dueño (no negociables)
+- **Sonidos de clic en todos los videos**: lo chico que aparece y las palabras destacadas suenan con clic de mouse (ver **Clics** más abajo); es el estándar, no una opción por video.
 - Cortar silencios **sin cortar palabras**. Sacar muletillas, repeticiones y frases redundantes o prescindibles.
 - Duración: en general **hasta 1:30**; solo si el video lo amerita puede pasar, y **nunca más de 3:00**.
 - Estilo elegante, moderno y minimalista. No sobre-editar, pero con ritmo.
@@ -43,7 +44,7 @@ dueño que lo haga: resolverlo solo.
   poner `AUDIO = {"voice_src": ...}` más la cadena suave de `videos/freeze-vs-flames/plan.py`; la cadena por defecto comprime fuerte y levanta
   la cola de la sala. `audio_build.py` baja solo cada efecto que quede a menos de 8 dB de la voz que suena en ese momento.
 - **Clics**: todo objeto chico que aparece (medallones, ítems de lista, datos que se encienden en una ficha) suena con `click` (clic de mouse) o
-  `click_soft`, y cada palabra destacada de los subtítulos lleva un clic suave (`caption_clicks()` al final de `plan()`). Nada de pops ni blips.
+  `click_soft`, y cada palabra destacada de los subtítulos lleva un clic suave (lo hace solo `build_project.py`). Nada de pops ni blips.
 - **Listas con checks**: un clic por cada ítem que se enciende (ya lo hacen `check_list` y `pros_cons`).
 
 ## Pasos
