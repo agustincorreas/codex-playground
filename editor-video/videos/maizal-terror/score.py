@@ -1,171 +1,133 @@
-"""Banda sonora de terror sintetizada (original): drone, cluster de cuerdas, latidos, caja de música, golpes y subidas.
+"""Música original sintetizada para el corto: piano grave desafinado, coro de voces sin palabras, una voz de niña que tararea,
+metal frotado, respiración y un reloj que se desacomoda. Silencio en los cortes a negro y un único golpe (54,9 s).
 uso: python3 -I score.py <salida.wav>"""
 import sys, numpy as np
 from scipy import signal
 from scipy.io import wavfile
 SR = 48000; DUR = 63.0; N = int(SR * DUR); t = np.arange(N) / SR
-rng = np.random.default_rng(13)
-HITS = [(18.8, .4), (33.8, .45), (54.9, 1.25), (58.6, 1.0)]
-BLACK = [(17.3, 18.8), (32.1, 33.8)]
-CUT = 58.6
-
-def env(points):
-    xs, ys = zip(*points); return np.interp(t, xs, ys)
-def filt(x, kind, f, order=2):
-    return signal.sosfilt(signal.butter(order, f, kind, fs=SR, output='sos'), x)
-def saw(freq, ph=0.0):
-    p = np.cumsum(np.broadcast_to(freq, t.shape)) / SR + ph
-    return 2 * (p % 1) - 1
-def place(buf, x, at, g=1.0):
-    i = int(at * SR)
-    if i >= N: return
-    x = x[:N - i]; buf[i:i + len(x)] += g * x
-
+rng = np.random.default_rng(31)
+HIT, CUT, END = 54.9, 58.6, 62.6
+def env(points): xs, ys = zip(*points); return np.interp(t, xs, ys)
+def sos(kind, f, order=2): return signal.butter(order, f, kind, fs=SR, output='sos')
+def filt(x, kind, f, order=2): return signal.sosfilt(sos(kind, f, order), x)
 L = np.zeros(N); R = np.zeros(N); send = np.zeros(N)
+def place(x, at, g=1.0, pan=.5, rv=.5):
+    i = int(at * SR)
+    if i >= N or i < 0: return
+    x = x[:N - i]; L[i:i + len(x)] += g * x * (1 - pan) * 1.4; R[i:i + len(x)] += g * x * pan * 1.4; send[i:i + len(x)] += g * x * rv
+def hz(m): return 440 * 2 ** ((m - 69) / 12)
 
-# drone grave con batido
-dr = sum(saw(f, rng.random()) for f in (36.71, 36.82, 73.42, 73.7, 77.78 * 0.5, 110.0)) / 6
-dr = filt(dr, 'low', 170, 4) * (0.8 + 0.2 * np.sin(2 * np.pi * 0.11 * t))
-dr_env = env([(0, 0), (4, .7), (13.7, .9), (17.3, 1), (17.32, .25), (18.8, .25), (18.82, 1), (32.1, 1), (32.12, .25),
-              (33.8, .25), (33.82, 1), (54.9, 1.2), (58.6, 1.2), (58.62, .5), (62, .5), (63, 0)])
-dr *= dr_env; L += dr * .55; R += dr * .55
+# piano: parciales inarmónicos, tres cuerdas desafinadas
+def piano(m, d=6.0, vel=1.0, detune=9):
+    n = int(d * SR); x = np.arange(n) / SR; out = np.zeros(n); f0 = hz(m)
+    for c in (-detune, 0, detune * .6):
+        f = f0 * 2 ** (c / 1200)
+        for k in range(1, 14):
+            fk = f * k * np.sqrt(1 + .0007 * k * k)
+            if fk > 9000: break
+            out += np.sin(2 * np.pi * fk * x + rng.random() * 6) * np.exp(-x * (.45 + .28 * k)) / k ** 1.15
+    hammer = filt(rng.standard_normal(n), 'low', 1800) * np.exp(-x * 60) * .5
+    return (out / 3 + hammer) * np.minimum(1, x * 900) * vel
+def rev_swell(notes, d=3.0):
+    n = int(d * SR); buf = np.zeros(n)
+    for m in notes: buf += piano(m, d, .6)[:n]
+    return buf[::-1] * np.linspace(0, 1, n) ** 1.5
+# acto 1: notas sueltas, graves, con una segunda menor que roza
+for at, m, v in [(4.6, 33, .8), (7.4, 45, .5), (7.45, 46, .35), (10.4, 32, .8), (12.6, 57, .4), (12.66, 58, .3),
+                 (19.4, 33, .9), (22.6, 44, .5), (24.8, 36, .7), (29.3, 32, .8), (30.6, 63, .3), (30.66, 64, .25),
+                 (34.6, 33, .9), (37.4, 39, .7), (40.2, 31, .8), (42.8, 68, .3), (42.84, 69, .25), (45.4, 33, .9),
+                 (47.6, 32, .9), (49.4, 31, .9), (50.9, 30, 1), (52.2, 29, 1), (53.3, 28, 1), (54.1, 27, 1)]:
+    place(piano(m, 7, v), at, .22, .35 + .3 * rng.random(), .8)
+for end, notes in [(17.3, [45, 46, 52, 57]), (32.1, [44, 45, 51, 58]), (HIT, [33, 34, 40, 45, 46, 51, 57, 58])]:
+    sw = rev_swell(notes, 3.2); place(sw, end - 3.2, .3 if end < HIT else .5, .5, .6)
+# golpe: racimo de piano con los antebrazos + caja
+cl = sum(piano(m, 8, .8) for m in range(24, 44)) / 6
+boom = np.sin(2 * np.pi * (30 * np.arange(int(4 * SR)) / SR + 6 * (1 - np.exp(-np.arange(int(4 * SR)) / SR * 8)))) * np.exp(-np.arange(int(4 * SR)) / SR * 1.8)
+place(cl, HIT, .9, .5, .9); place(boom, HIT, .7, .5, .2)
 
-# cluster de cuerdas con trémolo; sube de tono antes de cada golpe
-gl = env([(0, 1), (15.8, 1), (17.3, 1.12), (17.31, 1), (30.4, 1), (32.1, 1.15), (32.11, 1), (47.5, 1), (54.9, 1.5),
-          (54.91, 1), (56.5, 1), (58.6, 1.35), (58.61, 1), (63, 1)])
-st_env = env([(0, 0), (7, 0), (13.7, .22), (13.9, .3), (16, .3), (17.3, .75), (17.31, 0), (18.8, 0), (18.82, .35),
-              (30, .42), (32.1, .85), (32.11, 0), (33.8, 0), (33.82, .38), (46, .5), (54.9, 1.1), (54.92, .45),
-              (56, .4), (58.6, .95), (58.61, 0), (63, 0)])
-for k, f in enumerate([440, 466.2, 493.9, 523.3, 554.4, 622.3, 659.3, 698.5]):
-    v = saw(f * gl * (1 + 0.004 * np.sin(2 * np.pi * (4.5 + k * .37) * t + k)), rng.random())
-    v = filt(v, 'band', [350, 3200]) * (0.55 + 0.45 * np.sin(2 * np.pi * (10.5 + k * .6) * t + k) ** 2)
-    pan = k / 7
-    L += v * st_env * .075 * (1 - pan * .7); R += v * st_env * .075 * (.3 + pan * .7); send += v * st_env * .05
-
-# viento
-w = filt(rng.standard_normal(N), 'band', [250, 900]) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.07 * t + 1) ** 2)
-w2 = filt(rng.standard_normal(N), 'band', [500, 1600]) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.05 * t) ** 2)
-we = env([(0, .5), (13, 1), (58.6, .8), (63, .5)])
-L += w * we * .05 + w2 * we * .02; R += w2 * we * .05 + w * we * .02
-
-# chirrido del molino
-def creak(d=0.55, f0=900):
-    n = int(d * SR); x = np.arange(n) / SR
-    f = f0 * (1 + .45 * np.sin(np.pi * x / d) ** 2 + .03 * np.sin(2 * np.pi * 31 * x))
-    p = 2 * np.pi * np.cumsum(f) / SR
-    return (np.sin(p) + .5 * np.sin(2.01 * p) + .3 * np.sin(3.02 * p)) * np.sin(np.pi * x / d) ** 2
-for at, f0 in [(3.4, 900), (6.3, 760), (9.9, 980), (12.0, 820), (23.5, 880), (41.2, 800)]:
-    c = creak(.5 + rng.random() * .3, f0); place(L, c, at, .035); place(R, c, at, .06); place(send, c, at, .08)
-
-# latidos
-def thump(f=58, d=.28):
-    n = int(d * SR); x = np.arange(n) / SR
-    return np.sin(2 * np.pi * (f * x + 30 * (1 - np.exp(-x * 30)) / 30)) * np.exp(-x * 16)
-def beats(a, b, bpm0, bpm1, g):
-    at = a
-    while at < b:
-        place(L, thump(), at, g); place(R, thump(), at, g)
-        place(L, thump(50, .3), at + .2, g * .75); place(R, thump(50, .3), at + .2, g * .75)
-        at += 60 / np.interp(at, [a, b], [bpm0, bpm1])
-beats(8.0, 13.7, 52, 60, .35); beats(17.35, 18.7, 96, 96, 1.0); beats(19.3, 32.0, 66, 84, .5)
-beats(32.15, 33.7, 104, 104, 1.0); beats(34.3, 54.8, 76, 150, .6); beats(55.6, 58.5, 120, 160, .55)
-
-# caja de música desafinada
-NOTE = {'D5': 587.33, 'F5': 698.46, 'A5': 880.0, 'G#5': 830.61, 'Bb5': 932.33, 'E5': 659.26, 'C#5': 554.37, 'D6': 1174.66, 'A4': 440.0}
-def box(f, d=2.2):
-    n = int(d * SR); x = np.arange(n) / SR
-    wow = 1 + .006 * np.sin(2 * np.pi * 1.7 * x + rng.random() * 6)
-    p = 2 * np.pi * np.cumsum(f * wow) / SR
-    return (np.sin(p) + .45 * np.sin(2 * p) * np.exp(-x * 4) + .25 * np.sin(5.4 * p) * np.exp(-x * 12)) * np.exp(-x * 2.6) * np.minimum(1, x * 400)
-def melody(at, seq, step, g):
-    for k, nname in enumerate(seq):
-        if nname: 
-            b = box(NOTE[nname] * (1 + rng.normal(0, .003))); p = .3 + .4 * rng.random()
-            place(L, b, at + k * step, g * (1 - p)); place(R, b, at + k * step, g * p); place(send, b, at + k * step, g * .9)
-melody(1.0, ['D5', 'F5', 'A5', 'G#5', 'D5', 'F5', 'Bb5', 'A5', 'D5', 'E5', 'F5', 'C#5', 'D5', None, 'A4', None, 'G#5', None, 'D5'], .66, .11)
-melody(20.0, ['A5', None, 'G#5', None, None, 'D5', None, None, 'Bb5', None, 'A5', None, None, 'C#5'], .8, .06)
-melody(36.0, ['D6', None, 'G#5', None, 'A5', None, None, 'F5', None, 'E5', None, 'C#5'], .8, .06)
-melody(61.9, ['D5', 'F5'], .66, .13)
-
-# subidas (ruido invertido) antes de cada golpe / corte
-def riser(d):
-    n = int(d * SR); x = np.arange(n) / SR
-    nz = rng.standard_normal(n); out = np.zeros(n); blk = 2048
-    for i in range(0, n, blk):
-        fc = 300 * (40 ** (i / n)); seg = nz[i:i + blk]
-        out[i:i + blk] = signal.sosfilt(signal.butter(2, [fc * .7, min(fc * 1.5, 20000)], 'band', fs=SR, output='sos'), seg)
-    return out * (x / d) ** 3
-for end, d, g in [(17.3, 2.2, .3), (32.1, 2.4, .3), (54.9, 4.5, .4), (58.6, 2.0, .35)]:
-    r = riser(d); place(L, r, end - d, g); place(R, r[::1] * .9, end - d, g); place(send, r, end - d, g * .4)
-
-# golpes
-def hit(g):
-    d = 3.2; n = int(d * SR); x = np.arange(n) / SR
-    boom = np.sin(2 * np.pi * (34 * x + 50 * (1 - np.exp(-x * 9)) / 9)) * np.exp(-x * 2.2)
-    cl = np.zeros(n)
-    for f in rng.uniform(180, 1400, 14):
-        cl += signal.sawtooth(2 * np.pi * np.cumsum(f * (1 - .08 * x / d)) / SR + rng.random() * 6)
-    cl = filt(cl / 14, 'band', [150, 4000]) * np.exp(-x * 1.6) * np.minimum(1, x * 300)
-    nz = filt(rng.standard_normal(n), 'low', 5000) * np.exp(-x * 9)
-    return boom * 1.0 + cl * .8 + nz * .6
-def screech(d=1.3):
-    n = int(d * SR); x = np.arange(n) / SR
+# voz: diente de sierra con vibrato por formantes
+def voice(freq, formants, breath=.05):
+    ph = np.cumsum(freq) / SR; n = len(freq)
+    src_ = 2 * (ph % 1) - 1 + breath * rng.standard_normal(n)
     out = np.zeros(n)
-    for f0 in (1450, 1530, 1710, 2180):
-        f = f0 * (1 + .5 * x / d + .02 * np.sin(2 * np.pi * 37 * x))
-        out += signal.sawtooth(2 * np.pi * np.cumsum(f) / SR)
-    return filt(out / 4, 'band', [900, 7000]) * np.minimum(1, x * 60) * np.exp(-x * 1.8)
-for at, g in HITS:
-    h = hit(g); place(L, h, at, g * .5); place(R, h, at, g * .5); place(send, h, at, g * .35)
-    if g > .8:
-        s = screech(); place(L, s, at, g * .16); place(R, s, at, g * .13); place(send, s, at, g * .12)
-# golpe del título
+    for fc, bw, g in formants: out += signal.sosfilt(signal.butter(1, [max(fc - bw, 60), fc + bw], 'band', fs=SR, output='sos'), src_) * g
+    return out
+AH = [(650, 80, 1), (1080, 90, .5), (2650, 120, .25)]; OO = [(320, 60, 1), (800, 80, .3), (2400, 120, .08)]; MM = [(280, 50, 1), (1100, 90, .07)]
+# coro que baja medio tono muy despacio
+ch_env = env([(0, 0), (13, 0), (19, .5), (30, .7), (32.1, .9), (32.12, 0), (33.8, 0), (36, .6), (50, .9), (HIT, 1.2), (HIT + .05, .5),
+              (CUT, .5), (CUT + .02, 0), (63, 0)])
+ch_env *= 1 - ((t >= 17.3) & (t < 18.8)) * 1.0
+gl = env([(0, 1), (19, 1), (32.1, .965), (34, 1), (HIT, .92), (HIT + .01, 1), (63, 1)])
+for k, (m, vow, pan) in enumerate([(45, OO, .2), (52, OO, .8), (57, AH, .35), (58, AH, .65), (63, AH, .5), (69, OO, .3), (70, AH, .7)]):
+    f = hz(m) * gl * (1 + .006 * np.sin(2 * np.pi * (4.6 + .31 * k) * t + k) + .003 * np.sin(2 * np.pi * .13 * t + k * 2))
+    v = voice(f, vow) * (.6 + .4 * np.sin(2 * np.pi * (.07 + .013 * k) * t + k) ** 2) * ch_env
+    L += v * .03 * (1 - pan) * 1.4; R += v * .03 * pan * 1.4; send += v * .035
+# niña que tararea (melodía propia), cada vez más lenta y más grave
+def hum(notes, step, bend=1.0):
+    n = int((len(notes) * step + 1.5) * SR); f = np.zeros(n); a = np.zeros(n)
+    for k, m in enumerate(notes):
+        i = int(k * step * SR); j = int((k + 1) * step * SR)
+        if m: f[i:j] = hz(m); a[i:j - int(.06 * SR)] = 1
+    for i in range(1, n):
+        if f[i] == 0: f[i] = f[i - 1]
+    f[f == 0] = hz(next(m for m in notes if m))
+    sm_ = np.exp(-np.arange(int(.12 * SR)) / (.03 * SR)); sm_ /= sm_.sum()
+    f = np.convolve(f, sm_)[:n]; a = np.convolve(a, np.hanning(int(.12 * SR)) / np.hanning(int(.12 * SR)).sum(), 'same')
+    x = np.arange(n) / SR
+    f = f * bend * (1 + .012 * np.sin(2 * np.pi * 5.3 * x) * np.minimum(1, x) - .01)
+    return voice(f, MM, .09) * a
+TUNE = [76, 76, 79, 76, 72, 0, 74, 76, 74, 71, 69, 0, 76, 76, 79, 81, 79, 0, 76, 74, 75, 0]
+place(hum(TUNE, .52), 1.2, .11, .62, .9)
+place(hum(TUNE[:12], .62, .97), 21.0, .07, .2, 1.2)
+place(hum(TUNE[12:], .66, .94), 38.6, .07, .8, 1.2)
+place(hum(TUNE[:11], .8, .5), 45.3, .12, .5, 1.0)          # una octava abajo: ya no es una niña
+place(hum(TUNE[:6], .56, 1.0)[:int(2.95 * SR)], 59.65, .13, .5, .9)
 
+# metal frotado
+def bowed(d, base):
+    n = int(d * SR); x = np.arange(n) / SR; out = np.zeros(n)
+    for r_ in (1, 1.47, 2.09, 2.56, 3.39, 4.08):
+        f = base * r_ * (1 + .01 * np.sin(2 * np.pi * rng.uniform(.3, 1.4) * x + rng.random() * 6))
+        out += np.sin(2 * np.pi * np.cumsum(f) / SR) * rng.uniform(.4, 1) * (.6 + .4 * np.sin(2 * np.pi * rng.uniform(3, 9) * x) ** 2)
+    return out / 6 * np.sin(np.pi * x / d) ** 1.5
+for at, d, base, pan in [(9.6, 4.2, 410, .8), (14.0, 3.3, 620, .2), (23.5, 4.5, 530, .7), (27.0, 3.0, 880, .3), (36.4, 4.0, 470, .25), (41.3, 4.2, 700, .75), (48.5, 6.4, 560, .5)]:
+    place(bowed(d, base), at, .09, pan, 1.0)
 
+# respiración cerca del micrófono
+def breath(d, up):
+    n = int(d * SR); x = np.arange(n) / SR; nz = rng.standard_normal(n)
+    fc = (900 + 900 * x / d) if up else (1500 - 700 * x / d)
+    out = np.zeros(n); blk = 1024
+    for i in range(0, n, blk):
+        c = fc[i]; out[i:i + blk] = signal.sosfilt(sos('band', [c * .6, c * 1.6]), nz[i:i + blk])
+    return out * np.sin(np.pi * x / d) ** 1.3
+at = 17.4
+while at < 58.4:
+    blackout = (17.3 <= at < 18.8) or (32.1 <= at < 33.8)
+    rate = np.interp(at, [17, 34, 47, HIT, 58.6], [1.5, 1.4, 1.1, .55, .8])
+    g = (.16 if blackout else np.interp(at, [19, 47, HIT], [.035, .07, .12]))
+    place(breath(rate * .45, True), at, g, .5, .15); place(breath(rate * .5, False), at + rate * .5, g * .8, .5, .15)
+    at += rate * 1.08
+# reloj que se desacomoda
+at = 0.5; k = 0
+while at < 17.2:
+    n = int(.03 * SR); tick = filt(rng.standard_normal(n), 'band', [1800 if k % 2 else 2400, 5200]) * np.exp(-np.arange(n) / SR * 220)
+    place(tick, at, .07, .7, .25); k += 1
+    at += 1.0 if at < 9 else 1.0 + rng.normal(0, .12) + (at - 9) * .05
+# aire grave y viento
+air = filt(rng.standard_normal(N), 'low', 90, 4) * env([(0, .5), (13, .8), (17.3, 1), (17.32, .3), (18.8, .3), (18.82, 1), (32.1, 1), (32.12, .3), (33.8, .3), (33.82, 1), (CUT, 1.3), (CUT + .02, .5), (END, .5), (END + .01, 0), (63, 0)])
+L += air * .5; R += filt(rng.standard_normal(N), 'low', 90, 4) * .5 * (air != 0)
+w = filt(rng.standard_normal(N), 'band', [300, 1100]) * (.4 + .6 * np.sin(2 * np.pi * .06 * t) ** 2) * env([(0, .7), (17.3, .5), (CUT, .4), (CUT + .02, 0), (63, 0)])
+L += w * .03; R += np.roll(w, 4000) * .03
+# la película se quema: crepitar
+cr = (rng.random(N) < env([(0, 0), (56.0, 0), (58.5, .012), (CUT, .02), (CUT + .01, 0), (63, 0)])) * rng.uniform(-1, 1, N)
+cr = filt(cr, 'high', 1200) + filt(rng.standard_normal(N), 'band', [2500, 9000]) * env([(0, 0), (56.0, 0), (CUT, .12), (CUT + .01, 0), (63, 0)])
+L += cr * .5; R += np.roll(cr, 300) * .5
 
-# --- capa psicológica ---
-# drone binaural: 4 Hz de diferencia entre oídos
-bb = env([(0, 0), (14, 0), (19, .5), (58.6, .9), (58.62, .5), (61.8, .5), (61.9, 0), (63, 0)])
-L += np.sin(2 * np.pi * 110 * t) * bb * .09; R += np.sin(2 * np.pi * 114 * t) * bb * .09
-# tono de Shepard que cae sin fin
-sh = np.zeros(N); cyc = 16.0
-for k in range(7):
-    pos = ((t / cyc) + k / 7) % 1.0
-    f = 1760 * 2 ** (-pos * 7); a = np.sin(np.pi * pos) ** 2
-    sh += np.sin(2 * np.pi * np.cumsum(f) / SR) * a
-she = env([(0, 0), (19, 0), (24, .5), (54.9, 1), (58.6, 1), (58.62, 0), (63, 0)])
-for a_, b_ in BLACK: she *= 1 - ((t >= a_) & (t < b_)) * .85
-L += sh * she * .028; R += sh * she * .028; send += sh * she * .02
-# zumbido de oído en los silencios y al final
-ti = np.sin(2 * np.pi * 6150 * t) * (0.7 + 0.3 * np.sin(2 * np.pi * .9 * t))
-tie = env([(0, 0), (17.3, 0), (17.35, 1), (18.7, 1), (18.8, 0), (32.1, 0), (32.15, 1), (33.7, 1), (33.8, 0), (58.6, 0), (58.65, 1), (61.8, .5), (61.9, 0), (63, 0)])
-L += ti * tie * .012; R += ti * tie * .009
-# susurros: ruido con forma de sílabas, pegado a un oído
-def whisper(d, seed):
-    r = np.random.default_rng(seed); n = int(d * SR); x = np.arange(n) / SR
-    out = np.zeros(n); at = 0.0
-    while at < d - .12:
-        syl = r.uniform(.07, .19); i = int(at * SR); m = int(syl * SR)
-        fc = r.uniform(1400, 3800)
-        seg = signal.sosfilt(signal.butter(2, [fc * .7, fc * 1.5], 'band', fs=SR, output='sos'), r.standard_normal(m)) * np.sin(np.pi * np.arange(m) / m) ** 1.5
-        out[i:i + m] += seg[:n - i] * r.uniform(.5, 1); at += syl + r.uniform(.01, .09) + (r.uniform(.2, .4) if r.random() < .2 else 0)
-    return out * np.minimum(1, x * 6) * np.minimum(1, (d - x) * 6)
-for k, (at, d, side) in enumerate([(17.45, 1.2, 0), (20.5, 1.6, 1), (27.0, 1.8, 0), (32.25, 1.4, 1), (36.0, 1.6, 0), (41.5, 1.2, 1), (45.6, 2.2, 0), (50.0, 1.5, 1), (59.5, 2.0, 0)]):
-    wsp = whisper(d, 40 + k); place(L if side == 0 else R, wsp, at, .11); place(R if side == 0 else L, wsp, at, .02); place(send, wsp, at, .05)
-# caja de música al revés
-rev = np.zeros(N)
-for at0, seq in [(22.0, ['D5', 'F5', 'A5', 'G#5', 'D5', 'F5', 'Bb5', 'A5']), (39.0, ['D5', 'E5', 'F5', 'C#5', 'D5', 'A4', 'G#5', 'D5']), (47.5, ['A5', 'G#5', 'D5', 'F5', 'Bb5', 'A5'])]:
-    tmp = np.zeros(int(8 * SR))
-    for k, nn in enumerate(seq):
-        b = box(NOTE[nn] * .5 * (1 + rng.normal(0, .006)), 2.6); i = int(k * .7 * SR); tmp[i:i + len(b)] += b[:len(tmp) - i]
-    place(rev, tmp[::-1].copy(), at0, 1.0)
-L += rev * .07; R += rev * .05; send += rev * .1
-
-# reverberación larga
-n = int(3.6 * SR); x = np.arange(n) / SR
+n = int(4.2 * SR); x = np.arange(n) / SR
 for buf, seed in ((L, 1), (R, 2)):
-    ir = filt(np.random.default_rng(seed).standard_normal(n), 'low', 4500) * np.exp(-x * 1.7)
-    buf += signal.fftconvolve(send, ir)[:N] * .035
-mix = np.stack([L, R], 1); mix[-int(.8 * SR):] *= np.linspace(1, 0, int(.8 * SR))[:, None]
-mix = np.tanh(mix / np.abs(mix).max() * 1.6) * .89
+    ir = filt(np.random.default_rng(seed).standard_normal(n), 'low', 3800) * np.exp(-x * 1.4)
+    buf += signal.fftconvolve(send, ir)[:N] * .03
+mix = np.stack([L, R], 1); mix[int(END * SR):] = 0
+mix = np.tanh(mix / np.abs(mix).max() * 1.7) * .89
 wavfile.write(sys.argv[1], SR, (mix * 32767).astype(np.int16))
