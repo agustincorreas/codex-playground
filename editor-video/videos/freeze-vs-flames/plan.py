@@ -31,9 +31,9 @@ def plan():
                     ("Corazón", "Hielo · Té · Jengibre · Salvia", "fragrantica/note_ice.jpg", None),
                     ("Fondo", "Ambermax · Peonía · Cedro", "fragrantica/note_cedar.jpg", None)], ICE, rating=("4,0", "+1.800 votos"))
     medal("fragrantica/note_herbs.jpg", "Huele a", "Hierbas", ts(4, "hierbas"), next_cut(ts(4, "cítricos")) - 0.22, 0)
-    medal("fragrantica/note_bergamot.jpg", "Con", "Cítricos", ts(4, "cítricos"), next_cut(ts(4, "cítricos")) - 0.22, 0, sound="pop_high", right=True)
+    medal("fragrantica/note_bergamot.jpg", "Con", "Cítricos", ts(4, "cítricos"), next_cut(ts(4, "cítricos")) - 0.22, 0, right=True)
     medal("fragrantica/note_mint.jpg", "Salida", "Menta", ts(5, "mentolado"), ts(5, "sensación") - 0.15, 0)
-    medal("fragrantica/note_ice.jpg", "Corazón", "Hielo", ts(5, "hielo") - 0.10, sent_span(5)[1] + 0.10, 0, sound="pop_high")
+    medal("fragrantica/note_ice.jpg", "Corazón", "Hielo", ts(5, "hielo") - 0.10, sent_span(5)[1] + 0.10, 0)
     # FREEZE — ficha de rendimiento: cada casilla se enciende cuando lo dice
     ficha_rendimiento(ts(6, "para más") - 0.15, sent_span(7)[1] - 0.55, B_FZ, "Freeze", "Rendimiento&nbsp;·&nbsp;<b>probado en piel</b>", [
         ("Clima", "+35°", '<div class="fx-foot">calor fuerte</div>', ts(6, "35")),
@@ -51,9 +51,9 @@ def plan():
                     ("Fondo", "Almizcle · Cedro", "fragrantica/note_musk.jpg", None)], FIRE, rating=("4,2", "+170 votos"))
     t_ma = ts(11, "maracuyá")
     medal("fragrantica/note_raspberry.jpg", "Salida", "Frutos rojos", ts(11, "Frutos"), t_ma - 0.12, 0)
-    medal("fragrantica/note_apple.jpg", "Salida", "Manzana", ts(11, "manzana"), t_un + 0.30, 0, sound="pop_high", right=True)
+    medal("fragrantica/note_apple.jpg", "Salida", "Manzana", ts(11, "manzana"), t_un + 0.30, 0, right=True)
     medal("fragrantica/note_passionfruit.jpg", "Salida", "Maracuyá", t_ma, t_un + 0.30, 0)
-    medal("fragrantica/note_vanilla.jpg", "Sensación", "Vainilla", ts(11, "vainilla") - 0.05, sent_span(11)[1] + 0.10, 0, sound="pop_high")
+    medal("fragrantica/note_vanilla.jpg", "Sensación", "Vainilla", ts(11, "vainilla") - 0.05, sent_span(11)[1] + 0.10, 0)
     # cara a cara
     ficha_versus(ts(12, "increíblemente") - 0.10, sent_span(15)[1] + 0.05, (B_FZ, "Freeze"), (B_FL, "In Flames"), [
         ("Duración", "6–7<small>h</small>", "6–7<small>h</small>", ts(12, "dura"), None),
@@ -66,3 +66,4 @@ def plan():
         (B_FZ, "Para el día", "Freeze", ICE, ts(18, "día") - 0.1),
         (B_FL, "Para la noche", "Freeze in Flames", FIRE, ts(18, "noche") - 0.1)])
     cta_card(ts(19, "en los") - 0.06, 3.3, "Comenten", "¿Cuál es<br>más tu<br><i>estilo</i>?")
+    caption_clicks()                    # clic suave en cada palabra destacada de los subtítulos

@@ -246,3 +246,20 @@ def blip(f1=1318.5, f2=1975.5, dur=0.34):
 save("holo_in", holo_in(), -9)
 save("holo_out", holo_out(), -11)
 save("blip", blip(), -12)
+
+# 10) clicks for small things (floating note medallions, list items, a value lighting up, accent words in the captions).
+# click = a mouse button: press + lighter release ~75 ms later; each is a hard plastic snap (very short broadband transient),
+# the switch's body resonances (2.3 / 3.6 / 5.1 kHz, a few ms) and a small low knock of the shell, in a tiny dry room.
+def _snap(n, level=1.0, bright=1.0, seed=0):
+    r = np.random.default_rng(seed); t = np.arange(n) / SR
+    snap = hp(r.standard_normal(n), 2500) * np.exp(-t / 0.0011) * 0.9
+    res = sum(a * np.sin(2 * np.pi * f * bright * t + p) * np.exp(-t / tau) for f, a, tau, p in ((2300, 1.0, 0.0045, 0.3), (3600, 0.7, 0.0032, 1.1), (5100, 0.45, 0.0022, 2.0), (1150, 0.35, 0.006, 0.7)))
+    knock = np.sin(2 * np.pi * np.cumsum(210 + 160 * np.exp(-t / 0.004)) / SR) * np.exp(-t / 0.009) * 0.55
+    return (snap + res * 0.6 + knock) * level * (1 - np.exp(-t / 0.00015))
+def click(two=True, dur=0.16):
+    n = int(dur * SR); y = np.zeros(n); m = int(0.05 * SR)
+    y[:m] += _snap(m, 1.0, 1.0, seed=3)
+    if two: i = int(0.075 * SR); y[i:i + m] += _snap(m, 0.55, 1.12, seed=5)
+    return fade(plate(sat(y, 1.2), t60=0.12, wet=0.08, bright=9000, predelay=0.004), 0.0002, 0.03)
+save("click", click(), -9)
+save("click_soft", click(two=False, dur=0.10), -11)

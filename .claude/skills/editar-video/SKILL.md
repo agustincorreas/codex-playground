@@ -42,6 +42,8 @@ dueño que lo haga: resolverlo solo.
 - **Voz con eco**: si la toma tiene sala (celular lejos), correr `work/dereverb.py audio/src_48k.wav audio/src_48k_dry.wav` y en `plan.py`
   poner `AUDIO = {"voice_src": ...}` más la cadena suave de `videos/freeze-vs-flames/plan.py`; la cadena por defecto comprime fuerte y levanta
   la cola de la sala. `audio_build.py` baja solo cada efecto que quede a menos de 8 dB de la voz que suena en ese momento.
+- **Clics**: todo objeto chico que aparece (medallones, ítems de lista, datos que se encienden en una ficha) suena con `click` (clic de mouse) o
+  `click_soft`, y cada palabra destacada de los subtítulos lleva un clic suave (`caption_clicks()` al final de `plan()`). Nada de pops ni blips.
 - **Listas con checks**: un clic por cada ítem que se enciende (ya lo hacen `check_list` y `pros_cons`).
 
 ## Pasos

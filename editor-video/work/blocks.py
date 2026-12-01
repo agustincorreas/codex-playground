@@ -141,7 +141,7 @@ def rating_card(t, t_out, value, votes, source="Fragrantica", snd_db=None):
     snd(t, "whoosh_short", CARD_SND - 1.5 if snd_db is None else snd_db, pre=0.16)
 
 MED = 190; TOP_M = 240; PITCH = 306      # medallions start a little higher than the cards (pictures, not text) so two fit above his shoulder
-def medal(img, kick, name, t, t_out, slot, pan=-0.3, sound="pop_soft", right=False):
+def medal(img, kick, name, t, t_out, slot, pan=-0.3, sound="click", right=False):
     """Round note picture with a glass label (kicker: Salida / Corazón / Fondo). slot 0 = top, 1 = under it; right=True mirrors it to the right edge."""
     src = asset(img)
     if not src: return
@@ -164,7 +164,7 @@ def pros_cons(t, t_out, t_cons, pros, cons, head_pro="A favor", head_con="En con
    <div class="sec"><div class="kslot"><div class="kicker kick-dim" {d(in_=t + 0.18, anim="fade", dur=0.3, out=t_cons, outanim="fade", outdur=0.12)}>{head_con}</div><div class="kicker" {d(in_=t_cons, anim="fade", dur=0.2)}>{head_con}</div></div>
    {c}</div>""", 520, name="pros/cons")
     snd(t, "whoosh_short", CARD_SND, pre=0.16)
-    for _, ti in pros + cons: snd(ti - 0.04, "tick", TICK_SND, pan=-0.3)
+    for _, ti in pros + cons: snd(ti - 0.04, "click_soft", TICK_SND, pan=-0.3)
 
 def photo_tiles(t, t_out, tiles):
     """Stacked photo tiles: list of (image, big word, small line, time)."""
@@ -186,7 +186,7 @@ def scoreboard(t, t_out, title, rows):
       <div class="bar-track"><div class="bar-fill {'gold ' if gold else ''}grow" style="width:{pct}%" {d(in_=tv, anim="grow", dur=0.9 if gold else 0.6)}></div></div></div>"""
     card(t, t_out, f"""
    <div class="kicker gold pk">{title}</div>{body}""", 360, name="48h card")
-    snd(t, "whoosh_short", CARD_SND, pre=0.16); snd(rows[0][2], "pop_soft", POP_SND, pan=-0.3)
+    snd(t, "whoosh_short", CARD_SND, pre=0.16); snd(rows[0][2], "click", POP_SND, pan=-0.3)
 
 def cta_card(t, dur, kicker, lines_html):
     """Comment prompt; lines_html uses <br> and <i> for the accent word."""
@@ -209,7 +209,7 @@ def check_list(t, t_out, title, items):
     """One glass card with a title and ticked lines that light up as he says them. items = [(text, time)]."""
     card(t, t_out, f'<div class="kicker gold pk">{title}</div>' + "".join(_li("check", x, ti, t) for x, ti in items), 120 + 62 * len(items), name="list")
     snd(t, "whoosh_short", CARD_SND, pre=0.16)
-    for _, ti in items: snd(ti - 0.04, "tick", TICK_SND, pan=-0.3)
+    for _, ti in items: snd(ti - 0.04, "click_soft", TICK_SND, pan=-0.3)
 
 def flyby(img, t, y=330, h=520, dur=0.85, rtl=False, opacity=0.92):
     """A bottle cut-out (no background) that crosses the frame quickly BEHIND the speaker when he names another perfume.
@@ -281,7 +281,7 @@ def ficha_olfativa(t, t_out, bottle, name, sub, accords, tiers, accent, rating=N
    <div class="fx-col" style="left:222px;top:156px;width:316px"><div class="fx-k dim" {d(in_=t + 0.5, anim="fade", dur=0.3)}>A qué huele</div>{bars}</div>
    <div class="fx-col" style="left:560px;top:156px;width:436px"><div class="fx-k dim" {d(in_=t + 0.6, anim="fade", dur=0.3)}>Notas</div>{rows}</div>"""
     t_out = _fx_panel(t, t_out, accent, inner, "ficha olfativa")
-    for n in range(3): snd(t + 0.70 + n * 0.12, "blip", TICK_SND - 2.0, pan=0.3)
+    for n in range(3): snd(t + 0.70 + n * 0.12, "click_soft", TICK_SND - 2.0, pan=0.3)
 
 def ficha_rendimiento(t, t_out, bottle, name, sub, tiles, accent, tag="Ficha técnica"):
     """How it performs. tiles = [(kicker, value_html, extra_html, time it is revealed)] (4 tiles); each one lights up as he says it."""
@@ -291,7 +291,7 @@ def ficha_rendimiento(t, t_out, bottle, name, sub, tiles, accent, tag="Ficha té
         body += f"""<div class="fx-tile" style="left:{x}px;width:{w}px" {d(in_=t + 0.52 + n * 0.06, anim="up", dist=18, dur=0.3)}><div class="fx-k dim" style="font-size:19px">{kick}</div></div>
      <div class="fx-tile hot" style="left:{x}px;width:{w}px" {d(in_=tv - 0.04, anim="fade", dur=0.22)}><div class="fx-k" style="font-size:19px">{kick}</div>
         <div class="fx-val" {d(in_=tv - 0.02, anim="up", dist=14, dur=0.28)}>{val}</div>{extra}</div>"""
-        snd(tv - 0.04, "blip", TICK_SND, pan=-0.2 + 0.15 * n)
+        snd(tv - 0.04, "click", TICK_SND + 1.0, pan=-0.2 + 0.15 * n)
     inner = _fx_head(t, bottle, name, sub, tag=tag) + f'<div class="fx-col" style="left:222px;top:160px;width:766px;height:206px">{body}</div>'
     _fx_panel(t, t_out, accent, inner, "ficha rendimiento")
 
@@ -304,7 +304,7 @@ def ficha_versus(t, t_out, left, right, rows, accent_l, accent_r):
      <div class="fx-vs-row" style="top:{y}px"><div class="l{' win' if win == 'l' else ''}" style="color:{accent_l if win in ('l', None) else '#fff'}" {d(in_=tv - 0.03, anim="right", dist=22, dur=0.28)}>{lv}</div>
         <div class="m" {d(in_=t + 0.55 + n * 0.07, anim="fade", dur=0.3)}>{lab}</div>
         <div class="r{' win' if win == 'r' else ''}" style="color:{accent_r if win in ('r', None) else '#fff'}" {d(in_=tv + 0.05, anim="left", dist=22, dur=0.28)}>{rv}</div></div>"""
-        snd(tv - 0.03, "blip", TICK_SND, pan=0.0)
+        snd(tv - 0.03, "click", TICK_SND + 1.0, pan=0.0)
     inner = f"""
    <img class="fx-bottle" src="{asset(left[0])}" style="left:22px;top:-40px;height:280px;--fx:{accent_l}" {d(in_=t + 0.30, anim="right", dist=40, dur=0.4, drift="0,-1.2,0.004")}>
    <img class="fx-bottle" src="{asset(right[0])}" style="right:22px;top:-40px;height:280px;--fx:{accent_r}" {d(in_=t + 0.36, anim="left", dist=40, dur=0.4, drift="0,-1.2,0.004")}>
@@ -337,6 +337,16 @@ def ficha_duo(t, t_out, halves, top=900, h=250):
    <div class="fx-col" style="left:{x}px;top:0;width:506px;height:{h}px;--fx:{acc}" {d(in_=tv - 0.04, anim="fade", dur=0.22)}>
      <img class="fx-bottle" src="{asset(bottle)}" style="left:30px;top:-46px;height:250px" {d(in_=tv - 0.04, anim="pop", dur=0.3)}>
      <div class="fx-col" style="left:206px;top:54px"><div class="fx-k" style="font-size:24px">{kick}</div><div class="fx-name" style="font-size:54px;line-height:.95;white-space:normal;width:290px;margin-top:12px">{name}</div></div></div>"""
-        snd(tv - 0.04, "blip", TICK_SND, pan=-0.3 + 0.6 * n)
+        snd(tv - 0.04, "click", TICK_SND + 1.0, pan=-0.3 + 0.6 * n)
     inner += f'<div class="abs" style="left:505px;top:26px;bottom:26px;width:2px;background:rgba(255,255,255,.28)" {d(in_=t + 0.4, anim="fade", dur=0.3)}></div>'
     _fx_panel(t, t_out, "#ffffff", inner, "ficha duo", top=top, h=h)
+
+def caption_clicks(level=None, gap=0.30):
+    """A soft single click when an accent word appears in the captions (first word of each accent run), unless another cue is already there."""
+    level = TICK_SND - 1.0 if level is None else level; n = 0
+    for c in CAPS:
+        prev = False
+        for w in c["words"]:
+            if w["em"] and not prev and all(abs(e["t"] - w["t"]) > gap for e in SFX): snd(w["t"] + 0.03, "click_soft", level, pan=0.0); n += 1
+            prev = w["em"]
+    print("caption clicks:", n)
