@@ -45,6 +45,8 @@ dueño que lo haga: resolverlo solo.
   runtime achica solo lo que no entra, pero si un título queda chico, acortarlo.
 - **Inserts**: no usar tramos donde se vea algo que no corresponde (por ejemplo, él de cuerpo entero en shorts); ante la duda,
   recortar con `crop=` o elegir otro tramo.
+- **Portada**: mandar la imagen sola. Elegir el cuadro mirando uno por uno los que tienen el título en pantalla: ojos abiertos
+  mirando a cámara y expresión lo más neutra posible (nunca ojos cerrados ni mueca a mitad de palabra).
 - **Listas con checks**: un clic por cada ítem que se enciende (ya lo hacen `check_list` y `pros_cons`).
 
 ## Pasos
