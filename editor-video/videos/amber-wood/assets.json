@@ -1,0 +1,12 @@
+[
+ {"file": "fragrantica/note_lavender.jpg", "source_url": "https://fimgs.net/mdimg/sastojci/o.1.jpg", "name": "Lavanda"},
+ {"file": "fragrantica/note_apple.jpg", "source_url": "https://fimgs.net/mdimg/sastojci/o.144.jpg", "name": "Manzana"},
+ {"file": "fragrantica/note_cardamom.jpg", "source_url": "https://fimgs.net/mdimg/sastojci/o.63.jpg", "name": "Cardamomo"},
+ {"file": "fragrantica/note_iris.jpg", "source_url": "https://fimgs.net/mdimg/sastojci/o.11.jpg", "name": "Iris"},
+ {"file": "fragrantica/note_amber.jpg", "source_url": "https://fimgs.net/mdimg/sastojci/o.54.jpg", "name": "Ámbar"},
+ {"file": "fragrantica/note_wood.jpg", "source_url": "https://fimgs.net/mdimg/sastojci/o.36.jpg", "name": "Maderas"},
+ {"file": "extra/logo_ajmal.png", "source_url": "https://in.ajmal.com/cdn/shop/files/ajmal-logo-transparent.png", "name": "Logo de Ajmal (sitio oficial de la marca, India); logo_ajmal_2x.png es el mismo ampliado 2x"},
+ {"file": "stock/aquilaria_assam.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:Sanchi_Tree,_Location-_Jorhat,_Assan.jpg", "license": "CC BY 4.0", "author": "BhuyanBhaskar", "name": "Aquilaria malaccensis (Sanchi), Jorhat, Assam"},
+ {"file": "stock/agarwood_kyara.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:Highend_Agarwood_Kyara.jpg", "license": "CC0", "name": "Madera de agar (kyara)"},
+ {"file": "dl/src/ins_6986.mov, dl/src/ins_6988.mov", "name": "Inserts del dueño (IMG_6986.MOV, IMG_6988.MOV de la carpeta de Drive); dl/src/raw.mov es IMG_6985.MOV reescalado a 1080x1920"}
+]

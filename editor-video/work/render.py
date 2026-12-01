@@ -86,6 +86,8 @@ def overlay_for(k, manifest=None, ovdir=None, _cache=None):
     f = manifest[k]
     if _cache["f"] != f:
         im = cv2.imread(os.path.join(ovdir, f), cv2.IMREAD_UNCHANGED)
+        if im.ndim == 2: im = cv2.cvtColor(im, cv2.COLOR_GRAY2BGR)
+        if im.shape[2] == 3: im = np.dstack([im, np.full(im.shape[:2], 255, np.uint8)])     # a fully opaque frame is stored without alpha
         al = im[:, :, 3]
         ys, xs = np.where(al > 0)
         if len(ys) == 0: _cache.update(f=f, img=None)
@@ -122,8 +124,32 @@ def matte_src(frame, k):
     cv2.imwrite(fn, m)
     return m
 
+# ---- b-roll: insert clips that replace the picture for a stretch of output time (the voice keeps running underneath)
+BROLL = P.get("broll") or []     # [{"t0", "t1", "dir" (JPEG frames f_%06d.jpg at 30 fps, 1080x1920), "push" (scale gained per second)}]
+def broll_frame(k):
+    t = k / FPS
+    for b in BROLL:
+        if b["t0"] - 1e-6 <= t < b["t1"] - 1e-6:
+            n = int(round((t - b["t0"]) * FPS))
+            fn = os.path.join(b["dir"], f"f_{n:06d}.jpg")
+            if not os.path.exists(fn): fn = os.path.join(b["dir"], f"f_{max(0, n - 1):06d}.jpg")     # rounding at the very end of the stretch: hold the last frame
+            im = cv2.imread(fn)
+            if im is None: return None
+            s = 1.0 + b.get("push", 0.0) * (t - b["t0"])
+            if s > 1.0005: im = cv2.warpAffine(im, affine(s, W / 2, H / 2), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+            return im
+    return None
+
 OCC = {}     # output frame -> share of the back-layer card pixels hidden by the speaker (for the automatic QA)
 def compose(frame, k):
+    br = broll_frame(k)
+    if br is not None:                       # insert clip: no zoom, no matte, no back layer; captions and front graphics stay on top
+        ov = overlay_for(k)
+        if ov is not None:
+            y0, y1, x0, x1, rgb, al = ov
+            reg = br[y0:y1, x0:x1].astype(np.uint16)
+            br[y0:y1, x0:x1] = ((reg * (255 - al) + rgb * al + 127) // 255).astype(np.uint8)
+        return br
     s, cx, cy = zoom_at(k / FPS)
     zoomed = abs(s - 1.0) > 1e-4 or abs(cx - W / 2) > 0.01 or abs(cy - H / 2) > 0.01
     need_m = bool(manifest_b) and (has_back(k) or any(has_back(k + j) for j in range(1, 9)))

@@ -225,3 +225,33 @@ def brand_badge(t, t_out, name, logo=None, kicker="Marca"):
     inner = f'<img src="{src}" style="display:block;width:100%;height:auto;opacity:1 !important">' if src else f'<div class="brand-word">{name}</div>'
     card(t, t_out, f'<div class="kicker gold pk">{kicker}</div>{inner}', 150, w_max=240, name="brand")
     snd(t, "whoosh_short", CARD_SND - 2.5, pre=0.16)
+
+# ===================================================================================================================== INSERTS
+import subprocess as _sp
+def broll(t0, t1, clip, ss, push=0.012, sound=True):
+    """Insert clip (dl/src/<clip>) that replaces the picture from t0 to t1 while the voice keeps running; ss = where to start inside the clip.
+    Frames are extracted once to build/broll/. Keep back-layer cards out of this stretch (there is no speaker to hide behind)."""
+    for c in CUTS:                                   # an insert never straddles a hard cut by a few frames: snap its edges to a cut that is close
+        if abs(c - t0) < 0.12: t0 = c + 0.002
+        if abs(c - t1) < 0.12: t1 = c + 0.002
+    t0 = round(round(t0 * 30) / 30, 4); t1 = round(round(t1 * 30) / 30, 4); n = int(round((t1 - t0) * 30))
+    dname = f"{S}/build/broll/{os.path.splitext(clip)[0]}_{int(ss * 1000):06d}_{n:04d}"
+    if not os.path.exists(f"{dname}/f_{n - 1:06d}.jpg"):
+        os.makedirs(dname, exist_ok=True)
+        _sp.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{ss:.3f}", "-i", f"{S}/dl/src/{clip}", "-an", "-frames:v", str(n),
+                 "-vf", "fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920", "-q:v", "2", "-start_number", "0", f"{dname}/f_%06d.jpg"], check=True)
+    BROLL.append({"t0": t0, "t1": t1, "dir": dname, "push": push})
+    if sound: snd(t0, "whoosh_short", CARD_SND - 2.0, pre=0.12)
+    return t0, t1
+
+def cutaway(img, t0, t1, kicker, name, credit="", focus="50% 50%", zoom=0.035):
+    """Full-screen photo that covers the picture for a moment (slow push-in), with a small label; captions stay on top of it."""
+    src = asset(img)
+    if not src: return
+    t1 = out_on_cut(t1, 0.14)
+    cr = f'<div class="abs cut-credit" {d(in_=t0 + 0.2, anim="fade", dur=0.3, out=t1, outanim="fade", outdur=0.12)}>{credit}</div>' if credit else ""
+    ITEMS.insert(0, f"""<div class="item" data-t0="{max(0.0, t0 - 0.02):.3f}" data-t1="{t1 + 0.20:.3f}" data-layer="front">
+      <div class="abs cutaway" {d(in_=t0, anim="fade", dur=0.14, out=t1, outanim="fade", outdur=0.14)}>
+        <img src="{src}" style="object-position:{focus}" {d(in_=t0, anim="none", drift=f"0,0,{zoom}")}><div class="cut-shade"></div></div>
+      <div class="abs cut-lab" {d(in_=t0 + 0.10, anim="up", dist=18, dur=0.32, out=t1, outanim="fade", outdur=0.12)}><div class="kicker gold">{kicker}</div><div class="cut-name">{name}</div></div>{cr}</div>""")
+    snd(t0, "whoosh_short", CARD_SND - 2.0, pre=0.12)

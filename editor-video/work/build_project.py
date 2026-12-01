@@ -148,7 +148,7 @@ def build_captions():
     return [c for c in cards if not c["hidden"]]
 
 # ---------------------------------------------------------------- html helpers
-ITEMS = []; SFX = []; ZOOM = []
+ITEMS = []; SFX = []; ZOOM = []; BROLL = []
 def esc(s): return _html.escape(s, quote=True)
 def d(**kw):
     """data-attributes string. in_/out map to data-in / data-out."""
@@ -188,7 +188,7 @@ open(f"{OUT}/overlay/index.html", "w").write(page)
 ZOOM.sort(key=lambda z: z["t"])
 proj = {"src": f"{S}/dl/src/raw.mov", "fps": FPS, "w": 1080, "h": 1920, "segments": E["segments"], "duration": round(DUR, 4), "hflip": HFLIP,
         "freeze": {"at": round(FREEZE_AT, 4), "dim": float(OPT.get("end_dim", END_DIM))},
-        "zoom": ZOOM, "grade": OPT.get("grade", GRADE), "sharpen": float(OPT.get("sharpen", 0.25)), "chroma_defect_period": 120,
+        "zoom": ZOOM, "broll": sorted(BROLL, key=lambda b: b["t0"]), "grade": OPT.get("grade", GRADE), "sharpen": float(OPT.get("sharpen", 0.25)), "chroma_defect_period": 120,
         "matte_cache": f"{S}/build/matte_cache",
         "overlay_dir": f"{OUT}/ov_front", "overlay_back_dir": f"{OUT}/ov_back", "audio": f"{OUT}/audio/mix.wav",
         "audio_cfg": {"voice_chain": OPT.get("voice_chain", VOICE), "target_lufs": -14.0, "true_peak": -1.0, "sfx_dir": f"{S}/build/sfx", "end_fade_ms": 130, "pause_duck_soft_db": 4.0,

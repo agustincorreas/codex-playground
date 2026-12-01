@@ -1,0 +1,73 @@
+{
+ "drop": [
+  [
+   0,
+   2,
+   "arranque repetido"
+  ],
+  [
+   18,
+   103,
+   "contexto de marca + primera toma"
+  ],
+  [
+   162,
+   177,
+   "primera toma"
+  ],
+  [
+   209,
+   210,
+   "arranque en falso"
+  ],
+  [
+   217,
+   236,
+   "prescindible"
+  ],
+  [
+   298,
+   311,
+   "primera toma"
+  ],
+  [
+   340,
+   372,
+   "redundante + primera toma"
+  ],
+  [
+   409,
+   427,
+   "primera toma"
+  ],
+  [
+   522,
+   541,
+   "prescindible"
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -46.0,
+ "lead_in": 0.08,
+ "lead_out": 0.2,
+ "manual": {
+  "161": {
+   "out": 67.41,
+   "in": 75.0
+  },
+  "297": {
+   "out": 124.8,
+   "in": 131.91
+  },
+  "17": {
+   "out": 8.8,
+   "in": 44.05
+  }
+ }
+}

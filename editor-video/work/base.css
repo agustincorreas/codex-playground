@@ -110,3 +110,12 @@ body { width: 1080px; height: 1920px; overflow: hidden; -webkit-font-smoothing: 
 .endk { margin-top: 18px; }
 
 .brand-word { font: 800 38px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--white); white-space: nowrap; }
+
+/* ---------- full-screen photo cutaway ---------- */
+.cutaway { left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+.cutaway img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 1 !important; transform-origin: 50% 45%; }
+.cut-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 48%, rgba(0,0,0,.55) 72%, rgba(0,0,0,.30) 100%); }
+.cut-lab { left: 54px; top: 300px; padding: 16px 26px 20px; border-radius: 24px; background: rgba(10,10,12,.72); border: 1.5px solid var(--glass-border); }
+.cut-name { margin-top: 6px; font: italic 400 66px/1 var(--serif); color: var(--white); white-space: nowrap; }
+.cut-credit { left: 56px; top: 1500px; font: 500 20px/1 var(--sans); letter-spacing: 0.04em; color: rgba(255,255,255,.62); text-shadow: 0 1px 4px rgba(0,0,0,.8); }
+.allyear { margin-top: 6px; font: italic 400 50px/1 var(--serif); color: var(--white); white-space: nowrap; }
