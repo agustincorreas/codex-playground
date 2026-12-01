@@ -23,7 +23,8 @@ dueño que lo haga: resolverlo solo.
 - Cortar silencios **sin cortar palabras**. Sacar muletillas, repeticiones y frases redundantes o prescindibles.
 - Duración: en general **hasta 1:30**; solo si el video lo amerita puede pasar, y **nunca más de 3:00**.
 - Estilo elegante, moderno y minimalista. No sobre-editar, pero con ritmo.
-- **Sin música.** Efectos de sonido solo los sintetizados por `work/sfx.py`, al menos 8 dB bajo la voz.
+- **Sin música.** Efectos de sonido: los sintetizados por `work/sfx.py`, salvo los clics, que son una grabación real de mouse
+  (Mixkit, la baja `work/fetch_clicks.py`; los sintetizados sonaban artificiales). Todo al menos 8 dB bajo la voz.
 - Imágenes: Fragrantica (botellas, notas, puntaje) y stock con licencia libre. No saltear bloqueos anti-bots.
 - Entender de qué perfume o tema se habla antes de editar; verificar cada dato que aparezca en pantalla.
 - Resolver solo; preguntar únicamente si es imprescindible. Avisar al terminar.
