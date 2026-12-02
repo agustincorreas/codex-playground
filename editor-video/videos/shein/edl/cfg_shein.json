@@ -1,0 +1,5 @@
+{"drop":[[29,61,"hook: frase larga de talles + toma repetida"],[83,92,"toma repetida"],[150,190,"aparte del cinturón y mocasines"],[213,213,"arranque en falso"],
+[224,241,"precios aproximados (queda el total al final)"],[280,298,"repite 'no es lino' + toma repetida"],[321,364,"segundo pantalón + tomas repetidas"],
+[411,414,"toma repetida"],[450,487,"lavadora y secadora"],[509,516,"toma repetida"],[591,604,"redundante con el cierre"]],
+"pause":{"sentence":0.24,"clause":0.17,"inner":0.12},"min_removal":0.24,"tail_share":0.58,"thr_db":-46.0,"lead_in":0.08,"lead_out":0.2,
+"manual":{"508":{"out":270.755,"in":275.13},"28":{"out":9.15,"in":24.47}}}
