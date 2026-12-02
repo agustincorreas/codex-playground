@@ -256,13 +256,14 @@ def ring_card(t, t_out, title, big, sub, share, t_fill=None, unit=""):
 
 def meter_card(t, t_out, title, rows, foot=None):
     """Level meters, five segments each. rows = [(label, level 0..5, time it lights up)]."""
-    body = ""
+    body = ""; hh = 110 + 78 * len(rows) + (50 if foot else 0)
+    tight = ' style="font-size:20px;letter-spacing:.06em"' if column(t, out_on_cut(t_out), TOP, TOP + hh) <= 212 else ""   # long labels must fit a narrow slot
     for lab, lvl, ti in rows:
         segs = "".join('<i class="seg">' + (f'<b {d(in_=ti + 0.06 * k, anim="fade", dur=0.16)}></b>' if k < lvl else "") + '</i>' for k in range(5))
-        body += f'<div class="mt-row" {d(in_=t + 0.16, anim="fade", dur=0.25)}><div class="dur-lab">{lab}</div><div class="segs">{segs}</div></div>'
+        body += f'<div class="mt-row" {d(in_=t + 0.16, anim="fade", dur=0.25)}><div class="dur-lab"{tight}>{lab}</div><div class="segs">{segs}</div></div>'
         snd(ti - 0.04, "tick", TICK_SND, pan=-0.3)
     if foot: body += f'<div class="mt-foot" {d(in_=rows[-1][2] + 0.45, anim="fade", dur=0.3)}>{foot}</div>'
-    card(t, t_out, f'<div class="kicker gold pk">{title}</div>{body}', 110 + 78 * len(rows) + (50 if foot else 0), name="meter")
+    card(t, t_out, f'<div class="kicker gold pk"{tight}>{title}</div>{body}', hh, name="meter")
     snd(t, "whoosh_short", CARD_SND, pre=0.16)
 
 def bars_card(t, t_out, title, rows, foot=None, t_foot=None):
