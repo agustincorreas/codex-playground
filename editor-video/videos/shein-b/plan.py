@@ -7,14 +7,15 @@ HIDE = {2: "tres consejos", 8: "pero el primer consejo que te voy a dar es que",
 CAPTIONS = {
  1: "me~ pedí | todo esto | en Shein | y~ creo que | la *cagué*",
  2: "así~ que | te~ voy a~ dar | [tres consejos] | para~ que | no~ te pase | lo mismo | que~ a~ mí",
+ 12: "obviamente | la camisa | adentro | también suma",
  41: "ah~ y~ no~ les | di~ el dato | más importante",
  44: "así~ que bastante | bastante~ bien | el precio",
  46: "ustedes también | se~ lo pueden | pedir | y~ con mi código | que~ les dejo | acá~ en~ la | descripción | de~ este video | van~ a tener | *descuento*",
 }
 
-def tip(t, t_out, kicker, head, sub=None, top=860, enter="pop"):
+def tip(t, t_out, kicker, head, sub=None, top=860, enter="pop", across=False):
     """Título de consejo: placa blanca centrada, texto negro."""
-    t_out = out_on_cut(t_out)
+    t_out = t_out if across else out_on_cut(t_out)
     s = f'<div class="tip-s" {d(in_=t + 0.28, anim="up", dist=14, dur=0.30)}>{sub}</div>' if sub and enter != "none" else (f'<div class="tip-s">{sub}</div>' if sub else "")
     h = f'<div class="tip-h" {d(in_=t + 0.10, anim="up", dist=22, dur=0.32)}>{head}</div>' if enter != "none" else f'<div class="tip-h">{head}</div>'
     item(t - 0.05 if enter != "none" else t, t_out + 0.25, f"""<div class="center" style="top:{top}px"><div class="tip" {d(in_=t - 0.03 if enter != "none" else t, anim=enter, dur=0.34, out=t_out, outanim="down", outdur=0.18)}>
@@ -50,7 +51,5 @@ def plan():
     tip(ts(28, "El último"), ts(29, "es que") + 0.9, "Consejo 03", "Tu talle,<br>no uno más")
     # ---- cierre: precio total y código en pantalla hasta el final
     code = ("Código de descuento Shein", "NB5Q8", "Buscalo en la app y obtené tu cupón")
-    t_cut = next_cut(ts(44, "precio"))
-    tip(ts(41, "y no les"), t_cut + 0.3, *code, top=1420)
-    tip(t_cut + 0.006, DUR + 1.0, *code, top=1420, enter="none")
+    tip(ts(41, "y no les"), DUR + 1.0, *code, top=1420, across=True)   # el código queda fijo hasta el final, también a través del último corte
     tip(ts(42, "150"), te(43, "recién") + 0.1, "Todo el pedido", "150 USD")
