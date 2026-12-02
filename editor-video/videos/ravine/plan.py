@@ -61,6 +61,8 @@ def plan():
     t = ts(22, "Duración") - 0.03
     ring_card(t, next_cut(t) - 0.22, "Duración", "5–6", "Dentro del promedio", 6 / 12, t_fill=ts(22, "5") - 0.04, unit="h")
     t = ts(24, "por") - 0.05
+    shot("owner/ml_ice.jpg", ts(24, "90") - 0.05, ts(24, "tienda") - 0.12, x=812, y=290, w=250)       # publicaciones de Mercado Libre que mandó el dueño
+    shot("owner/ml_ginger.jpg", ts(24, "tienda") + 0.05, te(24, "Argentina") + 0.05, x=812, y=290, w=250)
     store_card(t, te(24, "Argentina") + 0.05, "Tienda oficial", "–$90 mil", [("En cuotas", ts(24, "cuotas")), ("French Avenue", ts(24, "French")), ("Mercado Libre", ts(24, "Mercado"))], t_price=ts(24, "90") - 0.04)
     check_list(ts(26, "El link") - 0.03, te(26, "perfil") + 0.05, "Dónde", [("Link en historias", ts(26, "historias")), ("Fijado en el perfil", ts(26, "fijado"))])
     # ---- cuándo usar cada uno
