@@ -1,0 +1,5 @@
+{"drop":[[44,76,"segunda mitad del gancho + toma repetida"],[98,107,"toma repetida"],[165,170,"arranque en falso"],[213,213,"arranque en falso"],
+[224,241,"precios aproximados"],[252,320,"la camisa símil lino (va en la versión 1)"],[342,364,"tomas repetidas"],[411,414,"toma repetida"],[450,460,"toma repetida"],[509,526,"cierre del consejo 3 (va en la versión 1)"],
+[559,573,"voten (va en la versión 1)"],[598,636,"envío a Argentina y cierre (van en la versión 1)"]],
+"pause":{"sentence":0.24,"clause":0.17,"inner":0.12},"min_removal":0.24,"tail_share":0.58,"thr_db":-46.0,"lead_in":0.08,"lead_out":0.2,
+"manual":{"43":{"out":13.90,"in":29.22},"97":{"out":34.22,"in":41.68},"251":{"out":118.06,"in":145.93},"508":{"out":270.755,"in":333.14},"558":{"out":342.06,"in":355.34}}}
