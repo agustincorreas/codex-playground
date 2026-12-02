@@ -53,5 +53,5 @@ def plan():
     tip(ts(13, "Lo que"), te(13, "tip") + 0.5, "Consejo 2", "No esperes<br>la mejor calidad")
     tip(ts(28, "El último"), ts(29, "es que") + 0.9, "Consejo 3", "Pedí<br>tu talle", "No pidas talles de más")
     # ---- cierre: código y precio total
-    tip(ts(42, "y con mi código"), te(42, "descuento") + 0.3, "Shein", "Código de<br>descuento", "En la descripción ↓", top=1420)
+    tip(ts(42, "y con mi código"), te(44, "casa") + 0.15, "Código de descuento Shein", "NB5Q8", "Buscalo en la app y obtené tu cupón", top=1420)
     tip(ts(47, "150"), te(48, "recién") + 0.1, "Todo el pedido", "150 USD")
