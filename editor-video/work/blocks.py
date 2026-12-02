@@ -290,16 +290,17 @@ def duo_card(t, t_out, title, rows):
 
 def map_card(t, t_out, kicker, place, path, pin, box="0 0 100 100"):
     """Country outline that draws in, with a pin. path/pin/box come from the video's plan (SVG path data in the same viewBox)."""
-    card(t, t_out, f"""<div class="kicker gold pk">{kicker}</div>
+    fs = {212: 38, 240: 44}.get(column(t, out_on_cut(t_out), TOP, TOP + 330, w_max=270), 50)   # the name must fit the slot
+    card(t, t_out, f"""<div class="kicker gold pk" style="white-space:normal;line-height:1.2">{kicker}</div>
    <svg viewBox="{box}" width="100%" style="display:block;overflow:visible"><path d="{path}" fill="rgba(255,255,255,.10)" stroke="var(--gold)" stroke-width="1.4" stroke-linejoin="round" {d(in_=t + 0.12, anim="wipe", dur=0.7)}/>
      <circle cx="{pin[0]}" cy="{pin[1]}" r="3.4" fill="var(--gold)" {d(in_=t + 0.75, anim="pop", dur=0.3)}/><circle cx="{pin[0]}" cy="{pin[1]}" r="7.5" fill="none" stroke="var(--gold)" stroke-width="1" {d(in_=t + 0.85, anim="pop", dur=0.4)}/></svg>
-   <div class="map-name" {d(in_=t + 0.55, anim="up", dist=12, dur=0.3)}>{place}</div>""", 330, w_max=270, name="map")
+   <div class="map-name" style="font-size:{fs}px" {d(in_=t + 0.55, anim="up", dist=12, dur=0.3)}>{place}</div>""", 360, w_max=270, name="map")
     snd(t, "whoosh_short", CARD_SND, pre=0.16); snd(t + 0.75, "pop_high", POP_SND, pan=-0.3)
 
 def store_card(t, t_out, kicker, price, lines, t_price=None):
     """Where to buy: price in big type and ticked lines. lines = [(text, time)]."""
     tp = t + 0.15 if t_price is None else t_price
-    fs = {212: 43, 240: 54, 270: 66}.get(column(t, out_on_cut(t_out), TOP, TOP + 190 + 62 * len(lines)), 84)
+    fs = {212: 38, 240: 50, 270: 64}.get(column(t, out_on_cut(t_out), TOP, TOP + 190 + 62 * len(lines)), 84)
     card(t, t_out, f"""<div class="kicker gold pk" style="white-space:normal;line-height:1.2">{kicker}</div><div class="store-price goldtext" style="font-size:{fs}px" {d(in_=tp, anim="pop", dur=0.34)}>{price}</div>"""
          + "".join(_li("check", x, ti, t) for x, ti in lines), 215 + 62 * len(lines), name="store")
     snd(t, "whoosh_short", CARD_SND, pre=0.16)
