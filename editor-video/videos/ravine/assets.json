@@ -70,5 +70,17 @@
   "source_url": "https://github.com/johan/world.geo.json (countries/AUS.geo.json)",
   "source": "world.geo.json",
   "notes": "Contorno de Australia simplificado a un path SVG"
+ },
+ {
+  "file": "fragrantica/bottle_pacific_rock_moss.png",
+  "source_url": "https://fimgs.net/mdimg/perfume/o.44120.jpg",
+  "source": "Fragrantica",
+  "notes": "Pacific Rock Moss (Goldfield & Banks), id 44120; recorte sin fondo, aparece detrás sin nombre"
+ },
+ {
+  "file": "fragrantica/bottle_ingenious_ginger.png",
+  "source_url": "https://fimgs.net/mdimg/perfume/o.81895.jpg",
+  "source": "Fragrantica",
+  "notes": "Ingenious Ginger (Goldfield & Banks), id 81895; recorte sin fondo"
  }
 ]

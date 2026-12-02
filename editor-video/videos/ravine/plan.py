@@ -42,7 +42,11 @@ def plan():
     # ---- la inspiración
     t = ts(5, "que se llama") - 0.05
     map_card(t, next_cut(ts(5, "australiana")) - 0.22, "Inspiración nicho", "Australia", _AUS["path"], _AUS["sydney"], box=f"-4 -4 {_AUS['w'] + 8} {_AUS['h'] + 8}")
+    t = ts(5, "Pacific")
+    behind("fragrantica/bottle_pacific_rock_moss.png", t, min(te(5, "Moss") + 1.1, next_cut(t) - 0.25), x=850, y=290, h=470)   # el original, sin nombre
     # ---- segundo perfume
+    t = ts(14, "Ingenious")
+    behind("fragrantica/bottle_ingenious_ginger.png", t, te(14, "Ginger") + 0.05, x=800, y=290, h=470)
     t = ts(13, "Ravine")
     lockup(t, ts(13, "Ginger"), ts(13, "también"), next_cut(t) - 0.20, "RAVINE", "Ginger", "French&nbsp;Avenue", cx=C, top=TT)
     medal("fragrantica/note_ginger.jpg", "Salida", "Jengibre", ts(13, "Ginger"), next_cut(t) - 0.25, 0)

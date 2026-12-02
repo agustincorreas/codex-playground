@@ -62,5 +62,7 @@ def plan():
     ring_card(ts(29, "y la duración") - 0.05, te(29, "¿ok?") + 0.05, "Duración", "3–4", "Y reaplicás", 4 / 12, t_fill=t3 - 0.04, unit="h")
     big_title(t3, min(ts(29, "te va") - 0.10, next_cut(t3) - 0.19), "3–4", "Horitas", unit="h", cx=700, top=TT, hit=(-27.0, -28.0))
     # ---- comentarios y link
+    t = ts(25, "original") - 0.10
+    behind("fragrantica/bottle_swy_absolutely.png", t, t + 1.25, x=690, y=300, h=470)
     cta_card(ts(32, "en los comentarios") - 0.06, 3.3, "Comenten", "¿Este<br>o el<br><i>original</i>?")
     check_list(ts(33, "en mis") - 0.05, DUR, "Dónde", [("Link en historias", ts(33, "historias")), ("Tienda oficial", ts(33, "tienda")), ("Fijado en el perfil", ts(33, "fijado"))])
