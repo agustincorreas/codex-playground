@@ -1,7 +1,8 @@
 """Automatic QA of a rendered project: everything the human-style reviewers kept finding, as measurements.
 usage: qa_auto.py <projdir> <edl.json> [--asr]      (run after make.sh; exits 1 if any check FAILS)
 Checks: container + loudness, word integrity (forced alignment, optional second transcription), gain constant on every word,
-SFX margin under the voice, cuts (no duplicate frames, no second jump after a cut), caption cards, cards hidden behind the speaker.
+SFX margin under the voice, cuts (no duplicate frames, no second jump after a cut), caption cards, safe area (edges Instagram trims),
+cards hidden behind the speaker.
 """
 import os
 import sys, json, subprocess, re, unicodedata, difflib
@@ -93,6 +94,10 @@ strad = [(c["text"], round(c["t0"], 2)) for c in C for t in tc if c["t0"] < t - 
 longc = [c["text"] for c in C if len(c["text"]) > 17]
 res(not strad, "subtítulos y cortes", f"tarjetas que cruzan un corte: {strad or 'ninguna'}")
 res(True if not short and not longc else None, "subtítulos legibles", f"{len(C)} tarjetas; <0,27 s: {short or 'ninguna'}; >17 caracteres: {longc or 'ninguna'}")
+
+# ---- safe area: nothing near the edges Instagram trims
+sc = json.loads(subprocess.run(["node", f"{S}/work/safe_check.js", f"{pd}/overlay/index.html", str(FPS)], check=True, cwd=f"{S}/work", capture_output=True, text=True).stdout)
+res(not sc["bad"], "zona segura", f"{sc['checked']} elementos medidos; fuera del margen (64 px a los lados, y 285–1635): " + ("; ".join(f"{x['t']:.2f}s {x['what']} {x['box']} {x['side']}" for x in sc["bad"]) or "ninguno"))
 
 # ---- cards hidden behind the speaker
 of = f"{pd}/out.occlusion.json"

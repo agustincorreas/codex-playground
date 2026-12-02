@@ -25,7 +25,9 @@ modelos ni las imágenes de terceros (Fragrantica, stock): eso vive en la carpet
 
 Herramientas de control: `work/joinspec.py` (espectrogramas de cada empalme), `work/cand_check.py`
 (silencio disponible a cada lado de un recorte candidato), `work/qa_auto.py` (control automático completo después del render: palabras enteras,
-ganancia por palabra, margen de efectos, cortes, subtítulos, tarjetas tapadas, sonoridad y contenedor), `work/preview.py` (fotogramas de prueba),
+ganancia por palabra, margen de efectos, cortes, subtítulos, zona segura, tarjetas tapadas, sonoridad y contenedor), `work/preview.py` (fotogramas de prueba,
+con el recuadro de zona segura), `work/safe_check.js` (mide cada gráfico y avisa si queda a menos de 64 px de un lado o fuera de y 285–1635,
+donde Instagram lo puede recortar al publicar),
 `work/specplot.py`, `work/probe.py`.
 
 ## Carpeta de trabajo

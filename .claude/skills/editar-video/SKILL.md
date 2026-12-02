@@ -35,6 +35,10 @@ dueño que lo haga: resolverlo solo.
 - **Otros perfumes que nombra**: el frasco recortado sin fondo pasa rápido por detrás de él (`flyby`, menos de 1 s),
   nunca fijo en pantalla ni con su nombre, para no dar protagonismo a otras marcas.
 - **Listas con checks**: un clic por cada ítem que se enciende (ya lo hacen `check_list` y `pros_cons`).
+- **Márgenes (zona segura)**: Instagram se come un poco los bordes al publicar. Ningún sobreimpreso, infografía,
+  recuadro, logo ni texto va pegado al borde: como mínimo **64 px de cada lado** y, de alto, dentro de **y 285–1635**
+  (recorte 4:5 del feed). Vale para todo lo que se agregue, también bloques o HTML nuevos y cambios de posición
+  (`cx`, `top`, `LEFT`). Solo puede tocar el borde lo que cruza el cuadro a propósito (`flyby`).
 
 ## Pasos
 1. **Bajar el crudo** (`https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t`) a `dl/src/raw.mov`.
@@ -56,8 +60,8 @@ dueño que lo haga: resolverlo solo.
      acento; se ocultan mientras hay un título; ninguna tarjeta de menos de 0,3 s ni palabras función sueltas;
    - títulos serif grandes para el número o la idea del gancho y para el remate; nombre del producto en grande
      cuando lo dice;
-   - tarjetas de datos angostas arriba a la izquierda, **detrás** del orador (matte), con `TOP ≥ 290` para entrar en
-     el recorte 4:5 del feed; texto sobre fondo oscuro, nunca directo sobre la pared;
+   - tarjetas de datos angostas arriba a la izquierda, **detrás** del orador (matte), dentro de la zona segura
+     (`LEFT = 64`, `TOP ≥ 290`; `blocks.py` ya lo trae); texto sobre fondo oscuro, nunca directo sobre la pared;
    - una etiqueta con la pregunta del gancho desde el cuadro 0; nada cruza un corte; zooms suaves (1,07–1,13) en
      palabras clave, con vuelta solo en los cortes;
    - cierre: sin placa ni frase; termina en la última palabra con un respiro corto.
@@ -70,10 +74,11 @@ dueño que lo haga: resolverlo solo.
    - eventos, entrevistas, tops: neutro (blanco + un solo acento de la marca), menos tarjetas y más títulos.
    Comprobar siempre el contraste del acento sobre la ropa que tenga puesta.
 7. **Render**: `build_project.py --video videos/<nombre>` → `preview.py` (mirar los fotogramas y corregir ahí, que
-   tarda segundos) → un solo `make.sh <proyecto> 20 slow`. Si después solo cambia el sonido, rehacer
+   tarda segundos; dibuja el recuadro de zona segura y lista lo que se sale: tiene que quedar en "zona segura: ok") → un solo `make.sh <proyecto> 20 slow`. Si después solo cambia el sonido, rehacer
    `audio_build.py` y remuxar, sin renderizar el video otra vez.
 8. **Verificar antes de entregar**: `qa_auto.py <proyecto> <edl> --asr` debe terminar sin fallas (palabras enteras,
-   ganancia por palabra, efectos bajo la voz, cortes limpios, subtítulos, tarjetas tapadas, sonoridad, contenedor).
+   ganancia por palabra, efectos bajo la voz, cortes limpios, subtítulos, zona segura, tarjetas tapadas, sonoridad,
+   contenedor).
    No usar revisores automáticos (subagentes) salvo un único repaso visual final si algo queda en duda. Además:
    - mirar una hoja de contactos de todo el video (un cuadro por segundo);
    - ortografía rioplatense (aplicás, animás, ananá) y datos en pantalla correctos.

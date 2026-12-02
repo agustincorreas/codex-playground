@@ -4,6 +4,8 @@
 #   - information lives in ONE slim slot top-left, over the shelves and BEHIND the speaker (person matte): never on his face, never on the bottle
 #   - punch-ins: eased pop on a key word, then a slow linear release (resets only on hard cuts)
 #   - no graphic or caption straddles a hard cut; sounds only on entrances, kept well under the voice
+#   - SAFE AREA: Instagram trims the edges when it publishes, so no card, picture or text sits closer than 64 px to a side,
+#     nor outside y 285..1635 (4:5 feed crop). work/safe_check.js measures it (preview.py and qa_auto.py run it).
 import math
 F = 1 / 30.0
 W_, H_ = 1080, 1920
@@ -48,7 +50,8 @@ def person_left(t0, t1, y0, y1, pct=4):
         if best < 99999: vals.append(best)
     if not vals: return 380
     vals.sort(); return vals[min(len(vals) - 1, int(len(vals) * pct / 100))]
-LEFT, TOP = 34, 292                    # inside Instagram's 4:5 feed crop (y >= 285) as well as the full-screen safe area
+SAFE_L, SAFE_R, SAFE_T, SAFE_B = 64, 1016, 285, 1635   # safe area: Instagram eats the edges on upload; 285..1635 is its 4:5 feed crop
+LEFT, TOP = SAFE_L, 292                # the slot starts on the safe margin, never closer to the edge
 WIDTHS = [212, 240, 270, 300]          # the slot has four widths only, so card edges do not wander
 LAYOUT = []
 def column(t_in, t_out, y0, y1, w_max=300):
@@ -140,13 +143,14 @@ def rating_card(t, t_out, value, votes, source="Fragrantica", snd_db=None):
    <div class="rate-votes" {d(in_=t + 0.45, anim="fade", dur=0.3)}>{votes}</div>""", 300, name="rating")
     snd(t, "whoosh_short", CARD_SND - 1.5 if snd_db is None else snd_db, pre=0.16)
 
-MED = 190; TOP_M = 240; PITCH = 306      # medallions start a little higher than the cards (pictures, not text) so two fit above his shoulder
+MED = 190; TOP_M = 288; PITCH = 306      # medallions start on the safe top edge (4:5 feed crop) so two still fit above his shoulder
 def medal(img, kick, name, t, t_out, slot, pan=-0.3, sound="pop_soft"):
     """Round note picture with a glass label (kicker: Salida / Corazón / Fondo). slot 0 = top, 1 = under it."""
     src = asset(img)
     if not src: return
     w = column(t, t_out, TOP_M + slot * PITCH, TOP_M + slot * PITCH + 290, w_max=300)
-    x = LEFT + max(0, (min(w, 270) - MED) // 2); y = TOP_M + slot * PITCH
+    chip = max(len(name) * 20, len(kick) * 18) + 44          # the label is centred under the picture and can be wider than it:
+    x = LEFT + max(0, (min(w, 270) - MED) // 2, math.ceil((min(chip, MED + 88) - MED) / 2)); y = TOP_M + slot * PITCH   # keep its left end on the margin
     item(t - 0.08, t_out + 0.3, f"""<div class="abs medal" style="left:{x}px;top:{y}px" {d(in_=t - 0.05, anim="pop", dur=0.36, out=t_out, outanim="shrink", outdur=0.18)}>
         <img src="{src}" style="transform:scale(1.06)" {d(in_=t - 0.05, anim="none", drift="0,0,0.014")}></div>""", layer="back")
     item(t - 0.08, t_out + 0.3, f"""<div class="abs note-lab" style="left:{x - 44}px;top:{y + MED + 10}px;width:{MED + 88}px" {d(in_=t + 0.06, anim="up", dist=16, dur=0.3, out=t_out, outanim="fade", outdur=0.14)}>
