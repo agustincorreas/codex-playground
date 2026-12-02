@@ -5,9 +5,10 @@ EMPH = {"citrico", "fresco", "veraniego", "marino", "mineral", "saladito", "orig
         "original", "interesante", "cuotas", "oficial", "link", "calor", "versatil", "comentarios"}
 HIDE = {2: "Ravine Ice de French Avenue", 13: "Ravine Ginger también de French Avenue"}
 CAPTIONS = {
- 2: "apenas probé | este perfume | que~ se~ llama | [Ravine Ice de French Avenue] | dije | este~ es | un~ clásico | *cítrico* | *fresco* | *veraniego* | que~ lo~ es",
+ 2: "apenas probé | este perfume | que~ se~ llama | [Ravine Ice de French Avenue] | dije | este~ es~ un | clásico | *cítrico* | *fresco* | *veraniego* | que~ lo~ es",
  5: "después entendí | porque | me~ fui a~ fijar | que~ esto | es~ una | inspiración | en~ un~ perfume | *nicho* | bastante raro | poco conocido | que~ se~ llama | Pacific Rock | Moss | de~ la~ marca | *australiana* | Goldfield | &~ Banks",
  14: "que~ también | se~ inspira | en~ otro perfume | de~ Goldfield | &~ Banks | que~ es~ el | Ingenious | Ginger",
+ 16: "y~ en~ este | caso | lo~ que~ te~ puedo | decir de este | es~ que~ este | es~ un~ poquito más | *acuático* | más *fresco* | más *cítrico*",
  21: "pero después | decís | ah~ no~ pará | ahí empieza | a~ aparecer | lo~ *ambarado* | un~ poquito más | *dulce* | con~ puntitos | *amaderados* | y~ se~ pone | bien | bien *original* | e~ *interesante*",
  26: "el~ *link* | lo~ voy | a~ dejar | en~ mis historias | y~ también | va~ a~ quedar | fijado | en~ mi~ perfil",
  27: "cualquiera | de~ estos | dos perfumes | yo~ te~ lo | recomiendo | para situaciones | informales | de~ *calor*",
@@ -68,3 +69,4 @@ def plan():
     duo_card(ts(28, "Este") - 0.05, te(29, "día", 1) + 0.05, "¿Cuándo?",
              [("fragrantica/box_ginger.jpg", "Ginger", "Tarde y noche<br>Más dulce", ts(28, "Este")), ("fragrantica/box_ice.jpg", "Ice", "Día a día<br>Ultra fresco", ts(29, "este"))])
     cta_card(ts(30, "en los comentarios") - 0.06, 3.3, "Comenten", "¿Ya<br>probaron<br><i>alguno</i>?")
+    for e in SFX: e["k100"] -= 2.5      # efectos 2,5 dB más abajo para esta voz

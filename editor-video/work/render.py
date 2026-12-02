@@ -33,7 +33,7 @@ FRZ = P.get("freeze")                       # {"at": edit time where the picture
 N = int(round(P.get("duration", total) * FPS)) if FRZ else int(round(total * FPS))
 
 def src_frame_for(k):
-    t = k / FPS
+    t = k / FPS + 1e-4                   # tolerance: cut times are frame-snapped but stored with 3 decimals
     i = min(len(segs) - 1, max(0, int(np.searchsorted(acc, t, side="right") - 1)))
     return int(math.floor((segs[i]["in"] + (t - acc[i])) * FPS + 1e-6))
 

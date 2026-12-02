@@ -11,6 +11,7 @@ CAPTIONS = {
  15: "es~ una~ *belleza* | una~ *locura* | total | aromático | con~ esa *lavanda* | que~ le~ da | el~ toque | *masculino*",
  19: "entonces | es~ bien *seductor* | bien *masculino* | atractivo | ideal para~ *citas* | ideal para | una~ salida | de~ *cercanía*",
  21: "bueno | porque esta | versión | no~ es | de~ lo~ más | *duradero* | ni~ de~ lo~ que~ más | *proyecta*",
+ 22: "ni~ se~ caracteriza | por~ dejar | mucha *estela* | o~ mucha | proyección",
  25: "obviamente vale | una~ *fracción* | de~ lo~ que~ vale | el~ original | entonces tampoco | le vamos | a~ poder pedir | que~ dure | 14 horas | y~ sea | un~ modo bestia | por~ 43 mil | pesos",
  26: "que~ creo que | es~ lo~ que~ está | en~ la~ tienda | oficial | de~ Fragrance | World | en~ Mercado | Libre",
 }
@@ -66,3 +67,4 @@ def plan():
     behind("fragrantica/bottle_swy_absolutely.png", t, t + 1.25, x=690, y=300, h=470)
     cta_card(ts(32, "en los comentarios") - 0.06, 3.3, "Comenten", "¿Este<br>o el<br><i>original</i>?")
     check_list(ts(33, "en mis") - 0.05, DUR, "Dónde", [("Link en historias", ts(33, "historias")), ("Tienda oficial", ts(33, "tienda")), ("Fijado en el perfil", ts(33, "fijado"))])
+    for e in SFX: e["k100"] -= 2.5      # la voz de esta toma es baja: efectos 2,5 dB más abajo
