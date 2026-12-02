@@ -225,3 +225,90 @@ def brand_badge(t, t_out, name, logo=None, kicker="Marca"):
     inner = f'<img src="{src}" style="display:block;width:100%;height:auto;opacity:1 !important">' if src else f'<div class="brand-word">{name}</div>'
     card(t, t_out, f'<div class="kicker gold pk">{kicker}</div>{inner}', 150, w_max=240, name="brand")
     snd(t, "whoosh_short", CARD_SND - 2.5, pre=0.16)
+
+
+# ===================================================================================================================== INFOGRAPHICS
+# Extra blocks for rhythm: a moving picture behind the speaker, gauges, comparisons, a map. Same slot, same glass, same sounds.
+def broll(sprite, t, t_out, cols, frames, fw, fh, fps=30, y=292, h=520, label=None, snd_db=None):
+    """A stock clip playing in a wide panel BEHIND the speaker (he stays in front through the matte).
+    sprite = sheet made by work/sprite.py; keep it short (2-3 s) and never together with cards."""
+    src = asset(sprite)
+    if not src: return
+    t_out = out_on_cut(t_out); w = W_ - 2 * LEFT; k = max(w / fw, h / fh)
+    chip = f'<div class="broll-chip" {d(in_=t + 0.18, anim="up", dist=14, dur=0.3)}>{label}</div>' if label else ""
+    item(t - 0.05, t_out + 0.3, f"""<div class="abs broll" style="left:{LEFT}px;top:{y}px;width:{w}px;height:{h}px" {d(in_=t, anim="scale", dur=0.40, out=t_out, outanim="fade", outdur=0.22)}>
+      <div style="position:absolute;left:{(w - fw * k) / 2:.1f}px;top:{(h - fh * k) / 2:.1f}px;width:{fw}px;height:{fh}px;transform:scale({k:.4f});transform-origin:0 0">
+        <div style="width:{fw}px;height:{fh}px;background-image:url('{src}');background-repeat:no-repeat;opacity:1 !important" {d(in_=t - 0.05, anim="none", sprite=f"{cols},{frames},{fps},{fw},{fh}")}></div></div>
+      <div class="broll-shade"></div>{chip}</div>""", layer="back")
+    LAYOUT.append(("b-roll", round(t, 2), round(t_out, 2), w))
+    snd(t, "whoosh_soft", CARD_SND - 1.0 if snd_db is None else snd_db, pre=0.22)
+
+def ring_card(t, t_out, title, big, sub, share, t_fill=None, unit=""):
+    """Ring gauge with a number in the middle (e.g. hours of wear on a 12 h dial). share = 0..1 of the ring drawn at t_fill."""
+    tf = t + 0.2 if t_fill is None else t_fill; C = 2 * math.pi * 74
+    z = min(180, column(t, out_on_cut(t_out), TOP, TOP + 330, w_max=240) - 46) / 180
+    card(t, t_out, f"""<div class="kicker gold pk">{title}</div>
+   <div class="ring" style="zoom:{z:.3f}"><svg viewBox="0 0 180 180" width="180" height="180"><circle cx="90" cy="90" r="74" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="12"/>
+     <g transform="rotate(-90 90 90)"><circle cx="90" cy="90" r="74" fill="none" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" stroke-dasharray="{C:.1f}" stroke-dashoffset="{C:.1f}" {d(in_=tf, anim="dash", dur=0.9, dash=f"{C:.1f},{share}")}/></g></svg>
+     <div class="ring-num" {d(in_=tf + 0.05, anim="pop", dur=0.34)}>{big}<span>{unit}</span></div></div>
+   <div class="ring-sub" style="font-size:{25 if z > 0.95 else 22}px" {d(in_=tf + 0.30, anim="fade", dur=0.3)}>{sub}</div>""", 330, w_max=240, name="ring")
+    snd(t, "whoosh_short", CARD_SND, pre=0.16); snd(tf, "pop_soft", POP_SND, pan=-0.3)
+
+def meter_card(t, t_out, title, rows, foot=None):
+    """Level meters, five segments each. rows = [(label, level 0..5, time it lights up)]."""
+    body = ""
+    for lab, lvl, ti in rows:
+        segs = "".join('<i class="seg">' + (f'<b {d(in_=ti + 0.06 * k, anim="fade", dur=0.16)}></b>' if k < lvl else "") + '</i>' for k in range(5))
+        body += f'<div class="mt-row" {d(in_=t + 0.16, anim="fade", dur=0.25)}><div class="dur-lab">{lab}</div><div class="segs">{segs}</div></div>'
+        snd(ti - 0.04, "tick", TICK_SND, pan=-0.3)
+    if foot: body += f'<div class="mt-foot" {d(in_=rows[-1][2] + 0.45, anim="fade", dur=0.3)}>{foot}</div>'
+    card(t, t_out, f'<div class="kicker gold pk">{title}</div>{body}', 110 + 78 * len(rows) + (50 if foot else 0), name="meter")
+    snd(t, "whoosh_short", CARD_SND, pre=0.16)
+
+def bars_card(t, t_out, title, rows, foot=None, t_foot=None):
+    """Comparison bars with the value written out. rows = [(label, value, time, bar %, gold?)]; foot = the take-away line."""
+    body = ""; wv = column(t, out_on_cut(t_out), TOP, TOP + 120 + 128 * len(rows)); fs = {212: 41, 240: 47, 270: 53}.get(wv, 58)
+    for lab, val, tv, pct, gold in rows:
+        body += f"""<div class="dur-row" {d(in_=tv - 0.04, anim="up", dist=12, dur=0.28)}><div class="dur-lab">{lab}</div>
+      <b class="bar-val{' g' if gold else ''}" style="font-size:{fs}px">{val}</b><div class="bar-track"><div class="bar-fill {'gold ' if gold else ''}grow" style="width:{pct}%" {d(in_=tv, anim="grow", dur=0.8)}></div></div></div>"""
+    if foot: body += f'<div class="mt-foot big" {d(in_=t_foot, anim="pop", dur=0.34)}>{foot}</div>'
+    card(t, t_out, f'<div class="kicker gold pk">{title}</div>{body}', 120 + 128 * len(rows) + (70 if foot else 0), name="bars")
+    snd(t, "whoosh_short", CARD_SND, pre=0.16)
+    for r in rows[1:]: snd(r[2] - 0.03, "pop_soft", POP_SND, pan=-0.3)
+    if foot: snd(t_foot - 0.03, "pop_high", POP_SND, pan=-0.3)
+
+def duo_card(t, t_out, title, rows):
+    """Two products side by side in words: rows = [(product picture, name, line, time)]; each lights up when he points at it."""
+    body = ""
+    for img, name, line, ti in rows:
+        src = asset(img)
+        body += f"""<div class="duo" {d(in_=ti - 0.04, anim="up", dist=16, dur=0.30)}><div class="duo-name">{name}</div>
+      <div class="duo-row"><div class="duo-pic"><img src="{src}"></div><div class="duo-line">{line}</div></div></div>"""
+        snd(ti - 0.04, "pop_soft", POP_SND, pan=-0.3)
+    card(t, t_out, f'<div class="kicker gold pk">{title}</div>{body}', 90 + 175 * len(rows), name="duo")
+    snd(t, "whoosh_short", CARD_SND, pre=0.16)
+
+def map_card(t, t_out, kicker, place, path, pin, box="0 0 100 100"):
+    """Country outline that draws in, with a pin. path/pin/box come from the video's plan (SVG path data in the same viewBox)."""
+    card(t, t_out, f"""<div class="kicker gold pk">{kicker}</div>
+   <svg viewBox="{box}" width="100%" style="display:block;overflow:visible"><path d="{path}" fill="rgba(255,255,255,.10)" stroke="var(--gold)" stroke-width="1.4" stroke-linejoin="round" {d(in_=t + 0.12, anim="wipe", dur=0.7)}/>
+     <circle cx="{pin[0]}" cy="{pin[1]}" r="3.4" fill="var(--gold)" {d(in_=t + 0.75, anim="pop", dur=0.3)}/><circle cx="{pin[0]}" cy="{pin[1]}" r="7.5" fill="none" stroke="var(--gold)" stroke-width="1" {d(in_=t + 0.85, anim="pop", dur=0.4)}/></svg>
+   <div class="map-name" {d(in_=t + 0.55, anim="up", dist=12, dur=0.3)}>{place}</div>""", 330, w_max=270, name="map")
+    snd(t, "whoosh_short", CARD_SND, pre=0.16); snd(t + 0.75, "pop_high", POP_SND, pan=-0.3)
+
+def store_card(t, t_out, kicker, price, lines, t_price=None):
+    """Where to buy: price in big type and ticked lines. lines = [(text, time)]."""
+    tp = t + 0.15 if t_price is None else t_price
+    fs = {212: 43, 240: 54, 270: 66}.get(column(t, out_on_cut(t_out), TOP, TOP + 190 + 62 * len(lines)), 84)
+    card(t, t_out, f"""<div class="kicker gold pk" style="white-space:normal;line-height:1.2">{kicker}</div><div class="store-price goldtext" style="font-size:{fs}px" {d(in_=tp, anim="pop", dur=0.34)}>{price}</div>"""
+         + "".join(_li("check", x, ti, t) for x, ti in lines), 215 + 62 * len(lines), name="store")
+    snd(t, "whoosh_short", CARD_SND, pre=0.16)
+    for _, ti in lines: snd(ti - 0.04, "tick", TICK_SND, pan=-0.3)
+
+def behind(img, t, t_out, x=60, y=330, h=560, opacity=0.96):
+    """A bottle cut-out that shows up BEHIND the speaker where he points ('this one, back here'): brief, no name on it."""
+    src = asset(img)
+    if not src: return
+    t_out = out_on_cut(t_out)
+    item(t - 0.05, t_out + 0.3, f"""<img class="abs" src="{src}" style="left:{x}px;top:{y}px;height:{h}px;width:auto;opacity:{opacity};filter:drop-shadow(0 16px 26px rgba(0,0,0,.40))" {d(in_=t, anim="pop", dur=0.38, drift="0,-6,0.012", out=t_out, outanim="shrink", outdur=0.2)}>""", layer="back")
+    snd(t, "whoosh_short", CARD_SND - 2.0, pre=0.12, pan=-0.3)

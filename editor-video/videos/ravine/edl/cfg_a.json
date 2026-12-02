@@ -1,0 +1,50 @@
+{
+ "drop": [
+  [
+   0,
+   4,
+   "tomas repetidas"
+  ],
+  [
+   28,
+   43,
+   "comparación prescindible"
+  ],
+  [
+   115,
+   230,
+   "digresión y repetición del perfil"
+  ],
+  [
+   268,
+   287,
+   "digresión"
+  ],
+  [
+   311,
+   371,
+   "toma repetida y comparación"
+  ],
+  [
+   408,
+   414,
+   "prescindible"
+  ],
+  [
+   442,
+   477,
+   "repite lo de la tienda"
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -46.0,
+ "lead_in": 0.08,
+ "lead_out": 0.2,
+ "manual": {}
+}

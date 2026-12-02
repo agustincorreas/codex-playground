@@ -1,0 +1,60 @@
+{
+ "drop": [
+  [
+   20,
+   54,
+   "relleno y recomendación de tienda (la tienda oficial se nombra más adelante)"
+  ],
+  [
+   66,
+   70,
+   "redundante con la frase siguiente"
+  ],
+  [
+   86,
+   129,
+   "digresión sobre los dupes"
+  ],
+  [
+   153,
+   220,
+   "detalle de disponibilidad del original"
+  ],
+  [
+   295,
+   302,
+   "detalle prescindible"
+  ],
+  [
+   319,
+   329,
+   "pregunta retórica"
+  ],
+  [
+   361,
+   364,
+   "toma repetida"
+  ],
+  [
+   412,
+   435,
+   "repite elogios"
+  ],
+  [
+   463,
+   497,
+   "repite elogios"
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -46.0,
+ "lead_in": 0.08,
+ "lead_out": 0.2,
+ "manual": {}
+}

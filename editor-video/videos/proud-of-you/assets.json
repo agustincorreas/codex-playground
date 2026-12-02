@@ -1,0 +1,46 @@
+[
+ {
+  "file": "fragrantica/note_lavender.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.1.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "fragrantica/note_lemon.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.77.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "fragrantica/note_cedar.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.41.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "fragrantica/note_vanilla.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.74.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "fragrantica/note_rum.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.523.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "fragrantica/bottle_swy_absolutely.png",
+  "source_url": "https://fimgs.net/mdimg/perfume/o.64501.jpg",
+  "source": "Fragrantica",
+  "notes": "Recorte sin fondo; aparece detrás, sin nombre"
+ },
+ {
+  "file": "fragrantica/bottle_proud.png",
+  "source_url": "https://fimgs.net/mdimg/perfume/o.104786.jpg",
+  "source": "Fragrantica",
+  "notes": "Proud Of You Absolute (Fragrance World), id 104786; no usado en pantalla"
+ },
+ {
+  "file": "stock/broll_toast.jpg",
+  "source_url": "https://mixkit.co/free-stock-video/41241/",
+  "source": "Mixkit",
+  "license": "Mixkit Stock Video Free License",
+  "notes": "Hoja de sprites: work/sprite.py, 9 columnas, 85 cuadros, 675x347"
+ }
+]

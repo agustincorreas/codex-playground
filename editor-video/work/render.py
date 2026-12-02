@@ -168,7 +168,7 @@ first_src = src_idx[k0]
 grade = P.get("grade") or "null"
 seek_frame = max(0, first_src - FPS)
 dec = ["ffmpeg", "-v", "fatal"] + (["-ss", f"{(seek_frame - 0.5) / FPS:.6f}"] if seek_frame > 0 else []) + ["-i", P["src"], "-an",
-       "-vf", f"scale=in_color_matrix=bt709:in_range=tv:out_range=pc:flags=bicubic,format=gbrp,{'hflip,' if P.get('hflip') else ''}{grade},format=bgr24",
+       "-vf", f"scale={W}:{H}:in_color_matrix=bt709:in_range=tv:out_range=pc:flags=lanczos,format=gbrp,{'hflip,' if P.get('hflip') else ''}{grade},format=bgr24",
        "-f", "rawvideo", "-pix_fmt", "bgr24", "-vsync", "0", "-"]
 pd = subprocess.Popen(dec, stdout=subprocess.PIPE, bufsize=W * H * 3 * 4)
 
