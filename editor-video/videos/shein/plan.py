@@ -20,7 +20,7 @@ def tip(t, t_out, kicker, head, sub=None, top=830):
     s = f'<div class="tip-s" {d(in_=t + 0.28, anim="up", dist=14, dur=0.30)}>{sub}</div>' if sub else ""
     item(t - 0.05, t_out + 0.25, f"""<div class="center" style="top:{top}px"><div class="tip" {d(in_=t - 0.03, anim="pop", dur=0.34, out=t_out, outanim="down", outdur=0.18)}>
       <div class="tip-k">{kicker}</div><div class="tip-h" {d(in_=t + 0.10, anim="up", dist=22, dur=0.32)}>{head}</div>{s}</div></div>""", cls="kw")
-    snd(t - 0.05, "whoosh_short", CARD_SND, pre=0.16); snd(t + 0.06, "pop_soft", POP_SND)
+    snd(t - 0.05, "whoosh_short", CARD_SND - 3.5, pre=0.16); snd(t + 0.06, "pop_soft", POP_SND - 5.0)
 
 def page(t, t_out, left=656, top=470, w=360):
     """Captura de la página de Shein, como un teléfono flotando al costado."""
