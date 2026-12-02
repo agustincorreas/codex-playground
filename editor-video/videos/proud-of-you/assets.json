@@ -42,5 +42,10 @@
   "source": "Mixkit",
   "license": "Mixkit Stock Video Free License",
   "notes": "Hoja de sprites: work/sprite.py, 9 columnas, 85 cuadros, 675x347"
+ },
+ {
+  "file": "owner/ml_listing.jpg",
+  "source": "Captura de Mercado Libre enviada por el dueño (publicación de la tienda oficial de Fragrance World)",
+  "notes": "Recortada; aparece cuando dice el precio y cuando nombra la tienda"
  }
 ]

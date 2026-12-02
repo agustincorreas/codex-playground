@@ -314,3 +314,11 @@ def behind(img, t, t_out, x=60, y=330, h=560, opacity=0.96):
     t_out = out_on_cut(t_out)
     item(t - 0.05, t_out + 0.3, f"""<img class="abs" src="{src}" style="left:{x}px;top:{y}px;height:{h}px;width:auto;opacity:{opacity};filter:drop-shadow(0 16px 26px rgba(0,0,0,.40))" {d(in_=t, anim="pop", dur=0.38, drift="0,-6,0.012", out=t_out, outanim="shrink", outdur=0.2)}>""", layer="back")
     snd(t, "whoosh_short", CARD_SND - 2.0, pre=0.12, pan=-0.3)
+
+def shot(img, t, t_out, x=720, y=290, w=330, layer="back"):
+    """A screenshot the owner sent (a shop listing, a post) as a rounded card; by default behind the speaker, beside the head."""
+    src = asset(img)
+    if not src: return
+    t_out = out_on_cut(t_out)
+    item(t - 0.05, t_out + 0.3, f"""<img class="abs" src="{src}" style="left:{x}px;top:{y}px;width:{w}px;height:auto;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.42)" {d(in_=t, anim="up", dist=26, dur=0.36, drift="0,-5,0.010", out=t_out, outanim="fade", outdur=0.2)}>""", layer=layer)
+    snd(t, "whoosh_short", CARD_SND - 2.0, pre=0.14, pan=0.3)

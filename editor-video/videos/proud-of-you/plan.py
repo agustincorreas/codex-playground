@@ -30,7 +30,8 @@ def plan():
 
     # ---- gancho: lo que promete y lo que cuesta
     hook_tag(ts(0, "y vale") - 0.10, "Árabe", '<span style="font-size:36px">¿Seductor?</span>')
-    big_title(ts(0, "40"), min(te(0, "Argentina") + 0.05, next_cut(ts(0, "40")) - 0.19), "40", "Lucas&nbsp;·&nbsp;Argentina", cx=660, top=TT)
+    big_title(ts(0, "40"), min(te(0, "Argentina") + 0.05, next_cut(ts(0, "40")) - 0.19), '<span style="font-size:.52em">$40.000</span>', "En&nbsp;Argentina", cx=640, top=TT + 60)
+    shot("owner/ml_listing.jpg", ts(0, "y vale") - 0.05, next_cut(ts(0, "40")) - 0.22)           # la publicación de Mercado Libre que mandó el dueño
     # ---- producto y marca
     t = ts(4, "Proud")
     lockup(t, ts(4, "Absolute"), ts(4, "de Fragrance"), next_cut(t) - 0.20, '<span style="font-size:.74em">PROUD OF YOU</span>', "Absolute", "Fragrance&nbsp;World", cx=C, top=TT)
@@ -57,6 +58,7 @@ def plan():
                [("Duración", 2, ts(21, "duradero")), ("Proyección", 2, ts(21, "proyecta")), ("Estela", 2, ts(22, "estela"))], foot="De cercanía")
     # ---- precio y dónde
     t = ts(25, "por") - 0.05
+    shot("owner/ml_listing.jpg", ts(26, "tienda") - 0.10, te(26, "Libre") + 0.05)
     store_card(t, te(26, "Libre") + 0.05, "Tienda oficial", "$43.000", [("Fragrance World", ts(26, "Fragrance")), ("Mercado Libre", ts(26, "Mercado"))], t_price=ts(25, "43") - 0.04)
     # ---- duración
     t3 = ts(29, "3")
