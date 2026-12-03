@@ -38,6 +38,8 @@ dueño que lo haga: resolverlo solo.
   `https://flagcdn.com/w320/<código ISO>.png`, dominio público). Si nombra un país porque viaja ahí, también la
   bandera (`kicker="Viaje"`) y, cuando suma, una foto de un lugar muy reconocible de ese país (`photo_tiles` o
   `behind`, de Wikimedia Commons u otro stock libre, anotada en `assets.json`). Verificar que el país sea el correcto.
+- **Nada de texto fuera del recuadro**: ninguna letra puede sobresalir del fondo de su tarjeta. El runtime achica solo el texto que no entra
+  (`fitBoxes`), `preview.py` lo informa (`fit:`) y `qa_auto.py` falla si algo queda afuera; mirar igual las tarjetas en los fotogramas.
 - **Listas con checks**: un clic por cada ítem que se enciende (ya lo hacen `check_list` y `pros_cons`).
 
 ## Pasos

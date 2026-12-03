@@ -30,8 +30,8 @@ def plan():
 
     # ---- gancho: el lore de Chile y el llamado de Skip
     t_ins = next_cut(ts(1, "Skip")) + 0.002 - 1.40            # el insert termina justo en el corte
-    hook_tag(te(0, "Chile") + 0.30, "Skip", '<span style="font-size:44px">¿A qué huele<br>el jabón?</span>')
-    country_badge(ts(0, "detergentes") - 0.05, te(0, "Chile") + 0.30, "Chile", "stock/flag_cl.png", kicker="El lore", y=470)
+    hook_tag(te(0, "Chile") + 0.30, "Skip", '<span style="display:block;font-size:44px;line-height:1.12;white-space:nowrap">¿A qué huele<br>el jabón?</span>')
+    country_badge(ts(0, "detergentes") - 0.05, te(0, "Chile") + 0.30, "Chile", "stock/flag_cl.png", kicker="El lore", y=478)
     # ---- lavarropas: puerta, corte, perilla en Rápido 15' (0:15)
     insert_clip("owner/insert_lavarropas.mp4", t_ins, 1.40, cuts=(0.50,))
     lockup(ts(1, "Skip"), ts(1, "Ciclos"), ts(1, "Cortos"), next_cut(ts(1, "Skip")) - 0.20, "SKIP", '<span style="font-size:.8em;white-space:nowrap">Ciclos Cortos</span>', "Lavado&nbsp;de&nbsp;<b>15&nbsp;minutos</b>", cx=C, top=1300)

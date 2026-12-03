@@ -94,6 +94,10 @@ longc = [c["text"] for c in C if len(c["text"]) > 17]
 res(not strad, "subtítulos y cortes", f"tarjetas que cruzan un corte: {strad or 'ninguna'}")
 res(True if not short and not longc else None, "subtítulos legibles", f"{len(C)} tarjetas; <0,27 s: {short or 'ninguna'}; >17 caracteres: {longc or 'ninguna'}")
 
+# ---- no text outside its card
+ft = json.loads(subprocess.run(["node", f"{S}/work/fit_check.js", f"{pd}/overlay/index.html"], capture_output=True, text=True, check=True, cwd=f"{S}/work").stdout)
+res(not ft["overflow"], "texto dentro de las tarjetas", f"fuera del recuadro: {ft['overflow'] or 'ninguno'}; achicados para entrar: {[(x['text'], x['scale']) for x in ft['reduced']] or 'ninguno'}")
+
 # ---- cards hidden behind the speaker
 of = f"{pd}/out.occlusion.json"
 if os.path.exists(of):

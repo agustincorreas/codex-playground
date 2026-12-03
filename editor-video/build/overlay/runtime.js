@@ -23,11 +23,38 @@
   let items = [], anims = [];
   const layer = new URLSearchParams(location.search).get('layer');
 
+  // No text may stick out of its card: any line wider than the inside of its box is set smaller until it fits (never clipped, never left over the edge).
+  // window.__fit lists what was reduced and anything that still does not fit (work/fit_check.js prints it; qa_auto.py fails on the second list).
+  function fitBoxes() {
+    const fit = { reduced: [], overflow: [] };
+    const textRect = el => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
+    for (const box of document.querySelectorAll('.glass, .note-chip, .pill, .broll-chip, .plate')) {
+      const br = box.getBoundingClientRect(); if (!br.width) continue;
+      const cs = getComputedStyle(box);
+      const limit = br.right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth);
+      const all = [...box.querySelectorAll('*')].filter(el => !el.closest('svg') && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
+      const tops = all.filter(el => !all.some(o => o !== el && o.contains(el)));
+      for (const el of tops) {
+        let total = 1;
+        for (let pass = 0; pass < 6; pass++) {
+          const r = textRect(el); if (!r.width || r.right <= limit + 0.5) break;
+          const f = Math.max(0.6, (limit - r.left) / r.width) * 0.985; total *= f;
+          for (const x of [el, ...el.querySelectorAll('*')]) x.style.fontSize = (parseFloat(getComputedStyle(x).fontSize) * f).toFixed(2) + 'px';
+        }
+        const r = textRect(el), label = el.textContent.trim().slice(0, 40);
+        if (r.width && r.right > limit + 0.5) fit.overflow.push({ text: label, by: +(r.right - limit).toFixed(1) });
+        else if (total < 1) fit.reduced.push({ text: label, scale: +total.toFixed(2) });
+      }
+    }
+    window.__fit = fit;
+  }
+
   window.prepare = async function () {
     await Promise.all([...document.fonts].map(f => f.load().catch(() => null)));
     await document.fonts.ready;
     const imgs = [...document.images];
     await Promise.all(imgs.map(im => (im.decode ? im.decode().catch(() => null) : null)));
+    fitBoxes();
     items = [...document.querySelectorAll('.item')].map(el => ({
       el, t0: parseFloat(el.dataset.t0), t1: parseFloat(el.dataset.t1), on: null,
       keep: !layer || (el.dataset.layer || 'front') === layer,

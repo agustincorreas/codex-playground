@@ -12,6 +12,7 @@ for layer in ("front", "back"):
 P2 = dict(P); P2["overlay_dir"] = f"{tmp}/ov_front"; P2["overlay_back_dir"] = f"{tmp}/ov_back"
 json.dump(P2, open(f"{tmp}/project.json", "w"))
 subprocess.run(["python3", "-I", f"{S}/work/render.py", f"{tmp}/project.json", "x", "--stills", f"{tmp}/stills", ",".join(f"{k / fps:.4f}" for k in ks)], check=True)
+print("fit:", subprocess.run(["node", f"{S}/work/fit_check.js", f"{pd}/overlay/index.html"], capture_output=True, text=True, cwd=f"{S}/work").stdout.strip())   # texts set smaller to fit their card / still outside
 fs = sorted(glob.glob(f"{tmp}/stills/*.jpg")); tiles = []
 for f in fs:
     im = cv2.resize(cv2.imread(f), (405, 720), interpolation=cv2.INTER_AREA)
