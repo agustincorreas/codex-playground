@@ -237,6 +237,20 @@ def brand_badge(t, t_out, name, logo=None, kicker="Marca", label=None):
     snd(t, "whoosh_short", CARD_SND - 2.5, pre=0.16)
 
 
+def logo_title(t, t_out, logo, pill_html=None, cx=540, top=1056, w=820):
+    """A brand's own wordmark as a centred title (white/light logo on transparent) when he says where to buy or who the partner is;
+    replaces the captions while it is up (HIDE the spoken name). pill_html: a short line under it."""
+    src = asset(logo)
+    if not src: return
+    pill = f'<br><div class="kw-lab pill" {d(in_=t + 0.12, anim="up", dist=14, dur=0.30, out=t_out, outanim="fade", outdur=0.16)}>{pill_html}</div>' if pill_html else ""
+    item(t - 0.05, t_out + 0.25, f"""
+ <div class="center" style="left:{_dx(cx)}px;top:{top}px"><div class="titlebox">
+   <div class="glow" style="width:880px;margin-left:-440px" {d(in_=t - 0.03, anim="fade", dur=0.3, out=t_out, outanim="fade", outdur=0.18)}></div>
+   <img src="{src}" style="position:relative;display:block;width:{w}px;height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55))" {d(in_=t - 0.03, anim="up", dist=40, dur=0.36, out=t_out, outanim="down", outdur=0.18)}>{pill}
+ </div></div>""", cls="lk")
+    snd(t - 0.05, "whoosh_soft", -24.0, pre=0.22)
+
+
 def country_badge(t, t_out, country, flag, kicker="Origen"):
     """The flag of a country he names (where a perfume comes from, or where he is travelling), with its name under it.
     flag: an image file, e.g. https://flagcdn.com/w320/ae.png (public domain). For a trip use kicker="Viaje"."""
