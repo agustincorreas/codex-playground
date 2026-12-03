@@ -36,9 +36,10 @@ dueño que lo haga: resolverlo solo.
 - **Otros perfumes que nombra**: el frasco recortado sin fondo pasa rápido por detrás de él (`flyby`, menos de 1 s),
   nunca fijo en pantalla ni con su nombre, para no dar protagonismo a otras marcas.
 - **Países**: cuando nombra el país de origen de un perfume, mostrar su bandera (`country_badge`, imagen de
-  `https://flagcdn.com/w320/<código ISO>.png`, dominio público). Si nombra un país porque viaja ahí, también la
-  bandera (`kicker="Viaje"`) y, cuando suma, una foto de un lugar muy reconocible de ese país (`photo_tiles` o
-  `behind`, de Wikimedia Commons u otro stock libre, anotada en `assets.json`). Verificar que el país sea el correcto.
+  `https://flagcdn.com/w320/<código ISO>.png`, dominio público). Si nombra un país porque viaja ahí, va una foto de
+  un lugar muy reconocible de ese país **arriba al medio de la pantalla**, ancha y detrás de él, con la bandera y
+  el nombre encima (`place_panel`; foto de Wikimedia Commons u otro stock libre, anotada en `assets.json`). No va
+  como foto chica a un costado. Verificar que el país sea el correcto.
 - **Listas con checks**: un clic por cada ítem que se enciende (ya lo hacen `check_list` y `pros_cons`).
 
 ## Pasos
@@ -63,6 +64,9 @@ dueño que lo haga: resolverlo solo.
      cuando lo dice;
    - tarjetas de datos angostas arriba a la izquierda, **detrás** del orador (matte), con `TOP ≥ 290` para entrar en
      el recorte 4:5 del feed; texto sobre fondo oscuro, nunca directo sobre la pared;
+   - si el gancho arranca con algo negativo que después él mismo corrige («los más quemados… pero también los más
+     vendidos… los que más gustan»), el título lo acompaña: aparece lo primero, se **tacha** y lo reemplaza lo
+     siguiente (`hook_swap`). En pantalla no queda la idea negativa;
    - el gancho va como **título centrado** (`hook_tag`: serif grande en el medio del cuadro, desde el cuadro 0, encima
      de los subtítulos). **Nunca** como etiqueta o tarjeta chica arriba a la izquierda: si no da para título centrado,
      no se pone nada. El costado de arriba a la izquierda es solo para datos (listas, banderas, marcas, medallones);

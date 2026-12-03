@@ -110,6 +110,43 @@ def hook_tag(t_out, kicker, question, cx=540, top=800, size=128):
  </div></div>""", cls="kw")
     LAYOUT.append(("hook title", 0.0, round(t_out, 2), 0))
 
+def hook_swap(steps, t_out, kicker, cx=540, top=820, size=112):
+    """A hook title that corrects itself: the first line is on screen from frame 0, gets struck through, and is replaced by the next one
+    (e.g. "Los más quemados" -> struck -> "Los más vendidos" -> "Los que más gustan"), so a negative opener does not stay as the message.
+    steps = [(text, time it appears (ignored for the first), time it is struck through or None)]; one line each, a few words."""
+    t_out = out_on_cut(t_out)
+    for n, (text, t_in, t_strike) in enumerate(steps):
+        t0 = 0.0 if n == 0 else t_in
+        t1 = steps[n + 1][1] if n + 1 < len(steps) else t_out
+        last = n + 1 == len(steps)
+        strike = (f'<div class="grow" style="position:absolute;left:-3%;width:106%;top:54%;height:{max(8, size // 11)}px;border-radius:6px;background:var(--white);box-shadow:0 2px 10px rgba(0,0,0,.5)" '
+                  f'{d(in_=t_strike, anim="grow", dur=0.26, out=t1, outanim="cut")}></div>') if t_strike is not None else ""
+        item(t0 - (0.0 if n == 0 else 0.05), t1 + 0.25, f"""
+ <div class="center" style="left:{_dx(cx)}px;top:{top}px"><div class="titlebox">
+   <div class="glow" {d(in_=t0, anim="none", out=t1, outanim="fade" if last else "cut", outdur=0.18)}></div>
+   <div style="position:relative;display:inline-block" {d(in_=t0, anim="none" if n == 0 else "pop", dur=0.34, out=t1, outanim="down" if last else "shrink", outdur=0.18 if last else 0.12)}>
+     <div class="kw-num goldtext" style="font-size:{size}px;line-height:1.0;letter-spacing:-0.01em;white-space:nowrap">{text}</div>{strike}</div><br>
+   <div class="kw-lab pill" {d(in_=t0, anim="none", out=t1, outanim="down" if last else "cut", outdur=0.18)}>{kicker}</div>
+ </div></div>""", cls="kw")
+        if t_strike is not None: snd(t_strike, "tick", TICK_SND)
+        if n: snd(t0 - 0.02, "pop_high", POP_SND)
+    LAYOUT.append(("hook title", 0.0, round(t_out, 2), 0))
+
+def place_panel(t, t_out, photo, country, flag, kicker="Viaje", y=292, h=440):
+    """A recognisable place of a country he names, as a wide photo across the TOP MIDDLE of the frame, BEHIND the speaker (matte), with the
+    flag and the country's name on it. Use it for trips instead of a small photo at one side."""
+    src = asset(photo)
+    if not src: return
+    t_out = out_on_cut(t_out); w = W_ - 2 * SAFE
+    item(t - 0.05, t_out + 0.3, f"""<div class="abs broll" style="left:{SAFE}px;top:{y}px;width:{w}px;height:{h}px" {d(in_=t, anim="scale", dur=0.40, out=t_out, outanim="fade", outdur=0.22)}>
+      <img src="{src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1 !important;transform:scale(1.06)" {d(in_=t - 0.05, anim="none", drift="0,0,0.012")}>
+      <div class="broll-shade"></div>
+      <div class="broll-chip" style="display:flex;align-items:center;gap:12px;padding:9px 18px 9px 10px" {d(in_=t + 0.18, anim="up", dist=14, dur=0.3)}>
+        <img src="{asset(flag)}" style="height:34px;width:auto;border-radius:5px;opacity:1 !important"><span><span style="color:var(--gold)">{kicker}</span> · {country}</span></div></div>""", layer="back")
+    LAYOUT.append(("place", round(t, 2), round(t_out, 2), w))
+    snd(t, "whoosh_soft", CARD_SND - 1.0, pre=0.22)
+
+
 def big_title(t, t_out, big, label, unit="", cx=CX, top=1052, hit=(-25.5, -27.0), riser=None, label_delay=0.10):
     """Big serif keyword (a number, a word) with a pill label under it; replaces the captions while it is up."""
     u = f'<span style="font-size:.42em;letter-spacing:0;margin-left:.08em">{unit}</span>' if unit else ""
