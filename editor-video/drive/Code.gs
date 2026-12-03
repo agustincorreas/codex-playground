@@ -14,14 +14,14 @@ var UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files';
 var FIELDS = 'id,name,size,md5Checksum,mimeType,parents,webViewLink';
 
 function doGet() {
-  return out({ ok: true, servicio: 'subida-drive', version: 1 });
+  return out({ ok: true, servicio: 'subida-drive', version: 2 });
 }
 
 function doPost(e) {
   try {
     var p = JSON.parse(e.postData.contents);
     if (!KEY || KEY.indexOf('__') === 0 || p.key !== KEY) return out({ ok: false, error: 'clave incorrecta' });
-    if (p.action === 'ping') return out({ ok: true, cuenta: Session.getEffectiveUser().getEmail() });
+    if (p.action === 'ping') return out({ ok: true, cuenta: Session.getEffectiveUser().getEmail(), permisos: permisos() });
     if (p.action === 'start') return out(start(p));
     if (p.action === 'share') return out(share(p));
     return out({ ok: false, error: 'accion desconocida' });
@@ -89,8 +89,18 @@ function out(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
 
-/** Correr una vez desde el editor (botón Ejecutar) para dar el permiso de Drive. */
+function permisos() {
+  var r = UrlFetchApp.fetch('https://www.googleapis.com/oauth2/v3/tokeninfo?access_token=' + ScriptApp.getOAuthToken(), { muteHttpExceptions: true });
+  try { return JSON.parse(r.getContentText()).scope; } catch (err) { return ''; }
+}
+
+/**
+ * Correr una vez desde el editor (botón Ejecutar) para dar el permiso de Drive.
+ * La llamada a createFile nunca se ejecuta: está para que Google pida el permiso de escritura
+ * (con solo getRootFolder pide el de lectura y la subida falla con 403).
+ */
 function autorizar() {
-  DriveApp.getRootFolder();
+  var raiz = DriveApp.getRootFolder();
+  if (raiz === null) DriveApp.createFile('nada', '');
   Logger.log('Listo: ' + Session.getEffectiveUser().getEmail());
 }
