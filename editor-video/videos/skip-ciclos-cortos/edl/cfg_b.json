@@ -1,6 +1,6 @@
 {
  "drop": [[100, 101, "\"Bueno, ozónico.\": repetido, queda \"Bueno, pepino, ozónico.\""], [108, 164, "tomas repetidas de la frase de Colapinto"]],
- "order": [[0, 107], [204, 218], [165, 203], [219, 233]],
+ "order": [[0, 107], [165, 203], [204, 233]],
  "pause": {"sentence": 0.24, "clause": 0.17, "inner": 0.12},
- "min_removal": 0.24, "tail_share": 0.58, "thr_db": -46.0, "lead_in": 0.08, "lead_out": 0.2, "manual": {"99": {"out": 48.0667, "in": 51.10}, "104": {"out": 52.9667, "in": 53.5333}, "218": {"out": 119.4667, "in": 98.1333}}
+ "min_removal": 0.24, "tail_share": 0.58, "thr_db": -46.0, "lead_in": 0.08, "lead_out": 0.2, "manual": {"99": {"out": 48.0667, "in": 51.10}, "104": {"out": 52.9667, "in": 53.5333}}
 }
