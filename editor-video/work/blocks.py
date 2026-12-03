@@ -48,7 +48,8 @@ def person_left(t0, t1, y0, y1, pct=4):
         if best < 99999: vals.append(best)
     if not vals: return 380
     vals.sort(); return vals[min(len(vals) - 1, int(len(vals) * pct / 100))]
-LEFT, TOP = 34, 292                    # inside Instagram's 4:5 feed crop (y >= 285) as well as the full-screen safe area
+LEFT, TOP = 72, 292                    # safety margin: Instagram eats a strip of every edge when it publishes; nothing sits closer than 72 px to a side (and y >= 285 for the 4:5 feed crop)
+SAFE = LEFT
 WIDTHS = [212, 240, 270, 300]          # the slot has four widths only, so card edges do not wander
 LAYOUT = []
 def column(t_in, t_out, y0, y1, w_max=300):
@@ -154,7 +155,7 @@ def medal(img, kick, name, t, t_out, slot, pan=-0.3, sound="pop_soft"):
     src = asset(img)
     if not src: return
     w = column(t, t_out, TOP_M + slot * PITCH, TOP_M + slot * PITCH + 290, w_max=300)
-    x = LEFT + max(0, (min(w, 270) - MED) // 2); y = TOP_M + slot * PITCH
+    x = LEFT + 44 + max(0, (min(w, 270) - MED - 88) // 2); y = TOP_M   # the label under the medallion is 44 px wider on each side: it too stays inside the margin + slot * PITCH
     item(t - 0.08, t_out + 0.3, f"""<div class="abs medal" style="left:{x}px;top:{y}px" {d(in_=t - 0.05, anim="pop", dur=0.36, out=t_out, outanim="shrink", outdur=0.18)}>
         <img src="{src}" style="transform:scale(1.06)" {d(in_=t - 0.05, anim="none", drift="0,0,0.014")}></div>""", layer="back")
     item(t - 0.08, t_out + 0.3, f"""<div class="abs note-lab" style="left:{x - 44}px;top:{y + MED + 10}px;width:{MED + 88}px" {d(in_=t + 0.06, anim="up", dist=16, dur=0.3, out=t_out, outanim="fade", outdur=0.14)}>
@@ -340,7 +341,7 @@ def store_card(t, t_out, kicker, price, lines, t_price=None):
     snd(t, "whoosh_short", CARD_SND, pre=0.16)
     for _, ti in lines: snd(ti - 0.04, "tick", TICK_SND, pan=-0.3)
 
-def behind(img, t, t_out, x=60, y=330, h=560, opacity=0.96):
+def behind(img, t, t_out, x=72, y=330, h=560, opacity=0.96):
     """A bottle cut-out that shows up BEHIND the speaker where he points ('this one, back here'): brief, no name on it."""
     src = asset(img)
     if not src: return
@@ -348,10 +349,11 @@ def behind(img, t, t_out, x=60, y=330, h=560, opacity=0.96):
     item(t - 0.05, t_out + 0.3, f"""<img class="abs" src="{src}" style="left:{x}px;top:{y}px;height:{h}px;width:auto;opacity:{opacity};filter:drop-shadow(0 16px 26px rgba(0,0,0,.40))" {d(in_=t, anim="pop", dur=0.38, drift="0,-6,0.012", out=t_out, outanim="shrink", outdur=0.2)}>""", layer="back")
     snd(t, "whoosh_short", CARD_SND - 2.0, pre=0.12, pan=-0.3)
 
-def shot(img, t, t_out, x=720, y=290, w=330, layer="back"):
+def shot(img, t, t_out, x=None, y=290, w=330, layer="back"):
     """A screenshot the owner sent (a shop listing, a post) as a rounded card; by default behind the speaker, beside the head."""
     src = asset(img)
     if not src: return
+    x = W_ - SAFE - w if x is None else max(SAFE, min(x, W_ - SAFE - w))     # never closer than the safety margin to an edge
     t_out = out_on_cut(t_out)
     item(t - 0.05, t_out + 0.3, f"""<img class="abs" src="{src}" style="left:{x}px;top:{y}px;width:{w}px;height:auto;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.42)" {d(in_=t, anim="up", dist=26, dur=0.36, drift="0,-5,0.010", out=t_out, outanim="fade", outdur=0.2)}>""", layer=layer)
     snd(t, "whoosh_short", CARD_SND - 2.0, pre=0.14, pan=0.3)

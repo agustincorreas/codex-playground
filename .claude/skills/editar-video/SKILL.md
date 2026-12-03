@@ -28,11 +28,9 @@ dueño que lo haga: resolverlo solo.
 - Resolver solo; preguntar únicamente si es imprescindible. Avisar al terminar.
 - **Notas**: cada ingrediente que nombra aparece como medallón (`medal`), no solo algunos. Las imágenes de notas
   salen de `https://fimgs.net/mdimg/sastojci/o.<id>.jpg` (lavanda = 1, vainilla = 74, coco = 138, ananá = 170…).
-- **Marca**: cuando dice la marca, mostrar su logo (`brand_badge` con `logo=`). El logo se **busca**, no se le pide al dueño:
-  Wikimedia Commons (`upload.wikimedia.org`, SVG o PNG) o una búsqueda web de «<marca> logo png»; si el sitio está
-  bloqueado, pedir ese host con `update_environment`. Pasarlo a blanco sobre transparente (la tarjeta es oscura),
-  guardarlo en `assets/logos/` y anotarlo en `assets.json`; si es solo un emblema, sumar el nombre con `label=`.
-  Solo si no aparece en ningún lado va el nombre como placa, y se avisa.
+- **Marca**: cuando dice la marca, va el **nombre en letras** (`brand_badge` sin `logo=`, o el título del producto).
+  **No usar logos de marcas** (ni bajados de internet ni recreados): es fácil poner uno equivocado o viejo y trae
+  problemas con la marca. Solo se usa un logo si el dueño manda el archivo y lo pide para ese video.
 - **Sin frase de cierre**: nada de placas tipo "Perfumazo." al final; queda publicitario. El video termina en su
   última palabra (no usar `end_plate`).
 - **Otros perfumes que nombra**: el frasco recortado sin fondo pasa rápido por detrás de él (`flyby`, menos de 1 s),
@@ -71,6 +69,9 @@ dueño que lo haga: resolverlo solo.
    - **ningún texto sobresale del recuadro de su tarjeta**: `runtime.js` achica o parte en dos líneas lo que no entra
      y deja el detalle en `window.fitReport`; igual, escribir rótulos cortos (1–2 palabras) y mirar en `preview.py`
      cada tarjeta antes de renderizar. Si algo sigue saliéndose («STILL OVERFLOWS»), acortar el texto: no se entrega;
+   - **margen de seguridad**: Instagram se come una franja de cada borde al publicar. Ninguna tarjeta, foto o
+     medallón queda a menos de 72 px de los costados (`LEFT`/`SAFE` en `blocks.py`; `shot` se acomoda solo) ni por
+     encima de y = 285; no pasar `x`/`y` a mano que rompan ese margen y revisarlo en la hoja de `preview.py`;
    - nada cruza un corte; zooms suaves (1,07–1,13) en
      palabras clave, con vuelta solo en los cortes;
    - cierre: sin placa ni frase; termina en la última palabra con un respiro corto.
