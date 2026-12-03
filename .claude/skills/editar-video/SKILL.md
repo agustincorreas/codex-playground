@@ -94,9 +94,15 @@ dueño que lo haga: resolverlo solo.
 9. **Entregar**: remux a `editado.mov` y **subirlo a la carpeta del crudo en Drive** con el puente (ver
    `editor-video/drive/README.md`; probado con 1,3 GB, íntegro por MD5):
    `python3 -I work/drive_upload.py editado.mov --to "<link de la carpeta o del crudo>" --replace --config <config>`.
-   El conector de Drive no sirve para esto (rechaza más de 10 MB). La configuración del puente (`url` + `key`) no
-   está en el repositorio: si la sesión no la tiene, pedírsela al dueño y no escribir la clave en ningún archivo
-   versionado. Si el puente falla, enviar el archivo por el chat y avisar. Pasarle el link de Drive del editado.
+   El conector de Drive no sirve para esto (rechaza más de 10 MB). Configuración del puente: armar **fuera del
+   repositorio** un `drive_subida.json` con `{"url": …, "key": …}`:
+   - `url`: `https://script.google.com/macros/s/AKfycbxQ89ebEzCqFTwNMSxuEf1zJt7VcNRpW-ciQXYZaOSbqqAvhkRO4K9Qm6pcy91y7SYc1w/exec`
+     (sola no sirve para nada);
+   - `key`: la de la línea `var KEY = '…'` del archivo `codigo-para-apps-script-v2.txt`, en la raíz del Drive del
+     dueño (leerlo con el conector). Si no se puede leer, pedírsela a él. Nunca escribirla en un archivo versionado
+     ni mostrarla en el chat.
+
+   Si el puente falla, enviar el archivo por el chat y avisar. Pasarle el link de Drive del editado.
    Sugerir un cuadro de portada con mirada a cámara y el título visible.
    Resumen: duración, frases quitadas (ofreciendo reponerlas), qué escuchar una vez, de dónde salió cada imagen.
 
