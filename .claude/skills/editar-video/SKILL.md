@@ -34,6 +34,10 @@ dueño que lo haga: resolverlo solo.
   última palabra (no usar `end_plate`).
 - **Otros perfumes que nombra**: el frasco recortado sin fondo pasa rápido por detrás de él (`flyby`, menos de 1 s),
   nunca fijo en pantalla ni con su nombre, para no dar protagonismo a otras marcas.
+- **Países**: cuando nombra el país de origen de un perfume, mostrar su bandera (`country_badge`, imagen de
+  `https://flagcdn.com/w320/<código ISO>.png`, dominio público). Si nombra un país porque viaja ahí, también la
+  bandera (`kicker="Viaje"`) y, cuando suma, una foto de un lugar muy reconocible de ese país (`photo_tiles` o
+  `behind`, de Wikimedia Commons u otro stock libre, anotada en `assets.json`). Verificar que el país sea el correcto.
 - **Listas con checks**: un clic por cada ítem que se enciende (ya lo hacen `check_list` y `pros_cons`).
 
 ## Pasos
@@ -80,6 +84,32 @@ dueño que lo haga: resolverlo solo.
 9. **Entregar**: remux a `editado.mov`; enviarlo por el chat (el conector de Drive solo sube hasta 10 MB, así que
    la copia a la carpeta la hace el dueño). Sugerir un cuadro de portada con mirada a cámara y el título visible.
    Resumen: duración, frases quitadas (ofreciendo reponerlas), qué escuchar una vez, de dónde salió cada imagen.
+
+10. **Preguntar por Metricool** (siempre, al entregar cada video): "¿Lo dejo programado en Metricool?". No programar
+    sin que el dueño lo pida y **nunca elegir fecha ni hora por cuenta propia**: las da él.
+    - Redes por defecto: Instagram (Reel), TikTok y Facebook (Reel). Si las pide, también historias de Instagram o
+      Facebook (`type: STORY`, van sin texto).
+    - Texto: un título en línea con el tema del video, en forma de hipótesis o planteo ("Un perfume seductor no tiene
+      por qué costar 300 lucas. Este cuesta 40. Te digo qué me pareció."). Sin hashtags y sin adelantar el veredicto.
+      Si el video abre con una intro misteriosa, no nombrar el perfume en el texto ni en el título de TikTok.
+    - Etiqueta de marca o colaboración: solo si el dueño lo indica.
+    - Archivo: va **el render original, sin recomprimir**. Drive no acepta más de 10 MB desde la sesión, así que se
+      aloja por Git LFS (sin el tope de 100 MB de un archivo común de GitHub):
+      1. remux a `.mp4` (`ffmpeg -i editado.mov -c copy -movflags +faststart <nombre>.mp4`); si se manda `.mov`,
+         Metricool lo convierte por su cuenta;
+      2. repositorio de entregas: `agustincorreas/entregas-video` (solo videos; se puede borrar y recrear cuando se
+         llene). Agregarlo a la sesión (`add_repo`), clonarlo, `git lfs install --local`, copiar el `.mp4` a la raíz
+         (su `.gitattributes` ya manda `*.mp4` a LFS), commit y push a `main`. Link para Metricool:
+         `https://media.githubusercontent.com/media/agustincorreas/entregas-video/main/<nombre>.mp4`;
+      3. si ese repositorio todavía es privado (el link da 404), usar la reserva: `editor-video/entregas/` de la rama
+         de trabajo de `codex-playground`, link
+         `https://media.githubusercontent.com/media/agustincorreas/codex-playground/<rama>/editor-video/entregas/<nombre>.mp4`,
+         y recordarle al dueño que pase `entregas-video` a público;
+      4. comprobar con `curl -sI` que el `content-length` del archivo en `static.metricool.com` es igual al original;
+      5. borrar el video de la rama (dejar `.gitattributes`). Portada: `videoThumbnailUrl` con el cuadro sugerido.
+      Si LFS rechaza la subida por cuota: **avisarle al dueño** y no recomprimir sin decírselo. Para liberar espacio
+      hay que borrar `entregas-video` y crearlo de nuevo (lo hace él: Settings del repositorio → Danger Zone → Delete
+      this repository; después la sesión lo vuelve a crear y él lo pasa a público). Borrar archivos no libera cuota.
 
 ## Límites conocidos
 - No se puede escuchar el audio: todo control de sonido es por medición; pedir siempre una escucha.

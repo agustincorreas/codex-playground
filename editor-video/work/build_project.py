@@ -99,6 +99,7 @@ def build_captions():
     for s in sorted({w["sent"] for w in WORDS}):
         ws = [w for w in WORDS if w["sent"] == s]; k = 0
         script = CAPTIONS.get(s) or auto_script(ws)
+        if OPT.get("dump_captions"): print(f' {s}: "{script}",')      # --set dump_captions=1: starting point for hand-written lines
         for raw in [c.strip() for c in script.split("|")]:
             hidden = raw.startswith("[") and raw.endswith("]")
             card = []; em = False
@@ -152,7 +153,7 @@ ITEMS = []; SFX = []; ZOOM = []
 def esc(s): return _html.escape(s, quote=True)
 def d(**kw):
     """data-attributes string. in_/out map to data-in / data-out."""
-    m = {"in_": "in", "out": "out", "anim": "anim", "dur": "dur", "dist": "dist", "ease": "ease", "outanim": "outanim", "outdur": "outdur", "count": "count", "countfmt": "countfmt", "drift": "drift"}
+    m = {"in_": "in", "out": "out", "anim": "anim", "dur": "dur", "dist": "dist", "ease": "ease", "outanim": "outanim", "outdur": "outdur", "count": "count", "countfmt": "countfmt", "drift": "drift", "sprite": "sprite", "dash": "dash"}
     return " ".join(f'data-{m[k]}="{v:.3f}"' if isinstance(v, float) else f'data-{m[k]}="{v}"' for k, v in kw.items() if v is not None)
 def item(t0, t1, body, layer="front", cls=""):
     ITEMS.append(f'<div class="item {cls}" data-t0="{max(0.0, t0):.3f}" data-t1="{t1:.3f}" data-layer="{layer}">{body}</div>')

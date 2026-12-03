@@ -1,0 +1,91 @@
+[
+ {
+  "file": "fragrantica/note_lemon.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.77.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "fragrantica/note_sea.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.324.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "fragrantica/note_mineral.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.457.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "fragrantica/note_salt.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.231.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "fragrantica/note_ginger.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.62.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "fragrantica/note_water.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.370.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "fragrantica/note_amber.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.54.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "fragrantica/note_cedar.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.41.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "fragrantica/box_ice.jpg",
+  "source_url": "https://fimgs.net/mdimg/perfume/o.122272.jpg",
+  "source": "Fragrantica",
+  "notes": "Ravine Ice (French Avenue), id 122272"
+ },
+ {
+  "file": "fragrantica/box_ginger.jpg",
+  "source_url": "https://fimgs.net/mdimg/perfume/o.122274.jpg",
+  "source": "Fragrantica",
+  "notes": "Ravine Ginger (French Avenue), id 122274"
+ },
+ {
+  "file": "stock/broll_waves.jpg",
+  "source_url": "https://mixkit.co/free-stock-video/9294/",
+  "source": "Mixkit",
+  "license": "Mixkit Stock Video Free License",
+  "notes": "Hoja de sprites, 9 columnas, 96 cuadros"
+ },
+ {
+  "file": "stock/broll_beach.jpg",
+  "source_url": "https://mixkit.co/free-stock-video/44383/",
+  "source": "Mixkit",
+  "license": "Mixkit Stock Video Free License",
+  "notes": "Hoja de sprites, 9 columnas, 79 cuadros"
+ },
+ {
+  "file": "aus_path.json",
+  "source_url": "https://github.com/johan/world.geo.json (countries/AUS.geo.json)",
+  "source": "world.geo.json",
+  "notes": "Contorno de Australia simplificado a un path SVG"
+ },
+ {
+  "file": "fragrantica/bottle_pacific_rock_moss.png",
+  "source_url": "https://fimgs.net/mdimg/perfume/o.44120.jpg",
+  "source": "Fragrantica",
+  "notes": "Pacific Rock Moss (Goldfield & Banks), id 44120; recorte sin fondo, aparece detrás sin nombre"
+ },
+ {
+  "file": "fragrantica/bottle_ingenious_ginger.png",
+  "source_url": "https://fimgs.net/mdimg/perfume/o.81895.jpg",
+  "source": "Fragrantica",
+  "notes": "Ingenious Ginger (Goldfield & Banks), id 81895; recorte sin fondo"
+ },
+ {
+  "file": "owner/ml_ice.jpg, owner/ml_ginger.jpg",
+  "source": "Captura de Mercado Libre enviada por el dueño (tienda oficial de French Avenue)",
+  "notes": "Recortada en dos tarjetas"
+ }
+]

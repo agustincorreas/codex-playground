@@ -2,10 +2,12 @@
 // (absolute seconds on the OUTPUT timeline); renderFrame(t) computes all styles from t alone.
 //
 // Item root:      <div class="item" data-t0 data-t1 data-layer="front|back">  (display:none outside [t0,t1))
-// Animated child: data-in="12.40" [data-anim="up|fade|pop|word|grow|wipe|scale|none"] [data-dur="0.33"] [data-dist="36"]
+// Animated child: data-in="12.40" [data-anim="up|fade|pop|word|grow|wipe|scale|dash|none"] [data-dur="0.33"] [data-dist="36"]
 //                 [data-out="15.2"] [data-outanim="fade|down|up|cut|shrink"] [data-outdur="0.16"]
 //                 [data-count="0,48"]   (text counts between two numbers during the entrance)
 //                 [data-drift="dx,dy,ds"] (px/s, px/s, scale/s continuous motion while visible, relative to data-in)
+//                 [data-sprite="cols,frames,fps,fw,fh"] (moving picture: steps the background through a sprite sheet)
+//                 [data-dash="len,share"] with data-anim="dash" (draws an SVG stroke, e.g. a ring gauge)
 (function () {
   const E = {
     linear: u => u,
@@ -35,6 +37,8 @@
         tout: k.dataset.out !== undefined ? parseFloat(k.dataset.out) : null, outanim: k.dataset.outanim || 'fade', outdur: parseFloat(k.dataset.outdur || '0.16'),
         count: k.dataset.count ? k.dataset.count.split(',').map(Number) : null, countFmt: k.dataset.countfmt || '',
         drift: k.dataset.drift ? k.dataset.drift.split(',').map(Number) : null, last: null,
+        sprite: k.dataset.sprite ? k.dataset.sprite.split(',').map(Number) : null,   // cols,frames,fps,frameW,frameH
+        dash: k.dataset.dash ? k.dataset.dash.split(',').map(Number) : null,         // path length, share drawn at the end
         base: (() => { const f = getComputedStyle(k).filter; return f && f !== 'none' ? f : ''; })(),
       })),
     }));
@@ -43,7 +47,7 @@
   };
 
   function styleFor(k, t) {
-    let op = 1, tx = 0, ty = 0, sc = 1, sx = 1, blur = 0, clip = null, text = null;
+    let op = 1, tx = 0, ty = 0, sc = 1, sx = 1, blur = 0, clip = null, text = null, extra = '';
     const u = clamp01((t - k.tin) / Math.max(EPS, k.dur));
     if (t < k.tin - EPS) op = 0;
     else {
@@ -58,8 +62,10 @@
         case 'word': { const e = E[k.ease || 'outCubic'](u); op = clamp01(u * 1.6); ty = (1 - e) * 10; sc = 0.94 + 0.06 * e; break; }
         case 'grow': { sx = E[k.ease || 'inOut'](u); break; }
         case 'wipe': { const e = E[k.ease || 'outQuart'](u); clip = `inset(0 ${((1 - e) * 100).toFixed(2)}% 0 0)`; break; }
+        case 'dash': { const e = E[k.ease || 'inOut'](u); if (k.dash) extra = 'd' + (k.dash[0] * (1 - k.dash[1] * e)).toFixed(2); break; }
         case 'none': default: break;
       }
+      if (k.sprite) { const n = Math.max(0, Math.min(k.sprite[1] - 1, Math.floor((t - k.tin) * k.sprite[2] + 1e-4))); extra = 's' + n; }
       if (k.count) { const e = E.outCubic(u); const v = k.count[0] + (k.count[1] - k.count[0]) * e; text = (k.count[1] % 1 === 0 && k.count[0] % 1 === 0 ? Math.round(v).toString() : v.toFixed(1).replace('.', ',')) + k.countFmt; }
       if (k.drift) { const dt = Math.max(0, t - k.tin); tx += k.drift[0] * dt; ty += k.drift[1] * dt; sc *= 1 + k.drift[2] * dt; }
     }
@@ -73,7 +79,7 @@
         case 'fade': default: op *= 1 - E.outCubic(v); break;
       }
     }
-    return { op, tx, ty, sc, sx, blur, clip, text };
+    return { op, tx, ty, sc, sx, blur, clip, text, extra };
   }
 
   window.renderFrame = function (t) {
@@ -89,7 +95,7 @@
       for (let j = 0; j < it.kids.length; j++) {
         const k = it.kids[j];
         const st = styleFor(k, t);
-        const key = `${st.op.toFixed(3)}|${st.tx.toFixed(2)}|${st.ty.toFixed(2)}|${st.sc.toFixed(4)}|${st.sx.toFixed(4)}|${st.blur.toFixed(2)}|${st.clip || ''}|${st.text || ''}`;
+        const key = `${st.op.toFixed(3)}|${st.tx.toFixed(2)}|${st.ty.toFixed(2)}|${st.sc.toFixed(4)}|${st.sx.toFixed(4)}|${st.blur.toFixed(2)}|${st.clip || ''}|${st.text || ''}|${st.extra}`;
         if (st.op > 0.001) any = true;
         if (key !== k.last) {
           const e = k.el.style;
@@ -98,6 +104,8 @@
           e.filter = st.blur > 0.05 ? `blur(${st.blur.toFixed(2)}px) ${k.base}`.trim() : k.base;
           if (st.clip !== null) e.clipPath = st.clip;
           if (st.text !== null && k.el.textContent !== st.text) k.el.textContent = st.text;
+          if (st.extra && st.extra[0] === 'd') e.strokeDashoffset = st.extra.slice(1);
+          if (st.extra && st.extra[0] === 's') { const n = +st.extra.slice(1); e.backgroundPosition = `${-(n % k.sprite[0]) * k.sprite[3]}px ${-Math.floor(n / k.sprite[0]) * k.sprite[4]}px`; }
           k.last = key;
         }
         if (st.op > 0.001) s += j + ':' + key + ';';
