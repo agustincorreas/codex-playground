@@ -227,12 +227,12 @@ def brand_badge(t, t_out, name, logo=None, kicker="Marca"):
     snd(t, "whoosh_short", CARD_SND - 2.5, pre=0.16)
 
 
-def country_badge(t, t_out, country, flag, kicker="Origen"):
+def country_badge(t, t_out, country, flag, kicker="Origen", y=TOP):
     """The flag of a country he names (where a perfume comes from, or where he is travelling), with its name under it.
     flag: an image file, e.g. https://flagcdn.com/w320/ae.png (public domain). For a trip use kicker="Viaje"."""
     inner = (f'<img src="{asset(flag)}" style="display:block;width:100%;height:auto;border-radius:10px;opacity:1 !important">'
              f'<div style="margin-top:10px;font:800 24px/1.15 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--white);overflow-wrap:anywhere">{country}</div>')
-    card(t, t_out, f'<div class="kicker gold pk">{kicker}</div>{inner}', 230, w_max=212, name="country")
+    card(t, t_out, f'<div class="kicker gold pk">{kicker}</div>{inner}', 230, y=y, w_max=212, name="country")
     snd(t, "whoosh_short", CARD_SND - 2.5, pre=0.16)
 
 
@@ -331,3 +331,12 @@ def shot(img, t, t_out, x=720, y=290, w=330, layer="back"):
     t_out = out_on_cut(t_out)
     item(t - 0.05, t_out + 0.3, f"""<img class="abs" src="{src}" style="left:{x}px;top:{y}px;width:{w}px;height:auto;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.42)" {d(in_=t, anim="up", dist=26, dur=0.36, drift="0,-5,0.010", out=t_out, outanim="fade", outdur=0.2)}>""", layer=layer)
     snd(t, "whoosh_short", CARD_SND - 2.0, pre=0.14, pan=0.3)
+
+def insert_clip(clip, t, dur, cuts=(), sound="whoosh_short"):
+    """A full-screen clip the owner filmed (made with work/insert_clip.py) over his voice: short, hard cuts in and out, captions stay on top.
+    dur = its length in seconds; cuts = times inside it (s) of its own hard cuts, each with a tick. Keep cards and titles out of that stretch."""
+    src = asset(clip)
+    if not src: return
+    INSERTS.append({"t": round(round(t * 30) / 30, 4), "dur": dur, "file": src[7:]})
+    snd(t, sound, CARD_SND, pre=0.10)
+    for c in cuts: snd(t + c, "tick", TICK_SND)

@@ -9,6 +9,8 @@ project.json:
   zoom: keyframes over OUTPUT time [{t, s, cx, cy, ease}] ; s>=1, (cx,cy) = source pixel kept at frame centre.
         ease on a keyframe describes how we ARRIVE at it from the previous one: 'cut' (hold previous, jump at t), 'linear', 'inout', 'out'.
   overlay_dir: directory with manifest.json + RGBA PNGs (optional)
+  inserts: [{t, file}] full-screen clips (1080x1920, 30 fps) that replace the picture from edit time t for their own length; the voice keeps going,
+           captions stay on top, no zoom and no cards behind the speaker while one is up (optional)
   audio: wav to mux (optional)
 """
 import sys, json, subprocess, os, math, argparse
@@ -24,6 +26,7 @@ ap.add_argument("--stills", nargs=2, default=None, help="DIR and comma separated
 a = ap.parse_args()
 
 P = json.load(open(a.project))
+grade_f = P.get("grade") or "null"
 W, H, FPS = P["w"], P["h"], P["fps"]
 segs = P["segments"]
 acc = [0.0]
@@ -122,8 +125,21 @@ def matte_src(frame, k):
     cv2.imwrite(fn, m)
     return m
 
+INS = {}     # output frame -> full-screen insert frame (the owner's b-roll): replaces the picture, keeps the front overlay
+for _i in P.get("inserts") or []:
+    _p = subprocess.run(["ffmpeg", "-v", "fatal", "-i", _i["file"], "-an", "-vf", f"fps={FPS},scale={W}:{H}:in_color_matrix=bt709:in_range=tv:out_range=pc:flags=lanczos,format=gbrp,{grade_f},format=bgr24",
+                         "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True, check=True)
+    _fr = np.frombuffer(_p.stdout, np.uint8).reshape(-1, H, W, 3); _k0 = int(round(_i["t"] * FPS))
+    for _j in range(len(_fr)): INS[_k0 + _j] = _fr[_j]
 OCC = {}     # output frame -> share of the back-layer card pixels hidden by the speaker (for the automatic QA)
 def compose(frame, k):
+    if k in INS:
+        frame = INS[k]; ov = overlay_for(k)
+        if ov is not None:
+            y0, y1, x0, x1, rgb, al = ov
+            reg = frame[y0:y1, x0:x1].astype(np.uint16); frame = frame.copy()
+            frame[y0:y1, x0:x1] = ((reg * (255 - al) + rgb * al + 127) // 255).astype(np.uint8)
+        return frame
     s, cx, cy = zoom_at(k / FPS)
     zoomed = abs(s - 1.0) > 1e-4 or abs(cx - W / 2) > 0.01 or abs(cy - H / 2) > 0.01
     need_m = bool(manifest_b) and (has_back(k) or any(has_back(k + j) for j in range(1, 9)))
