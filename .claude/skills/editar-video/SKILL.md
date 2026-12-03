@@ -97,14 +97,19 @@ dueño que lo haga: resolverlo solo.
       aloja por Git LFS (sin el tope de 100 MB de un archivo común de GitHub):
       1. remux a `.mp4` (`ffmpeg -i editado.mov -c copy -movflags +faststart <nombre>.mp4`); si se manda `.mov`,
          Metricool lo convierte por su cuenta;
-      2. `git lfs install --local`, copiarlo a `editor-video/entregas/` (su `.gitattributes` ya manda `*.mp4` a LFS),
-         commit y push a la rama de trabajo;
-      3. pasarle a Metricool
-         `https://media.githubusercontent.com/media/agustincorreas/codex-playground/<rama>/editor-video/entregas/<nombre>.mp4`
-         (el repositorio es público; Metricool copia el archivo a su almacenamiento);
+      2. repositorio de entregas: `agustincorreas/entregas-video` (solo videos; se puede borrar y recrear cuando se
+         llene). Agregarlo a la sesión (`add_repo`), clonarlo, `git lfs install --local`, copiar el `.mp4` a la raíz
+         (su `.gitattributes` ya manda `*.mp4` a LFS), commit y push a `main`. Link para Metricool:
+         `https://media.githubusercontent.com/media/agustincorreas/entregas-video/main/<nombre>.mp4`;
+      3. si ese repositorio todavía es privado (el link da 404), usar la reserva: `editor-video/entregas/` de la rama
+         de trabajo de `codex-playground`, link
+         `https://media.githubusercontent.com/media/agustincorreas/codex-playground/<rama>/editor-video/entregas/<nombre>.mp4`,
+         y recordarle al dueño que pase `entregas-video` a público;
       4. comprobar con `curl -sI` que el `content-length` del archivo en `static.metricool.com` es igual al original;
       5. borrar el video de la rama (dejar `.gitattributes`). Portada: `videoThumbnailUrl` con el cuadro sugerido.
-      Si LFS rechaza la subida por cuota, avisarle al dueño; no recomprimir sin decírselo.
+      Si LFS rechaza la subida por cuota: **avisarle al dueño** y no recomprimir sin decírselo. Para liberar espacio
+      hay que borrar `entregas-video` y crearlo de nuevo (lo hace él: Settings del repositorio → Danger Zone → Delete
+      this repository; después la sesión lo vuelve a crear y él lo pasa a público). Borrar archivos no libera cuota.
 
 ## Límites conocidos
 - No se puede escuchar el audio: todo control de sonido es por medición; pedir siempre una escucha.
