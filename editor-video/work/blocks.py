@@ -227,6 +227,15 @@ def brand_badge(t, t_out, name, logo=None, kicker="Marca"):
     snd(t, "whoosh_short", CARD_SND - 2.5, pre=0.16)
 
 
+def country_badge(t, t_out, country, flag, kicker="Origen"):
+    """The flag of a country he names (where a perfume comes from, or where he is travelling), with its name under it.
+    flag: an image file, e.g. https://flagcdn.com/w320/ae.png (public domain). For a trip use kicker="Viaje"."""
+    inner = (f'<img src="{asset(flag)}" style="display:block;width:100%;height:auto;border-radius:10px;opacity:1 !important">'
+             f'<div class="brand-word" style="margin-top:10px">{country}</div>')
+    card(t, t_out, f'<div class="kicker gold pk">{kicker}</div>{inner}', 230, w_max=212, name="country")
+    snd(t, "whoosh_short", CARD_SND - 2.5, pre=0.16)
+
+
 # ===================================================================================================================== INFOGRAPHICS
 # Extra blocks for rhythm: a moving picture behind the speaker, gauges, comparisons, a map. Same slot, same glass, same sounds.
 def broll(sprite, t, t_out, cols, frames, fw, fh, fps=30, y=292, h=520, label=None, snd_db=None):

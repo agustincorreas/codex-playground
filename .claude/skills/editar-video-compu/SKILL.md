@@ -26,6 +26,8 @@ dueño que lo haga: resolverlo solo.
 ## Diferencias con la versión de nube
 - **Render**: usar el codificador por hardware si está (`h264_videotoolbox` en Mac) para la pasada final.
 - **Entrega**: copiar `editado.mov` a la carpeta del crudo en Drive. Avisar cuando esté.
+- **Metricool**: igual que en la nube se pregunta siempre si lo deja programado. El archivo va sin recomprimir por
+  Git LFS, como indica el paso 10 de `/editar-video`.
 - **CapCut**: no manejar CapCut con clics (es lento y frágil; el pipeline por scripts es más rápido y repetible).
   Si el dueño quiere retocar a mano, dejarle en la carpeta del proyecto:
   - `limpio.mp4`: cortes + color + sonido, sin gráficos (`render.py … --no-overlay`);
