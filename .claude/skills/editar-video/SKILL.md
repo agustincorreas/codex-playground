@@ -89,10 +89,18 @@ dueño que lo haga: resolverlo solo.
       por qué costar 300 lucas. Este cuesta 40. Te digo qué me pareció."). Sin hashtags y sin adelantar el veredicto.
       Si el video abre con una intro misteriosa, no nombrar el perfume en el texto ni en el título de TikTok.
     - Etiqueta de marca o colaboración: solo si el dueño lo indica.
-    - Archivo: Drive no acepta más de 10 MB desde la sesión. Recodificar a menos de 100 MB (`libx264 -crf 19 -maxrate 7M`),
-      subirlo a `editor-video/entregas/<fecha>/` de la rama de trabajo (`git add -f`), pasarle a Metricool el link
-      `raw.githubusercontent.com` (el repositorio es público; Metricool copia el archivo a su almacenamiento) y después
-      borrar el archivo de la rama. Portada: `videoThumbnailUrl` con el cuadro sugerido.
+    - Archivo: va **el render original, sin recomprimir**. Drive no acepta más de 10 MB desde la sesión, así que se
+      aloja por Git LFS (sin el tope de 100 MB de un archivo común de GitHub):
+      1. remux a `.mp4` (`ffmpeg -i editado.mov -c copy -movflags +faststart <nombre>.mp4`); si se manda `.mov`,
+         Metricool lo convierte por su cuenta;
+      2. `git lfs install --local`, copiarlo a `editor-video/entregas/` (su `.gitattributes` ya manda `*.mp4` a LFS),
+         commit y push a la rama de trabajo;
+      3. pasarle a Metricool
+         `https://media.githubusercontent.com/media/agustincorreas/codex-playground/<rama>/editor-video/entregas/<nombre>.mp4`
+         (el repositorio es público; Metricool copia el archivo a su almacenamiento);
+      4. comprobar con `curl -sI` que el `content-length` del archivo en `static.metricool.com` es igual al original;
+      5. borrar el video de la rama (dejar `.gitattributes`). Portada: `videoThumbnailUrl` con el cuadro sugerido.
+      Si LFS rechaza la subida por cuota, avisarle al dueño; no recomprimir sin decírselo.
 
 ## Límites conocidos
 - No se puede escuchar el audio: todo control de sonido es por medición; pedir siempre una escucha.
