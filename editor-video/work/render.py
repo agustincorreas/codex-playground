@@ -127,18 +127,22 @@ def matte_src(frame, k):
     return m
 
 INS = {}     # output frame -> full-screen insert frame (the owner's b-roll): replaces the picture, keeps the front overlay
+INS_CLEAN = set()   # insert frames shown with no overlay at all (a blank frame on an abrupt cut)
 for _i in P.get("inserts") or []:
     _p = subprocess.run(["ffmpeg", "-v", "fatal", "-i", _i["file"], "-an", "-vf", f"fps={FPS},scale={W}:{H}:in_color_matrix=bt709:in_range=tv:out_range=pc:flags=lanczos,format=gbrp,{grade_f},format=bgr24",
                          "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True, check=True)
     _fr = np.frombuffer(_p.stdout, np.uint8).reshape(-1, H, W, 3); _k0 = int(round(_i["t"] * FPS))
-    for _j in range(len(_fr)): INS[_k0 + _j] = _fr[_j]
+    _n = min(len(_fr), int(round(_i["dur"] * FPS))) if _i.get("dur") else len(_fr)
+    for _j in range(_n):
+        INS[_k0 + _j] = _fr[_j]
+        if _i.get("clean"): INS_CLEAN.add(_k0 + _j)
 LOOK = {}    # output frame -> picture treatment for that stretch ("bw"); overlays keep their colour
 for _l in P.get("looks") or []:
     for _k in range(int(round(_l["t0"] * FPS)), int(round(_l["t1"] * FPS))): LOOK[_k] = _l["look"]
 OCC = {}     # output frame -> share of the back-layer card pixels hidden by the speaker (for the automatic QA)
 def compose(frame, k):
     if k in INS:
-        frame = INS[k]; ov = overlay_for(k)
+        frame = INS[k]; ov = None if k in INS_CLEAN else overlay_for(k)
         if ov is not None:
             y0, y1, x0, x1, rgb, al = ov
             reg = frame[y0:y1, x0:x1].astype(np.uint16); frame = frame.copy()

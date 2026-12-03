@@ -350,9 +350,14 @@ def to_src(t):
         acc += d_
     return E["segments"][-1]["out"]
 
-def old_phone(t0, t1, scratch=True):
-    """A quoted moment played as an old recording: black-and-white picture and telephone voice from t0 to t1 (keep it inside ONE segment,
-    normally from the cut before it to just before the next sentence), with a record scratch that ends on the hard cut back to normal."""
+def old_phone(t0, t1, scratch=True, blank=None, t2=None, sound="scratch"):
+    """A quoted moment played as an old recording: black-and-white picture and telephone voice from t0 to t1 (keep it inside ONE segment).
+    blank = a full-screen blank clip (work/insert_clip.py from a plain still) shown from t1 to t2: the abrupt cut. The record scratch plays
+    over that blank, and the picture comes back in colour at t2, on the next sentence. Without blank, the scratch ends on t1."""
     LOOKS.append({"t0": round(round(t0 * 30) / 30, 4), "t1": round(round(t1 * 30) / 30, 4), "look": "bw"})
     AUDIO.setdefault("phone", []).append([round(to_src(t0 + 0.002), 3), round(to_src(t1 - 0.002), 3)])
-    if scratch: snd(t1, "scratch", -19.0, pre=0.40, max_peak_db=-7.0)      # the scratch runs out exactly on the cut back
+    src = asset(blank) if blank else None
+    if src:
+        INSERTS.append({"t": round(round(t1 * 30) / 30, 4), "dur": round(round(t2 * 30) / 30 - round(t1 * 30) / 30, 4), "file": src[7:], "clean": True})
+        if scratch: snd(round(t1 * 30) / 30, sound, -15.0, pre=0.0, max_peak_db=-7.0)             # sound = "scratch" or "static" (electrical interference)
+    elif scratch: snd(t1, "scratch", -19.0, pre=0.40, max_peak_db=-7.0)      # the scratch runs out exactly on the cut back

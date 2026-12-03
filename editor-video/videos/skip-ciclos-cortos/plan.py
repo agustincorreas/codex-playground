@@ -1,6 +1,6 @@
 # Skip Ciclos Cortos (colaboración) — a cámara en el lavadero, tres jabones (verde, azul, rosa). Tema: skip (subtítulos más abajo: la botella va a la altura del pecho).
 HFLIP = False
-END_WORD = (14, "Cortos")
+END_WORD = (16, "todos")
 PINK, BLUE = "#ff62ab", "#62adff"            # el verde azulado es el acento del tema; rosa y azul para las palabras dichas con esas botellas en la mano
 EMPH = {"lore", "detergentes", "fragancias", "fragancia", "perfumistas", "limpieza", "jaboncito", "huele", "ozonico", "pepino", "serio",
         "unico", "colapinto", "supermercado", "tres", "favorito", "comentarios"}
@@ -42,12 +42,13 @@ def plan():
     t = ts(4, "perfume")
     big_title(t, next_cut(t) - 0.20, '<span style="font-size:.62em">Perfume</span>', "adentro del jabón", cx=C, top=TT)
     # ---- el chiste de aquel video ("pepino, ozónico"): como grabación vieja, en blanco y negro y con voz de teléfono; rayón de disco y vuelve
-    t0 = max(c for c in CUTS if c < ts(7, "Bueno")) + 0.002; t1 = ts(8, "Hablando") - 0.12
-    old_phone(t0, t1)
+    t0 = max(c for c in CUTS if c < ts(7, "Bueno")) + 0.002
+    t1 = te(7, "ozónico") + 0.11; t2 = ts(8, "Hablando") - 0.07          # corte abrupto: pantalla en blanco con el rayón, y vuelve en color
+    old_phone(t0, t1, blank="owner/insert_blanco.mp4", t2=t2, sound="static")
     snd(t0, "whoosh_short", CARD_SND, pre=0.10)
     medal("fragrantica/note_cucumber.jpg", "¿Nota?", "Pepino", ts(7, "pepino"), ts(7, "ozónico") - 0.14, 0)
-    medal("fragrantica/note_ozonic.jpg", "¿Nota?", "Ozónico", ts(7, "ozónico"), t1 - 0.40, 0, sound="pop_high")
-    zkey(t1, 1.0, "cut", ax=C); zkey(t1 + 0.001, 1.10, "cut", ax=C); zkey(next_cut(t1) - 0.001, 1.06, "linear", ax=C); zkey(next_cut(t1), 1.0, "cut", ax=C)   # salto de plano al volver
+    medal("fragrantica/note_ozonic.jpg", "¿Nota?", "Ozónico", ts(7, "ozónico"), t1 - 0.03, 0, sound="pop_high")
+    zkey(t2, 1.0, "cut", ax=C); zkey(t2 + 0.001, 1.10, "cut", ax=C); zkey(next_cut(t2 + 0.2) - 0.001, 1.06, "linear", ax=C); zkey(next_cut(t2 + 0.2), 1.0, "cut", ax=C)   # salto de plano al volver
     # ---- cierre: comentarios
     cta_card(ts(16, "comentarios") - 0.06, min(3.2, next_cut(ts(16, "comentarios")) - ts(16, "comentarios") - 0.2), "Comenten", "¿Cuál es<br>tu <i>favorito</i>?")
     # ---- Colapinto: la foto a pantalla completa mientras lo nombra
