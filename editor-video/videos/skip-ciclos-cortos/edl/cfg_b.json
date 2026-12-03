@@ -1,6 +1,48 @@
 {
- "drop": [[100, 101, "\"Bueno, ozónico.\": repetido, queda \"Bueno, pepino, ozónico.\""], [108, 164, "tomas repetidas de la frase de Colapinto"]],
- "order": [[0, 107], [165, 203], [204, 233]],
- "pause": {"sentence": 0.24, "clause": 0.17, "inner": 0.12},
- "min_removal": 0.24, "tail_share": 0.58, "thr_db": -46.0, "lead_in": 0.08, "lead_out": 0.2, "manual": {"99": {"out": 48.0667, "in": 51.10}, "104": {"out": 52.9667, "in": 53.5333}}
+ "drop": [
+  [
+   100,
+   101,
+   "\"Bueno, ozónico.\": repetido, queda \"Bueno, pepino, ozónico.\""
+  ],
+  [
+   105,
+   164,
+   "\"Hablando en serio,\" (pedido del dueño) y tomas repetidas de la frase de Colapinto"
+  ]
+ ],
+ "order": [
+  [
+   0,
+   104
+  ],
+  [
+   165,
+   203
+  ],
+  [
+   204,
+   233
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -46.0,
+ "lead_in": 0.08,
+ "lead_out": 0.2,
+ "manual": {
+  "99": {
+   "out": 48.0667,
+   "in": 51.1
+  },
+  "104": {
+   "out": 52.9667,
+   "in": 97.9667
+  }
+ }
 }

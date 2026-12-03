@@ -43,7 +43,7 @@ def plan():
     big_title(t, next_cut(t) - 0.20, '<span style="font-size:.62em">Perfume</span>', "adentro del jabón", cx=C, top=TT)
     # ---- el chiste de aquel video ("pepino, ozónico"): como grabación vieja, en blanco y negro y con voz de teléfono; rayón de disco y vuelve
     t0 = max(c for c in CUTS if c < ts(7, "Bueno")) + 0.002
-    t1 = te(7, "ozónico") + 0.11; t2 = ts(8, "Hablando") - 0.07          # corte abrupto: pantalla en blanco con el rayón, y vuelve en color
+    t1 = te(7, "ozónico") + 0.11; t2 = ts(13, "Ah") - 0.07          # corte abrupto: pantalla en blanco con el rayón, y vuelve en color
     old_phone(t0, t1, blank="owner/insert_blanco.mp4", t2=t2, sound="static")
     snd(t0, "whoosh_short", CARD_SND, pre=0.10)
     medal("fragrantica/note_cucumber.jpg", "¿Nota?", "Pepino", ts(7, "pepino"), ts(7, "ozónico") - 0.14, 0)
