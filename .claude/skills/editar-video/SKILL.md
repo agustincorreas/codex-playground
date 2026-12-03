@@ -40,6 +40,9 @@ dueño que lo haga: resolverlo solo.
   `behind`, de Wikimedia Commons u otro stock libre, anotada en `assets.json`). Verificar que el país sea el correcto.
 - **Nada de texto fuera del recuadro**: ninguna letra puede sobresalir del fondo de su tarjeta. El runtime achica solo el texto que no entra
   (`fitBoxes`), `preview.py` lo informa (`fit:`) y `qa_auto.py` falla si algo queda afuera; mirar igual las tarjetas en los fotogramas.
+- **Clips propios del dueño** (un lavarropas, una foto): van a pantalla completa, cortitos y con cortes secos, sobre su voz (`work/insert_clip.py` +
+  `insert_clip`). **Mover un bloque** (por ejemplo una posdata después del pedido de comentarios): `"order"` en el `cfg` de cortes.
+- **Cita o chiste de otro video**: `old_phone` (blanco y negro + voz de teléfono) y rayón de disco en el corte de vuelta.
 - **Listas con checks**: un clic por cada ítem que se enciende (ya lo hacen `check_list` y `pros_cons`).
 
 ## Pasos

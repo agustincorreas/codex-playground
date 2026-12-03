@@ -9,6 +9,7 @@ project.json:
   zoom: keyframes over OUTPUT time [{t, s, cx, cy, ease}] ; s>=1, (cx,cy) = source pixel kept at frame centre.
         ease on a keyframe describes how we ARRIVE at it from the previous one: 'cut' (hold previous, jump at t), 'linear', 'inout', 'out'.
   overlay_dir: directory with manifest.json + RGBA PNGs (optional)
+  looks: [{t0, t1, look}] picture treatment over a stretch of the edit (look = "bw": black and white) (optional)
   inserts: [{t, file}] full-screen clips (1080x1920, 30 fps) that replace the picture from edit time t for their own length; the voice keeps going,
            captions stay on top, no zoom and no cards behind the speaker while one is up (optional)
   audio: wav to mux (optional)
@@ -131,6 +132,9 @@ for _i in P.get("inserts") or []:
                          "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True, check=True)
     _fr = np.frombuffer(_p.stdout, np.uint8).reshape(-1, H, W, 3); _k0 = int(round(_i["t"] * FPS))
     for _j in range(len(_fr)): INS[_k0 + _j] = _fr[_j]
+LOOK = {}    # output frame -> picture treatment for that stretch ("bw"); overlays keep their colour
+for _l in P.get("looks") or []:
+    for _k in range(int(round(_l["t0"] * FPS)), int(round(_l["t1"] * FPS))): LOOK[_k] = _l["look"]
 OCC = {}     # output frame -> share of the back-layer card pixels hidden by the speaker (for the automatic QA)
 def compose(frame, k):
     if k in INS:
@@ -146,6 +150,9 @@ def compose(frame, k):
     msmall = matte_src(frame, k) if need_m else None                 # on the un-zoomed frame (also a few frames ahead, to warm the temporal state)
     if zoomed:
         frame = cv2.warpAffine(frame, affine(s, cx, cy), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    if LOOK.get(k) == "bw":                                         # old-footage look for a quoted moment: black and white, a little more contrast
+        g = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY).astype(np.float32)
+        g = np.clip((g - 128.0) * 1.14 + 124.0, 0, 255).astype(np.uint8); frame = cv2.merge([g, g, g])
     amt = P.get("sharpen", 0.0) * (1.5 if s > 1.04 else 1.0)       # a little more on punch-ins (the picture is scaled up there)
     if amt > 0:
         blur = cv2.GaussianBlur(frame, (5, 5), 1.0)
@@ -186,7 +193,10 @@ seek_frame = max(0, first_src - FPS)
 dec = ["ffmpeg", "-v", "fatal"] + (["-ss", f"{(seek_frame - 0.5) / FPS:.6f}"] if seek_frame > 0 else []) + ["-i", P["src"], "-an",
        "-vf", f"scale={W}:{H}:in_color_matrix=bt709:in_range=tv:out_range=pc:flags=lanczos,format=gbrp,{'hflip,' if P.get('hflip') else ''}{grade},format=bgr24",
        "-f", "rawvideo", "-pix_fmt", "bgr24", "-vsync", "0", "-"]
-pd = subprocess.Popen(dec, stdout=subprocess.PIPE, bufsize=W * H * 3 * 4)
+def open_dec(seek_frame):
+    cmd = ["ffmpeg", "-v", "fatal"] + (["-ss", f"{(seek_frame - 0.5) / FPS:.6f}"] if seek_frame > 0 else []) + dec[dec.index("-i"):]
+    return subprocess.Popen(cmd, stdout=subprocess.PIPE, bufsize=W * H * 3 * 4)
+pd = open_dec(seek_frame)
 
 enc = None
 if not still_ks:
@@ -222,6 +232,10 @@ class Reader:
             if not self._read(): return None
         return self.buf.get(f)
 rd = Reader(seek_frame)
+def jump_to(f):
+    """Blocks played out of source order (or a long skip): restart the decoder a second before the frame needed."""
+    global pd, rd
+    pd.kill(); sk = max(0, f - FPS); pd = open_dec(sk); rd = Reader(sk)
 DEFECT = int(P.get("chroma_defect_period", 0))
 def fixed_frame(f):
     fr = rd.get(f)
@@ -240,6 +254,7 @@ for k in range(k0, k1):
     if still_ks is not None and k not in still_ks:
         continue
     if need != last_f:
+        if need < rd.idx - 2 or need > rd.idx + 20 * FPS: jump_to(need)
         if DEFECT and need % DEFECT == 0 and need > 0: rd.get(need - 1)       # make sure the previous frame is buffered
         frame = fixed_frame(need); last_f = need
     if frame is None: raise SystemExit(f"decode ended early at output frame {k} (need src {need}, at {rd.idx})")

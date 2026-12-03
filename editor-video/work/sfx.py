@@ -119,3 +119,15 @@ save("stamp", stamp(), -8)
 
 # 8) short chime for mid-video reveals (the long one is kept for the very end)
 save("shimmer_short", shimmer(dur=0.75) * 1.0, -10)
+
+# 9) record scratch (a hard cut out of a quoted moment): the platter dragged back and let go — two quick strokes of pitched, gritty noise
+def scratch(dur=0.42):
+    n = int(dur * SR); t = np.arange(n) / SR
+    spd = np.where(t < 0.19, np.sin(np.pi * t / 0.19) ** 0.7, 0.75 * np.sin(np.pi * np.clip((t - 0.21) / 0.17, 0, 1)) ** 0.7)      # platter speed: back stroke, tiny stop, forward stroke
+    f = 260 + 2300 * spd
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = sum(np.sin(k * ph) / k for k in (1, 2, 3, 5)) * 0.5
+    grit = sweep_filter(rng.standard_normal(n), f * 1.6, q=1.6) * 1.6
+    x = (tone * 0.55 + grit) * spd ** 0.5 * (0.55 + 0.45 * np.sin(2 * np.pi * 43 * t) ** 2)                                         # groove flutter
+    return fade(reverb(hp(x, 180), t60=0.18, wet=0.05), 0.002, 0.012)
+save("scratch", scratch(), -7)

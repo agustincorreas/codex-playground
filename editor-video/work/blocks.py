@@ -340,3 +340,19 @@ def insert_clip(clip, t, dur, cuts=(), sound="whoosh_short"):
     INSERTS.append({"t": round(round(t * 30) / 30, 4), "dur": dur, "file": src[7:]})
     snd(t, sound, CARD_SND, pre=0.10)
     for c in cuts: snd(t + c, "tick", TICK_SND)
+
+def to_src(t):
+    """Source time of an edit time (inside one kept segment)."""
+    acc = 0.0
+    for sg in E["segments"]:
+        d_ = sg["out"] - sg["in"]
+        if t <= acc + d_ + 1e-6: return sg["in"] + (t - acc)
+        acc += d_
+    return E["segments"][-1]["out"]
+
+def old_phone(t0, t1, scratch=True):
+    """A quoted moment played as an old recording: black-and-white picture and telephone voice from t0 to t1 (keep it inside ONE segment,
+    normally from the cut before it to just before the next sentence), with a record scratch that ends on the hard cut back to normal."""
+    LOOKS.append({"t0": round(round(t0 * 30) / 30, 4), "t1": round(round(t1 * 30) / 30, 4), "look": "bw"})
+    AUDIO.setdefault("phone", []).append([round(to_src(t0 + 0.002), 3), round(to_src(t1 - 0.002), 3)])
+    if scratch: snd(t1, "scratch", -19.0, pre=0.40, max_peak_db=-7.0)      # the scratch runs out exactly on the cut back

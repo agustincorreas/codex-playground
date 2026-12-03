@@ -35,6 +35,20 @@ for a0, b0, g_db, r_s in A.get("duck_extra", []):
     k = np.hanning(2 * r + 1); k /= k.sum(); env = np.convolve(env, k, mode="same")
     x = x * env
 
+# 1d) telephone voice for a quoted moment: [[src_start, src_end], ...] -> narrow band, a little grit, same level; written back so the QA compares like with like
+if A.get("phone"):
+    from scipy.signal import butter, sosfiltfilt
+    sos = butter(4, [380, 2900], btype="band", fs=SR, output="sos")
+    for a0, b0 in A["phone"]:
+        n0, n1 = max(0, int(a0 * SR)), min(len(x), int(b0 * SR)); seg = x[n0:n1]
+        if len(seg) < SR // 20: continue
+        r0 = np.sqrt((seg ** 2).mean()) + 1e-9
+        ph = sosfiltfilt(sos, seg); ph = np.tanh(ph / (np.abs(ph).max() + 1e-9) * 3.0)          # band-limit, then drive it like a carbon microphone
+        ph = sosfiltfilt(sos, ph); ph *= r0 / (np.sqrt((ph ** 2).mean()) + 1e-9) * 10 ** (-1.5 / 20)
+        r = int(0.008 * SR); m = np.ones(len(seg)); m[:r] = np.linspace(0, 1, r); m[-r:] = np.linspace(1, 0, r)
+        x[n0:n1] = seg * (1 - m) + ph * m
+    sf.write(proc, x.astype(np.float32), SR, subtype="FLOAT")
+
 # 2) splice: the outgoing tail gets a long release (word tails / room decay are not chopped), the incoming side a short fade-in
 segs = proj["segments"]
 total = int(round(sum(s["out"] - s["in"] for s in segs) * SR))

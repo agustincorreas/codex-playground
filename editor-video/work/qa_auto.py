@@ -35,9 +35,11 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{pd}/audio/voice_final.wa
 subprocess.run(["python3", "-I", f"{S}/work/falign.py", f"{pd}/qa/voice16k.wav", f"{pd}/qa/kept.txt", f"{pd}/qa/align.json"], check=True, capture_output=True)
 al = json.load(open(f"{pd}/qa/align.json"))["words"]
 ds = np.array([a["s"] - w["s"] for a, w in zip(al, E["words"])])
-drops = [(w["w"], round(w["s"], 2)) for a, w in zip(al, E["words"]) if a["score"] < src[w["i"]]["score"] - 1.5]
+PH = P["audio_cfg"].get("phone", [])                      # words played through the telephone effect on purpose: the aligner hears them worse, the second transcription still has to get them
+fx = lambda w: any(a0 - 0.05 <= w["src_s"] <= b0 + 0.05 for a0, b0 in PH)
+drops = [(w["w"], round(w["s"], 2)) for a, w in zip(al, E["words"]) if a["score"] < src[w["i"]]["score"] - 1.5 and not fx(w)]
 res(len(al) == len(E["words"]) and not drops and np.abs(ds).max() < 0.15, "palabras enteras",
-    f"{len(al)}/{len(E['words'])} alineadas; desfase mediano {np.median(ds) * 1000:.0f} ms, máx {np.abs(ds).max() * 1000:.0f} ms; caídas de confianza: {drops or 'ninguna'}")
+    f"{len(al)}/{len(E['words'])} alineadas; desfase mediano {np.median(ds) * 1000:.0f} ms, máx {np.abs(ds).max() * 1000:.0f} ms; caídas de confianza: {drops or 'ninguna'}" + (f"; con efecto de teléfono (no se miden): {[w['w'] for w in E['words'] if fx(w)]}" if PH else ""))
 if ASR:
     subprocess.run(["python3", "-I", f"{S}/work/transcribe.py", f"{pd}/qa/voice16k.wav", f"{pd}/qa/asr.json"], check=True, capture_output=True)
     def norm(s):

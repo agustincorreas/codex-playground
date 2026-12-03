@@ -150,7 +150,7 @@ def build_captions():
     return [c for c in cards if not c["hidden"]]
 
 # ---------------------------------------------------------------- html helpers
-ITEMS = []; SFX = []; ZOOM = []; INSERTS = []
+ITEMS = []; SFX = []; ZOOM = []; INSERTS = []; LOOKS = []
 def esc(s): return _html.escape(s, quote=True)
 def d(**kw):
     """data-attributes string. in_/out map to data-in / data-out."""
@@ -197,6 +197,6 @@ proj = {"src": f"{S}/dl/src/raw.mov", "fps": FPS, "w": 1080, "h": 1920, "segment
         "audio_cfg": {"voice_chain": OPT.get("voice_chain", VOICE), "target_lufs": -14.0, "true_peak": -1.0, "sfx_dir": f"{S}/build/sfx", "end_fade_ms": 130, "pause_duck_soft_db": 4.0,
                       "pause_duck_db": float(OPT.get("pause_duck_db", 9.0)), "fade_out_ms": 70, "fade_in_ms": 12, **AUDIO},
         "words": [{"w": w["w"], "s": w["s"], "e": w["e"]} for w in WORDS],
-        "inserts": INSERTS, "sfx": sorted(SFX, key=lambda e: e["t"]), "captions": CAPS}
+        "inserts": INSERTS, "looks": LOOKS, "sfx": sorted(SFX, key=lambda e: e["t"]), "captions": CAPS}
 json.dump(proj, open(f"{OUT}/project.json", "w"), ensure_ascii=False, indent=1)
 print(f"project: {DUR:.2f}s (speech ends {SPEECH_END:.2f}, picture holds from {FREEZE_AT:.2f}), {len(CAPS)} caption cards, {len(ITEMS)} overlay items, {len(SFX)} sfx, {len(ZOOM)} zoom keys")

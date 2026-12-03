@@ -80,6 +80,7 @@ Lo propio de cada video vive en `videos/<nombre>/plan.py`; el estilo no se toca:
 - `plan()`: la secuencia de bloques de `work/blocks.py` — `hook_tag`, `big_title`, `lockup`, `bottle_card`,
   `rating_card`, `medal`, `pros_cons`, `photo_tiles`, `scoreboard`, `country_badge` (bandera + país), `cta_card`, `end_plate` — y los zooms (`gesture`).
   Infografías: `broll` (clip de stock detrás del orador, desde una hoja de sprites hecha con `work/sprite.py`),
+  `insert_clip` (clip o foto del dueño a pantalla completa, armado con `work/insert_clip.py`), `old_phone` (blanco y negro + voz de teléfono + rayón de disco),
   `ring_card`, `meter_card`, `bars_card`, `duo_card`, `map_card`, `store_card` y `behind` (frasco que aparece detrás
   donde señala). `videos/<nombre>/assets.json` lista el origen de cada imagen.
 - `AUDIO` y `END_WORD`: ajustes puntuales de sonido y la última palabra (donde se congela la imagen).
