@@ -19,9 +19,11 @@ No lee, no lista y no borra. Sin la clave compartida no hace nada.
    esta app": Configuración avanzada → Ir a … → Permitir).
 4. Copiar la **URL de la aplicación web** (termina en `/exec`) y pasársela a la sesión.
 
-La sesión guarda `{"url": …, "key": …}` en un archivo de su Drive (`editor-video-subida.json`) y lo lee desde ahí
-en cada sesión nueva. La clave **no va al repositorio**. Para anular todo: Implementar → Gestionar
-implementaciones → Archivar.
+La configuración es `{"url": …, "key": …}` en un archivo fuera del repositorio. La clave **no va al
+repositorio**. Para anular todo: Implementar → Gestionar implementaciones → Archivar.
+
+Importante: el código tiene que pedir el permiso completo de Drive (por eso `autorizar()` nombra
+`DriveApp.createFile`); con permiso de solo lectura la subida falla con 403. `ping` devuelve los permisos reales.
 
 ## Uso
 ```bash

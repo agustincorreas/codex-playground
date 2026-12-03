@@ -21,6 +21,7 @@ modelos ni las imágenes de terceros (Fragrantica, stock): eso vive en la carpet
 | Sonido | `work/sfx.py`, `work/audio_build.py` | voz procesada a −14 LUFS, pausas atenuadas, efectos sintetizados |
 | Gráficos | `work/overlay_render.js` + `build/overlay/runtime.js` | PNG transparentes cuadro a cuadro (Chromium / Playwright) |
 | Composición | `work/render.py` | video final H.264 + AAC (espejado corregido, color, zoom, tarjetas detrás del orador con matte) |
+| Entrega a Drive | `work/drive_upload.py` + `drive/Code.gs` (puente de Apps Script) | `editado.mov` en la carpeta del crudo, sin el tope de 10 MB del conector |
 | Todo junto | `work/make.sh <carpeta-proyecto> [crf] [preset]` | `out.mp4` |
 
 Herramientas de control: `work/joinspec.py` (espectrogramas de cada empalme), `work/cand_check.py`

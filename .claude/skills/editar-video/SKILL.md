@@ -91,8 +91,13 @@ dueño que lo haga: resolverlo solo.
    No usar revisores automáticos (subagentes) salvo un único repaso visual final si algo queda en duda. Además:
    - mirar una hoja de contactos de todo el video (un cuadro por segundo);
    - ortografía rioplatense (aplicás, animás, ananá) y datos en pantalla correctos.
-9. **Entregar**: remux a `editado.mov`; enviarlo por el chat (el conector de Drive solo sube hasta 10 MB, así que
-   la copia a la carpeta la hace el dueño). Sugerir un cuadro de portada con mirada a cámara y el título visible.
+9. **Entregar**: remux a `editado.mov` y **subirlo a la carpeta del crudo en Drive** con el puente (ver
+   `editor-video/drive/README.md`; probado con 1,3 GB, íntegro por MD5):
+   `python3 -I work/drive_upload.py editado.mov --to "<link de la carpeta o del crudo>" --replace --config <config>`.
+   El conector de Drive no sirve para esto (rechaza más de 10 MB). La configuración del puente (`url` + `key`) no
+   está en el repositorio: si la sesión no la tiene, pedírsela al dueño y no escribir la clave en ningún archivo
+   versionado. Si el puente falla, enviar el archivo por el chat y avisar. Pasarle el link de Drive del editado.
+   Sugerir un cuadro de portada con mirada a cámara y el título visible.
    Resumen: duración, frases quitadas (ofreciendo reponerlas), qué escuchar una vez, de dónde salió cada imagen.
 
 10. **Preguntar por Metricool** (siempre, al entregar cada video): "¿Lo dejo programado en Metricool?". No programar
@@ -103,8 +108,11 @@ dueño que lo haga: resolverlo solo.
       por qué costar 300 lucas. Este cuesta 40. Te digo qué me pareció."). Sin hashtags y sin adelantar el veredicto.
       Si el video abre con una intro misteriosa, no nombrar el perfume en el texto ni en el título de TikTok.
     - Etiqueta de marca o colaboración: solo si el dueño lo indica.
-    - Archivo: va **el render original, sin recomprimir**. Drive no acepta más de 10 MB desde la sesión, así que se
-      aloja por Git LFS (sin el tope de 100 MB de un archivo común de GitHub):
+    - Archivo: va **el render original, sin recomprimir**. El editado ya está en Drive (paso 9), así que si el dueño
+      lo programa a mano lo elige desde Drive en Metricool. Si lo programa la sesión, probar primero con el link
+      directo de Drive (`drive_upload.py … --replace --share` devuelve `directUrl`; deja el archivo visible para
+      quien tenga el link) y comprobar el `content-length` en `static.metricool.com`. ESTADO: Metricool con link de
+      Drive todavía sin probar; si no lo toma, usar Git LFS como hasta ahora:
       1. remux a `.mp4` (`ffmpeg -i editado.mov -c copy -movflags +faststart <nombre>.mp4`); si se manda `.mov`,
          Metricool lo convierte por su cuenta;
       2. repositorio de entregas: `agustincorreas/entregas-video` (solo videos; se puede borrar y recrear cuando se
