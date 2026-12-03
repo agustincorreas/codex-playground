@@ -10,6 +10,7 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
   page.on('pageerror', e => console.error('PAGE EXCEPTION:', e.message));
   await page.goto('file://' + path.resolve(html) + '?layer=' + layer);
   await page.evaluate(async () => { await window.prepare(); });
+  const fit = await page.evaluate(() => window.fitReport || []); if (layer !== 'back' || fit.length) for (const f of fit) console.log('  fit: ' + f);
   const manifest = new Array(n).fill(null);
   for (const k of ks) {
     const sig = await page.evaluate(t => window.renderFrame(t), k / fps);

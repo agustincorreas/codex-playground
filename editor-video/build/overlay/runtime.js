@@ -23,11 +23,41 @@
   let items = [], anims = [];
   const layer = new URLSearchParams(location.search).get('layer');
 
+
+  // No text may stick out of its card: shrink the offending lines until the card holds them (down to 55 %), then let them wrap.
+  function fitText() {
+    const shrink = (el, k) => { el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * k).toFixed(2) + 'px'; };
+    const report = [];
+    for (const card of document.querySelectorAll('.glass, .note-chip, .pill, .tile .txt')) {
+      const pr = parseFloat(getComputedStyle(card).paddingRight) || 0;
+      const texts = [...card.querySelectorAll('*')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
+      if (!texts.length && card.textContent.trim()) texts.push(card);
+      const over = () => { const lim = card.getBoundingClientRect().right - pr + 0.5;
+        return texts.filter(e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().right > lim; }); };
+      const base = new Map(texts.map(e => [e, parseFloat(getComputedStyle(e).fontSize)]));
+      let bad = over(), n = 0;
+      while (bad.length && n++ < 40) {
+        for (const e of bad) {
+          if (parseFloat(getComputedStyle(e).fontSize) > base.get(e) * 0.55) shrink(e, 0.95);
+          else { e.style.whiteSpace = 'normal'; e.style.overflowWrap = 'anywhere'; e.style.letterSpacing = '0'; }
+        }
+        bad = over();
+      }
+      if (n) report.push((bad.length ? 'STILL OVERFLOWS: ' : 'shrunk: ') + card.textContent.trim().replace(/\s+/g, ' ').slice(0, 40));
+    }
+    for (const el of document.querySelectorAll('.center .kw-num, .center .lk-main, .center .lk-script')) {   // centred titles stay inside the frame
+      let n = 0; while (el.getBoundingClientRect().width > 1000 && n++ < 40) shrink(el, 0.95);
+      if (n) report.push('title shrunk: ' + el.textContent.trim().slice(0, 40));
+    }
+    window.fitReport = report; return report;
+  }
+
   window.prepare = async function () {
     await Promise.all([...document.fonts].map(f => f.load().catch(() => null)));
     await document.fonts.ready;
     const imgs = [...document.images];
     await Promise.all(imgs.map(im => (im.decode ? im.decode().catch(() => null) : null)));
+    fitText();
     items = [...document.querySelectorAll('.item')].map(el => ({
       el, t0: parseFloat(el.dataset.t0), t1: parseFloat(el.dataset.t1), on: null,
       keep: !layer || (el.dataset.layer || 'front') === layer,

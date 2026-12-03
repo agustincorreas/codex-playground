@@ -97,9 +97,17 @@ def title_out(sent, phrase, gap=0.22):
 CX = 490                                # caption/title centre (the speaker and the product usually sit right of centre)
 def _dx(cx): return int(cx - 540)
 
-def hook_tag(t_out, kicker, question):
-    """Small tag with the open question, on screen from frame 0."""
-    card(0.0, t_out, f'<div class="kicker gold pk" style="margin-bottom:6px">{kicker}</div><div class="tag-q">{question}</div>', 150, instant=True, name="hook tag")
+def hook_tag(t_out, kicker, question, cx=540, top=800, size=128):
+    """The hook as a TITLE in the middle of the frame, on screen from frame 0 (never a small tag in a corner: if it is not worth a
+    centred title, do not show it). question: a few words (use <br> for two lines); kicker: the pill under it. Sits above the captions."""
+    t_out = out_on_cut(t_out)
+    item(0.0, t_out + 0.25, f"""
+ <div class="center" style="left:{_dx(cx)}px;top:{top}px"><div class="titlebox">
+   <div class="glow" {d(in_=0.0, anim="none", out=t_out, outanim="fade", outdur=0.18)}></div>
+   <div class="kw-num goldtext" style="font-size:{size}px;line-height:.96;letter-spacing:-0.01em;white-space:nowrap" {d(in_=0.0, anim="none", out=t_out, outanim="down", outdur=0.18)}>{question}</div><br>
+   <div class="kw-lab pill" {d(in_=0.0, anim="none", out=t_out, outanim="down", outdur=0.18)}>{kicker}</div>
+ </div></div>""", cls="kw")
+    LAYOUT.append(("hook title", 0.0, round(t_out, 2), 0))
 
 def big_title(t, t_out, big, label, unit="", cx=CX, top=1052, hit=(-25.5, -27.0), riser=None, label_delay=0.10):
     """Big serif keyword (a number, a word) with a pill label under it; replaces the captions while it is up."""

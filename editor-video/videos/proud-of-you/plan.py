@@ -29,7 +29,7 @@ def plan():
     zkey(ts(33, "y también"), 1.0, "cut"); zkey(DUR, 1.05, "inout")
 
     # ---- gancho: lo que promete y lo que cuesta
-    hook_tag(ts(0, "y vale") - 0.10, "Árabe", '<span style="font-size:36px">¿Seductor?</span>')
+    hook_tag(ts(0, "y vale") - 0.10, "Árabe", "¿Seductor?")
     big_title(ts(0, "40"), min(te(0, "Argentina") + 0.05, next_cut(ts(0, "40")) - 0.19), '<span style="font-size:.52em">$40.000</span>', "En&nbsp;Argentina", cx=640, top=TT + 60)
     shot("owner/ml_listing.jpg", ts(0, "y vale") - 0.05, next_cut(ts(0, "40")) - 0.22)           # la publicación de Mercado Libre que mandó el dueño
     # ---- producto y marca

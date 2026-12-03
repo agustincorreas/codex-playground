@@ -29,7 +29,7 @@ def plan():
 
     # ---- gancho y primer perfume
     t = ts(2, "Ravine")
-    hook_tag(next_cut(t) - 0.25, "Ravine", '<span style="font-size:48px">Ice vs<br>Ginger</span>')
+    hook_tag(next_cut(t) - 0.25, "Ravine", "Ice vs Ginger")
     lockup(t, ts(2, "Ice"), ts(2, "de French"), next_cut(t) - 0.20, "RAVINE", "Ice", "French&nbsp;Avenue", cx=C, top=TT)
     t = ts(2, "cítrico")
     medal("fragrantica/note_lemon.jpg", "Salida", "Cítricos", t, next_cut(t) - 0.25, 0)
