@@ -73,6 +73,12 @@ dueño que lo haga: resolverlo solo.
    - **ningún texto sobresale del recuadro de su tarjeta**: `runtime.js` achica o parte en dos líneas lo que no entra
      y deja el detalle en `window.fitReport`; igual, escribir rótulos cortos (1–2 palabras) y mirar en `preview.py`
      cada tarjeta antes de renderizar. Si algo sigue saliéndose («STILL OVERFLOWS»), acortar el texto: no se entrega;
+   - **títulos y subtítulos nunca se pisan, y nada tapa el producto**: un título/lockup no comparte zona con un
+     subtítulo (se oculta la frase con `HIDE` mientras dura el título y el título sale ≥0,3 s antes del subtítulo
+     siguiente). Ningún subtítulo ni título cae sobre la caja o el frasco que se está mostrando: se corren los
+     subtítulos de esa oración con `CAP_DY = {oración: px}` en `plan.py` (+ baja, − sube) y, si la caja llena el
+     cuadro, no va texto encima (el nombre entra cuando baja, en zona libre; `lockup(..., scale=)` para achicarlo).
+     Se verifica con `preview.py` en cada momento en que hay un objeto en mano o sobre la mesa.
    - **margen de seguridad**: Instagram se come una franja de cada borde al publicar. Ninguna tarjeta, foto o
      medallón queda a menos de 72 px de los costados (`LEFT`/`SAFE` en `blocks.py`; `shot` se acomoda solo) ni por
      encima de y = 285; no pasar `x`/`y` a mano que rompan ese margen y revisarlo en la hoja de `preview.py`;
