@@ -81,6 +81,19 @@ dueño que lo haga: resolverlo solo.
    la copia a la carpeta la hace el dueño). Sugerir un cuadro de portada con mirada a cámara y el título visible.
    Resumen: duración, frases quitadas (ofreciendo reponerlas), qué escuchar una vez, de dónde salió cada imagen.
 
+10. **Preguntar por Metricool** (siempre, al entregar cada video): "¿Lo dejo programado en Metricool?". No programar
+    sin que el dueño lo pida y **nunca elegir fecha ni hora por cuenta propia**: las da él.
+    - Redes por defecto: Instagram (Reel), TikTok y Facebook (Reel). Si las pide, también historias de Instagram o
+      Facebook (`type: STORY`, van sin texto).
+    - Texto: un título en línea con el tema del video, en forma de hipótesis o planteo ("Un perfume seductor no tiene
+      por qué costar 300 lucas. Este cuesta 40. Te digo qué me pareció."). Sin hashtags y sin adelantar el veredicto.
+      Si el video abre con una intro misteriosa, no nombrar el perfume en el texto ni en el título de TikTok.
+    - Etiqueta de marca o colaboración: solo si el dueño lo indica.
+    - Archivo: Drive no acepta más de 10 MB desde la sesión. Recodificar a menos de 100 MB (`libx264 -crf 19 -maxrate 7M`),
+      subirlo a `editor-video/entregas/<fecha>/` de la rama de trabajo (`git add -f`), pasarle a Metricool el link
+      `raw.githubusercontent.com` (el repositorio es público; Metricool copia el archivo a su almacenamiento) y después
+      borrar el archivo de la rama. Portada: `videoThumbnailUrl` con el cuadro sugerido.
+
 ## Límites conocidos
 - No se puede escuchar el audio: todo control de sonido es por medición; pedir siempre una escucha.
 - Instagram no es navegable desde acá; para contexto de la cuenta usar Metricool y los `editado.mov` de Drive.
