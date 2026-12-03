@@ -227,10 +227,12 @@ def flyby(img, t, y=330, h=520, dur=0.85, rtl=False, opacity=0.92):
     item(t - 0.02, t + dur + 0.05, f"""<img class="abs" src="{src}" style="left:{x0}px;top:{y}px;height:{h}px;width:auto;opacity:{opacity};filter:drop-shadow(0 14px 22px rgba(0,0,0,.35))" {d(in_=t, anim="none", drift=f"{v:.0f},0,0", out=t + dur, outanim="cut")}>""", layer="back")
     snd(t, "whoosh_short", CARD_SND - 3.0, pre=0.10, pan=0.3 if rtl else -0.3)
 
-def brand_badge(t, t_out, name, logo=None, kicker="Marca"):
-    """The brand on screen when he names it: its logo if we have the file, otherwise the name set as a wordmark."""
+def brand_badge(t, t_out, name, logo=None, kicker="Marca", label=None):
+    """The brand on screen when he names it: its logo if we have the file (white or light on transparent: the card is dark),
+    otherwise the name set as a wordmark. label: the name written small under a logo that is only an emblem."""
     src = asset(logo) if logo else None
     inner = f'<img src="{src}" style="display:block;width:100%;height:auto;opacity:1 !important">' if src else f'<div class="brand-word">{name}</div>'
+    if src and label: inner += f'<div style="margin-top:10px;font:800 21px/1.15 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--white);text-align:center">{label}</div>'
     card(t, t_out, f'<div class="kicker gold pk">{kicker}</div>{inner}', 150, w_max=240, name="brand")
     snd(t, "whoosh_short", CARD_SND - 2.5, pre=0.16)
 

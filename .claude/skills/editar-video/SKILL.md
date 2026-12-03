@@ -28,8 +28,11 @@ dueño que lo haga: resolverlo solo.
 - Resolver solo; preguntar únicamente si es imprescindible. Avisar al terminar.
 - **Notas**: cada ingrediente que nombra aparece como medallón (`medal`), no solo algunos. Las imágenes de notas
   salen de `https://fimgs.net/mdimg/sastojci/o.<id>.jpg` (lavanda = 1, vainilla = 74, coco = 138, ananá = 170…).
-- **Marca**: cuando dice la marca, mostrar su logo (`brand_badge` con `logo=`). Si no hay archivo del logo, va el
-  nombre como placa y se le pide el PNG al dueño.
+- **Marca**: cuando dice la marca, mostrar su logo (`brand_badge` con `logo=`). El logo se **busca**, no se le pide al dueño:
+  Wikimedia Commons (`upload.wikimedia.org`, SVG o PNG) o una búsqueda web de «<marca> logo png»; si el sitio está
+  bloqueado, pedir ese host con `update_environment`. Pasarlo a blanco sobre transparente (la tarjeta es oscura),
+  guardarlo en `assets/logos/` y anotarlo en `assets.json`; si es solo un emblema, sumar el nombre con `label=`.
+  Solo si no aparece en ningún lado va el nombre como placa, y se avisa.
 - **Sin frase de cierre**: nada de placas tipo "Perfumazo." al final; queda publicitario. El video termina en su
   última palabra (no usar `end_plate`).
 - **Otros perfumes que nombra**: el frasco recortado sin fondo pasa rápido por detrás de él (`flyby`, menos de 1 s),
