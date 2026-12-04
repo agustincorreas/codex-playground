@@ -119,10 +119,9 @@ dueño que lo haga: resolverlo solo.
       Si el video abre con una intro misteriosa, no nombrar el perfume en el texto ni en el título de TikTok.
     - Etiqueta de marca o colaboración: solo si el dueño lo indica.
     - Archivo: va **el render original, sin recomprimir**. El editado ya está en Drive (paso 9), así que si el dueño
-      lo programa a mano lo elige desde Drive en Metricool. Si lo programa la sesión, probar primero con el link
-      directo de Drive (`drive_upload.py … --replace --share` devuelve `directUrl`; deja el archivo visible para
-      quien tenga el link) y comprobar el `content-length` en `static.metricool.com`. ESTADO: Metricool con link de
-      Drive todavía sin probar; si no lo toma, usar Git LFS como hasta ahora:
+      lo programa a mano lo elige desde Drive en Metricool. Si lo programa la sesión, usar Git LFS
+      (probado el 4/12/2026: Metricool **no** toma el link de Drive de un video de 228 MB, ni el `directUrl` ni el
+      link común de compartir; corta por tiempo. No hace falta subir a Drive con `--share`):
       1. remux a `.mp4` (`ffmpeg -i editado.mov -c copy -movflags +faststart <nombre>.mp4`); si se manda `.mov`,
          Metricool lo convierte por su cuenta;
       2. repositorio de entregas: `agustincorreas/entregas-video` (solo videos; se puede borrar y recrear cuando se
