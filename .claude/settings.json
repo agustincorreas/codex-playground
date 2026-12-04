@@ -1,13 +1,23 @@
 {
   "permissions": {
     "allow": [
+      "Bash",
+      "Read",
+      "Edit",
+      "Write",
+      "WebSearch",
+      "WebFetch",
       "mcp__Metricool_Social_Media_Management",
       "mcp__Google_Drive__search_files",
       "mcp__Google_Drive__get_file_metadata",
       "mcp__Google_Drive__list_recent_files",
       "mcp__Google_Drive__read_file_content",
       "mcp__Google_Drive__download_file_content",
-      "mcp__Google_Drive__create_file"
+      "mcp__Google_Drive__create_file",
+      "mcp__Google_Sheets__get_spreadsheet",
+      "mcp__Google_Sheets__get_values",
+      "mcp__Google_Sheets__append_values",
+      "mcp__Google_Sheets__update_values"
     ]
   }
 }
