@@ -37,8 +37,8 @@ def plan():
 
     # ---- producto
     lockup(ts(5, "Amber"), ts(5, "Wood"), ts(5, "de Ajmal"), title_out(6, "Esto", 0.10), "AMBER", "Wood", "Ajmal&nbsp;·&nbsp;<b>2014</b>", cx=720)      # a la derecha: no tapa la placa del frasco
-    broll(ts(6, "Esto") - 0.06, ts(6, "y de los") - 0.04, "ins_6988.mov", 2.3)              # el frasco en la mano, placa al frente
-    broll(sent_span(7)[0] - 0.06, sent_span(7)[1] + 0.12, "ins_6986.mov", 5.35, crop=1.15)  # "una joya total, lujo": la tapa dorada (recortado abajo: no se ven los shorts)
+    insert_clip(ts(6, "Esto") - 0.06, ts(6, "y de los") - 0.04, "ins_6988.mov", 2.3)              # el frasco en la mano, placa al frente
+    insert_clip(sent_span(7)[0] - 0.06, sent_span(7)[1] + 0.12, "ins_6986.mov", 5.35, crop=1.15)  # "una joya total, lujo": la tapa dorada (recortado abajo: no se ven los shorts)
 
     # ---- por qué va a otro nivel
     check_list(ts(8, "no es dupe") - 0.05, sent_span(8)[1] + 0.20, "Otro nivel",
@@ -51,7 +51,7 @@ def plan():
     brand_badge(ts(11, "el nivel") - 0.05, sent_span(11)[1] + 0.20, "Ajmal", logo="extra/logo_ajmal_2x.png", kicker="Desde 1951")
 
     # ---- a qué huele
-    broll(sent_span(13)[0] - 0.10, ts(15, "aromática") - 0.06, "ins_6986.mov", 1.9, crop=1.15)   # el frasco de cerca (el tramo de la aplicación no va: se ven los shorts)
+    insert_clip(sent_span(13)[0] - 0.10, ts(15, "aromática") - 0.06, "ins_6986.mov", 1.9, crop=1.15)   # el frasco de cerca (el tramo de la aplicación no va: se ven los shorts)
     t_la, t_ma, t_ca = ts(15, "lavanda"), ts(15, "manzana"), ts(15, "cardamomo")
     t_end15 = ts(16, "tiene un corazón") - 0.10
     medal("fragrantica/note_lavender.jpg", "Salida", "Lavanda", t_la, t_ca - 0.14, 0)

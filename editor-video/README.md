@@ -21,6 +21,7 @@ modelos ni las imágenes de terceros (Fragrantica, stock): eso vive en la carpet
 | Sonido | `work/sfx.py`, `work/audio_build.py` | voz procesada a −14 LUFS, pausas atenuadas, efectos sintetizados |
 | Gráficos | `work/overlay_render.js` + `build/overlay/runtime.js` | PNG transparentes cuadro a cuadro (Chromium / Playwright) |
 | Composición | `work/render.py` | video final H.264 + AAC (espejado corregido, color, zoom, tarjetas detrás del orador con matte) |
+| Entrega a Drive | `work/drive_upload.py` + `drive/Code.gs` (puente de Apps Script) | `editado.mov` en la carpeta del crudo, sin el tope de 10 MB del conector |
 | Todo junto | `work/make.sh <carpeta-proyecto> [crf] [preset]` | `out.mp4` |
 
 Herramientas de control: `work/joinspec.py` (espectrogramas de cada empalme), `work/cand_check.py`
@@ -77,8 +78,14 @@ Lo propio de cada video vive en `videos/<nombre>/plan.py`; el estilo no se toca:
 
 - `CAPTIONS`: solo las frases que necesitan acentos (`*palabra*`) o texto oculto bajo un título (`[...]`); el resto se
   agrupa solo (1 a 3 palabras, sin palabras función sueltas).
-- `plan()`: la secuencia de bloques de `work/blocks.py` — `big_title`, `lockup`, `bottle_card`,
-  `rating_card`, `medal`, `pros_cons`, `photo_tiles`, `scoreboard`, `cta_card`, `check_list`, `flyby`, `brand_badge`, `broll` (insert de video), `cutaway` (foto a pantalla completa) — y los zooms (`gesture`).
+- `plan()`: la secuencia de bloques de `work/blocks.py` — `hook_tag`, `big_title`, `lockup`, `bottle_card`,
+  `rating_card`, `medal`, `pros_cons`, `photo_tiles`, `scoreboard`, `country_badge` (bandera + país), `cta_card`, `end_plate` — y los zooms (`gesture`).
+  Infografías: `broll` (clip de stock detrás del orador, desde una hoja de sprites hecha con `work/sprite.py`),
+  `ring_card`, `meter_card`, `bars_card`, `duo_card`, `map_card`, `store_card` y `behind` (frasco que aparece detrás
+  donde señala). `videos/<nombre>/assets.json` lista el origen de cada imagen.
+  Inserts del dueño: `insert_clip` (un clip suyo reemplaza la imagen mientras sigue la voz) y `cutaway` (foto a pantalla
+  completa). Subtítulos: `--set labels=` (no tapan la etiqueta del frasco, ver `work/label_track.py`), `CAP_TR`/`CAP_SCALE` y
+  `--set plan=plan_en.py` (versión traducida).
 - `AUDIO` y `END_WORD`: ajustes puntuales de sonido y la última palabra (donde se congela la imagen).
 
 `videos/1million-black/plan.py` sirve de ejemplo completo.

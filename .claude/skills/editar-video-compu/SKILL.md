@@ -21,11 +21,14 @@ dueño que lo haga: resolverlo solo.
 2. En su máquina: `ffmpeg`, Python 3 y Node con Playwright. Correr `editor-video/setup.sh <carpeta>` una sola vez; los
    modelos quedan guardados para los próximos videos.
 3. Ubicar la carpeta de Google Drive sincronizada (Drive para escritorio). Si existe, el crudo se lee de ahí y el
-   `editado.mov` se guarda ahí mismo: no hay límite de 10 MB ni paso manual.
+   `editado.mov` se guarda ahí mismo: no hay límite de 10 MB ni paso manual. Si no hay carpeta sincronizada, subirlo con
+   `work/drive_upload.py` (paso 9 de `/editar-video`).
 
 ## Diferencias con la versión de nube
 - **Render**: usar el codificador por hardware si está (`h264_videotoolbox` en Mac) para la pasada final.
 - **Entrega**: copiar `editado.mov` a la carpeta del crudo en Drive. Avisar cuando esté.
+- **Metricool**: igual que en la nube se pregunta siempre si lo deja programado. El archivo va sin recomprimir por
+  Git LFS, como indica el paso 10 de `/editar-video`.
 - **CapCut**: no manejar CapCut con clics (es lento y frágil; el pipeline por scripts es más rápido y repetible).
   Si el dueño quiere retocar a mano, dejarle en la carpeta del proyecto:
   - `limpio.mp4`: cortes + color + sonido, sin gráficos (`render.py … --no-overlay`);

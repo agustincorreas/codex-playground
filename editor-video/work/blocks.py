@@ -48,7 +48,8 @@ def person_left(t0, t1, y0, y1, pct=4):
         if best < 99999: vals.append(best)
     if not vals: return 380
     vals.sort(); return vals[min(len(vals) - 1, int(len(vals) * pct / 100))]
-LEFT, TOP = 34, 292                    # inside Instagram's 4:5 feed crop (y >= 285) as well as the full-screen safe area
+LEFT, TOP = 72, 292                    # safety margin: Instagram eats a strip of every edge when it publishes; nothing sits closer than 72 px to a side (and y >= 285 for the 4:5 feed crop)
+SAFE = LEFT
 WIDTHS = [212, 240, 270, 300]          # the slot has four widths only, so card edges do not wander
 LAYOUT = []
 def column(t_in, t_out, y0, y1, w_max=300):
@@ -97,9 +98,54 @@ def title_out(sent, phrase, gap=0.22):
 CX = 490                                # caption/title centre (the speaker and the product usually sit right of centre)
 def _dx(cx): return int(cx - 540)
 
-def hook_tag(t_out, kicker, question):
-    """Small tag with the open question, on screen from frame 0."""
-    card(0.0, t_out, f'<div class="kicker gold pk" style="margin-bottom:6px">{kicker}</div><div class="tag-q">{question}</div>', 150, instant=True, name="hook tag")
+def hook_tag(t_out, kicker, question, cx=540, top=800, size=128):
+    """The hook as a TITLE in the middle of the frame, on screen from frame 0 (never a small tag in a corner: if it is not worth a
+    centred title, do not show it). question: a few words (use <br> for two lines); kicker: the pill under it. Sits above the captions."""
+    t_out = out_on_cut(t_out)
+    item(0.0, t_out + 0.25, f"""
+ <div class="center" style="left:{_dx(cx)}px;top:{top}px"><div class="titlebox">
+   <div class="glow" {d(in_=0.0, anim="none", out=t_out, outanim="fade", outdur=0.18)}></div>
+   <div class="kw-num goldtext" style="font-size:{size}px;line-height:.96;letter-spacing:-0.01em;white-space:nowrap" {d(in_=0.0, anim="none", out=t_out, outanim="down", outdur=0.18)}>{question}</div><br>
+   <div class="kw-lab pill" {d(in_=0.0, anim="none", out=t_out, outanim="down", outdur=0.18)}>{kicker}</div>
+ </div></div>""", cls="kw")
+    LAYOUT.append(("hook title", 0.0, round(t_out, 2), 0))
+
+def hook_swap(steps, t_out, kicker, cx=540, top=820, size=112):
+    """A hook title that corrects itself: the first line is on screen from frame 0, gets struck through, and is replaced by the next one
+    (e.g. "Los más quemados" -> struck -> "Los más vendidos" -> "Los que más gustan"), so a negative opener does not stay as the message.
+    steps = [(text, time it appears (ignored for the first), time it is struck through or None)]; one line each, a few words."""
+    t_out = out_on_cut(t_out)
+    for n, (text, t_in, t_strike) in enumerate(steps):
+        t0 = 0.0 if n == 0 else t_in
+        t1 = steps[n + 1][1] if n + 1 < len(steps) else t_out
+        last = n + 1 == len(steps)
+        strike = (f'<div class="grow" style="position:absolute;left:-3%;width:106%;top:54%;height:{max(8, size // 11)}px;border-radius:6px;background:var(--white);box-shadow:0 2px 10px rgba(0,0,0,.5)" '
+                  f'{d(in_=t_strike, anim="grow", dur=0.26, out=t1, outanim="cut")}></div>') if t_strike is not None else ""
+        item(t0 - (0.0 if n == 0 else 0.05), t1 + 0.25, f"""
+ <div class="center" style="left:{_dx(cx)}px;top:{top}px"><div class="titlebox">
+   <div class="glow" {d(in_=t0, anim="none", out=t1, outanim="fade" if last else "cut", outdur=0.18)}></div>
+   <div style="position:relative;display:inline-block" {d(in_=t0, anim="none" if n == 0 else "pop", dur=0.34, out=t1, outanim="down" if last else "shrink", outdur=0.18 if last else 0.12)}>
+     <div class="kw-num goldtext" style="font-size:{size}px;line-height:1.0;letter-spacing:-0.01em;white-space:nowrap">{text}</div>{strike}</div><br>
+   <div class="kw-lab pill" {d(in_=t0, anim="none", out=t1, outanim="down" if last else "cut", outdur=0.18)}>{kicker}</div>
+ </div></div>""", cls="kw")
+        if t_strike is not None: snd(t_strike, "tick", TICK_SND)
+        if n: snd(t0 - 0.02, "pop_high", POP_SND)
+    LAYOUT.append(("hook title", 0.0, round(t_out, 2), 0))
+
+def place_panel(t, t_out, photo, country, flag, kicker="Viaje", y=292, h=440):
+    """A recognisable place of a country he names, as a wide photo across the TOP MIDDLE of the frame, BEHIND the speaker (matte), with the
+    flag and the country's name on it. Use it for trips instead of a small photo at one side."""
+    src = asset(photo)
+    if not src: return
+    t_out = out_on_cut(t_out); w = W_ - 2 * SAFE
+    item(t - 0.05, t_out + 0.3, f"""<div class="abs broll" style="left:{SAFE}px;top:{y}px;width:{w}px;height:{h}px" {d(in_=t, anim="scale", dur=0.40, out=t_out, outanim="fade", outdur=0.22)}>
+      <img src="{src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1 !important;transform:scale(1.06)" {d(in_=t - 0.05, anim="none", drift="0,0,0.012")}>
+      <div class="broll-shade"></div>
+      <div class="broll-chip" style="display:flex;align-items:center;gap:12px;padding:9px 18px 9px 10px" {d(in_=t + 0.18, anim="up", dist=14, dur=0.3)}>
+        <img src="{asset(flag)}" style="height:34px;width:auto;border-radius:5px;opacity:1 !important"><span><span style="color:var(--gold)">{kicker}</span> · {country}</span></div></div>""", layer="back")
+    LAYOUT.append(("place", round(t, 2), round(t_out, 2), w))
+    snd(t, "whoosh_soft", CARD_SND - 1.0, pre=0.22)
+
 
 def big_title(t, t_out, big, label, unit="", cx=CX, top=1052, hit=(-25.5, -27.0), riser=None, label_delay=0.10):
     """Big serif keyword (a number, a word) with a pill label under it; replaces the captions while it is up."""
@@ -113,10 +159,10 @@ def big_title(t, t_out, big, label, unit="", cx=CX, top=1052, hit=(-25.5, -27.0)
     if riser is not None: snd(t - 0.85, "riser", riser)
     snd(t - 0.03, "sub_hit", hit[0], hp=38, max_peak_db=-12.0); snd(t - 0.01, "shimmer_short", hit[1])
 
-def lockup(t, t_script, t_pill, t_out, main, script, pill_html, cx=410, top=1056):
+def lockup(t, t_script, t_pill, t_out, main, script, pill_html, cx=410, top=1056, scale=1.0):
     """Product name: heavy sans line + gold italic serif line + pill (brand · launch)."""
     item(t - 0.05, t_out + 0.25, f"""
- <div class="center lockup" style="left:{_dx(cx)}px;top:{top}px">
+ <div class="center lockup" style="left:{cx / scale - 540:.0f}px;top:{top / scale:.0f}px;zoom:{scale}">
    <div class="glow" style="width:880px;margin-left:-440px" {d(in_=t - 0.03, anim="fade", dur=0.3, out=t_out, outanim="fade", outdur=0.18)}></div>
    <div class="lk-main" style="word-spacing:0.16em" {d(in_=t - 0.03, anim="up", dist=44, dur=0.36, out=t_out, outanim="down", outdur=0.18)}>{main}</div>
    <div class="lk-script goldtext" {d(in_=t_script - 0.03, anim="up", dist=30, dur=0.36, out=t_out, outanim="down", outdur=0.18)}>{script}</div>
@@ -146,7 +192,7 @@ def medal(img, kick, name, t, t_out, slot, pan=-0.3, sound="pop_soft"):
     src = asset(img)
     if not src: return
     w = column(t, t_out, TOP_M + slot * PITCH, TOP_M + slot * PITCH + 290, w_max=300)
-    x = LEFT + max(0, (min(w, 270) - MED) // 2); y = TOP_M + slot * PITCH
+    x = LEFT + 44 + max(0, (min(w, 270) - MED - 88) // 2); y = TOP_M   # the label under the medallion is 44 px wider on each side: it too stays inside the margin + slot * PITCH
     item(t - 0.08, t_out + 0.3, f"""<div class="abs medal" style="left:{x}px;top:{y}px" {d(in_=t - 0.05, anim="pop", dur=0.36, out=t_out, outanim="shrink", outdur=0.18)}>
         <img src="{src}" style="transform:scale(1.06)" {d(in_=t - 0.05, anim="none", drift="0,0,0.014")}></div>""", layer="back")
     item(t - 0.08, t_out + 0.3, f"""<div class="abs note-lab" style="left:{x - 44}px;top:{y + MED + 10}px;width:{MED + 88}px" {d(in_=t + 0.06, anim="up", dist=16, dur=0.3, out=t_out, outanim="fade", outdur=0.14)}>
@@ -219,16 +265,139 @@ def flyby(img, t, y=330, h=520, dur=0.85, rtl=False, opacity=0.92):
     item(t - 0.02, t + dur + 0.05, f"""<img class="abs" src="{src}" style="left:{x0}px;top:{y}px;height:{h}px;width:auto;opacity:{opacity};filter:drop-shadow(0 14px 22px rgba(0,0,0,.35))" {d(in_=t, anim="none", drift=f"{v:.0f},0,0", out=t + dur, outanim="cut")}>""", layer="back")
     snd(t, "whoosh_short", CARD_SND - 3.0, pre=0.10, pan=0.3 if rtl else -0.3)
 
-def brand_badge(t, t_out, name, logo=None, kicker="Marca"):
-    """The brand on screen when he names it: its logo if we have the file, otherwise the name set as a wordmark."""
+def brand_badge(t, t_out, name, logo=None, kicker="Marca", label=None):
+    """The brand on screen when he names it: its logo if we have the file (white or light on transparent: the card is dark),
+    otherwise the name set as a wordmark. label: the name written small under a logo that is only an emblem."""
     src = asset(logo) if logo else None
     inner = f'<img src="{src}" style="display:block;width:100%;height:auto;opacity:1 !important">' if src else f'<div class="brand-word">{name}</div>'
+    if src and label: inner += f'<div style="margin-top:10px;font:800 21px/1.15 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--white);text-align:center">{label}</div>'
     card(t, t_out, f'<div class="kicker gold pk">{kicker}</div>{inner}', 150, w_max=240, name="brand")
     snd(t, "whoosh_short", CARD_SND - 2.5, pre=0.16)
 
+
+def logo_title(t, t_out, logo, pill_html=None, cx=540, top=1056, w=820):
+    """A brand's own wordmark as a centred title (white/light logo on transparent) when he says where to buy or who the partner is;
+    replaces the captions while it is up (HIDE the spoken name). pill_html: a short line under it."""
+    src = asset(logo)
+    if not src: return
+    pill = f'<br><div class="kw-lab pill" {d(in_=t + 0.12, anim="up", dist=14, dur=0.30, out=t_out, outanim="fade", outdur=0.16)}>{pill_html}</div>' if pill_html else ""
+    item(t - 0.05, t_out + 0.25, f"""
+ <div class="center" style="left:{_dx(cx)}px;top:{top}px"><div class="titlebox">
+   <div class="glow" style="width:880px;margin-left:-440px" {d(in_=t - 0.03, anim="fade", dur=0.3, out=t_out, outanim="fade", outdur=0.18)}></div>
+   <img src="{src}" style="position:relative;display:block;width:{w}px;height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55))" {d(in_=t - 0.03, anim="up", dist=40, dur=0.36, out=t_out, outanim="down", outdur=0.18)}>{pill}
+ </div></div>""", cls="lk")
+    snd(t - 0.05, "whoosh_soft", -24.0, pre=0.22)
+
+
+def country_badge(t, t_out, country, flag, kicker="Origen"):
+    """The flag of a country he names (where a perfume comes from, or where he is travelling), with its name under it.
+    flag: an image file, e.g. https://flagcdn.com/w320/ae.png (public domain). For a trip use kicker="Viaje"."""
+    inner = (f'<img src="{asset(flag)}" style="display:block;width:100%;height:auto;border-radius:10px;opacity:1 !important">'
+             f'<div style="margin-top:10px;font:800 24px/1.15 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--white);overflow-wrap:anywhere">{country}</div>')
+    card(t, t_out, f'<div class="kicker gold pk">{kicker}</div>{inner}', 230, w_max=212, name="country")
+    snd(t, "whoosh_short", CARD_SND - 2.5, pre=0.16)
+
+
+# ===================================================================================================================== INFOGRAPHICS
+# Extra blocks for rhythm: a moving picture behind the speaker, gauges, comparisons, a map. Same slot, same glass, same sounds.
+def broll(sprite, t, t_out, cols, frames, fw, fh, fps=30, y=292, h=520, label=None, snd_db=None):
+    """A stock clip playing in a wide panel BEHIND the speaker (he stays in front through the matte).
+    sprite = sheet made by work/sprite.py; keep it short (2-3 s) and never together with cards."""
+    src = asset(sprite)
+    if not src: return
+    t_out = out_on_cut(t_out); w = W_ - 2 * LEFT; k = max(w / fw, h / fh)
+    chip = f'<div class="broll-chip" {d(in_=t + 0.18, anim="up", dist=14, dur=0.3)}>{label}</div>' if label else ""
+    item(t - 0.05, t_out + 0.3, f"""<div class="abs broll" style="left:{LEFT}px;top:{y}px;width:{w}px;height:{h}px" {d(in_=t, anim="scale", dur=0.40, out=t_out, outanim="fade", outdur=0.22)}>
+      <div style="position:absolute;left:{(w - fw * k) / 2:.1f}px;top:{(h - fh * k) / 2:.1f}px;width:{fw}px;height:{fh}px;transform:scale({k:.4f});transform-origin:0 0">
+        <div style="width:{fw}px;height:{fh}px;background-image:url('{src}');background-repeat:no-repeat;opacity:1 !important" {d(in_=t - 0.05, anim="none", sprite=f"{cols},{frames},{fps},{fw},{fh}")}></div></div>
+      <div class="broll-shade"></div>{chip}</div>""", layer="back")
+    LAYOUT.append(("b-roll", round(t, 2), round(t_out, 2), w))
+    snd(t, "whoosh_soft", CARD_SND - 1.0 if snd_db is None else snd_db, pre=0.22)
+
+def ring_card(t, t_out, title, big, sub, share, t_fill=None, unit=""):
+    """Ring gauge with a number in the middle (e.g. hours of wear on a 12 h dial). share = 0..1 of the ring drawn at t_fill."""
+    tf = t + 0.2 if t_fill is None else t_fill; C = 2 * math.pi * 74
+    z = min(180, column(t, out_on_cut(t_out), TOP, TOP + 330, w_max=240) - 46) / 180
+    card(t, t_out, f"""<div class="kicker gold pk">{title}</div>
+   <div class="ring" style="zoom:{z:.3f}"><svg viewBox="0 0 180 180" width="180" height="180"><circle cx="90" cy="90" r="74" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="12"/>
+     <g transform="rotate(-90 90 90)"><circle cx="90" cy="90" r="74" fill="none" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" stroke-dasharray="{C:.1f}" stroke-dashoffset="{C:.1f}" {d(in_=tf, anim="dash", dur=0.9, dash=f"{C:.1f},{share}")}/></g></svg>
+     <div class="ring-num" {d(in_=tf + 0.05, anim="pop", dur=0.34)}>{big}<span>{unit}</span></div></div>
+   <div class="ring-sub" style="font-size:{25 if z > 0.95 else 22}px" {d(in_=tf + 0.30, anim="fade", dur=0.3)}>{sub}</div>""", 330, w_max=240, name="ring")
+    snd(t, "whoosh_short", CARD_SND, pre=0.16); snd(tf, "pop_soft", POP_SND, pan=-0.3)
+
+def meter_card(t, t_out, title, rows, foot=None):
+    """Level meters, five segments each. rows = [(label, level 0..5, time it lights up)]."""
+    body = ""; hh = 110 + 78 * len(rows) + (50 if foot else 0)
+    tight = ' style="font-size:20px;letter-spacing:.06em"' if column(t, out_on_cut(t_out), TOP, TOP + hh) <= 212 else ""   # long labels must fit a narrow slot
+    for lab, lvl, ti in rows:
+        segs = "".join('<i class="seg">' + (f'<b {d(in_=ti + 0.06 * k, anim="fade", dur=0.16)}></b>' if k < lvl else "") + '</i>' for k in range(5))
+        body += f'<div class="mt-row" {d(in_=t + 0.16, anim="fade", dur=0.25)}><div class="dur-lab"{tight}>{lab}</div><div class="segs">{segs}</div></div>'
+        snd(ti - 0.04, "tick", TICK_SND, pan=-0.3)
+    if foot: body += f'<div class="mt-foot" {d(in_=rows[-1][2] + 0.45, anim="fade", dur=0.3)}>{foot}</div>'
+    card(t, t_out, f'<div class="kicker gold pk"{tight}>{title}</div>{body}', hh, name="meter")
+    snd(t, "whoosh_short", CARD_SND, pre=0.16)
+
+def bars_card(t, t_out, title, rows, foot=None, t_foot=None):
+    """Comparison bars with the value written out. rows = [(label, value, time, bar %, gold?)]; foot = the take-away line."""
+    body = ""; wv = column(t, out_on_cut(t_out), TOP, TOP + 120 + 128 * len(rows)); fs = {212: 41, 240: 47, 270: 53}.get(wv, 58)
+    for lab, val, tv, pct, gold in rows:
+        body += f"""<div class="dur-row" {d(in_=tv - 0.04, anim="up", dist=12, dur=0.28)}><div class="dur-lab">{lab}</div>
+      <b class="bar-val{' g' if gold else ''}" style="font-size:{fs}px">{val}</b><div class="bar-track"><div class="bar-fill {'gold ' if gold else ''}grow" style="width:{pct}%" {d(in_=tv, anim="grow", dur=0.8)}></div></div></div>"""
+    if foot: body += f'<div class="mt-foot big" {d(in_=t_foot, anim="pop", dur=0.34)}>{foot}</div>'
+    card(t, t_out, f'<div class="kicker gold pk">{title}</div>{body}', 120 + 128 * len(rows) + (70 if foot else 0), name="bars")
+    snd(t, "whoosh_short", CARD_SND, pre=0.16)
+    for r in rows[1:]: snd(r[2] - 0.03, "pop_soft", POP_SND, pan=-0.3)
+    if foot: snd(t_foot - 0.03, "pop_high", POP_SND, pan=-0.3)
+
+def duo_card(t, t_out, title, rows):
+    """Two products side by side in words: rows = [(product picture, name, line, time)]; each lights up when he points at it."""
+    body = ""
+    for img, name, line, ti in rows:
+        src = asset(img)
+        body += f"""<div class="duo" {d(in_=ti - 0.04, anim="up", dist=16, dur=0.30)}><div class="duo-name">{name}</div>
+      <div class="duo-row"><div class="duo-pic"><img src="{src}"></div><div class="duo-line">{line}</div></div></div>"""
+        snd(ti - 0.04, "pop_soft", POP_SND, pan=-0.3)
+    card(t, t_out, f'<div class="kicker gold pk">{title}</div>{body}', 90 + 175 * len(rows), name="duo")
+    snd(t, "whoosh_short", CARD_SND, pre=0.16)
+
+def map_card(t, t_out, kicker, place, path, pin, box="0 0 100 100"):
+    """Country outline that draws in, with a pin. path/pin/box come from the video's plan (SVG path data in the same viewBox)."""
+    fs = {212: 38, 240: 44}.get(column(t, out_on_cut(t_out), TOP, TOP + 330, w_max=270), 50)   # the name must fit the slot
+    card(t, t_out, f"""<div class="kicker gold pk" style="white-space:normal;line-height:1.2">{kicker}</div>
+   <svg viewBox="{box}" width="100%" style="display:block;overflow:visible"><path d="{path}" fill="rgba(255,255,255,.10)" stroke="var(--gold)" stroke-width="1.4" stroke-linejoin="round" {d(in_=t + 0.12, anim="wipe", dur=0.7)}/>
+     <circle cx="{pin[0]}" cy="{pin[1]}" r="3.4" fill="var(--gold)" {d(in_=t + 0.75, anim="pop", dur=0.3)}/><circle cx="{pin[0]}" cy="{pin[1]}" r="7.5" fill="none" stroke="var(--gold)" stroke-width="1" {d(in_=t + 0.85, anim="pop", dur=0.4)}/></svg>
+   <div class="map-name" style="font-size:{fs}px" {d(in_=t + 0.55, anim="up", dist=12, dur=0.3)}>{place}</div>""", 360, w_max=270, name="map")
+    snd(t, "whoosh_short", CARD_SND, pre=0.16); snd(t + 0.75, "pop_high", POP_SND, pan=-0.3)
+
+def store_card(t, t_out, kicker, price, lines, t_price=None):
+    """Where to buy: price in big type and ticked lines. lines = [(text, time)]."""
+    tp = t + 0.15 if t_price is None else t_price
+    fs = {212: 38, 240: 50, 270: 64}.get(column(t, out_on_cut(t_out), TOP, TOP + 190 + 62 * len(lines)), 84)
+    card(t, t_out, f"""<div class="kicker gold pk" style="white-space:normal;line-height:1.2">{kicker}</div><div class="store-price goldtext" style="font-size:{fs}px" {d(in_=tp, anim="pop", dur=0.34)}>{price}</div>"""
+         + "".join(_li("check", x, ti, t) for x, ti in lines), 215 + 62 * len(lines), name="store")
+    snd(t, "whoosh_short", CARD_SND, pre=0.16)
+    for _, ti in lines: snd(ti - 0.04, "tick", TICK_SND, pan=-0.3)
+
+def behind(img, t, t_out, x=72, y=330, h=560, opacity=0.96):
+    """A bottle cut-out that shows up BEHIND the speaker where he points ('this one, back here'): brief, no name on it."""
+    src = asset(img)
+    if not src: return
+    t_out = out_on_cut(t_out)
+    item(t - 0.05, t_out + 0.3, f"""<img class="abs" src="{src}" style="left:{x}px;top:{y}px;height:{h}px;width:auto;opacity:{opacity};filter:drop-shadow(0 16px 26px rgba(0,0,0,.40))" {d(in_=t, anim="pop", dur=0.38, drift="0,-6,0.012", out=t_out, outanim="shrink", outdur=0.2)}>""", layer="back")
+    snd(t, "whoosh_short", CARD_SND - 2.0, pre=0.12, pan=-0.3)
+
+def shot(img, t, t_out, x=None, y=290, w=330, layer="back"):
+    """A screenshot the owner sent (a shop listing, a post) as a rounded card; by default behind the speaker, beside the head."""
+    src = asset(img)
+    if not src: return
+    x = W_ - SAFE - w if x is None else max(SAFE, min(x, W_ - SAFE - w))     # never closer than the safety margin to an edge
+    t_out = out_on_cut(t_out)
+    item(t - 0.05, t_out + 0.3, f"""<img class="abs" src="{src}" style="left:{x}px;top:{y}px;width:{w}px;height:auto;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.42)" {d(in_=t, anim="up", dist=26, dur=0.36, drift="0,-5,0.010", out=t_out, outanim="fade", outdur=0.2)}>""", layer=layer)
+    snd(t, "whoosh_short", CARD_SND - 2.0, pre=0.14, pan=0.3)
+
 # ===================================================================================================================== INSERTS
 import subprocess as _sp
-def broll(t0, t1, clip, ss, push=0.012, sound=True, crop=1.0):
+def insert_clip(t0, t1, clip, ss, push=0.012, sound=True, crop=1.0):
     """Insert clip (dl/src/<clip>) that replaces the picture from t0 to t1 while the voice keeps running; ss = where to start inside the clip.
     crop > 1 enlarges the clip keeping its top edge (cuts off the bottom of the picture, e.g. something that should not be seen).
     Frames are extracted once to build/broll/. Keep back-layer cards out of this stretch (there is no speaker to hide behind)."""

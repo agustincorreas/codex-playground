@@ -33,9 +33,9 @@ FRZ = P.get("freeze")                       # {"at": edit time where the picture
 N = int(round(P.get("duration", total) * FPS)) if FRZ else int(round(total * FPS))
 
 def src_frame_for(k):
-    t = k / FPS
-    i = min(len(segs) - 1, max(0, int(np.searchsorted(acc, t + 1e-6, side="right") - 1)))     # the cut lands on its own frame even when the running sum is a hair above it
-    return int(math.floor((segs[i]["in"] + max(0.0, t - acc[i])) * FPS + 1e-6))
+    t = k / FPS + 1e-3                   # tolerance: cut times are frame-snapped but stored with 3 decimals
+    i = min(len(segs) - 1, max(0, int(np.searchsorted(acc, t, side="right") - 1)))
+    return int(math.floor((segs[i]["in"] + (t - acc[i])) * FPS + 1e-6))
 
 src_idx = [src_frame_for(min(k, int(round(FRZ["at"] * FPS))) if FRZ else k) for k in range(N)]
 
@@ -190,7 +190,7 @@ first_src = src_idx[k0]
 grade = P.get("grade") or "null"
 seek_frame = max(0, first_src - FPS)
 dec = ["ffmpeg", "-v", "fatal"] + (["-ss", f"{(seek_frame - 0.5) / FPS:.6f}"] if seek_frame > 0 else []) + ["-i", P["src"], "-an",
-       "-vf", f"scale=in_color_matrix=bt709:in_range=tv:out_range=pc:flags=bicubic,format=gbrp,{'hflip,' if P.get('hflip') else ''}{grade},format=bgr24",
+       "-vf", f"scale={W}:{H}:in_color_matrix=bt709:in_range=tv:out_range=pc:flags=lanczos,format=gbrp,{'hflip,' if P.get('hflip') else ''}{grade},format=bgr24",
        "-f", "rawvideo", "-pix_fmt", "bgr24", "-vsync", "0", "-"]
 pd = subprocess.Popen(dec, stdout=subprocess.PIPE, bufsize=W * H * 3 * 4)
 

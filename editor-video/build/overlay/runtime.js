@@ -2,10 +2,12 @@
 // (absolute seconds on the OUTPUT timeline); renderFrame(t) computes all styles from t alone.
 //
 // Item root:      <div class="item" data-t0 data-t1 data-layer="front|back">  (display:none outside [t0,t1))
-// Animated child: data-in="12.40" [data-anim="up|fade|pop|word|grow|wipe|scale|none"] [data-dur="0.33"] [data-dist="36"]
+// Animated child: data-in="12.40" [data-anim="up|fade|pop|word|grow|wipe|scale|dash|none"] [data-dur="0.33"] [data-dist="36"]
 //                 [data-out="15.2"] [data-outanim="fade|down|up|cut|shrink"] [data-outdur="0.16"]
 //                 [data-count="0,48"]   (text counts between two numbers during the entrance)
 //                 [data-drift="dx,dy,ds"] (px/s, px/s, scale/s continuous motion while visible, relative to data-in)
+//                 [data-sprite="cols,frames,fps,fw,fh"] (moving picture: steps the background through a sprite sheet)
+//                 [data-dash="len,share"] with data-anim="dash" (draws an SVG stroke, e.g. a ring gauge)
 (function () {
   const E = {
     linear: u => u,
@@ -21,11 +23,41 @@
   let items = [], anims = [];
   const layer = new URLSearchParams(location.search).get('layer');
 
+
+  // No text may stick out of its card: shrink the offending lines until the card holds them (down to 55 %), then let them wrap.
+  function fitText() {
+    const shrink = (el, k) => { el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * k).toFixed(2) + 'px'; };
+    const report = [];
+    for (const card of document.querySelectorAll('.glass, .note-chip, .pill, .tile .txt, .cut-lab')) {
+      const pr = parseFloat(getComputedStyle(card).paddingRight) || 0;
+      const texts = [...card.querySelectorAll('*')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
+      if (!texts.length && card.textContent.trim()) texts.push(card);
+      const over = () => { const lim = card.getBoundingClientRect().right - pr + 0.5;
+        return texts.filter(e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().right > lim; }); };
+      const base = new Map(texts.map(e => [e, parseFloat(getComputedStyle(e).fontSize)]));
+      let bad = over(), n = 0;
+      while (bad.length && n++ < 40) {
+        for (const e of bad) {
+          if (parseFloat(getComputedStyle(e).fontSize) > base.get(e) * 0.55) shrink(e, 0.95);
+          else { e.style.whiteSpace = 'normal'; e.style.overflowWrap = 'anywhere'; e.style.letterSpacing = '0'; }
+        }
+        bad = over();
+      }
+      if (n) report.push((bad.length ? 'STILL OVERFLOWS: ' : 'shrunk: ') + card.textContent.trim().replace(/\s+/g, ' ').slice(0, 40));
+    }
+    for (const el of document.querySelectorAll('.center .kw-num, .center .lk-main, .center .lk-script')) {   // centred titles stay inside the frame
+      let n = 0; while (el.getBoundingClientRect().width > 1000 && n++ < 40) shrink(el, 0.95);
+      if (n) report.push('title shrunk: ' + el.textContent.trim().slice(0, 40));
+    }
+    window.fitReport = report; return report;
+  }
+
   window.prepare = async function () {
     await Promise.all([...document.fonts].map(f => f.load().catch(() => null)));
     await document.fonts.ready;
     const imgs = [...document.images];
     await Promise.all(imgs.map(im => (im.decode ? im.decode().catch(() => null) : null)));
+    fitText();
     items = [...document.querySelectorAll('.item')].map(el => ({
       el, t0: parseFloat(el.dataset.t0), t1: parseFloat(el.dataset.t1), on: null,
       keep: !layer || (el.dataset.layer || 'front') === layer,
@@ -35,33 +67,17 @@
         tout: k.dataset.out !== undefined ? parseFloat(k.dataset.out) : null, outanim: k.dataset.outanim || 'fade', outdur: parseFloat(k.dataset.outdur || '0.16'),
         count: k.dataset.count ? k.dataset.count.split(',').map(Number) : null, countFmt: k.dataset.countfmt || '',
         drift: k.dataset.drift ? k.dataset.drift.split(',').map(Number) : null, last: null,
+        sprite: k.dataset.sprite ? k.dataset.sprite.split(',').map(Number) : null,   // cols,frames,fps,frameW,frameH
+        dash: k.dataset.dash ? k.dataset.dash.split(',').map(Number) : null,         // path length, share drawn at the end
         base: (() => { const f = getComputedStyle(k).filter; return f && f !== 'none' ? f : ''; })(),
       })),
     }));
-    // No text may stick out of its card: any single-line text wider than the card's inner width is scaled down until it fits.
-    window.fitted = [];
-    for (const cardEl of document.querySelectorAll('.glass, .note-chip, .cut-lab, .pill')) {
-      const cs = getComputedStyle(cardEl);
-      const inner = cardEl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      const left = cardEl.getBoundingClientRect().left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth);
-      if (!(inner > 20)) continue;
-      for (const el of cardEl.querySelectorAll('*')) {
-        if (el.children.length && ![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
-        if (!el.textContent.trim() || el.closest('svg')) continue;
-        const range = document.createRange(); range.selectNodeContents(el);
-        let guard = 0, size = parseFloat(getComputedStyle(el).fontSize);
-        const over = () => { const r = range.getBoundingClientRect(); return r.width > 0 && (r.right > left + inner + 0.5); };
-        const was = size;
-        while (over() && size > 11 && guard++ < 60) { size *= 0.96; el.style.fontSize = size.toFixed(2) + 'px'; }
-        if (size !== was) window.fitted.push(el.textContent.trim().slice(0, 30) + ' ' + was + '->' + size.toFixed(1));
-      }
-    }
     for (const it of items) if (!it.keep) it.el.style.display = 'none';
     return items.length;
   };
 
   function styleFor(k, t) {
-    let op = 1, tx = 0, ty = 0, sc = 1, sx = 1, blur = 0, clip = null, text = null;
+    let op = 1, tx = 0, ty = 0, sc = 1, sx = 1, blur = 0, clip = null, text = null, extra = '';
     const u = clamp01((t - k.tin) / Math.max(EPS, k.dur));
     if (t < k.tin - EPS) op = 0;
     else {
@@ -76,8 +92,10 @@
         case 'word': { const e = E[k.ease || 'outCubic'](u); op = clamp01(u * 1.6); ty = (1 - e) * 10; sc = 0.94 + 0.06 * e; break; }
         case 'grow': { sx = E[k.ease || 'inOut'](u); break; }
         case 'wipe': { const e = E[k.ease || 'outQuart'](u); clip = `inset(0 ${((1 - e) * 100).toFixed(2)}% 0 0)`; break; }
+        case 'dash': { const e = E[k.ease || 'inOut'](u); if (k.dash) extra = 'd' + (k.dash[0] * (1 - k.dash[1] * e)).toFixed(2); break; }
         case 'none': default: break;
       }
+      if (k.sprite) { const n = Math.max(0, Math.min(k.sprite[1] - 1, Math.floor((t - k.tin) * k.sprite[2] + 1e-4))); extra = 's' + n; }
       if (k.count) { const e = E.outCubic(u); const v = k.count[0] + (k.count[1] - k.count[0]) * e; text = (k.count[1] % 1 === 0 && k.count[0] % 1 === 0 ? Math.round(v).toString() : v.toFixed(1).replace('.', ',')) + k.countFmt; }
       if (k.drift) { const dt = Math.max(0, t - k.tin); tx += k.drift[0] * dt; ty += k.drift[1] * dt; sc *= 1 + k.drift[2] * dt; }
     }
@@ -91,7 +109,7 @@
         case 'fade': default: op *= 1 - E.outCubic(v); break;
       }
     }
-    return { op, tx, ty, sc, sx, blur, clip, text };
+    return { op, tx, ty, sc, sx, blur, clip, text, extra };
   }
 
   window.renderFrame = function (t) {
@@ -107,7 +125,7 @@
       for (let j = 0; j < it.kids.length; j++) {
         const k = it.kids[j];
         const st = styleFor(k, t);
-        const key = `${st.op.toFixed(3)}|${st.tx.toFixed(2)}|${st.ty.toFixed(2)}|${st.sc.toFixed(4)}|${st.sx.toFixed(4)}|${st.blur.toFixed(2)}|${st.clip || ''}|${st.text || ''}`;
+        const key = `${st.op.toFixed(3)}|${st.tx.toFixed(2)}|${st.ty.toFixed(2)}|${st.sc.toFixed(4)}|${st.sx.toFixed(4)}|${st.blur.toFixed(2)}|${st.clip || ''}|${st.text || ''}|${st.extra}`;
         if (st.op > 0.001) any = true;
         if (key !== k.last) {
           const e = k.el.style;
@@ -116,6 +134,8 @@
           e.filter = st.blur > 0.05 ? `blur(${st.blur.toFixed(2)}px) ${k.base}`.trim() : k.base;
           if (st.clip !== null) e.clipPath = st.clip;
           if (st.text !== null && k.el.textContent !== st.text) k.el.textContent = st.text;
+          if (st.extra && st.extra[0] === 'd') e.strokeDashoffset = st.extra.slice(1);
+          if (st.extra && st.extra[0] === 's') { const n = +st.extra.slice(1); e.backgroundPosition = `${-(n % k.sprite[0]) * k.sprite[3]}px ${-Math.floor(n / k.sprite[0]) * k.sprite[4]}px`; }
           k.last = key;
         }
         if (st.op > 0.001) s += j + ':' + key + ';';

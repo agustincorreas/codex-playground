@@ -52,6 +52,7 @@ EMPH = set()      # words shown in the accent colour when captions are grouped a
 HIDE = {}         # {sentence: "phrase"}: spoken words covered by a title (no caption)
 CAP_SCALE = 1.0   # size of every caption (translated subtitles run longer: e.g. 0.86)
 CAP_TR = {}       # {sentence: [(spoken phrase where the card starts, translated card text or None for "covered by a title"), ...]}: subtitles in another language
+CAP_DY = {}       # {sentence: px}: captions of that sentence move down (+) or up (-) so they never sit on the product, the box or a title
 exec(open(f"{VIDEO}/{OPT.get('plan', 'plan.py')}").read())
 # the picture holds on a clean frame under the end card, just after the last word has finished
 _last_e = te(*END_WORD) if END_WORD else WORDS[-1]["e"]
@@ -121,6 +122,7 @@ def build_captions():
                     cards.append({"t0": a, "t1": b, "last_e": b - 0.02, "words": wl, "sent": s, "hidden": False, "text": " ".join(w["text"] for w in wl)})
             continue
         script = CAPTIONS.get(s) or auto_script(ws)
+        if OPT.get("dump_captions"): print(f' {s}: "{script}",')      # --set dump_captions=1: starting point for hand-written lines
         for raw in [c.strip() for c in script.split("|")]:
             hidden = raw.startswith("[") and raw.endswith("]")
             card = []; em = False
@@ -174,7 +176,7 @@ ITEMS = []; SFX = []; ZOOM = []; BROLL = []
 def esc(s): return _html.escape(s, quote=True)
 def d(**kw):
     """data-attributes string. in_/out map to data-in / data-out."""
-    m = {"in_": "in", "out": "out", "anim": "anim", "dur": "dur", "dist": "dist", "ease": "ease", "outanim": "outanim", "outdur": "outdur", "count": "count", "countfmt": "countfmt", "drift": "drift"}
+    m = {"in_": "in", "out": "out", "anim": "anim", "dur": "dur", "dist": "dist", "ease": "ease", "outanim": "outanim", "outdur": "outdur", "count": "count", "countfmt": "countfmt", "drift": "drift", "sprite": "sprite", "dash": "dash"}
     return " ".join(f'data-{m[k]}="{v:.3f}"' if isinstance(v, float) else f'data-{m[k]}="{v}"' for k, v in kw.items() if v is not None)
 def item(t0, t1, body, layer="front", cls=""):
     ITEMS.append(f'<div class="item {cls}" data-t0="{max(0.0, t0):.3f}" data-t1="{t1:.3f}" data-layer="{layer}">{body}</div>')
@@ -261,6 +263,7 @@ def _avoid_labels():
     print(f"captions vs label plate: column at x={int(col_cx - COL_W / 2)}; {moved} of {len(CAPS)} cards nudged from their steady place; smaller: {sum(1 for c in CAPS if c.get('k'))}; no free place: {stuck or 'none'}")
 def _cap_style(c):
     st = ""
+    if CAP_DY.get(c["sent"]): st += f"margin-top:{CAP_DY[c['sent']]}px;"
     if "col" in c: st += f"left:{c['col']}px;width:{COL_W}px;top:auto;bottom:{1920 - CAP_Y1 + 10}px;height:auto;flex-wrap:wrap;line-height:1.06;"
     if c.get("dx") or c.get("dy") or c.get("k") or CAP_SCALE != 1: st += f"transform:translate({c.get('dx', 0)}px,{c.get('dy', 0)}px) scale({c.get('k', CAP_SCALE):.3f});transform-origin:50% 100%;"
     return f' style="{st}"' if st else ""
