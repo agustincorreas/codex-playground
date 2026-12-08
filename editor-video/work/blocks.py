@@ -192,7 +192,7 @@ def medal(img, kick, name, t, t_out, slot, pan=-0.3, sound="pop_soft"):
     src = asset(img)
     if not src: return
     w = column(t, t_out, TOP_M + slot * PITCH, TOP_M + slot * PITCH + 290, w_max=300)
-    x = LEFT + 44 + max(0, (min(w, 270) - MED - 88) // 2); y = TOP_M   # the label under the medallion is 44 px wider on each side: it too stays inside the margin + slot * PITCH
+    x = LEFT + 44 + max(0, (min(w, 270) - MED - 88) // 2); y = TOP_M + slot * PITCH   # the label under the medallion is 44 px wider on each side: it too stays inside the margin
     item(t - 0.08, t_out + 0.3, f"""<div class="abs medal" style="left:{x}px;top:{y}px" {d(in_=t - 0.05, anim="pop", dur=0.36, out=t_out, outanim="shrink", outdur=0.18)}>
         <img src="{src}" style="transform:scale(1.06)" {d(in_=t - 0.05, anim="none", drift="0,0,0.014")}></div>""", layer="back")
     item(t - 0.08, t_out + 0.3, f"""<div class="abs note-lab" style="left:{x - 44}px;top:{y + MED + 10}px;width:{MED + 88}px" {d(in_=t + 0.06, anim="up", dist=16, dur=0.3, out=t_out, outanim="fade", outdur=0.14)}>
