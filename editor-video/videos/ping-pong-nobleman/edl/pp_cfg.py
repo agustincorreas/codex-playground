@@ -4,7 +4,8 @@ i=[k for k,w in enumerate(W) if w["w"]=="2026."][0]; assert W[i+1]["w"]=="One"
 W[i]["e"]=16.00; W[i+1]["s"]=17.27
 json.dump(d,open("analysis/src_words.json","w"),ensure_ascii=False)
 DROP={0:"previa",1:"previa",2:"previa",4:"prescindible",13:"confusión",14:"confusión",15:"confusión",16:"confusión",19:"confusión",22:"repetida",28:"superpuesta",30:"superpuesta",
-36:"toma repetida",37:"toma repetida",38:"toma repetida",47:"repetida",49:"prescindible",54:"repetida",55:"repetida",61:"prescindible",62:"prescindible",63:"toma repetida",73:"final"}
+36:"toma repetida",37:"toma repetida",38:"toma repetida",47:"repetida",49:"prescindible",54:"repetida",55:"repetida",61:"prescindible",62:"prescindible",63:"toma repetida",73:"final",
+21:"respuesta de Nobleman (pedido del dueño)",35:"respuesta de Nobleman (pedido del dueño)",58:"respuesta de Nobleman (pedido del dueño)",59:"respuesta de Nobleman (pedido del dueño)",60:"queda suelta sin la respuesta"}
 drop=[];cur=None
 for k,w in enumerate(W):
     if w["sent"] in DROP:

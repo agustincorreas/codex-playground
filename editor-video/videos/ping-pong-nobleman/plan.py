@@ -17,7 +17,6 @@ CAPTIONS = {   # solo las oraciones con un corte interno: ninguna tarjeta cruza 
     9: "y~ nicho | para | mí~ al~ principio | de~ año era | el~ *Wasabi* | *Klub* | pero | llevo | un~ mes completo | utilizando | *Neøn* *Røse* | de~ House of | *Cosmo*",
     43: "para | mí~ es el | *Amouage* | *Outlands*",
     50: "para | mí~ el~ que~ yo | pude presenciar | a~ nivel de | organización | evento | el~ del~ *Hawas* *Gold* | *Digger*",
-    59: "[y] | el~ aura | que~ tiene ese | hombre | es~ increíble",
     65: "para mí | es~ el~ *Acqua* | di *Giò* | *Profumo* | el~ de~ la~ tapa | imantada | y~ las~ letras | glossy",
 }
 HIDE = {66: "Me encanta"}                           # dicho entre risas, encima del otro
@@ -51,11 +50,11 @@ def _t(sent, phrase=None): return (ts(sent, phrase) if phrase else sent_span(sen
 SHOTS_SPEC = [
     (0.0, "W", 1.0),
     (_t(6), "N", 2.1), (_t(7), "N", 2.3), (_t(8), "W", 1.0), (_t(9), "N", 2.1), (_t(10), "W", 1.0), (_t(11), "N", 2.3),
-    (_t(17), "A", 2.1), (_t(18), "A", 2.3), (_t(20), "A", 2.1), (_t(21), "W", 1.0),
-    (_t(25), "N", 2.1), (_t(26), "W", 1.0), (_t(33), "A", 2.1), (_t(34), "A", 2.3), (_t(35), "W", 1.0),
+    (_t(17), "A", 2.1), (_t(18), "A", 2.3), (_t(20), "A", 2.1), (_t(23), "W", 1.0),
+    (_t(25), "N", 2.1), (_t(26), "W", 1.0), (_t(33), "A", 2.1), (_t(34), "A", 2.3), (_t(39), "W", 1.0),
     (_t(41), "A", 2.1), (_t(42), "A", 2.3), (_t(43), "N", 2.1), (_t(44), "N", 2.3), (_t(45), "W", 1.0),
     (_t(50), "N", 2.1), (_t(51), "W", 1.0), (_t(56, "el escenario"), "N", 2.3),
-    (_t(57), "A", 2.1), (_t(57, "Rayhaan"), "W", 1.0), (_t(59), "N", 2.1), (_t(60), "W", 1.0),
+    (_t(57), "A", 2.1), (_t(57, "Rayhaan"), "W", 1.0),
     (_t(65), "N", 2.1), (_t(67), "N", 2.3), (_t(68), "A", 2.1), (_t(69), "A", 2.3), (_t(69, "y encima"), "W", 1.0),
 ]
 SHOTS = None            # [(t0, t1, tipo, escala, cx, cy)] una vez ajustados a las tarjetas de subtítulos
@@ -102,10 +101,10 @@ def CAP_PLACE(c):
 # ---------------------------------------------------------------- categorías y frascos
 SHORT = {"Mejor lanzamiento 2026": "Mejor de 2026", "Peor lanzamiento del año": "Peor del año", "Peor perfume de la historia": "Peor de la historia", "Mejor evento 2026": "Mejor evento", "Mejor perfume de la historia": "Mejor de la historia"}
 CATS = [  # (oración que la abre, hasta, número, título en dos líneas, etiqueta corta)
-    (5, 21, "1", "Mejor lanzamiento", "de 2026", "Mejor lanzamiento 2026"),
-    (23, 35, "2", "Peor lanzamiento", "del año", "Peor lanzamiento del año"),
+    (5, 20, "1", "Mejor lanzamiento", "de 2026", "Mejor lanzamiento 2026"),
+    (23, 34, "2", "Peor lanzamiento", "del año", "Peor lanzamiento del año"),
     (39, 46, "3", "El peor perfume", "de la historia", "Peor perfume de la historia"),
-    (48, 60, "4", "Mejor evento", "de 2026", "Mejor evento 2026"),
+    (48, 57, "4", "Mejor evento", "de 2026", "Mejor evento 2026"),
     (64, 72, "5", "El mejor perfume", "de la historia", "Mejor perfume de la historia"),
 ]
 PICKS = [  # (oración, palabra en la que aparece, quién, imagen, marca / rubro, nombre)
@@ -226,7 +225,7 @@ def plan():
 
 def PANELS():
     a = _t(51) + 0.05; b = ts(56, "gente") - 0.05; c = ts(56, "de la manera") - 0.05; d_ = shot_at(ts(56, "el escenario") + 0.1)[0]
-    e = shot_at(ts(57, "Rayhaan") + 0.2)[0] + 0.03; f = shot_at(sent_span(59)[0] + 0.2)[0]
+    e = shot_at(ts(57, "Rayhaan") + 0.2)[0] + 0.03; f = max(c for c in CUTS if c <= sent_span(64)[0] + 0.05)
     return [(a, b, "ev_hawas_hall.jpg", "<span style='color:var(--gold)'>Hawas Gold Digger</span> · La Perle, Dubái"),
             (b, c, "ev_hawas_stage.jpg", "<span style='color:var(--gold)'>Hawas Gold Digger</span> · La Perle, Dubái"),
             (c, d_, "ev_hawas_bottle.jpg", "<span style='color:var(--gold)'>Hawas Gold Digger</span> · La Perle, Dubái"),
