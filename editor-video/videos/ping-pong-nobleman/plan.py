@@ -154,7 +154,7 @@ def _cat_title(t, t_out, num, l1, l2):
    <div class="kw-num goldtext cat1" {d(in_=t - 0.01, anim="scale", dur=0.40, out=t_out, outanim="up", outdur=0.18)}>{l1}</div><br>
    <div class="kw-num cat2" {d(in_=t + 0.10, anim="up", dist=22, dur=0.32, out=t_out, outanim="up", outdur=0.18)}>{l2}</div>
  </div></div>""", cls="kw")
-    snd(t - 0.10, "whoosh_soft", -25.5, pre=0.22); snd(t - 0.01, "sub_hit", -27.5, hp=38, max_peak_db=-12.0); snd(t + 0.01, "shimmer_short", -29.5)
+    snd(t - 0.10, "whoosh_soft", -27.5, pre=0.22); snd(t - 0.01, "sub_hit", -27.5, hp=38, max_peak_db=-12.0); snd(t + 0.01, "shimmer_short", -29.5)
 
 def _panel(t, t_out, photo, label, y=TOPY, h=392, first=True):
     """Foto del evento a lo ancho de la cortina, DETRÁS de ellos (matte), con una etiqueta."""
