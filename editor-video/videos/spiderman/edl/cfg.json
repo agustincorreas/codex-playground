@@ -1,0 +1,3 @@
+{"pause": {"sentence": 0.24, "clause": 0.17, "inner": 0.12}, "min_removal": 0.24, "tail_share": 0.58, "thr_db": -40.0, "lead_in": 0.08, "lead_out": 0.9,
+ "drop": [[136, 137, "muletilla 'Bueno, ahí.'"]],
+ "manual": {"18": {"out": 5.05, "in": 6.25}, "76": {"out": 43.7, "in": 49.35}}}
