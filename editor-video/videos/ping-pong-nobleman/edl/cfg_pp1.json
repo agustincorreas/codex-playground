@@ -1,0 +1,80 @@
+{
+ "drop": [
+  [
+   0,
+   14,
+   "previa"
+  ],
+  [
+   23,
+   26,
+   "prescindible"
+  ],
+  [
+   100,
+   114,
+   "confusión"
+  ],
+  [
+   143,
+   148,
+   "confusión"
+  ],
+  [
+   161,
+   164,
+   "repetida"
+  ],
+  [
+   191,
+   196,
+   "superpuesta"
+  ],
+  [
+   200,
+   202,
+   "superpuesta"
+  ],
+  [
+   229,
+   243,
+   "toma repetida"
+  ],
+  [
+   306,
+   307,
+   "repetida"
+  ],
+  [
+   312,
+   318,
+   "prescindible"
+  ],
+  [
+   349,
+   354,
+   "repetida"
+  ],
+  [
+   417,
+   430,
+   "prescindible"
+  ],
+  [
+   529,
+   534,
+   "final"
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -46.0,
+ "lead_in": 0.08,
+ "lead_out": 0.25,
+ "manual": {}
+}

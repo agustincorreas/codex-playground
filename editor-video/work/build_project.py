@@ -49,6 +49,9 @@ HFLIP = True      # the source is a mirrored selfie (set HFLIP = False in plan.p
 END_HOLD, END_DIM = 0.45, 0.0     # no closing plate by default: the video ends on his last word (set 1.25 / 0.20 only if a plate is wanted)
 EMPH = set()      # words shown in the accent colour when captions are grouped automatically
 HIDE = {}         # {sentence: "phrase"}: spoken words covered by a title (no caption)
+SUPERSAMPLE = 1   # 2: decode the source at twice the output size (4K source) so single shots cut out of a wide take stay sharp
+CHROMA_DEFECT = 120
+CAP_PLACE = None  # two people in frame: function(card) -> {"cx": px, "bottom": px, "size": px} puts each caption under the chin of whoever speaks
 CAP_DY = {}       # {sentence: px}: captions of that sentence move down (+) or up (-) so they never sit on the product, the box or a title
 exec(open(f"{VIDEO}/plan.py").read())
 # the picture holds on a clean frame under the end card, just after the last word has finished
@@ -93,7 +96,7 @@ def auto_script(ws):
     return " | ".join(out)
 LEAD = 0.045      # captions land ~1.5 frames before the word's acoustic onset
 HOLD = 0.34       # how long a card may linger after its last word when nothing follows
-DISPLAY = {"one": "1"}   # on-screen spelling follows the bottle and the graphics: "1 Million"
+DISPLAY = {"one": "1", **globals().get("DISPLAY_EXTRA", {})}   # on-screen spelling follows the bottle and the graphics: "1 Million"
 
 def build_captions():
     cards = []; lint = []
@@ -168,8 +171,11 @@ CAPS = build_captions()
 if OPT["captions"] == "on":
     for c in CAPS:
         spans = "".join(f'<span class="w{" em" if w["em"] else ""}" {d(in_=max(0.0, w["t"]), anim="none" if w.get("instant") else "word", dur=0.10)}>{esc(w["text"])}</span>' for w in c["words"])
-        dy = CAP_DY.get(c["sent"], 0)
-        item(c["t0"], c["t1"], f'<div class="cap"{f" style=\"margin-top:{dy}px\"" if dy else ""}>{spans}</div>', cls="capitem")
+        dy = CAP_DY.get(c["sent"], 0); st = f"margin-top:{dy}px;" if dy else ""
+        if CAP_PLACE:
+            pl = CAP_PLACE(c); c["place"] = pl
+            st += f'left:{pl["cx"] - 450:.0f}px;top:{pl["bottom"] - 122:.0f}px;font-size:{pl["size"]}px;'
+        item(c["t0"], c["t1"], f'<div class="cap"{f" style=\"{st}\"" if st else ""}>{spans}</div>', cls="capitem")
 
 exec(open(f"{S}/work/blocks.py").read())          # reusable blocks (titles, cards, zoom gestures, sounds)
 plan()                                            # the video's own sequence of blocks
@@ -191,7 +197,7 @@ open(f"{OUT}/overlay/index.html", "w").write(page)
 ZOOM.sort(key=lambda z: z["t"])
 proj = {"src": f"{S}/dl/src/raw.mov", "fps": FPS, "w": 1080, "h": 1920, "segments": E["segments"], "duration": round(DUR, 4), "hflip": HFLIP,
         "freeze": {"at": round(FREEZE_AT, 4), "dim": float(OPT.get("end_dim", END_DIM))},
-        "zoom": ZOOM, "grade": OPT.get("grade", GRADE), "sharpen": float(OPT.get("sharpen", 0.25)), "chroma_defect_period": 120,
+        "zoom": ZOOM, "grade": OPT.get("grade", GRADE), "sharpen": float(OPT.get("sharpen", 0.25)), "chroma_defect_period": CHROMA_DEFECT, "supersample": SUPERSAMPLE,
         "matte_cache": f"{S}/build/matte_cache",
         "overlay_dir": f"{OUT}/ov_front", "overlay_back_dir": f"{OUT}/ov_back", "audio": f"{OUT}/audio/mix.wav",
         "audio_cfg": {"voice_chain": OPT.get("voice_chain", VOICE), "target_lufs": -14.0, "true_peak": -1.0, "sfx_dir": f"{S}/build/sfx", "end_fade_ms": 130, "pause_duck_soft_db": 4.0,
