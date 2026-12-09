@@ -155,11 +155,11 @@ def _cat_title(t, t_out, num, l1, l2):
  </div></div>""", cls="kw")
     snd(t - 0.10, "whoosh_soft", -27.5, pre=0.22); snd(t - 0.01, "sub_hit", -27.5, hp=38, max_peak_db=-12.0); snd(t + 0.01, "shimmer_short", -29.5)
 
-def _panel(t, t_out, photo, label, y=TOPY, h=392, first=True):
+def _panel(t, t_out, photo, label, y=TOPY, h=392, first=True, pos="50% 50%"):
     """Foto del evento a lo ancho de la cortina, DETRÁS de ellos (matte), con una etiqueta."""
     src = asset("pp/" + photo); w = W_ - 2 * MARGIN
     item(t - 0.05, t_out + 0.01, f"""<div class="abs broll" style="left:{MARGIN}px;top:{y}px;width:{w}px;height:{h}px" {d(in_=t, anim="scale" if first else "fade", dur=0.40 if first else 0.22, out=t_out - 0.001, outanim="cut")}>
-      <img src="{src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1 !important;transform:scale(1.05)" {d(in_=t - 0.05, anim="none", drift="0,0,0.016")}>
+      <img src="{src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{pos};opacity:1 !important;transform:scale(1.05)" {d(in_=t - 0.05, anim="none", drift="0,0,0.016")}>
       <div class="broll-shade"></div>
       <div class="broll-chip" style="display:flex;align-items:center;gap:12px;padding:9px 18px 9px 10px" {d(in_=t + (0.18 if first else 0.0), anim="up" if first else "none", dist=14, dur=0.3)}>
         <img src="{asset('pp/ae.png')}" style="height:34px;width:auto;border-radius:5px;opacity:1 !important"><span>{label}</span></div></div>""", layer="back")
@@ -221,7 +221,7 @@ def plan():
 
     # ---- eventos: fotos detrás, en la cortina
     for n, (t0, t1, photo, label) in enumerate(PANELS()):
-        _panel(t0, t1, photo, label, first=(n in (0, 3)))
+        _panel(t0, t1, photo, label, first=(n in (0, 3)), pos="50% 24%" if "gala" in photo else "50% 50%")
 
 def PANELS():
     a = _t(51) + 0.05; b = ts(56, "gente") - 0.05; c = ts(56, "de la manera") - 0.05; d_ = shot_at(ts(56, "el escenario") + 0.1)[0]
@@ -229,5 +229,5 @@ def PANELS():
     return [(a, b, "ev_hawas_hall.jpg", "<span style='color:var(--gold)'>Hawas Gold Digger</span> · La Perle, Dubái"),
             (b, c, "ev_hawas_stage.jpg", "<span style='color:var(--gold)'>Hawas Gold Digger</span> · La Perle, Dubái"),
             (c, d_, "ev_hawas_bottle.jpg", "<span style='color:var(--gold)'>Hawas Gold Digger</span> · La Perle, Dubái"),
-            (e, f, "ev_dubai.jpg", "<span style='color:var(--gold)'>Rayhaan × Tiësto</span> · Dubái")]
+            (e, f, "ev_rayhaan_gala.jpg", "<span style='color:var(--gold)'>Rayhaan × Tiësto</span> · Dubái")]
 def PANELS_IN(a, b): return [1 for t0, t1, _, _ in PANELS() if t0 < b - 0.1 and t1 > a + 0.1]
