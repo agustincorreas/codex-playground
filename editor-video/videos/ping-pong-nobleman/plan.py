@@ -10,6 +10,14 @@ END_WORD = (72, "sí")
 END_HOLD = 0.55
 AUDIO = {}
 DISPLAY_EXTRA = {"nen": "Neon", "rse": "Rose"}      # el frasco dice NEØN RØSE; en el subtítulo va legible
+CAPTIONS = {   # solo las oraciones con un corte interno: ninguna tarjeta cruza el corte
+    7: "árabe | para | mí~ es el | Eau de *Brun* | de~ French | *Avenue*",
+    9: "y~ nicho | para | mí~ al~ principio | de~ año era | el~ *Wasabi* | *Klub* | pero | llevo | un~ mes completo | utilizando | *Neøn* *Røse* | de~ House of | *Cosmo*",
+    43: "para | mí~ es el | *Amouage* | *Outlands*",
+    50: "para | mí~ el~ que~ yo | pude presenciar | a~ nivel de | organización | evento | el~ del~ *Hawas* *Gold* | *Digger*",
+    59: "[y] | el~ aura | que~ tiene ese | hombre | es~ increíble",
+    65: "para mí | es~ el~ *Acqua* | di *Giò* | *Profumo* | el~ de~ la~ tapa | imantada | y~ las~ letras | glossy",
+}
 HIDE = {66: "Me encanta"}                           # dicho entre risas, encima del otro
 EMPH = set("million black brun avenue wasabi klub nen rse cosmo gentleman society sport green phantom bharara decision amouage guerlain lheure bleue will armani toy boy moschino outlands "
            "hawas gold digger rayhaan tiesto acqua gio profumo tsar cleef asco meh podrida adictivo locura inolvidable impresionante".split())
@@ -55,8 +63,11 @@ def _shots():
     if SHOTS is not None: return SHOTS
     ts_ = [max(0.0, a) for a, _, _ in SHOTS_SPEC]
     cards = sorted({round(c["t0"], 4) for c in CAPS_ALL})
-    for i, t in enumerate(ts_):                       # un cambio de plano nunca parte una tarjeta: va al inicio de la tarjeta más cercana
-        if i and cards: ts_[i] = min(cards, key=lambda c: abs(c - t)) - 0.001
+    for i, t in enumerate(ts_):                       # un cambio de plano cae justo en un corte cercano (un solo salto) o, si no hay, al inicio de una tarjeta: nunca parte una tarjeta
+        if not i: continue
+        near = [c for c in CUTS if abs(c - t) <= 0.30 and not any(k["t0"] < c - 0.02 and k["last_e"] > c for k in CAPS_ALL)]
+        if near: c = min(near, key=lambda c: abs(c - t)); ts_[i] = round(c * 30) / 30 - 0.001
+        elif cards: ts_[i] = round(min(cards, key=lambda c: abs(c - t)) * 30) / 30 - 0.001
     out = []
     for i, (_, kind, s) in enumerate(SHOTS_SPEC):
         t0 = ts_[i]; t1 = ts_[i + 1] if i + 1 < len(ts_) else 1e9
@@ -123,7 +134,7 @@ def _tile(x, y, w, h, img, kick, name, t_in, t_out, pop, name_px, chip_w):
     item(t_in - 0.03, t_out, f"""<div class="abs tilepic" style="left:{x:.0f}px;top:{y:.0f}px;width:{w}px;height:{h}px" {d(in_=t_in, anim=a_in, dur=0.34, out=t_out - 0.001, outanim="cut")}><img src="{src}">{tagh}</div>
       <div class="abs note-lab" style="left:{cx - chip_w / 2:.0f}px;top:{y + h + 10:.0f}px;width:{chip_w}px" {d(in_=t_in + (0.08 if pop else 0.0), anim="up" if pop else "none", dist=14, dur=0.28, out=t_out - 0.001, outanim="cut")}>
         <div class="note-chip"><div class="kicker gold" style="font-size:{kpx}px;white-space:nowrap">{brand}</div><div class="note-name" style="font-size:{name_px}px;line-height:1.02">{name}</div></div></div>""")
-    if pop: snd(t_in - 0.02, "pop_high" if x > 540 else "pop_soft", POP_SND + 1.0, pan=-0.25 if x < 540 else 0.25)
+    if pop: snd(t_in - 0.02, "pop_high" if x > 540 else "pop_soft", POP_SND - 2.0, pan=-0.25 if x < 540 else 0.25)
 
 def _cat_pill(t0, t1, label, x=None, instant=True):
     """Etiqueta de la categoría mientras dura: arriba al centro en el plano abierto, en la esquina libre en los planos de uno."""
@@ -140,7 +151,7 @@ def _cat_title(t, t_out, num, l1, l2):
    <div class="kw-num goldtext cat1" {d(in_=t - 0.01, anim="scale", dur=0.40, out=t_out, outanim="up", outdur=0.18)}>{l1}</div><br>
    <div class="kw-num cat2" {d(in_=t + 0.10, anim="up", dist=22, dur=0.32, out=t_out, outanim="up", outdur=0.18)}>{l2}</div>
  </div></div>""", cls="kw")
-    snd(t - 0.10, "whoosh_soft", -23.0, pre=0.22); snd(t - 0.01, "sub_hit", -25.0, hp=38, max_peak_db=-12.0); snd(t + 0.01, "shimmer_short", -27.0)
+    snd(t - 0.10, "whoosh_soft", -25.5, pre=0.22); snd(t - 0.01, "sub_hit", -27.5, hp=38, max_peak_db=-12.0); snd(t + 0.01, "shimmer_short", -29.5)
 
 def _panel(t, t_out, photo, label, y=292, h=424, first=True):
     """Foto del evento a lo ancho de la cortina, DETRÁS de ellos (matte), con una etiqueta."""
@@ -175,7 +186,7 @@ def plan():
    <div class="kw-num cat2" style="font-size:84px" {d(in_=0.0, anim="none", out=t_out, outanim="up", outdur=0.18)}>de perfumes</div><br>
    <div class="kw-lab pill" {d(in_=ts(3, "Nobleman") - 0.05, anim="up", dist=16, dur=0.3, out=t_out, outanim="up", outdur=0.16)}>Agus <b>×</b> Nobleman</div>
  </div></div>""", cls="kw")
-    snd(ts(3, "Nobleman") - 0.05, "pop_soft", POP_SND)
+    snd(ts(3, "Nobleman") - 0.05, "pop_soft", POP_SND - 2.0)
 
     # ---- categorías: título al abrir, etiqueta mientras dura, frascos de cada uno
     for (s0, s1, num, l1, l2, label) in CATS:
