@@ -73,6 +73,7 @@ first = words[kept[0]]
 r = silence_run(max(0.0, first["s"] - 1.5), first["s"] + 0.06)
 speech_on = r[1] if r else first["s"]
 start = max(0.0, speech_on - cfg.get("lead_in", 0.10))
+if "head_start" in cfg: start = float(cfg["head_start"])      # manual: cuando el ruido de fondo adelanta el arranque detectado
 for n in range(len(kept) - 1):
     i, j = kept[n], kept[n + 1]
     wi, wj = words[i], words[j]
