@@ -28,18 +28,20 @@ dueño que lo haga: resolverlo solo.
 - Resolver solo; preguntar únicamente si es imprescindible. Avisar al terminar.
 - **Notas**: cada ingrediente que nombra aparece como medallón (`medal`), no solo algunos. Las imágenes de notas
   salen de `https://fimgs.net/mdimg/sastojci/o.<id>.jpg` (lavanda = 1, vainilla = 74, coco = 138, ananá = 170…).
-- **Marca**: cuando dice la marca, mostrar su logo (`brand_badge` con `logo=`). Si no hay archivo del logo, va el
-  nombre como placa y se le pide el PNG al dueño.
+- **Marca**: cuando dice la marca, va el **nombre en letras** (`brand_badge` sin `logo=`, o el título del producto).
+  **No usar logos de marcas** (ni bajados de internet ni recreados): es fácil poner uno equivocado o viejo y trae
+  problemas con la marca. Solo se usa un logo si el dueño manda el archivo y lo pide para ese video.
 - **Sin frase de cierre**: nada de placas tipo "Perfumazo." al final; queda publicitario. El video termina en su
   última palabra (no usar `end_plate`).
 - **Otros perfumes que nombra**: el frasco recortado sin fondo pasa rápido por detrás de él (`flyby`, menos de 1 s),
   nunca fijo en pantalla ni con su nombre, para no dar protagonismo a otras marcas.
 - **Países**: cuando nombra el país de origen de un perfume, mostrar su bandera (`country_badge`, imagen de
-  `https://flagcdn.com/w320/<código ISO>.png`, dominio público). Si nombra un país porque viaja ahí, también la
-  bandera (`kicker="Viaje"`) y, cuando suma, una foto de un lugar muy reconocible de ese país (`photo_tiles` o
-  `behind`, de Wikimedia Commons u otro stock libre, anotada en `assets.json`). Verificar que el país sea el correcto.
+  `https://flagcdn.com/w320/<código ISO>.png`, dominio público). Si nombra un país porque viaja ahí, va una foto de
+  un lugar muy reconocible de ese país **arriba al medio de la pantalla**, ancha y detrás de él, con la bandera y
+  el nombre encima (`place_panel`; foto de Wikimedia Commons u otro stock libre, anotada en `assets.json`). No va
+  como foto chica a un costado. Verificar que el país sea el correcto.
 - **Nada de texto fuera del recuadro**: ninguna letra puede sobresalir del fondo de su tarjeta. El runtime achica solo el texto que no entra
-  (`fitBoxes`), `preview.py` lo informa (`fit:`) y `qa_auto.py` falla si algo queda afuera; mirar igual las tarjetas en los fotogramas.
+  (`fitText`), `preview.py` lo informa (`fit:`) y `qa_auto.py` falla si algo queda afuera; mirar igual las tarjetas en los fotogramas.
 - **Clips propios del dueño** (un lavarropas, una foto): van a pantalla completa, cortitos y con cortes secos, sobre su voz (`work/insert_clip.py` +
   `insert_clip`). **Mover un bloque** (por ejemplo una posdata después del pedido de comentarios): `"order"` en el `cfg` de cortes.
 - **Cita o chiste de otro video**: `old_phone` (blanco y negro + voz de teléfono). Si el dueño pide un **corte abrupto**, tiene que verse: pantalla en blanco
@@ -69,7 +71,25 @@ dueño que lo haga: resolverlo solo.
      cuando lo dice;
    - tarjetas de datos angostas arriba a la izquierda, **detrás** del orador (matte), con `TOP ≥ 290` para entrar en
      el recorte 4:5 del feed; texto sobre fondo oscuro, nunca directo sobre la pared;
-   - una etiqueta con la pregunta del gancho desde el cuadro 0; nada cruza un corte; zooms suaves (1,07–1,13) en
+   - si el gancho arranca con algo negativo que después él mismo corrige («los más quemados… pero también los más
+     vendidos… los que más gustan»), el título lo acompaña: aparece lo primero, se **tacha** y lo reemplaza lo
+     siguiente (`hook_swap`). En pantalla no queda la idea negativa;
+   - el gancho va como **título centrado** (`hook_tag`: serif grande en el medio del cuadro, desde el cuadro 0, encima
+     de los subtítulos). **Nunca** como etiqueta o tarjeta chica arriba a la izquierda: si no da para título centrado,
+     no se pone nada. El costado de arriba a la izquierda es solo para datos (listas, banderas, marcas, medallones);
+   - **ningún texto sobresale del recuadro de su tarjeta**: `runtime.js` achica o parte en dos líneas lo que no entra
+     y deja el detalle en `window.fitReport`; igual, escribir rótulos cortos (1–2 palabras) y mirar en `preview.py`
+     cada tarjeta antes de renderizar. Si algo sigue saliéndose («STILL OVERFLOWS»), acortar el texto: no se entrega;
+   - **títulos y subtítulos nunca se pisan, y nada tapa el producto**: un título/lockup no comparte zona con un
+     subtítulo (se oculta la frase con `HIDE` mientras dura el título y el título sale ≥0,3 s antes del subtítulo
+     siguiente). Ningún subtítulo ni título cae sobre la caja o el frasco que se está mostrando: se corren los
+     subtítulos de esa oración con `CAP_DY = {oración: px}` en `plan.py` (+ baja, − sube) y, si la caja llena el
+     cuadro, no va texto encima (el nombre entra cuando baja, en zona libre; `lockup(..., scale=)` para achicarlo).
+     Se verifica con `preview.py` en cada momento en que hay un objeto en mano o sobre la mesa.
+   - **margen de seguridad**: Instagram se come una franja de cada borde al publicar. Ninguna tarjeta, foto o
+     medallón queda a menos de 72 px de los costados (`LEFT`/`SAFE` en `blocks.py`; `shot` se acomoda solo) ni por
+     encima de y = 285; no pasar `x`/`y` a mano que rompan ese margen y revisarlo en la hoja de `preview.py`;
+   - nada cruza un corte; zooms suaves (1,07–1,13) en
      palabras clave, con vuelta solo en los cortes;
    - cierre: sin placa ni frase; termina en la última palabra con un respiro corto.
 6. **Paleta según el video** (variables de `work/theme_default.css`; crear `theme_<nombre>.css` y pasar `--theme`):
@@ -88,20 +108,36 @@ dueño que lo haga: resolverlo solo.
    No usar revisores automáticos (subagentes) salvo un único repaso visual final si algo queda en duda. Además:
    - mirar una hoja de contactos de todo el video (un cuadro por segundo);
    - ortografía rioplatense (aplicás, animás, ananá) y datos en pantalla correctos.
-9. **Entregar**: remux a `editado.mov`; enviarlo por el chat (el conector de Drive solo sube hasta 10 MB, así que
-   la copia a la carpeta la hace el dueño). Sugerir un cuadro de portada con mirada a cámara y el título visible.
+9. **Entregar**: remux a `editado.mov` y **subirlo a la carpeta del crudo en Drive** con el puente (ver
+   `editor-video/drive/README.md`; probado con 1,3 GB, íntegro por MD5):
+   `python3 -I work/drive_upload.py editado.mov --to "<link de la carpeta o del crudo>" --replace --config <config>`.
+   El conector de Drive no sirve para esto (rechaza más de 10 MB). Configuración del puente: armar **fuera del
+   repositorio** un `drive_subida.json` con `{"url": …, "key": …}`:
+   - `url`: `https://script.google.com/macros/s/AKfycbxQ89ebEzCqFTwNMSxuEf1zJt7VcNRpW-ciQXYZaOSbqqAvhkRO4K9Qm6pcy91y7SYc1w/exec`
+     (sola no sirve para nada);
+   - `key`: la de la línea `var KEY = '…'` del archivo `codigo-para-apps-script-v2.txt`, en la raíz del Drive del
+     dueño (leerlo con el conector). Si no se puede leer, pedírsela a él. Nunca escribirla en un archivo versionado
+     ni mostrarla en el chat.
+
+   Si el puente falla, enviar el archivo por el chat y avisar. Pasarle el link de Drive del editado.
+   Sugerir un cuadro de portada con mirada a cámara y el título visible.
    Resumen: duración, frases quitadas (ofreciendo reponerlas), qué escuchar una vez, de dónde salió cada imagen.
 
 10. **Preguntar por Metricool** (siempre, al entregar cada video): "¿Lo dejo programado en Metricool?". No programar
     sin que el dueño lo pida y **nunca elegir fecha ni hora por cuenta propia**: las da él.
+    - **Primero el OK del dueño al video editado** (regla clave, 4/12/2026): aunque haya pedido programarlo en el
+      mismo mensaje, entregar el editado, esperar a que lo vea y lo apruebe, y recién ahí programarlo. Si hay
+      apuro, dejarlo como **borrador** (`draft: true`) y avisarle; nunca programado para salir solo sin su OK.
     - Redes por defecto: Instagram (Reel), TikTok y Facebook (Reel). Si las pide, también historias de Instagram o
       Facebook (`type: STORY`, van sin texto).
     - Texto: un título en línea con el tema del video, en forma de hipótesis o planteo ("Un perfume seductor no tiene
       por qué costar 300 lucas. Este cuesta 40. Te digo qué me pareció."). Sin hashtags y sin adelantar el veredicto.
       Si el video abre con una intro misteriosa, no nombrar el perfume en el texto ni en el título de TikTok.
     - Etiqueta de marca o colaboración: solo si el dueño lo indica.
-    - Archivo: va **el render original, sin recomprimir**. Drive no acepta más de 10 MB desde la sesión, así que se
-      aloja por Git LFS (sin el tope de 100 MB de un archivo común de GitHub):
+    - Archivo: va **el render original, sin recomprimir**. El editado ya está en Drive (paso 9), así que si el dueño
+      lo programa a mano lo elige desde Drive en Metricool. Si lo programa la sesión, usar Git LFS
+      (probado el 4/12/2026: Metricool **no** toma el link de Drive de un video de 228 MB, ni el `directUrl` ni el
+      link común de compartir; corta por tiempo. No hace falta subir a Drive con `--share`):
       1. remux a `.mp4` (`ffmpeg -i editado.mov -c copy -movflags +faststart <nombre>.mp4`); si se manda `.mov`,
          Metricool lo convierte por su cuenta;
       2. repositorio de entregas: `agustincorreas/entregas-video` (solo videos; se puede borrar y recrear cuando se

@@ -2,12 +2,28 @@
   "permissions": {
     "allow": [
       "mcp__Metricool_Social_Media_Management",
-      "mcp__Google_Drive__search_files",
-      "mcp__Google_Drive__get_file_metadata",
-      "mcp__Google_Drive__list_recent_files",
-      "mcp__Google_Drive__read_file_content",
-      "mcp__Google_Drive__download_file_content",
-      "mcp__Google_Drive__create_file"
+      "mcp__Google_Drive",
+      "mcp__claude-code-remote__add_repo",
+      "mcp__claude-code-remote__register_repo_root",
+      "WebSearch",
+      "WebFetch",
+      "Bash(python3:*)",
+      "Bash(node:*)",
+      "Bash(bash:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(ffprobe:*)",
+      "Bash(curl:*)",
+      "Bash(git:*)",
+      "Bash(gh api:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(grep:*)",
+      "Bash(mkdir:*)",
+      "Bash(cp:*)",
+      "Bash(mv:*)",
+      "Bash(rm:*)",
+      "Bash(md5sum:*)",
+      "Bash(stat:*)"
     ]
   }
 }

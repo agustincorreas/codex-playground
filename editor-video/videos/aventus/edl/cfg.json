@@ -1,0 +1,70 @@
+{
+ "drop": [
+  [
+   37,
+   69,
+   "redundante: repite el gancho ('Te voy a mostrar todos los que tengo en mi colección… caros, baratos, de todo')"
+  ],
+  [
+   97,
+   204,
+   "'Arranco.' + mención especial de Kevin Red de Fragancias Cannon (sin frasco en cámara; con ella el video pasa de 3:00) + toma repetida de Kayaan Intense"
+  ],
+  [
+   215,
+   234,
+   "duda sobre la marca ('Creo que, no estoy seguro de la marca, creo que es Al Wataniah, pero no lo dice por ningún lado.')"
+  ],
+  [
+   299,
+   303,
+   "'Pero bueno, es de diseñador.'"
+  ],
+  [
+   323,
+   349,
+   "'Va por ese lado, pero también lo pongo acá: si bien es riquísimo, se corre bastante del ADN original, pero lo sigue manteniendo bien en el fondo.'"
+  ],
+  [
+   368,
+   388,
+   "'Toda la gente que lo compró cuando yo le hice la reseña me siguen escribiendo y diciéndome lo bueno que es.'"
+  ],
+  [
+   452,
+   464,
+   "'Es Aventus con bastantes giros, pero un perfumazo que va por esa onda.'"
+  ],
+  [
+   511,
+   518,
+   "'Mirá, ya casi no queda nada, pero perfumazo.'"
+  ],
+  [
+   616,
+   620,
+   "'Se me rompió el cosito.'"
+  ],
+  [
+   774,
+   792,
+   "'Un poquito más especial, más intenso, versión más nicho para mí, y me terminó gustando más este. Me conquistó.'"
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -46.0,
+ "lead_in": 0.08,
+ "lead_out": 0.2,
+ "manual": {
+  "36": {
+   "out": 12.385,
+   "in": 27.9
+  }
+ }
+}
