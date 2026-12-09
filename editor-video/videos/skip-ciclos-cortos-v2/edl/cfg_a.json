@@ -1,0 +1,50 @@
+{
+ "drop": [
+  [
+   69,
+   75,
+   "toma repetida: «El primero que te voy a reseñar.»"
+  ],
+  [
+   109,
+   122,
+   "pedido de la marca: «Diría que un poquito más inclinado hacia lo femenino. Me sugestionará el color, capaz.»"
+  ],
+  [
+   165,
+   244,
+   "tomas repetidas de la presentación del azul"
+  ],
+  [
+   281,
+   293,
+   "toma repetida: «…huele a lavanda limpio, jabonoso.»"
+  ],
+  [
+   322,
+   353,
+   "tomas repetidas de «si vieron mi reseña…»"
+  ],
+  [
+   386,
+   407,
+   "tomas repetidas de «y además que es el único jabón…»"
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -46.0,
+ "lead_in": 0.08,
+ "lead_out": 0.2,
+ "manual": {
+  "385": {
+   "out": 207.3667,
+   "in": 227.3
+  }
+ }
+}

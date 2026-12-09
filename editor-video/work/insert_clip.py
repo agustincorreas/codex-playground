@@ -16,6 +16,7 @@ enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_f
 total = 0
 for sh in spec:
     fr = frames(sh["in"], sh["out"]); sp = sh.get("speed", 1.0)
+    if len(fr) > 2 and np.abs(fr[0].astype(np.int16) - fr[1]).mean() < 0.3: fr = fr[1:]      # the seek can repeat the first frame: a duplicate reads as a stutter on the cut
     n_play = max(1, int(round(len(fr) / sp))); n_hold = int(round(sh.get("hold", 0.0) * FPS)); n = n_play + n_hold
     z0, z1 = sh.get("zoom", [1.0, 1.0]); ax, ay = sh.get("anchor", [W / 2, H / 2])
     for k in range(n):
