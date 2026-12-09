@@ -136,7 +136,7 @@ def _tile(x, y, w, h, img, kick, name, t_in, t_out, pop, name_px, chip_w):
     item(t_in - 0.03, t_out, f"""<div class="abs tilepic" style="left:{x:.0f}px;top:{y:.0f}px;width:{w}px;height:{h}px" {d(in_=t_in, anim=a_in, dur=0.34, out=t_out - 0.001, outanim="cut")}><img src="{src}">{tagh}</div>
       <div class="abs note-lab" style="left:{cx - chip_w / 2:.0f}px;top:{y + h + 10:.0f}px;width:{chip_w}px" {d(in_=t_in + (0.08 if pop else 0.0), anim="up" if pop else "none", dist=14, dur=0.28, out=t_out - 0.001, outanim="cut")}>
         <div class="note-chip"><div class="kicker gold" style="font-size:{kpx}px;white-space:nowrap">{brand}</div><div class="note-name" style="font-size:{name_px}px;line-height:1.02">{name}</div></div></div>""")
-    if pop: snd(t_in - 0.02, "pop_high" if x > 540 else "pop_soft", POP_SND - 3.5, pan=-0.25 if x < 540 else 0.25)
+    if pop: snd(t_in - 0.02, "pop_high" if x > 540 else "pop_soft", POP_SND - 5.0, pan=-0.25 if x < 540 else 0.25)
 
 def _cat_pill(t0, t1, label, x=None, instant=True):
     """Etiqueta de la categoría mientras dura: arriba al centro en el plano abierto, en la esquina libre en los planos de uno."""
@@ -188,7 +188,7 @@ def plan():
    <div class="kw-num cat2" style="font-size:84px" {d(in_=0.0, anim="none", out=t_out, outanim="up", outdur=0.18)}>de perfumes</div><br>
    <div class="kw-lab pill" {d(in_=ts(3, "Nobleman") - 0.05, anim="up", dist=16, dur=0.3, out=t_out, outanim="up", outdur=0.16)}>Agus <b>×</b> Nobleman</div>
  </div></div>""", cls="kw")
-    snd(ts(3, "Nobleman") - 0.05, "pop_soft", POP_SND - 3.5)
+    snd(ts(3, "Nobleman") - 0.05, "pop_soft", POP_SND - 5.0)
 
     # ---- categorías: título al abrir, etiqueta mientras dura, frascos de cada uno
     for (s0, s1, num, l1, l2, label) in CATS:
