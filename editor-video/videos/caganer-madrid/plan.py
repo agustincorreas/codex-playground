@@ -7,7 +7,7 @@ EMPH = {"curiosas", "sorete", "messi", "milei", "donald", "caganer", "suerte", "
 HIDE = {9: "caganer"}                   # el nombre lo muestra el título
 CAPTIONS = {
  0: "una~ de~ las cosas | más *curiosas* | que~ me encontré | acá en *Madrid* | es esta | tienda | que vende | todos | muñequitos | así",
- 2: "pero todos | [eh] todos | lo tenés | a | a *Messi* | a políticos",
+ 2: "pero todos | [eh] | todos | lo tenés a | a *Messi* | a políticos",
  3: "Javier *Milei*",
  6: "*Donald* | también~ tiene | ~su estatuita",
  5: "bueno~ y este | personaje | tampoco | podía faltar",
