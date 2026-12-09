@@ -65,13 +65,21 @@ def snap_out(clip, t_last_e, limit):
     """End of the last kept word: walk forward from the aligner's end until the level falls near the room floor (max +0.35 s)."""
     e = env(clip); fl = quiet_floor(clip, max(0, t_last_e - 3), min(clip_dur(clip), t_last_e + 3)) + 8
     k = int(t_last_e / 0.005); kmax = int(min(limit, t_last_e + 0.35) / 0.005)
-    while k < kmax and k < len(e) and e[k] > fl: k += 1
+    while k < kmax and k < len(e) and (e[k:k + 32] > fl).any(): k += 1   # stop only after 160 ms of quiet (not in a syllable dip)
     return min(limit, k * 0.005 + 0.06)
 def snap_in(clip, t_first_s, limit):
     e = env(clip); fl = quiet_floor(clip, max(0, t_first_s - 3), t_first_s + 3) + 8
     k = int(t_first_s / 0.005); kmin = int(max(limit, t_first_s - 0.25) / 0.005)
     while k > kmin and e[k] > fl: k -= 1
     return max(limit, k * 0.005 - 0.05)
+
+_pk = {}
+def pk_next_start(clip, w, t):
+    import json, re, unicodedata
+    if clip not in _pk: _pk[clip] = json.load(open(f"{W}/pk/{clip}.json"))["words"]
+    n = lambda x: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", x.lower()).encode("ascii", "ignore").decode())
+    c = [p["s"] for p in _pk[clip] if n(p["w"]) == n(w) and abs(p["s"] - t) < 0.6]
+    return min(c, key=lambda s: abs(s - t)) if c else None
 
 def talk_span(clip, first, last, after=0.0, gap_max=0.34, keep_gap=0.17):
     """Word-accurate span [first .. last] on clip, split at long internal pauses. Returns list of (in, out) and the kept words."""
@@ -80,7 +88,11 @@ def talk_span(clip, first, last, after=0.0, gap_max=0.34, keep_gap=0.17):
     prev_e = ws[i0 - 1]["e"] if i0 > 0 else 0.0
     next_s = ws[i1 + 1]["s"] if i1 + 1 < len(ws) else clip_dur(clip)
     t_in = snap_in(clip, ws[i0]["s"], (prev_e + ws[i0]["s"]) / 2)
-    t_out = snap_out(clip, ws[i1]["e"], (ws[i1]["e"] + next_s) / 2 if i1 + 1 < len(ws) else clip_dur(clip) - 0.02)
+    lim = (ws[i1]["e"] + next_s) / 2 if i1 + 1 < len(ws) else clip_dur(clip) - 0.02
+    if i1 + 1 < len(ws) and next_s - ws[i1]["e"] < 0.06:   # whisper made the words abut: take the next word's start from parakeet
+        pk = pk_next_start(clip, ws[i1 + 1]["w"], next_s)
+        lim = max(lim, min(pk - 0.03, ws[i1]["e"] + 0.4)) if pk else max(lim, min(ws[i1]["e"] + 0.35, clip_dur(clip) - 0.02))
+    t_out = snap_out(clip, ws[i1]["e"], lim)
     # long silences inside the span (measured on the level, not on the aligner's word edges) are shortened to keep_gap
     e = env(clip); fl = quiet_floor(clip, t_in, t_out) + 7
     k0, k1 = int(t_in / 0.005), int(t_out / 0.005)
