@@ -8,7 +8,7 @@ SUPERSAMPLE = 2          # se decodifica a 2160x3840 para que los planos recorta
 CHROMA_DEFECT = 0
 END_WORD = (72, "sí")
 END_HOLD = 0.55
-AUDIO = {"music": {"file": f"{S}/assets/music/mixkit-lofi-04.mp3", "lufs": -32.0}}   # pedido del dueño para este video: música libre (Mixkit «Lo-Fi 04»), ~18 dB bajo la voz
+AUDIO = {"music": {"file": f"{S}/assets/music/mixkit-lofi-04.mp3", "lufs": -32.0, "start": 8.98, "fade_in": 0.04}}   # pedido del dueño para este video: música libre (Mixkit «Lo-Fi 04»), ~18 dB bajo la voz
 MARGIN = 120             # Instagram se come los bordes: nada a menos de 120 px de los costados ni por encima de y = 340
 TOPY = 340
 DISPLAY_EXTRA = {"nen": "Neon", "rse": "Rose"}      # el frasco dice NEØN RØSE; en el subtítulo va legible
