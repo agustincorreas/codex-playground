@@ -8,7 +8,9 @@ SUPERSAMPLE = 2          # se decodifica a 2160x3840 para que los planos recorta
 CHROMA_DEFECT = 0
 END_WORD = (72, "sí")
 END_HOLD = 0.55
-AUDIO = {}
+AUDIO = {"music": {"file": f"{S}/assets/music/mixkit-lofi-04.mp3", "lufs": -32.0}}   # pedido del dueño para este video: música libre (Mixkit «Lo-Fi 04»), ~18 dB bajo la voz
+MARGIN = 120             # Instagram se come los bordes: nada a menos de 120 px de los costados ni por encima de y = 340
+TOPY = 340
 DISPLAY_EXTRA = {"nen": "Neon", "rse": "Rose"}      # el frasco dice NEØN RØSE; en el subtítulo va legible
 CAPTIONS = {   # solo las oraciones con un corte interno: ninguna tarjeta cruza el corte
     7: "árabe | para | mí~ es el | Eau de *Brun* | de~ French | *Avenue*",
@@ -48,13 +50,13 @@ LEAD = 0.045
 def _t(sent, phrase=None): return (ts(sent, phrase) if phrase else sent_span(sent)[0]) - LEAD - 0.012
 SHOTS_SPEC = [
     (0.0, "W", 1.0),
-    (_t(6), "N", 2.0), (_t(7), "N", 2.3), (_t(8), "W", 1.0), (_t(9), "N", 2.0), (_t(10), "W", 1.0), (_t(11), "N", 2.3),
-    (_t(17), "A", 2.0), (_t(18), "A", 2.3), (_t(20), "A", 2.0), (_t(21), "W", 1.0),
-    (_t(25), "N", 2.0), (_t(26), "W", 1.0), (_t(33), "A", 2.0), (_t(34), "A", 2.3), (_t(35), "W", 1.0),
-    (_t(41), "A", 2.0), (_t(42), "A", 2.3), (_t(43), "N", 2.0), (_t(44), "N", 2.3), (_t(45), "W", 1.0),
-    (_t(50), "N", 2.0), (_t(51), "W", 1.0), (_t(56, "el escenario"), "N", 2.3),
-    (_t(57), "A", 2.0), (_t(57, "Rayhaan"), "W", 1.0), (_t(59), "N", 2.0), (_t(60), "W", 1.0),
-    (_t(65), "N", 2.0), (_t(67), "N", 2.3), (_t(68), "A", 2.0), (_t(69), "A", 2.3), (_t(69, "y encima"), "W", 1.0),
+    (_t(6), "N", 2.1), (_t(7), "N", 2.3), (_t(8), "W", 1.0), (_t(9), "N", 2.1), (_t(10), "W", 1.0), (_t(11), "N", 2.3),
+    (_t(17), "A", 2.1), (_t(18), "A", 2.3), (_t(20), "A", 2.1), (_t(21), "W", 1.0),
+    (_t(25), "N", 2.1), (_t(26), "W", 1.0), (_t(33), "A", 2.1), (_t(34), "A", 2.3), (_t(35), "W", 1.0),
+    (_t(41), "A", 2.1), (_t(42), "A", 2.3), (_t(43), "N", 2.1), (_t(44), "N", 2.3), (_t(45), "W", 1.0),
+    (_t(50), "N", 2.1), (_t(51), "W", 1.0), (_t(56, "el escenario"), "N", 2.3),
+    (_t(57), "A", 2.1), (_t(57, "Rayhaan"), "W", 1.0), (_t(59), "N", 2.1), (_t(60), "W", 1.0),
+    (_t(65), "N", 2.1), (_t(67), "N", 2.3), (_t(68), "A", 2.1), (_t(69), "A", 2.3), (_t(69, "y encima"), "W", 1.0),
 ]
 SHOTS = None            # [(t0, t1, tipo, escala, cx, cy)] una vez ajustados a las tarjetas de subtítulos
 CHIN_DY = 112           # en los planos de una persona la pera queda 112 px (del crudo) arriba del centro
@@ -75,7 +77,7 @@ def _shots():
         else:
             fx, chin = face(kind, t0, min(t1, t0 + 30))
             hw, hh = 540 / s, 960 / s
-            cx = min(max(fx, hw), 1080 - hw); cy = min(max(chin + CHIN_DY, hh), 1920 - hh)
+            cx = min(max(fx + (-28 if kind == "A" else 28) / s * 2, hw), 1080 - hw); cy = min(max(chin + CHIN_DY, hh), 1920 - hh)
         out.append((t0, t1, kind, s, cx, cy))
     SHOTS = out; return out
 def shot_at(t):
@@ -94,10 +96,11 @@ def CAP_PLACE(c):
     fx, chin = face(who, t0, max(t1, t0 + 0.2)); x, y = to_screen(sh, fx, chin)
     size = 54 if sh[2] == "W" else 74
     half = len(c["text"]) * size * 0.285 + 10
-    cx = min(max(x if sh[2] == "W" else 540, 72 + half), 1008 - half)
+    cx = min(max(x, MARGIN + half), 1080 - MARGIN - half)
     return {"cx": round(cx), "bottom": round(y + (104 if sh[2] == "W" else 178)), "size": size}
 
 # ---------------------------------------------------------------- categorías y frascos
+SHORT = {"Mejor lanzamiento 2026": "Mejor de 2026", "Peor lanzamiento del año": "Peor del año", "Peor perfume de la historia": "Peor de la historia", "Mejor evento 2026": "Mejor evento", "Mejor perfume de la historia": "Mejor de la historia"}
 CATS = [  # (oración que la abre, hasta, número, título en dos líneas, etiqueta corta)
     (5, 21, "1", "Mejor lanzamiento", "de 2026", "Mejor lanzamiento 2026"),
     (23, 35, "2", "Peor lanzamiento", "del año", "Peor lanzamiento del año"),
@@ -129,7 +132,7 @@ def _tile(x, y, w, h, img, kick, name, t_in, t_out, pop, name_px, chip_w):
     src = asset("pp/" + img)
     a_in = "pop" if pop else "none"; cx = x + w / 2
     tag, _, brand = kick.rpartition(" · ")                 # «Nicho · Amouage»: el rubro va como etiqueta sobre la ficha, la marca en letras arriba del nombre
-    kpx = min(22 if w > 200 else 17, int((chip_w - 40) / (len(brand.replace("&amp;", "&")) * 0.74)))
+    kpx = min(22 if w > 200 else 17, int((chip_w - 40) / (max(len(x) for x in brand.replace("&amp;", "&").split("<br>")) * 0.74)))
     tagh = f'<div class="kicker gold tiletag" style="font-size:{15 if w > 200 else 12}px">{tag}</div>' if tag else ""
     item(t_in - 0.03, t_out, f"""<div class="abs tilepic" style="left:{x:.0f}px;top:{y:.0f}px;width:{w}px;height:{h}px" {d(in_=t_in, anim=a_in, dur=0.34, out=t_out - 0.001, outanim="cut")}><img src="{src}">{tagh}</div>
       <div class="abs note-lab" style="left:{cx - chip_w / 2:.0f}px;top:{y + h + 10:.0f}px;width:{chip_w}px" {d(in_=t_in + (0.08 if pop else 0.0), anim="up" if pop else "none", dist=14, dur=0.28, out=t_out - 0.001, outanim="cut")}>
@@ -139,13 +142,13 @@ def _tile(x, y, w, h, img, kick, name, t_in, t_out, pop, name_px, chip_w):
 def _cat_pill(t0, t1, label, x=None, instant=True):
     """Etiqueta de la categoría mientras dura: arriba al centro en el plano abierto, en la esquina libre en los planos de uno."""
     pos = "left:0;width:1080px;text-align:center" if x is None else (f"left:{x}px" if x < 540 else f"right:{1080 - x}px")
-    item(t0, t1, f'<div class="abs" style="top:292px;{pos}"><div class="pill catpill" {d(in_=t0, anim="none" if instant else "up", dist=14, dur=0.26, out=t1 - 0.001, outanim="cut")}>{label}</div></div>')
+    item(t0, t1, f'<div class="abs" style="top:{TOPY}px;{pos}"><div class="pill catpill" {d(in_=t0, anim="none" if instant else "up", dist=14, dur=0.26, out=t1 - 0.001, outanim="cut")}>{label}</div></div>')
 
 def _cat_title(t, t_out, num, l1, l2):
     """Título de la categoría en la zona libre de la cortina, con un destello corto de transición."""
     item(t - 0.06, t + 0.40, f'<div class="abs" style="inset:0;background:rgba(255,255,255,.30)" {d(in_=t - 0.06, anim="fade", dur=0.05, out=t - 0.01, outanim="fade", outdur=0.36)}></div>')
     item(t - 0.05, t_out + 0.25, f"""
- <div class="center" style="top:300px"><div class="titlebox">
+ <div class="center" style="top:{TOPY + 8}px"><div class="titlebox">
    <div class="glow" style="width:1000px;margin-left:-500px;height:520px;margin-top:-260px" {d(in_=t - 0.03, anim="fade", dur=0.3, out=t_out, outanim="fade", outdur=0.18)}></div>
    <div class="pill" style="position:relative" {d(in_=t - 0.03, anim="down", dist=16, dur=0.28, out=t_out, outanim="up", outdur=0.16)}>Ping pong · <b>{num} / 5</b></div><br>
    <div class="kw-num goldtext cat1" {d(in_=t - 0.01, anim="scale", dur=0.40, out=t_out, outanim="up", outdur=0.18)}>{l1}</div><br>
@@ -153,10 +156,10 @@ def _cat_title(t, t_out, num, l1, l2):
  </div></div>""", cls="kw")
     snd(t - 0.10, "whoosh_soft", -25.5, pre=0.22); snd(t - 0.01, "sub_hit", -27.5, hp=38, max_peak_db=-12.0); snd(t + 0.01, "shimmer_short", -29.5)
 
-def _panel(t, t_out, photo, label, y=292, h=424, first=True):
+def _panel(t, t_out, photo, label, y=TOPY, h=392, first=True):
     """Foto del evento a lo ancho de la cortina, DETRÁS de ellos (matte), con una etiqueta."""
-    src = asset("pp/" + photo); w = W_ - 2 * SAFE
-    item(t - 0.05, t_out + 0.01, f"""<div class="abs broll" style="left:{SAFE}px;top:{y}px;width:{w}px;height:{h}px" {d(in_=t, anim="scale" if first else "fade", dur=0.40 if first else 0.22, out=t_out - 0.001, outanim="cut")}>
+    src = asset("pp/" + photo); w = W_ - 2 * MARGIN
+    item(t - 0.05, t_out + 0.01, f"""<div class="abs broll" style="left:{MARGIN}px;top:{y}px;width:{w}px;height:{h}px" {d(in_=t, anim="scale" if first else "fade", dur=0.40 if first else 0.22, out=t_out - 0.001, outanim="cut")}>
       <img src="{src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1 !important;transform:scale(1.05)" {d(in_=t - 0.05, anim="none", drift="0,0,0.016")}>
       <div class="broll-shade"></div>
       <div class="broll-chip" style="display:flex;align-items:center;gap:12px;padding:9px 18px 9px 10px" {d(in_=t + (0.18 if first else 0.0), anim="up" if first else "none", dist=14, dur=0.3)}>
@@ -180,9 +183,9 @@ def plan():
     # ---- apertura
     t_out = _t(5) - 0.10
     item(0.0, t_out + 0.25, f"""
- <div class="center" style="top:292px"><div class="titlebox">
+ <div class="center" style="top:{TOPY}px"><div class="titlebox">
    <div class="glow" style="width:1000px;margin-left:-500px;height:520px;margin-top:-260px" {d(in_=0.0, anim="none", out=t_out, outanim="fade", outdur=0.18)}></div>
-   <div class="kw-num goldtext" style="font-size:190px;line-height:.9" {d(in_=0.0, anim="none", out=t_out, outanim="up", outdur=0.18)}>Ping pong</div><br>
+   <div class="kw-num goldtext" style="font-size:170px;line-height:.9" {d(in_=0.0, anim="none", out=t_out, outanim="up", outdur=0.18)}>Ping pong</div><br>
    <div class="kw-num cat2" style="font-size:84px" {d(in_=0.0, anim="none", out=t_out, outanim="up", outdur=0.18)}>de perfumes</div><br>
    <div class="kw-lab pill" {d(in_=ts(3, "Nobleman") - 0.05, anim="up", dist=16, dur=0.3, out=t_out, outanim="up", outdur=0.16)}>Agus <b>×</b> Nobleman</div>
  </div></div>""", cls="kw")
@@ -199,7 +202,7 @@ def plan():
             if b - a < 0.2: continue
             people = ("A", "N") if kind == "W" else (kind,)
             if kind == "W" and not any(PANELS_IN(a, b)): _cat_pill(a, b, label)
-            elif kind != "W": _cat_pill(a, b, label, x=1008 if kind == "A" else 72)
+            elif kind != "W": _cat_pill(a, b, SHORT[label], x=MARGIN + 12 if kind == "A" else 1080 - MARGIN - 12)     # en los planos de uno: corta, arriba del frasco
             if kind == "W" and any(PANELS_IN(a, b)): continue                   # con la foto del evento detrás no van frascos
             for who in people:
                 mine = [p for p in picks if p[1] == who and p[0] < b - 0.25]
@@ -208,14 +211,14 @@ def plan():
                     if img in PICK_END: t_o = min(t_o, PICK_END[img]())
                     if t_o - t_in < 0.25: continue
                     if kind == "W":
-                        fx, chin = face(who, a, b); x = min(max(fx, 72 + 150), 1008 - 150)
-                        _tile(x - 84, 356, 168, 224, img, kick, name, t_in, t_o, tp >= a - 0.01, 33, 290)
+                        fx, chin = face(who, a, b); x = min(max(fx, MARGIN + 140), 1080 - MARGIN - 140)
+                        _tile(x - 68, TOPY + 52, 136, 181, img, kick, name, t_in, t_o, tp >= a - 0.01, 29, 270)
                     else:
-                        _tile(84 if who == "A" else 746, 304, 250, 333, img, kick, name, t_in, t_o, tp >= a - 0.01, 44, 274)
+                        _tile(MARGIN + 12 if who == "A" else 1080 - MARGIN - 12 - 220, TOPY + 54, 220, 293, img, kick, name, t_in, t_o, tp >= a - 0.01, 40, 244)
 
     # ---- mención: «prefiero echarme Sécrétions Magnifiques»
     t = ts(44, "Sécrétions") - 0.04
-    _tile(84, 352, 190, 253, "secretions-magnifiques.jpg", "Etat Libre d’Orange", "Sécrétions<br>Magnifiques", t, min(shot_at(t)[1], te(44, "esa") + 0.1), True, 33, 250)
+    _tile(MARGIN + 22, TOPY + 54, 150, 200, "secretions-magnifiques.jpg", "Etat Libre<br>d’Orange", "Sécrétions<br>Magnifiques", t, min(shot_at(t)[1], te(44, "esa") + 0.1), True, 27, 194)
 
     # ---- eventos: fotos detrás, en la cortina
     for n, (t0, t1, photo, label) in enumerate(PANELS()):

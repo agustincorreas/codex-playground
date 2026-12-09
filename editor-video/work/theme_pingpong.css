@@ -27,6 +27,6 @@
 .tilepic img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .note-name { white-space: nowrap; }
 .catpill { font-size: 22px; letter-spacing: 0.12em; padding: 10px 20px 11px; }
-.cat1 { font-size: 118px; line-height: 1.0; letter-spacing: -0.01em; white-space: nowrap; margin-top: 16px; }
-.cat2 { font-size: 100px; line-height: 1.0; letter-spacing: -0.01em; white-space: nowrap; color: var(--white); font-style: italic; text-shadow: 0 2px 2px rgba(0,0,0,.6), 0 6px 22px rgba(0,0,0,.55); }
+.cat1 { font-size: 98px; line-height: 1.0; letter-spacing: -0.01em; white-space: nowrap; margin-top: 16px; }
+.cat2 { font-size: 86px; line-height: 1.0; letter-spacing: -0.01em; white-space: nowrap; color: var(--white); font-style: italic; text-shadow: 0 2px 2px rgba(0,0,0,.6), 0 6px 22px rgba(0,0,0,.55); }
 .tilepic .tiletag { position: absolute; left: 10px; top: 10px; background: rgba(12,12,12,.86); padding: 5px 11px 5px; border-radius: 999px; letter-spacing: 0.12em; line-height: 1; }

@@ -137,6 +137,14 @@ for e in proj.get("sfx", []):
     if n <= 0: continue
     mix[p:p + n] += s[:n]
     placed.append({"t": e["t"], "name": e["name"], "k100_lufs": round(float(k100(s[:n])), 1), "peak_db": round(float(20 * np.log10(np.abs(s[:n]).max() + 1e-12)), 1)})
+M = A.get("music")          # optional music bed (only when the owner asks for it): {"file", "lufs" (integrated level of the bed, default -32), "start" (s into the track), "fade_in", "fade_out"}
+if M:
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(M.get("start", 0.0)), "-i", M["file"], "-t", f"{len(mix) / SR:.3f}", "-ac", "2", "-ar", str(SR), "-c:a", "pcm_f32le", f"{outdir}/music_src.wav"], check=True)
+    mu, _ = sf.read(f"{outdir}/music_src.wav"); mu = mu.astype(np.float64)[:len(mix)]
+    mu *= 10 ** ((M.get("lufs", -32.0) - loud(f"{outdir}/music_src.wav")["I"]) / 20)
+    fi, fo = int(M.get("fade_in", 0.6) * SR), int(M.get("fade_out", 1.2) * SR)
+    mu[:fi] *= np.linspace(0, 1, fi)[:, None] ** 2; mu[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 2
+    mix[:len(mu)] += mu
 sf.write(f"{outdir}/mix_pre.wav", mix.astype(np.float32), SR, subtype="FLOAT")
 # 5) mix bus limiter (oversampled so the ceiling holds as true peak)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{outdir}/mix_pre.wav", "-af", f"aresample=192000,alimiter=limit={lim:.4f}:attack=3:release=60:level=disabled,aresample={SR}",
