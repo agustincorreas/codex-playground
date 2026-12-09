@@ -1,5 +1,5 @@
 {
- "note": "Crudo armado desde 4 tomas de la carpeta 'Caganer madrid' (Drive), reordenado: sorpresa -> nombre -> explicación -> nombre. Tiempos en segundos de cada toma.",
+ "note": "Crudo armado desde 4 tomas de la carpeta 'Caganer madrid' (Drive), reordenado: sorpresa -> nombre -> explicación -> nombre. Tiempos en segundos de cada toma. Cada trozo arranca en un cuadro entero (17/30 s en IMG_7567) para no repetir el primer cuadro.",
  "pieces": [
   [
    "IMG_7564",
@@ -21,7 +21,7 @@
   ],
   [
    "IMG_7567",
-   0.55,
+   0.5667,
    3.4,
    "y se llaman caganer"
   ],
