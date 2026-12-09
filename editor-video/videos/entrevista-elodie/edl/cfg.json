@@ -1,0 +1,50 @@
+{
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -34.0,
+ "lead_in": 0.08,
+ "lead_out": 0.2,
+ "drop": [
+  [
+   26,
+   39,
+   "titubeo de la primera pregunta"
+  ],
+  [
+   103,
+   118,
+   "'pienso en textura, emoción…'"
+  ],
+  [
+   153,
+   235,
+   "el rosa y el contraste / comentario de frutas ácidas"
+  ],
+  [
+   267,
+   392,
+   "detalle del Akigalawood y cuántas pruebas hicieron"
+  ],
+  [
+   454,
+   461,
+   "'podés usarlo todos los días' (repite)"
+  ],
+  [
+   494,
+   524,
+   "mi comentario final largo"
+  ]
+ ],
+ "manual": {
+  "493": {
+   "out": 183.95,
+   "in": 197.13
+  }
+ }
+}
