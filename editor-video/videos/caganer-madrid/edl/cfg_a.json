@@ -1,0 +1,45 @@
+{
+ "drop": [
+  [
+   34,
+   35,
+   "muletilla: no sé"
+  ],
+  [
+   42,
+   42,
+   "Lincoln: no se ve en cuadro, nombre dudoso"
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "pause_override": {
+  "56": 2.0
+ },
+ "manual": {
+  "37": {
+   "out": 22.95,
+   "in": 24.65
+  },
+  "39": {
+   "out": 26.35,
+   "in": 29.8
+  },
+  "41": {
+   "out": 35.7,
+   "in": 38.35
+  },
+  "73": {
+   "out": 55.1,
+   "in": 55.95
+  }
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -31.0,
+ "lead_in": 0.1,
+ "lead_out": 0.45
+}
