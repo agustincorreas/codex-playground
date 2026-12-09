@@ -22,8 +22,8 @@ SUBS = [
  (7, "I wanted", "quería algo muy chispeante,<br>muy jugoso", 0),
  (8, "that what", "es lo que tiene en la salida,<br>con <span style='color:var(--gold-cap);text-shadow:var(--em-shadow)'>bergamota</span>,", 0),
  (9, "with pomelo", "con <span style='color:var(--gold-cap);text-shadow:var(--em-shadow)'>pomelo</span>", 0),
- (9, "a touch", "y un toque especiado,<br>como la <span style='color:var(--gold-cap);text-shadow:var(--em-shadow)'>pimienta</span>", 0),
- (14, "And then", "¿Y tiene alguna<br>nota cautiva?", 1),
+ (9, "a touch", "y un toque especiado:<br><span style='color:var(--gold-cap);text-shadow:var(--em-shadow)'>pimienta de Timur</span>", 0),
+ (14, "And then", "¿Y tiene alguna<br>molécula cautiva?", 1),
  (15, "I have", "Tiene <span style='color:var(--gold-cap);text-shadow:var(--em-shadow)'>Akigalawood</span><br>en las notas de fondo", 0),
  (15, "to give", "que le da un efecto sensual<br>y duradero a las maderas", 0),
  (23, "Would you", "¿Es un perfume de verano,<br>de invierno o de todo el año?", 1),
@@ -69,8 +69,8 @@ def plan():
     hook_tag(te(0, "marca") + 0.15, "Perfumista de Lunar Pulse · Riiffs", "Elodie Bernard", top=1000, size=112)
     sub_cards()
     note_row([("fragrantica/note_bergamot.jpg", "Bergamota", ts(8, "bergamot")), ("fragrantica/note_pomelo.jpg", "Pomelo", ts(9, "pomelo")),
-              ("fragrantica/note_pepper.jpg", "Pimienta", ts(9, "a touch") + 0.15)], te(9, "pepper") + 0.25)
+              ("fragrantica/note_pepper.jpg", "Pimienta<br>de Timur", ts(9, "a touch") + 0.15)], te(9, "pepper") + 0.25)
     t = ts(15, "Akigalawood") - 0.05; t_out = te(15, "notes", 1) + 0.2
-    item(t - 0.05, t_out + 0.3, f'''<div class="abs note-lab" style="left:190px;top:1020px;width:700px" {d(in_=t, anim="up", dist=14, dur=0.3, out=t_out, outanim="fade", outdur=0.16)}><div class="note-chip"><div class="kicker gold">Nota cautiva · molécula exclusiva</div><div class="note-name" style="font-size:58px">Akigalawood</div></div></div>''')
+    item(t - 0.05, t_out + 0.3, f'''<div class="abs note-lab" style="left:190px;top:1020px;width:700px" {d(in_=t, anim="up", dist=14, dur=0.3, out=t_out, outanim="fade", outdur=0.16)}><div class="note-chip"><div class="kicker gold">Molécula cautiva · exclusiva</div><div class="note-name" style="font-size:58px">Akigalawood</div></div></div>''')
     snd(t, "pop_soft", POP_SND)
     gesture(ts(29, "amazing") - 0.05, 1.07, hold=0.5, release=1.6, ax=540)

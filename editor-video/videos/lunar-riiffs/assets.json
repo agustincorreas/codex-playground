@@ -1,7 +1,49 @@
 {
- "fragrantica/note_bergamot.jpg": {"url": "https://fimgs.net/mdimg/sastojci/o.75.jpg", "fuente": "Fragrantica (nota: bergamota)"},
- "fragrantica/note_vanilla.jpg": {"url": "https://fimgs.net/mdimg/sastojci/o.74.jpg", "fuente": "Fragrantica (nota: vainilla)"},
- "fragrantica/note_coffee.jpg": {"url": "https://fimgs.net/mdimg/sastojci/o.139.jpg", "fuente": "Fragrantica (nota: café)"},
- "stock/madrid_granvia.jpg": {"fuente": "cuadro propio del paseo del dueño por Gran Vía (IMG_7405)"},
- "flags/es.png": {"url": "https://flagcdn.com/w320/es.png", "fuente": "flagcdn (dominio público)"}
+ "fragrantica/note_bergamot.jpg": {
+  "url": "https://fimgs.net/mdimg/sastojci/o.75.jpg",
+  "fuente": "Fragrantica (nota: bergamota)"
+ },
+ "fragrantica/note_vanilla.jpg": {
+  "url": "https://fimgs.net/mdimg/sastojci/o.74.jpg",
+  "fuente": "Fragrantica (nota: vainilla)"
+ },
+ "fragrantica/note_coffee.jpg": {
+  "url": "https://fimgs.net/mdimg/sastojci/o.139.jpg",
+  "fuente": "Fragrantica (nota: café)"
+ },
+ "flags/es.png": {
+  "url": "https://flagcdn.com/w320/es.png",
+  "fuente": "flagcdn (dominio público)"
+ },
+ "fragrantica/note_pomelo.jpg": {
+  "url": "https://fimgs.net/mdimg/sastojci/o.76.jpg",
+  "fuente": "Fragrantica (nota: pomelo)"
+ },
+ "fragrantica/note_cardamom.jpg": {
+  "url": "https://fimgs.net/mdimg/sastojci/o.63.jpg",
+  "fuente": "Fragrantica (nota: cardamomo)"
+ },
+ "fragrantica/note_pepper.jpg": {
+  "url": "https://fimgs.net/mdimg/sastojci/o.158.jpg",
+  "fuente": "Fragrantica (nota: pimienta)"
+ },
+ "broll/madrid_walk.jpg": {
+  "fuente": "material propio del dueño: IMG_7405 (Gran Vía), 1,8–5,6 s; sprite.py 676x434"
+ },
+ "broll/both.jpg": {
+  "fuente": "material propio: IMG_7463 (cartel del evento)"
+ },
+ "broll/pulse.jpg": {
+  "fuente": "material propio: IMG_7464"
+ },
+ "broll/blush.jpg": {
+  "fuente": "material propio: IMG_7462"
+ },
+ "stock/elodie_entrevista.jpg": {
+  "fuente": "cuadro de la entrevista del dueño a Elodie Bernard (IMG_7468)"
+ },
+ "musica": {
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Late%20Night%20Radio.mp3",
+  "fuente": "Kevin MacLeod, 'Late Night Radio', CC BY 4.0; a -31 LUFS bajo la voz (pedido del dueño)"
+ }
 }
