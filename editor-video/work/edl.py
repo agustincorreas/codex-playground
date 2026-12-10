@@ -85,9 +85,12 @@ for n in range(len(kept) - 1):
     kind = junction_kind(wi)
     target = cfg.get("pause_override", {}).get(str(i), P[kind])
     if contiguous:
+        man = cfg.get("manual", {}).get(str(i))
+        if r is None and man and "out" in man and "in" in man:      # a hand-set cut holds even where the level never drops to silence (street or shop noise behind the voice)
+            cuts.append((man["out"], man["in"], {"type": "pause", "kind": kind, "silence": 0.0, "kept": round(target, 3), "manual": True, "after": wi["w"], "before": wj["w"], "wi": i, "wj": j}))
+            continue
         if r is None: continue
         q0, q1 = r; sil = q1 - q0
-        man = cfg.get("manual", {}).get(str(i))
         if man:
             out_t = man.get("out", q0 + target * TS); in_t = man.get("in", q1 - target * (1 - TS))
             cuts.append((out_t, in_t, {"type": "pause", "kind": kind, "silence": round(sil, 3), "kept": round(target, 3), "manual": True, "after": wi["w"], "before": wj["w"], "wi": i, "wj": j}))

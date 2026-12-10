@@ -1,0 +1,7 @@
+{
+ "drop": [[98, 109, "toma repetida: «Ahora, si lo que te gusta es que tu ropa se sienta…»"],
+          [136, 162, "toma repetida del pedido de comentarios («…cuál de los tres colores es el que vos elegirías»)"]],
+ "pause": {"sentence": 0.24, "clause": 0.17, "inner": 0.12},
+ "min_removal": 0.24, "tail_share": 0.58, "thr_db": -46.0, "lead_in": 0.08, "lead_out": 0.2,
+ "manual": {"22": {"out": 9.5333, "in": 10.2667}, "34": {"out": 13.4667, "in": 14.4333}, "50": {"out": 17.6, "in": 19.1333}}
+}
