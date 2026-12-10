@@ -128,6 +128,7 @@ for ent in ENTRIES:
     if kind == "talk":
         clip = ent["clip"]; spans, kept = talk_span(clip, ent["first"], ent["last"], ent.get("after", 0.0), gap_max=ent.get("gap_max", 0.34))
         if ent.get("out"): spans[-1] = (spans[-1][0], ent["out"])
+        if ent.get("spans"): spans = [tuple(x) for x in ent["spans"]]   # tramos fijados a mano (en el clip)
         pics = ent.get("pic")            # optional picture override: list of (clip, in) filling the talk time in order, or (clip, in, dur)
         sid = ent.get("sent", sent); sent = max(sent, sid) + 1
         span_t0 = t; seg_map = []

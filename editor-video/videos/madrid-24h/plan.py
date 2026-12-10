@@ -55,7 +55,7 @@ def plan():
     # ---- gancho: título centrado sobre los fogonazos
     # gancho: primero el precio del Quorum (habla), después el título sobre los fogonazos
     fl = [e for e in TL["entries"] if e["k"] == "hook"]
-    title_over(fl[0]["_t"][0], fl[-1]["_t"][1] - 0.02, "Todo lo que hice", "Madrid<br>en 24 horas", size=112, top=760)
+    title_over(fl[0]["_t"][0], fl[-1]["_t"][1] - 0.02, "Todo lo que hice", "Un día<br>en Madrid", size=112, top=760)
     for e in fl: snd(e["_t"][0], "tick", TICK_SND - 2.0)
     gesture(at("regalado") - 0.05, 1.08, hold=0.4, release=0.8, ax=540)
 
@@ -71,7 +71,8 @@ def plan():
     t = at("1993"); big_title(t, at("con Juan") - 0.22, "1993", "Se terminó", cx=540, top=1150)
     t = at("110 años"); big_title(t, end("hacerla") + 0.35, "110", "años de obra", cx=540, top=1150)
     fact(at("se casaron") - 0.05, end("Letizia") + 0.4, "Boda real · 2004", "Felipe y Letizia")
-    fact(at("más grande") - 0.05, end("Buckingham") + 0.5, "Palacio Real", "+3.400", "salas · 135.000 m²")
+    if at("más grande") > fl[0]["_t"][0]: fact(at("más grande") - 0.05, end("Buckingham") + 0.5, "Palacio Real", "+3.400", "salas · 135.000 m²")
+    else: fact(at("tiene miles") - 0.05, end("habitaciones") + 0.5, "Palacio Real", "+3.400", "salas · 135.000 m²")   # versión con el palacio de gancho
     fact(at("viven en las afueras") - 0.05, end("zarzuela") + 0.45, "Los reyes viven en", "La Zarzuela")
     # ---- San Miguel
     t = at("las 11 y 50"); big_title(t, at("con copa") - 0.22, "11:50", "de la mañana", cx=540, top=1150)
