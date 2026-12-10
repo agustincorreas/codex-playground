@@ -28,7 +28,7 @@
   function fitText() {
     const shrink = (el, k) => { el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * k).toFixed(2) + 'px'; };
     const report = [];
-    for (const card of document.querySelectorAll('.glass, .note-chip, .pill, .tile .txt')) {
+    for (const card of document.querySelectorAll('.glass, .note-chip, .pill, .tile .txt, .broll-chip, .plate')) {
       const pr = parseFloat(getComputedStyle(card).paddingRight) || 0;
       const texts = [...card.querySelectorAll('*')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
       if (!texts.length && card.textContent.trim()) texts.push(card);
@@ -49,6 +49,9 @@
       let n = 0; while (el.getBoundingClientRect().width > 1000 && n++ < 40) shrink(el, 0.95);
       if (n) report.push('title shrunk: ' + el.textContent.trim().slice(0, 40));
     }
+    // the same result as an object for work/fit_check.js (qa_auto.py fails on `overflow`)
+    window.__fit = { reduced: report.filter(r => !r.startsWith('STILL')).map(r => ({ text: r.replace(/^[^:]*: /, ''), scale: null })),
+                     overflow: report.filter(r => r.startsWith('STILL')).map(r => ({ text: r.replace(/^[^:]*: /, ''), by: null })) };
     window.fitReport = report; return report;
   }
 

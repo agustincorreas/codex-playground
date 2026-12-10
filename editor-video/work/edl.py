@@ -3,6 +3,7 @@
 usage: edl.py <config.json> <out_edl.json>
 config: {
   "drop": [[first_word_index, last_word_index, "reason"], ...],     # content removals (inclusive word indices)
+  "order": [[first_word_index, last_word_index], ...],             # optional: blocks of words in play order (moves a block; the rest is dropped)
   "pause": {"sentence": 0.32, "clause": 0.22, "inner": 0.16},       # target silence (s) left at each kind of junction
   "min_removal": 0.17,                                              # do not cut unless at least this much is removed
   "tail_share": 0.58,                                               # share of the kept silence that stays after the previous word
@@ -26,6 +27,8 @@ P = cfg["pause"]; MINR = cfg.get("min_removal", 0.17); TS = cfg.get("tail_share"
 drop = np.zeros(len(words), bool)
 for a, b, _ in cfg.get("drop", []): drop[a:b + 1] = True
 kept = [i for i in range(len(words)) if not drop[i]]
+if cfg.get("order"):       # [[first_word, last_word], ...] in PLAY order: blocks may be moved (a closing remark before the call to action, etc.); words outside every block are dropped
+    kept = [i for a, b in cfg["order"] for i in range(a, b + 1) if not drop[i]]
 
 def t2i(t): return int(np.clip(round((t - WIN / 2) / HOP), 0, len(db) - 1))
 def i2t(i): return i * HOP + WIN / 2
@@ -82,9 +85,12 @@ for n in range(len(kept) - 1):
     kind = junction_kind(wi)
     target = cfg.get("pause_override", {}).get(str(i), P[kind])
     if contiguous:
+        man = cfg.get("manual", {}).get(str(i))
+        if r is None and man and "out" in man and "in" in man:      # a hand-set cut holds even where the level never drops to silence (street or shop noise behind the voice)
+            cuts.append((man["out"], man["in"], {"type": "pause", "kind": kind, "silence": 0.0, "kept": round(target, 3), "manual": True, "after": wi["w"], "before": wj["w"], "wi": i, "wj": j}))
+            continue
         if r is None: continue
         q0, q1 = r; sil = q1 - q0
-        man = cfg.get("manual", {}).get(str(i))
         if man:
             out_t = man.get("out", q0 + target * TS); in_t = man.get("in", q1 - target * (1 - TS))
             cuts.append((out_t, in_t, {"type": "pause", "kind": kind, "silence": round(sil, 3), "kept": round(target, 3), "manual": True, "after": wi["w"], "before": wj["w"], "wi": i, "wj": j}))
@@ -95,9 +101,9 @@ for n in range(len(kept) - 1):
         cuts.append((out_t, in_t, {"type": "pause", "kind": kind, "silence": round(sil, 3), "kept": target, "after": wi["w"], "before": wj["w"], "wi": i, "wj": j}))
     else:
         # content removal: leave after word i the tail of its following silence, enter before word j from its preceding silence
-        ra = silence_run(wi["e"] - 0.06, words[i + 1]["s"] + 0.06)
+        ra = silence_run(wi["e"] - 0.06, (words[i + 1]["s"] + 0.06) if i + 1 < len(words) else min(DUR, wi["e"] + 1.5))
         rb = silence_run(words[j - 1]["e"] - 0.06, wj["s"] + 0.06)
-        dropped = " ".join(words[k]["w"] for k in range(i + 1, j))
+        dropped = " ".join(words[k]["w"] for k in range(i + 1, j)) if j > i else "(bloque movido)"
         man = cfg.get("manual", {}).get(str(i))
         if man:
             cuts.append((man["out"], man["in"], {"type": "content", "kind": kind, "kept": 0.0, "manual": True, "after": wi["w"], "before": wj["w"], "dropped": dropped, "wi": i, "wj": j}))

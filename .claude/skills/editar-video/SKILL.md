@@ -40,6 +40,13 @@ dueño que lo haga: resolverlo solo.
   un lugar muy reconocible de ese país **arriba al medio de la pantalla**, ancha y detrás de él, con la bandera y
   el nombre encima (`place_panel`; foto de Wikimedia Commons u otro stock libre, anotada en `assets.json`). No va
   como foto chica a un costado. Verificar que el país sea el correcto.
+- **Nada de texto fuera del recuadro**: ninguna letra puede sobresalir del fondo de su tarjeta. El runtime achica solo el texto que no entra
+  (`fitText`), `preview.py` lo informa (`fit:`) y `qa_auto.py` falla si algo queda afuera; mirar igual las tarjetas en los fotogramas.
+- **Clips propios del dueño** (un lavarropas, una foto): van a pantalla completa, cortitos y con cortes secos, sobre su voz (`work/insert_clip.py` +
+  `insert_clip`). **Mover un bloque** (por ejemplo una posdata después del pedido de comentarios): `"order"` en el `cfg` de cortes.
+- **Cita o chiste de otro video**: `old_phone` (blanco y negro + voz de teléfono). Si el dueño pide un **corte abrupto**, tiene que verse: pantalla en blanco
+  cortita (`blank=`) con interferencia eléctrica (`sound="static"`) o rayón de disco, y vuelve en color en la frase siguiente. Un sonido solo no es un corte.
+- **El pedido de comentarios es lo último del video**: ninguna posdata después.
 - **Listas con checks**: un clic por cada ítem que se enciende (ya lo hacen `check_list` y `pros_cons`).
 
 ## Pasos

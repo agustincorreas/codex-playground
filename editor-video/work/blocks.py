@@ -289,12 +289,12 @@ def logo_title(t, t_out, logo, pill_html=None, cx=540, top=1056, w=820):
     snd(t - 0.05, "whoosh_soft", -24.0, pre=0.22)
 
 
-def country_badge(t, t_out, country, flag, kicker="Origen"):
+def country_badge(t, t_out, country, flag, kicker="Origen", y=TOP):
     """The flag of a country he names (where a perfume comes from, or where he is travelling), with its name under it.
     flag: an image file, e.g. https://flagcdn.com/w320/ae.png (public domain). For a trip use kicker="Viaje"."""
     inner = (f'<img src="{asset(flag)}" style="display:block;width:100%;height:auto;border-radius:10px;opacity:1 !important">'
              f'<div style="margin-top:10px;font:800 24px/1.15 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--white);overflow-wrap:anywhere">{country}</div>')
-    card(t, t_out, f'<div class="kicker gold pk">{kicker}</div>{inner}', 230, w_max=212, name="country")
+    card(t, t_out, f'<div class="kicker gold pk">{kicker}</div>{inner}', 230, y=y, w_max=212, name="country")
     snd(t, "whoosh_short", CARD_SND - 2.5, pre=0.16)
 
 
@@ -394,3 +394,33 @@ def shot(img, t, t_out, x=None, y=290, w=330, layer="back"):
     t_out = out_on_cut(t_out)
     item(t - 0.05, t_out + 0.3, f"""<img class="abs" src="{src}" style="left:{x}px;top:{y}px;width:{w}px;height:auto;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.42)" {d(in_=t, anim="up", dist=26, dur=0.36, drift="0,-5,0.010", out=t_out, outanim="fade", outdur=0.2)}>""", layer=layer)
     snd(t, "whoosh_short", CARD_SND - 2.0, pre=0.14, pan=0.3)
+
+def insert_clip(clip, t, dur, cuts=(), sound="whoosh_short"):
+    """A full-screen clip the owner filmed (made with work/insert_clip.py) over his voice: short, hard cuts in and out, captions stay on top.
+    dur = its length in seconds; cuts = times inside it (s) of its own hard cuts, each with a tick. Keep cards and titles out of that stretch."""
+    src = asset(clip)
+    if not src: return
+    INSERTS.append({"t": round(round(t * 30) / 30, 4), "dur": dur, "file": src[7:]})
+    snd(t, sound, CARD_SND, pre=0.10)
+    for c in cuts: snd(t + c, "tick", TICK_SND)
+
+def to_src(t):
+    """Source time of an edit time (inside one kept segment)."""
+    acc = 0.0
+    for sg in E["segments"]:
+        d_ = sg["out"] - sg["in"]
+        if t <= acc + d_ + 1e-6: return sg["in"] + (t - acc)
+        acc += d_
+    return E["segments"][-1]["out"]
+
+def old_phone(t0, t1, scratch=True, blank=None, t2=None, sound="scratch"):
+    """A quoted moment played as an old recording: black-and-white picture and telephone voice from t0 to t1 (keep it inside ONE segment).
+    blank = a full-screen blank clip (work/insert_clip.py from a plain still) shown from t1 to t2: the abrupt cut. The record scratch plays
+    over that blank, and the picture comes back in colour at t2, on the next sentence. Without blank, the scratch ends on t1."""
+    LOOKS.append({"t0": round(round(t0 * 30) / 30, 4), "t1": round(round(t1 * 30) / 30, 4), "look": "bw"})
+    AUDIO.setdefault("phone", []).append([round(to_src(t0 + 0.002), 3), round(to_src(t1 - 0.002), 3)])
+    src = asset(blank) if blank else None
+    if src:
+        INSERTS.append({"t": round(round(t1 * 30) / 30, 4), "dur": round(round(t2 * 30) / 30 - round(t1 * 30) / 30, 4), "file": src[7:], "clean": True})
+        if scratch: snd(round(t1 * 30) / 30, sound, -15.0, pre=0.0, max_peak_db=-7.0)             # sound = "scratch" or "static" (electrical interference)
+    elif scratch: snd(t1, "scratch", -19.0, pre=0.40, max_peak_db=-7.0)      # the scratch runs out exactly on the cut back

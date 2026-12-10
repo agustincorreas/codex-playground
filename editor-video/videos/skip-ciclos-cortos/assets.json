@@ -1,0 +1,9 @@
+[
+ {"file": "fragrantica/note_cucumber.jpg", "source_url": "https://fimgs.net/mdimg/sastojci/o.126.jpg", "source": "Fragrantica (CDN fimgs.net)"},
+ {"file": "fragrantica/note_ozonic.jpg", "source_url": "https://fimgs.net/mdimg/sastojci/o.669.jpg", "source": "Fragrantica (CDN fimgs.net), nota 'Ozonic Notes'"},
+ {"file": "stock/flag_cl.png", "source_url": "https://flagcdn.com/w320/cl.png", "source": "flagcdn.com (dominio público)"},
+ {"file": "owner/colapinto_full.jpg", "source": "Foto de Franco Colapinto oliendo Skip que mandó el dueño por el chat (IMG_7093), centrada sobre su propio fondo desenfocado"},
+ {"file": "owner/insert_colapinto.mp4", "source": "work/insert_clip.py sobre owner/colapinto_full.jpg con insert_colapinto.json"},
+ {"file": "owner/insert_blanco.mp4", "source": "work/insert_clip.py sobre un fondo liso blanco (propio) con insert_blanco.json"},
+ {"file": "owner/insert_lavarropas.mp4", "source": "work/insert_clip.py sobre el clip del dueño IMG_7090.MOV con insert_lavarropas.json"}
+]

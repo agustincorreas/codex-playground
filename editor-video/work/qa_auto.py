@@ -35,9 +35,11 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{pd}/audio/voice_final.wa
 subprocess.run(["python3", "-I", f"{S}/work/falign.py", f"{pd}/qa/voice16k.wav", f"{pd}/qa/kept.txt", f"{pd}/qa/align.json"], check=True, capture_output=True)
 al = json.load(open(f"{pd}/qa/align.json"))["words"]
 ds = np.array([a["s"] - w["s"] for a, w in zip(al, E["words"])])
-drops = [(w["w"], round(w["s"], 2)) for a, w in zip(al, E["words"]) if a["score"] < src[w["i"]]["score"] - 1.5]
+PH = P["audio_cfg"].get("phone", [])                      # words played through the telephone effect on purpose: the aligner hears them worse, the second transcription still has to get them
+fx = lambda w: any(a0 - 0.05 <= w["src_s"] <= b0 + 0.05 for a0, b0 in PH)
+drops = [(w["w"], round(w["s"], 2)) for a, w in zip(al, E["words"]) if a["score"] < src[w["i"]]["score"] - 1.5 and not fx(w)]
 res(len(al) == len(E["words"]) and not drops and np.abs(ds).max() < 0.15, "palabras enteras",
-    f"{len(al)}/{len(E['words'])} alineadas; desfase mediano {np.median(ds) * 1000:.0f} ms, máx {np.abs(ds).max() * 1000:.0f} ms; caídas de confianza: {drops or 'ninguna'}")
+    f"{len(al)}/{len(E['words'])} alineadas; desfase mediano {np.median(ds) * 1000:.0f} ms, máx {np.abs(ds).max() * 1000:.0f} ms; caídas de confianza: {drops or 'ninguna'}" + (f"; con efecto de teléfono (no se miden): {[w['w'] for w in E['words'] if fx(w)]}" if PH else ""))
 if ASR:
     subprocess.run(["python3", "-I", f"{S}/work/transcribe.py", f"{pd}/qa/voice16k.wav", f"{pd}/qa/asr.json"], check=True, capture_output=True)
     def norm(s):
@@ -93,6 +95,10 @@ strad = [(c["text"], round(c["t0"], 2)) for c in C for t in tc if c["t0"] < t - 
 longc = [c["text"] for c in C if len(c["text"]) > 17]
 res(not strad, "subtítulos y cortes", f"tarjetas que cruzan un corte: {strad or 'ninguna'}")
 res(True if not short and not longc else None, "subtítulos legibles", f"{len(C)} tarjetas; <0,27 s: {short or 'ninguna'}; >17 caracteres: {longc or 'ninguna'}")
+
+# ---- no text outside its card
+ft = json.loads(subprocess.run(["node", f"{S}/work/fit_check.js", f"{pd}/overlay/index.html"], capture_output=True, text=True, check=True, cwd=f"{S}/work").stdout)
+res(not ft["overflow"], "texto dentro de las tarjetas", f"fuera del recuadro: {ft['overflow'] or 'ninguno'}; achicados para entrar: {[(x['text'], x['scale']) for x in ft['reduced']] or 'ninguno'}")
 
 # ---- cards hidden behind the speaker
 of = f"{pd}/out.occlusion.json"

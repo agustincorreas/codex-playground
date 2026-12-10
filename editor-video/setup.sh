@@ -3,7 +3,7 @@
 # uso: editor-video/setup.sh <carpeta-de-trabajo>      (después: export VIDEO_EDIT_ROOT=<carpeta-de-trabajo>)
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd); ROOT=$(mkdir -p "$1" && cd "$1" && pwd)
-mkdir -p "$ROOT"/{work,build/overlay,build/edl,analysis,assets,dl/src,audio,models,videos}
+mkdir -p "$ROOT"/{work,build/overlay,build/edl,build/fonts,build/sfx,analysis,assets,dl/src,audio,models,videos}
 cp -r "$HERE"/work/. "$ROOT"/work/; cp "$HERE"/build/overlay/runtime.js "$ROOT"/build/overlay/; cp -rn "$HERE"/videos/. "$ROOT"/videos/ 2>/dev/null || true
 python3 -I -c "import faster_whisper, sherpa_onnx, onnxruntime, soundfile, cv2, scipy, torch, transformers" 2>/dev/null || \
   pip install -q faster-whisper sherpa-onnx onnxruntime soundfile opencv-python-headless scipy torch transformers
