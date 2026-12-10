@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage: build_variant.sh <quorum|raton|palacio>
-set -e
+set -e -o pipefail
 V=$1; S=/tmp/claude-0/s/370074138533/scratchpad; ED=$S/work/edit_$V; P=$S/ve/build/madrid_$V
 mkdir -p $ED; [ -e $ED/pieces ] || ln -s $S/work/edit/pieces $ED/pieces
 cd $S; export HOOK=$V

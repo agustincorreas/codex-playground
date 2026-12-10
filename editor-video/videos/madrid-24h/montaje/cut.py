@@ -6,21 +6,23 @@ def T(clip, first, last, label=None, after=0.0, pic=None, fix=None, **kw): retur
 def B(clip, t_in, dur, label=None, k="amb", vol=None): return {"k": k, "clip": clip, "in": t_in, "dur": dur, "label": label, "vol": vol}
 HK = 14 / 30
 import os
-HOOK = os.environ.get("HOOK", "quorum")      # quorum | raton | palacio: tres versiones que solo cambian el gancho
+HOOK = os.environ.get("HOOK", "quorum")      # quorum | raton | palacio | paella: versiones que solo cambian el gancho
 ENTRIES = [
     # ---- gancho: el precio del Quorum en Padilla, después siete fogonazos con el título
     *({"quorum": [T("IMG_7594", "el", "regalado", after=52.75, fix={"cuero": "Quorum"})],
-       "raton": [T("IMG_7593", "miren", "Pérez", after=7.0, spans=[(7.5, 10.7), (12.3, 14.75)])],
-       "palacio": [T("IMG_7559", "este", "Buckingham", after=10.5)]}[HOOK]),
-    B("IMG_7652", 0.6, HK, k="hook"), B("IMG_7645", 12.3, HK, k="hook"), B("IMG_7539", 8.2, HK, k="hook"), B("IMG_7611", 9.3, HK, k="hook"),
-    B("IMG_7657", 21.2, HK, k="hook"), B("IMG_7512", 4.6, HK, k="hook"), B("IMG_7642", 1.6, 16 / 30, k="hook"),
+       "raton": [T("IMG_7593", "miren", "Pérez", after=7.0, spans=[(7.5, 10.7), (12.3, 14.75)], pic=[("same", None, 3.2), ("IMG_7593", 10.7, None)]),
+                 T("IMG_7593", "Increíble", "ratoncito", after=20.0, pic=[("IMG_7593", 24.0, None)])],
+       "palacio": [T("IMG_7559", "este", "Buckingham", after=10.5)],
+       "paella": [T("IMG_7571", "paella", "con marisco", after=21.8)]}[HOOK]),
+    *([] if HOOK == "paella" else [B("IMG_7652", 0.6, HK, k="hook")]), B("IMG_7645", 12.3, HK, k="hook"), B("IMG_7539", 8.2, HK, k="hook"), B("IMG_7611", 9.3, HK, k="hook"),
+    B("IMG_7657", 21.2, HK, k="hook"), B("IMG_7520", 1.2, HK, k="hook"), B("IMG_7642", 1.6, 16 / 30, k="hook"),
     # ---- llegada y Plaza de España (tarde del día 1)
-    B("IMG_7367", 4.0, 1.5, "Llegada"), B("IMG_7369", 3.0, 1.2),
+    B("IMG_7367", 4.0, 1.5, "Llegada"), B("IMG_7369", 3.0, 0.8 if HOOK == "paella" else 1.2),
     
     # ---- Gran Vía de noche
-    B("IMG_7405", 2.4, 2.0, "Gran Vía"), B("IMG_7416", 3.0, 1.8),
+    B("IMG_7405", 2.4, 1.4 if HOOK == "paella" else 2.0, "Gran Vía"),
     # ---- día 2: Palacio Real y Catedral
-    B("IMG_7491", 1.0, 1.6), B("IMG_7512", 2.4, 1.9), B("IMG_7520", 0.5, 1.5, "Palacio Real"), B("IMG_7524", 1.0, 1.4, "Catedral de la Almudena"),
+    B("IMG_7491", 1.0, 1.6), B("IMG_7520", 0.5, 1.5, "Palacio Real"), B("IMG_7524", 1.0, 1.4, "Catedral de la Almudena"),
     
     T("IMG_7557", "la llaman", "Madrid", "Cúpula de la Almudena", after=4.5, pic=[("same", None, 7.0), ("IMG_7527", 3.0, None)]),
     T("IMG_7557", "Y el otro", "II", after=14.5),
@@ -33,9 +35,9 @@ ENTRIES = [
     
     # ---- Mercado de San Miguel
     
-    T("IMG_7571", "Esto sí es", "marisco", "Mercado de San Miguel", after=25.0),
+    *([] if HOOK == "paella" else [T("IMG_7571", "Esto sí es", "marisco", "Mercado de San Miguel", after=25.0)]),
     
-    T("IMG_7574", "Son las", "españoles"),
+    T("IMG_7574", "Son las", "españoles", "Mercado de San Miguel" if HOOK == "paella" else None),
     T("IMG_7579", "Cuando", "romanos"),
     # ---- Plaza Mayor de día
     T("IMG_7583", "Esta es", "Mayor", "Plaza Mayor"),
@@ -44,13 +46,15 @@ ENTRIES = [
     # ---- Puerta del Sol
     
     T("IMG_7589", "se dice", "25", "Puerta del Sol", after=30.0),
-    T("IMG_7593", "Miren", "gas"),
-    T("IMG_7593", "En Navidad", "Pérez", after=5.0) if HOOK != "raton" else T("IMG_7593", "Increíble", "ratoncito", after=20.0),
+    # (en la versión del Ratón Pérez esta parte va entera en el gancho)
+    *([] if HOOK == "raton" else [T("IMG_7593", "Miren", "gas"),
+        T("IMG_7593", "En Navidad", "Pérez", after=5.0, spans=[(6.5, 10.7), (12.3, 14.75)], pic=[("same", None, 4.2), ("IMG_7593", 10.7, None)])]),
     # ---- perfumería y colonia clásica
     T("IMG_7594", "Miren", "Madrid", "Perfumería Padilla", gap_max=9.0),
     T("IMG_7594", "algunas", "Revlon", after=10.0),
     T("IMG_7594", "El", "4711", after=20.0),
     T("IMG_7594", "el", "euros", after=38.7, fix={"super": "Sculpture", "cool": ""}),
+    T("IMG_7594", "este", "9", after=42.9, fix={"la": "Lafayette", "fayette": ""}),
     *([] if HOOK == "quorum" else [T("IMG_7594", "el", "regalado", after=52.75, fix={"cuero": "Quorum"})]),
     T("IMG_7604", "Más", "Madrid"),
     T("IMG_7604", "Cool", "44", after=6.0, fix={"jodo": "Eau", "rollas": "Rochas"}),
@@ -73,7 +77,7 @@ ENTRIES = [
     B("IMG_7645", 11.0, 3.0, k="live"), B("IMG_7646", 16.0, 2.6, k="live"), B("IMG_7644", 38.0, 2.6, k="live"),
     # ---- noche
     B("IMG_7652", 5.5, 1.0),
-    T("IMG_7660", "Acá tienen", "caramelizada", after=5.0),
+    T("IMG_7660", "Y", "manzana caramelizada", after=5.3, out=9.12),
     T("IMG_7659", "abanicos", "color"),
     T("IMG_7658", "Acá venís", "madrileño", after=4.0),
     

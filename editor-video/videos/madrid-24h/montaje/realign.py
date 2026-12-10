@@ -3,7 +3,7 @@ import sys, json, subprocess, os, re
 ED = sys.argv[1]; V = "/tmp/claude-0/s/370074138533/scratchpad/ve"
 E = json.load(open(f"{ED}/edl.json"))
 SPOKEN = {"1993": "milnovecientosnoventaytres", "1883": "milochocientosochentaytres", "110": "cientodiez", "ii": "segundo", "12": "doce",
-          "11": "once", "50": "cincuenta", "25": "veinticinco", "xviii": "dieciocho", "xvii": "diecisiete", "24": "veinticuatro", "30": "treinta", "15": "quince", "23": "veintitres", "38": "treintayocho", "28": "veintiocho", "44": "cuarentaycuatro", "29": "veintinueve", "18": "dieciocho", "4711": "cuarentaysieteonce"}
+          "11": "once", "50": "cincuenta", "25": "veinticinco", "xviii": "dieciocho", "xvii": "diecisiete", "24": "veinticuatro", "30": "treinta", "15": "quince", "23": "veintitres", "38": "treintayocho", "28": "veintiocho", "44": "cuarentaycuatro", "29": "veintinueve", "18": "dieciocho", "4711": "cuarentaysieteonce", "9": "nueve", "90": "noventa", "17": "diecisiete", "36": "treintayseis", "45": "cuarentaycinco", "14": "catorce"}
 lines = {}
 for w in E["words"]:
     core = re.sub(r"[^\w]", "", w["w"].lower())
