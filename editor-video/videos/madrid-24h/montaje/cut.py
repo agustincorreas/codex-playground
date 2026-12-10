@@ -16,7 +16,7 @@ ENTRIES = [
     T("IMG_7394", "Súper", "buena"),
     
     # ---- Gran Vía de noche
-    B("IMG_7405", 2.4, 2.0, "Gran Vía"), B("IMG_7416", 3.0, 2.3),
+    B("IMG_7405", 2.4, 2.0, "Gran Vía"), B("IMG_7416", 3.0, 1.8),
     # ---- día 2: Palacio Real y Catedral
     B("IMG_7491", 1.0, 1.6), B("IMG_7512", 2.4, 1.9), B("IMG_7520", 0.5, 1.5, "Palacio Real"), B("IMG_7524", 1.0, 1.4, "Catedral de la Almudena"),
     
@@ -65,10 +65,10 @@ ENTRIES = [
     T("IMG_7626", "Las guitarras", "España", "Guitarras Manuel Rodríguez", pic=[("same", None, 2.4), ("IMG_7626", 7.0, None)]),
     B("IMG_7627", 0.6, 2.0),
     # ---- tablao (sonido en vivo)
-    B("IMG_7637", 4.0, 2.2, "Tablao Torres Bermejas", k="live"), B("IMG_7642", 1.0, 4.0, k="live"), B("IMG_7640", 9.0, 3.0, k="live"),
+    B("IMG_7637", 4.0, 2.2, "Tablao Torres Bermejas", k="live"), B("IMG_7642", 1.0, 3.4, k="live"), B("IMG_7640", 9.0, 3.0, k="live"),
     B("IMG_7645", 11.0, 3.0, k="live"), B("IMG_7646", 16.0, 2.6, k="live"), B("IMG_7644", 38.0, 2.6, k="live"),
     # ---- noche
-    B("IMG_7652", 5.5, 2.0),
+    B("IMG_7652", 5.5, 1.0),
     T("IMG_7660", "Acá tienen", "caramelizada", after=5.0),
     T("IMG_7659", "abanicos", "color"),
     T("IMG_7658", "Acá venís", "madrileño", after=4.0),
@@ -76,4 +76,6 @@ ENTRIES = [
     # ---- cierre en Plaza Mayor
     T("IMG_7657", "Y cerramos", "feria", pic=[("same", None, 4.6), ("IMG_7657", 21.0, None)]),
     T("IMG_7657", "Mucha", "acá", after=45.0),
+    # ---- despedida: embarcando, saludo a cámara (sin voz, con la música)
+    B("IMG_7666", 0.5, 2.5),
 ]

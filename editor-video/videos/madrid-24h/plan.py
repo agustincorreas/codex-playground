@@ -38,6 +38,9 @@ def fact(t, t_out, kicker, big, sub=None):
     snd(t, "whoosh_short", CARD_SND - 2.0, pre=0.16)
 
 def plan():
+    # cierre: la despedida en el avión (sin voz) va después de la última palabra; la imagen corre hasta el final, sin congelar
+    global FREEZE_AT, DUR
+    FREEZE_AT = SPEECH_END - 0.04; DUR = SPEECH_END
     # ---- gancho: título centrado sobre los fogonazos
     hook_t = TL["entries"][7]["_t"][0]                       # first non-hook entry
     hook_tag(hook_t - 0.02, "Todo lo que hice", "Madrid<br>en 24 horas", size=112, top=760)
