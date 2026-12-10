@@ -166,6 +166,18 @@ def _panel(t, t_out, photo, label, y=TOPY, h=392, first=True, pos="50% 50%"):
     if first: snd(t, "whoosh_soft", CARD_SND - 1.0, pre=0.22)
     else: snd(t, "tick", TICK_SND)
 
+VSPRITE = dict(cols=9, frames=159, fw=630, fh=390, fps=30)     # lo completa work/sprite.py (clip propio de Agus en la fiesta, sin su audio)
+def _vpanel(t, t_out, sprite, label, y=TOPY, h=520):
+    """Clip del evento en movimiento, DETRÁS de ellos (matte), con la misma etiqueta que las fotos."""
+    src = asset("pp/" + sprite); w = W_ - 2 * MARGIN; V = VSPRITE; k = max(w / V["fw"], h / V["fh"])
+    item(t - 0.05, t_out + 0.01, f"""<div class="abs broll" style="left:{MARGIN}px;top:{y}px;width:{w}px;height:{h}px" {d(in_=t, anim="scale", dur=0.40, out=t_out - 0.001, outanim="cut")}>
+      <div style="position:absolute;left:{(w - V["fw"] * k) / 2:.1f}px;top:{(h - V["fh"] * k) / 2:.1f}px;width:{V["fw"]}px;height:{V["fh"]}px;transform:scale({k:.4f});transform-origin:0 0">
+        <div style="width:{V["fw"]}px;height:{V["fh"]}px;background-image:url('{src}');background-repeat:no-repeat;opacity:1 !important" {d(in_=t - 0.05, anim="none", sprite=f'{V["cols"]},{V["frames"]},{V["fps"]},{V["fw"]},{V["fh"]}')}></div></div>
+      <div class="broll-shade"></div>
+      <div class="broll-chip" style="display:flex;align-items:center;gap:12px;padding:9px 18px 9px 10px" {d(in_=t + 0.18, anim="up", dist=14, dur=0.3)}>
+        <img src="{asset('pp/ae.png')}" style="height:34px;width:auto;border-radius:5px;opacity:1 !important"><span>{label}</span></div></div>""", layer="back")
+    snd(t, "whoosh_soft", CARD_SND - 3.0, pre=0.22)
+
 def plan():
     shots = _shots()
     # ---- planos (cortes secos entre planos; dentro de cada uno, un empuje lento)
@@ -221,6 +233,7 @@ def plan():
 
     # ---- eventos: fotos detrás, en la cortina
     for n, (t0, t1, photo, label) in enumerate(PANELS()):
+        if photo.endswith(".sprite.jpg"): print(f"panel de video: {t0:.3f}-{t1:.3f} ({t1 - t0:.2f} s)"); _vpanel(t0, t1, photo, label); continue
         _panel(t0, t1, photo, label, first=(n in (0, 3)), pos="50% 24%" if "gala" in photo else "50% 50%")
 
 def PANELS():
@@ -229,5 +242,5 @@ def PANELS():
     return [(a, b, "ev_hawas_hall.jpg", "<span style='color:var(--gold)'>Hawas Gold Digger</span> · La Perle, Dubái"),
             (b, c, "ev_hawas_stage.jpg", "<span style='color:var(--gold)'>Hawas Gold Digger</span> · La Perle, Dubái"),
             (c, d_, "ev_hawas_bottle.jpg", "<span style='color:var(--gold)'>Hawas Gold Digger</span> · La Perle, Dubái"),
-            (e, f, "ev_rayhaan_gala.jpg", "<span style='color:var(--gold)'>Rayhaan × Tiësto</span> · Dubái")]
+            (e, f, "ev_rayhaan_tiesto.sprite.jpg", "<span style='color:var(--gold)'>Rayhaan × Tiësto</span> · Dubái")]
 def PANELS_IN(a, b): return [1 for t0, t1, _, _ in PANELS() if t0 < b - 0.1 and t1 > a + 0.1]
