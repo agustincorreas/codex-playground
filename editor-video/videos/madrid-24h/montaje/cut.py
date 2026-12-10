@@ -1,19 +1,17 @@
 # Madrid en 24 horas — lista de montaje (orden de edición). Lo ejecuta assemble.py.
 # k: talk (voz del clip, palabra a palabra) | amb (toma de apoyo, sonido ambiente bajo) | live (sonido en vivo, tablao) | hook (solo imagen)
 # pic: imagen alternativa sobre la voz (corte J): [(clip, in, dur|None)], "same" = su propia imagen.
-def T(clip, first, last, label=None, after=0.0, pic=None): return {"k": "talk", "clip": clip, "first": first, "last": last, "label": label, "after": after, "pic": pic}
+def T(clip, first, last, label=None, after=0.0, pic=None, fix=None, **kw): return {"k": "talk", "clip": clip, "first": first, "last": last, "label": label, "after": after, "pic": pic, "fix": fix or {}, **kw}
+# kw: gap_max (no acortar pausas internas más cortas que esto), out (fin forzado en el clip, s)
 def B(clip, t_in, dur, label=None, k="amb", vol=None): return {"k": k, "clip": clip, "in": t_in, "dur": dur, "label": label, "vol": vol}
 HK = 14 / 30
 ENTRIES = [
-    # ---- gancho: siete fogonazos con el título
+    # ---- gancho: el precio del Quorum en Padilla, después siete fogonazos con el título
+    T("IMG_7594", "el", "regalado", after=52.75, fix={"cuero": "Quorum"}),
     B("IMG_7652", 0.6, HK, k="hook"), B("IMG_7645", 12.3, HK, k="hook"), B("IMG_7539", 8.2, HK, k="hook"), B("IMG_7611", 9.3, HK, k="hook"),
     B("IMG_7657", 21.2, HK, k="hook"), B("IMG_7512", 4.6, HK, k="hook"), B("IMG_7642", 1.6, 16 / 30, k="hook"),
     # ---- llegada y Plaza de España (tarde del día 1)
     B("IMG_7367", 4.0, 1.5, "Llegada"), B("IMG_7369", 3.0, 1.2),
-    B("IMG_7385", 3.9, 1.4, "Plaza de España"),
-    T("IMG_7389", "Miren", "España"),
-    B("IMG_7390", 1.4, 1.6), 
-    T("IMG_7394", "Súper", "buena"),
     
     # ---- Gran Vía de noche
     B("IMG_7405", 2.4, 2.0, "Gran Vía"), B("IMG_7416", 3.0, 1.8),
@@ -27,14 +25,8 @@ ENTRIES = [
     
     
     T("IMG_7559", "Y este es", "zarzuela", after=10.0),
-    # ---- caganers
-    T("IMG_7564", "De las cosas", "así", "Caganers"),
-    T("IMG_7564", "con los calzones", "suarete", after=7.0),
     
     
-    T("IMG_7565", "Donald", "estatuita"),
-    T("IMG_7566", "es una tradición", "siguiente"),
-    T("IMG_7567", "Y se llaman", "caganer"),
     # ---- Mercado de San Miguel
     
     T("IMG_7571", "Esto sí es", "marisco", "Mercado de San Miguel", after=25.0),
@@ -51,7 +43,14 @@ ENTRIES = [
     T("IMG_7593", "Miren", "gas"),
     T("IMG_7593", "En Navidad", "Pérez", after=5.0),
     # ---- perfumería y colonia clásica
-    T("IMG_7594", "encontré", "Madrid", "Perfumería Padilla"),
+    T("IMG_7594", "Miren", "Madrid", "Perfumería Padilla", gap_max=9.0),
+    T("IMG_7594", "algunas", "Revlon", after=10.0),
+    T("IMG_7594", "El", "4711", after=20.0),
+    T("IMG_7594", "el", "euros", after=38.7, fix={"super": "Sculpture", "cool": ""}),
+    T("IMG_7604", "Más", "Madrid"),
+    T("IMG_7604", "Cool", "44", after=6.0, fix={"jodo": "Eau", "rollas": "Rochas"}),
+    T("IMG_7604", "CK", "29", after=22.0, fix={"shop": "Shock"}),
+    T("IMG_7604", "acá", "18", after=36.0, out=38.86),
     
     
     T("IMG_7605", "Me compré", "Gómez"),

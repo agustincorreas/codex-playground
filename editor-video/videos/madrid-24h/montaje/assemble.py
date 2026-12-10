@@ -126,7 +126,8 @@ WORDS = []; t = 0.0; sent = 0
 for ent in ENTRIES:
     kind = ent["k"]
     if kind == "talk":
-        clip = ent["clip"]; spans, kept = talk_span(clip, ent["first"], ent["last"], ent.get("after", 0.0))
+        clip = ent["clip"]; spans, kept = talk_span(clip, ent["first"], ent["last"], ent.get("after", 0.0), gap_max=ent.get("gap_max", 0.34))
+        if ent.get("out"): spans[-1] = (spans[-1][0], ent["out"])
         pics = ent.get("pic")            # optional picture override: list of (clip, in) filling the talk time in order, or (clip, in, dur)
         sid = ent.get("sent", sent); sent = max(sent, sid) + 1
         span_t0 = t; seg_map = []
@@ -144,7 +145,10 @@ for ent in ENTRIES:
         for w in kept:
             s0, e0 = mapt(w["s"]), mapt(w["e"])
             if e0 - s0 < 0.06: e0 = s0 + 0.06
-            WORDS.append({"w": fixw(w["w"]), "s": round(s0, 3), "e": round(e0, 3), "sent": sid})
+            core = re.sub(r"[^\wáéíóúñü]", "", w["w"].lower()); efix = ent.get("fix", {})
+            if core in efix and efix[core] == "" and WORDS and WORDS[-1]["sent"] == sid: WORDS[-1]["e"] = round(e0, 3); continue
+            ww = w["w"].replace(re.sub(r"[.,;:!?¿¡]", "", w["w"]), efix[core]) if core in efix else fixw(w["w"])
+            WORDS.append({"w": ww, "s": round(s0, 3), "e": round(e0, 3), "sent": sid})
         total = t - span_t0
         if pics:
             # picture override over the whole span (J-cut b-roll). Entries: ("same", None, dur) keeps his own picture for that stretch.

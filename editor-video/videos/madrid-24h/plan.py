@@ -2,7 +2,7 @@
 # acá van subtítulos, rótulos de lugar, datos, títulos y zooms. Sonido de gráficos discreto: la música la mezcla mix_music.py.
 HFLIP = False
 END_WORD = None
-EMPH = {_n(x) for x in "almudena ciudadela árabe 1993 110 felipe letizia buckingham zarzuela caganer suerte valenciana pollo españoles romanos navidad diciembre 25 secreto pérez guernica picasso cítrica lavanda guitarras".split()}
+EMPH = {_n(x) for x in "almudena ciudadela árabe 1993 110 felipe letizia buckingham zarzuela valenciana pollo españoles romanos navidad diciembre 25 secreto pérez guernica picasso cítrica lavanda guitarras quorum 15 regalado sculpture 23 38 28 44 29 18".split()}
 CAPTIONS = {}
 HIDE = {}
 TL = json.load(open(OPT["timeline"]))
@@ -20,7 +20,7 @@ def hide(phrase):
     HIDE[_sent_of(phrase)] = phrase
 
 # words covered by a title (no caption while the title is up)
-for p in ["1993 o sea hace nada", "110 años para hacerla", "las 11 y 50 y está todo el mundo", "caganer"]:
+for p in ["1993 o sea hace nada", "110 años para hacerla", "las 11 y 50 y está todo el mundo"]:
     try: hide(p)
     except SystemExit as e: print("  (hide)", e)
 
@@ -37,14 +37,27 @@ def fact(t, t_out, kicker, big, sub=None):
     card(t, t_out, inner, 200, layer="front", w_max=300, name="fact")
     snd(t, "whoosh_short", CARD_SND - 2.0, pre=0.16)
 
+def title_over(t_in, t_out, kicker, question, cx=540, top=800, size=128):
+    """hook_tag, but it comes in at t_in (the video opens on the price, not on the title)."""
+    t_out = out_on_cut(t_out)
+    item(t_in, t_out + 0.25, f"""
+ <div class="center" style="left:{_dx(cx)}px;top:{top}px"><div class="titlebox">
+   <div class="glow" {d(in_=t_in, anim="fade", dur=0.2, out=t_out, outanim="fade", outdur=0.18)}></div>
+   <div class="kw-num goldtext" style="font-size:{size}px;line-height:.96;letter-spacing:-0.01em;white-space:nowrap" {d(in_=t_in, anim="scale", dur=0.3, out=t_out, outanim="down", outdur=0.18)}>{question}</div><br>
+   <div class="kw-lab pill" {d(in_=t_in + 0.1, anim="up", dist=14, dur=0.25, out=t_out, outanim="down", outdur=0.18)}>{kicker}</div>
+ </div></div>""", cls="kw")
+    LAYOUT.append(("hook title", round(t_in, 2), round(t_out, 2), 0))
+
 def plan():
     # cierre: la despedida en el avión (sin voz) va después de la última palabra; la imagen corre hasta el final, sin congelar
     global FREEZE_AT, DUR
     FREEZE_AT = SPEECH_END - 0.04; DUR = SPEECH_END
     # ---- gancho: título centrado sobre los fogonazos
-    hook_t = TL["entries"][7]["_t"][0]                       # first non-hook entry
-    hook_tag(hook_t - 0.02, "Todo lo que hice", "Madrid<br>en 24 horas", size=112, top=760)
-    for e in TL["entries"][:7]: snd(e["_t"][0], "tick", TICK_SND - 2.0)
+    # gancho: primero el precio del Quorum (habla), después el título sobre los fogonazos
+    fl = [e for e in TL["entries"] if e["k"] == "hook"]
+    title_over(fl[0]["_t"][0], fl[-1]["_t"][1] - 0.02, "Todo lo que hice", "Madrid<br>en 24 horas", size=112, top=760)
+    for e in fl: snd(e["_t"][0], "tick", TICK_SND - 2.0)
+    gesture(at("regalado") - 0.05, 1.08, hold=0.4, release=0.8, ax=540)
 
     # ---- rótulos de lugar (al empezar cada lugar, ~2.4 s o hasta el final del tramo)
     for e in TL["entries"]:
@@ -60,10 +73,13 @@ def plan():
     fact(at("se casaron") - 0.05, end("Letizia") + 0.4, "Boda real · 2004", "Felipe y Letizia")
     fact(at("más grande") - 0.05, end("Buckingham") + 0.5, "Palacio Real", "+3.400", "salas · 135.000 m²")
     fact(at("viven en las afueras") - 0.05, end("zarzuela") + 0.45, "Los reyes viven en", "La Zarzuela")
-    # ---- caganers
-    t = at("caganer"); big_title(t, TL["entries"][[i for i, e in enumerate(TL["entries"]) if e.get("first") == "Y se llaman"][0]]["_t"][1] - 0.05, "Caganer", "Trae buena suerte", cx=540, top=1150)
     # ---- San Miguel
     t = at("las 11 y 50"); big_title(t, at("con copa") - 0.22, "11:50", "de la mañana", cx=540, top=1150)
+    # ---- perfumerías: lo que tiene Padilla, se va tildando a medida que lo nombra
+    t = at("Charlie") - 0.1; its = [(x, at(x)) for x in ["Charlie", "Obsession", "Cabotín", "4711"]]
+    card(t, end("4711") + 0.5, '<div class="kicker gold pk">En Padilla</div>' + "".join(_li("check", x, ti, t) for x, ti in its), 120 + 62 * len(its), layer="front", name="list")
+    snd(t, "whoosh_short", CARD_SND, pre=0.16)
+    for _, ti in its: snd(ti - 0.04, "tick", TICK_SND, pan=-0.3)
     # ---- colonia clásica
     t = at("Huele") - 0.05; its = [("Cítricos", at("cítrica")), ("Lavanda", at("lavanda")), ("Hierbas verdes", at("hierbas verdes"))]
     card(t, end("verdes") + 0.45, '<div class="kicker gold pk">Álvarez Gómez</div>' + "".join(_li("check", x, ti, t) for x, ti in its), 120 + 62 * len(its), layer="front", name="list")
@@ -78,6 +94,6 @@ def plan():
            '<span style="font-size:62px;letter-spacing:.04em">Acá tocaron Camarón y Paco de Lucía</span>', cx=540, top=1290, scale=0.8)
 
     # ---- zooms suaves en palabras clave (solo donde habla a cámara)
-    for p, s in [("Ciudadela", 1.08), ("Buckingham", 1.09), ("sorete", 1.10), ("españoles", 1.09), ("romanos", 1.08), ("el 25", 1.08), ("Ratón Pérez", 1.09), ("Picasso", 1.08), ("vibra navideña", 1.07)]:
+    for p, s in [("Ciudadela", 1.08), ("Buckingham", 1.09), ("españoles", 1.09), ("romanos", 1.08), ("el 25", 1.08), ("Ratón Pérez", 1.09), ("Picasso", 1.08), ("vibra navideña", 1.07)]:
         try: gesture(at(p) - 0.05, s, hold=0.4, release=1.4, ax=540)
         except SystemExit as e: print("  (zoom)", e)
