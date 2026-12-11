@@ -11,6 +11,11 @@
    "'me vine acá a la perfumería para ver,'"
   ],
   [
+   70,
+   71,
+   "'cómo huele' (pedido del dueño)"
+  ],
+  [
    88,
    109,
    "'Impresionante.' + 'Pero más allá de los perfumes… lo que les quiero decir es que,'"
@@ -76,9 +81,9 @@
    "'este es un perfume súper,'"
   ],
   [
-   458,
-   459,
-   "'Aoud Night' repetido"
+   446,
+   462,
+   "Aoud Night + 'Impresionante.' final (pedido del dueño)"
   ]
  ],
  "pause": {
@@ -135,9 +140,9 @@
    "out": 168.0,
    "in": 169.57
   },
-  "457": {
-   "out": 177.36,
-   "in": 178.44
+  "69": {
+   "out": 21.12,
+   "in": 22.62
   }
  }
 }

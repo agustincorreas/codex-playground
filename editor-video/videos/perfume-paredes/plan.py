@@ -3,7 +3,7 @@
 # después IMG_7686…7697 (ver build_raw.py). B-roll de imagen: IMG_7694 (mesa), IMG_7696 (estante).
 # Tema neutro (default, acento dorado sobre la remera azul): títulos y nombres en grande, pocas tarjetas.
 HFLIP = False                     # el texto de los frascos ya se lee derecho
-END_WORD = (26, "Impresionante")
+END_WORD = (24, "especiado")
 EMPH = {"trucho", "originales", "unica", "oficiales", "agotadisimo", "discontinuando", "bestia", "hypeado", "vendido", "bomba",
         "impresionante", "encanto", "paris", "rebajado", "agua", "comprado", "intenso", "intensos"}
 HIDE = {22: "los perfumes más modo bestia de la marca"}
@@ -113,7 +113,5 @@ def plan():
     name(23, "este es", "impresionante", "RISTRETTO", "Café", "Montale&nbsp;·&nbsp;<b>Intense</b>", last="impresionante")
     name(24, "Starry", "Nights", "STARRY", "Nights", "Montale&nbsp;·&nbsp;<b>Intense</b>", last="bomba", cx=250, scale=0.6)
     gesture(ts(24, "súper intenso") - 0.05, 1.08, until_cut=True, ax=C)
-    name(25, "Aoud", "Night", "AOUD", "Night", "Montale", last="Night", zoom=False)
-    gesture(ts(26, "Impresionante") - 0.05, 1.10, until_cut=True, ax=C)
     jump_zooms(te(4, "Montale") + 0.5)
     zkey(DUR, 1.04, "inout")
