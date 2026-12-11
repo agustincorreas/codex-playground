@@ -11,13 +11,18 @@
    "'y…' colgado al final de la frase de Lindor"
   ],
   [
-   114,
-   119,
+   101,
+   102,
+   "Repetición: 'tiene algo de, algo jabonoso' → 'tiene algo jabonoso'"
+  ],
+  [
+   117,
+   122,
    "'Bueno, eso me recuerda, la verdad.' (frase que queda sin terminar)"
   ],
   [
-   206,
-   208,
+   211,
+   213,
    "'Gracias. Un placer.' (cierra en 'todas las cosas buenas en la vida')"
   ]
  ],
@@ -39,6 +44,10 @@
   "82": {
    "out": 28.3,
    "in": 28.86
+  },
+  "100": {
+   "out": 32.51,
+   "in": 33.23
   }
  }
 }

@@ -8,9 +8,12 @@ EMPH = {"nicho", "sal", "jabon", "lujo", "herbales", "jabonoso", "limpieza", "ho
         "magia", "adquirido", "totalmente", "serio", "verdad"}
 HIDE = {0: "Petrograd 1917 y lo probamos acá con mi amigo Lindor",   # nombre del perfume en grande y con quién
         1: "nicho de verdad",                                         # "Nicho" en grande
-        12: "gusto adquirido"}                                        # remate en grande
+        12: "gusto adquirido",
+        13: "sí exactamente"}                                        # remate en grande
 CAPTIONS = {
- 2: "y~ yo~ siempre | que~ hablo | de~ que~ hoy | lo~ *nicho* | está~ un~ poquito | bastardeado | muy~ comercializado | acá | me~ parece | que~ hay *nicho* | en~ *serio*",
+ 2: "y~ yo~ siempre | que~ hablo | de~ que | hoy~ lo~ *nicho* | está~ un~ poquito | bastardeado | muy~ comercializado | acá | me~ parece | que~ hay *nicho* | en~ *serio*",
+ 4: "tiraste | la~ del~ *jabón* | que~ no~ le | había dicho | a~ nadie | y~ es~ *verdad* | y~ tiene~ algo | *jabonoso*",
+ 13: "[sí~ exactamente] | como~ todas~ las | cosas~ buenas | en~ la~ vida",
  7: "yo~ creo | que~ este~ perfume | va~ a~ *evolucionar*",
  8: "hay~ que~ darle | *tiempo* | así~ que~ esto~ es | *primera*~ *impresión* | recién",
  9: "después~ vamos | a~ contar | cómo~ va | performando | con~ los~ días",
@@ -54,5 +57,5 @@ def plan():
 
     # ---- remate: gusto adquirido
     t = ts(12, "gusto")
-    big_title(t, title_out(13, "Exacto"), "Gusto", "Adquirido", cx=470, top=850)
+    big_title(t, title_out(13, "como"), "Gusto", "Adquirido", cx=470, top=850)
     zkey(DUR, 1.0, "cut")

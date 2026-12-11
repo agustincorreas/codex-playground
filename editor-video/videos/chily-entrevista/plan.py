@@ -76,3 +76,5 @@ def plan():
     check_list(t - 0.1, te(14, "Solonoi", 1) + 0.3, "Dónde comprarlo", [("solonoi.ar", ts(14, "página")), ("Local Solonoi", ts(14, "local"))])
     gesture(ts(16, "felicito") - 0.05, 1.06, until_cut=True, ax=C)
     zkey(DUR, 1.0, "cut")
+    for e in SFX:                     # salón con murmullo: la voz queda más baja que en casa; tarjetas y clics 3 dB abajo para quedar ≥8 dB bajo la voz
+        if e["name"] in ("whoosh_short", "tick"): e["k100"] -= 3.0
