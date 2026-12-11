@@ -79,6 +79,11 @@ dueño que lo haga: resolverlo solo.
    - el gancho va como **título centrado** (`hook_tag`: serif grande en el medio del cuadro, desde el cuadro 0, encima
      de los subtítulos). **Nunca** como etiqueta o tarjeta chica arriba a la izquierda: si no da para título centrado,
      no se pone nada. El costado de arriba a la izquierda es solo para datos (listas, banderas, marcas, medallones);
+   - **tarjetas grandes y legibles** (regla del dueño, 11/12/2026: en el teléfono la letra quedaba chica): las tarjetas
+     de datos se dibujan un 30 % más grandes (`CARD_Z` en `blocks.py`; `--set card_zoom=` solo si hace falta). Si al
+     lado del orador no entra, bajan solas a 1,15 y recién después a 1. Mirar en `preview.py` que la letra de cada
+     tarjeta se lea sin acercarse; si una quedó en zoom 1 (ancho 212–300 en el `slot layout`), buscarle un hueco
+     más alto o más corto antes que achicar el texto;
    - **ningún texto sobresale del recuadro de su tarjeta**: `runtime.js` achica o parte en dos líneas lo que no entra
      y deja el detalle en `window.fitReport`; igual, escribir rótulos cortos (1–2 palabras) y mirar en `preview.py`
      cada tarjeta antes de renderizar. Si algo sigue saliéndose («STILL OVERFLOWS»), acortar el texto: no se entrega;

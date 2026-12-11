@@ -69,7 +69,7 @@ body { width: 1080px; height: 1920px; overflow: hidden; -webkit-font-smoothing: 
 .medal img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 1 !important; }
 .note-lab { text-align: center; }
 .note-chip { display: inline-block; padding: 9px 18px 11px; border-radius: 22px; background: rgba(10,10,12,.82); border: 1.5px solid var(--glass-border); box-shadow: 0 10px 26px rgba(0,0,0,.35); }
-.note-chip .kicker { font-size: 22px; letter-spacing: 0.14em; }
+.note-chip .kicker { font-size: 26px; letter-spacing: 0.14em; }
 .note-name { font: italic 400 44px/1.0 var(--serif); color: var(--white); margin-top: 4px; white-space: nowrap; }
 .sec { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.18); }
 .li { position: relative; margin-top: 12px; }
@@ -114,7 +114,7 @@ body { width: 1080px; height: 1920px; overflow: hidden; -webkit-font-smoothing: 
 /* ---------- infographics: moving picture behind the speaker, gauges, comparisons, map ---------- */
 .broll { border-radius: 34px; overflow: hidden; border: 1.5px solid var(--glass-border); box-shadow: 0 22px 60px rgba(0,0,0,.42); background: #0c0c0e; transform-origin: center; }
 .broll-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.10) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,.34) 100%); }
-.broll-chip { position: absolute; left: 20px; top: 20px; padding: 10px 18px 11px; border-radius: 999px; background: rgba(10,10,12,.80); border: 1.5px solid var(--glass-border); font: 700 24px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); white-space: nowrap; }
+.broll-chip { position: absolute; left: 20px; top: 20px; padding: 10px 18px 11px; border-radius: 999px; background: rgba(10,10,12,.80); border: 1.5px solid var(--glass-border); font: 700 29px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); white-space: nowrap; }
 .ring { position: relative; width: 180px; height: 180px; margin: 4px auto 0; }
 .ring svg { display: block; }
 .ring-num { position: absolute; left: 0; top: 0; width: 180px; height: 180px; display: flex; align-items: center; justify-content: center; font: 400 64px/1 var(--serif); letter-spacing: -0.02em; color: var(--white); white-space: nowrap; }

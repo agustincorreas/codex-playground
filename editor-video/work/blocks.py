@@ -37,24 +37,32 @@ def zoom_sa(t):
 SIL = json.load(open(f"{S}/analysis/{OPT.get('silhouette', 'silhouette_v5.json')}"))
 def person_left(t0, t1, y0, y1, pct=4):
     """Left-most x of the speaker on screen (un-mirrored picture, after zoom) for rows y0..y1 during [t0,t1]; free space is x < this."""
-    rows = SIL["rows"]; vals = []
+    rows = SIL["rows"]; vals = []; seen = 0
     for smp in SIL["samples"]:
         if smp["t"] < t0 - 0.15 or smp["t"] > t1 + 0.15: continue
-        s, ax = zoom_sa(smp["t"]); best = 99999
+        s, ax = zoom_sa(smp["t"]); best = 99999; seen += 1
         for y, xr, xl in zip(rows, smp["right"], smp["left"]):   # measured on the source: a mirrored source is flipped on screen
             if xr < 0: continue
             ys = AY + s * (y - AY); xs = (W_ - xr) if HFLIP else xl
             if y0 - 10 <= ys <= y1 + 10: best = min(best, ax + s * (xs - ax))
-        if best < 99999: vals.append(best)
-    if not vals: return 380
+        vals.append(best if best < 99999 else W_)   # nobody in those rows at that moment: the whole width is free
+    if not seen: return 380
     vals.sort(); return vals[min(len(vals) - 1, int(len(vals) * pct / 100))]
 LEFT, TOP = 72, 292                    # safety margin: Instagram eats a strip of every edge when it publishes; nothing sits closer than 72 px to a side (and y >= 285 for the 4:5 feed crop)
 SAFE = LEFT
 WIDTHS = [212, 240, 270, 300]          # the slot has four widths only, so card edges do not wander
 LAYOUT = []
+CARD_Z = float(OPT.get("card_zoom", 1.3))   # side cards are drawn this much bigger (owner, 11/12/2026: the text read too small on a phone)
+def card_fit(t_in, t_out, y0, y1, w_max=300):
+    """(layout width, zoom) of a side card: WIDTHS are layout widths; on screen the card is width × zoom wide and (y1 − y0) × zoom tall.
+    Tries CARD_Z, then halfway to 1, then 1 (the first zoom at which some width fits next to the speaker wins)."""
+    for z in (CARD_Z, (CARD_Z + 1) / 2, 1.0):
+        free = person_left(t_in, t_out, y0, y0 + (y1 - y0) * z * 0.8) - 18 - LEFT   # the h_est the blocks pass are ~25 % generous
+        fits = [w for w in WIDTHS if w <= w_max and w * z <= free]
+        if fits: return max(fits), z
+    return WIDTHS[0], 1.0
 def column(t_in, t_out, y0, y1, w_max=300):
-    free = person_left(t_in, t_out, y0, y1) - 18 - LEFT
-    return max([w for w in WIDTHS if w <= min(free, w_max)] or [WIDTHS[0]])
+    return card_fit(t_in, t_out, y0, y1, w_max)[0]
 def out_on_cut(t_out, outdur=0.20):
     """No element straddles a hard cut: if its exit would cross one, it finishes exactly on the cut."""
     for c in CUTS:
@@ -63,10 +71,10 @@ def out_on_cut(t_out, outdur=0.20):
 def card(t_in, t_out, inner, h_est, y=TOP, cls="glass pad", layer="back", w_max=300, instant=False, name=""):
     """Slim glass card, top-left, behind the speaker; width follows the free column next to him for the time it is up."""
     t_out = out_on_cut(t_out)
-    w = column(t_in, t_out, y, y + h_est, w_max=w_max)
-    body = f'<div class="abs {cls}" style="left:{LEFT}px;top:{y}px;width:{w}px" {d(in_=t_in, anim="none" if instant else "up", dur=0.36, dist=30, out=t_out, outanim="down", outdur=0.20)}>{inner}</div>'
+    w, z = card_fit(t_in, t_out, y, y + h_est, w_max=w_max)
+    body = f'<div class="abs {cls}" style="zoom:{z:.3f};left:{LEFT / z:.1f}px;top:{y / z:.1f}px;width:{w}px" {d(in_=t_in, anim="none" if instant else "up", dur=0.36, dist=30, out=t_out, outanim="down", outdur=0.20)}>{inner}</div>'
     item(t_in, t_out + 0.3, body, layer=layer)
-    LAYOUT.append((name, round(t_in, 2), round(t_out, 2), w))
+    LAYOUT.append((name, round(t_in, 2), round(t_out, 2), round(w * z)))
     return w, t_out
 
 STAR = '<svg viewBox="0 0 24 24" width="32" height="32"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="{fill}"/></svg>'
