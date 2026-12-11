@@ -1,0 +1,23 @@
+[
+ {
+  "file": "fragrantica/note_seasalt.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.231.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "stock/soap.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Handmade_soap.jpg",
+  "source": "Wikimedia Commons",
+  "license": "CC BY 2.5",
+  "author": "Malene Thyssen",
+  "note": "recorte cuadrado de la barra de jabón"
+ },
+ {
+  "file": "stock/herbs.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Herb_Bundle_-_Flickr_-_Living_in_Monrovia.jpg",
+  "source": "Wikimedia Commons (Flickr)",
+  "license": "CC BY-SA 2.0",
+  "author": "Living in Monrovia",
+  "note": "recorte cuadrado"
+ }
+]

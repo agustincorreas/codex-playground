@@ -82,13 +82,15 @@ for n in range(len(kept) - 1):
     kind = junction_kind(wi)
     target = cfg.get("pause_override", {}).get(str(i), P[kind])
     if contiguous:
-        if r is None: continue
-        q0, q1 = r; sil = q1 - q0
         man = cfg.get("manual", {}).get(str(i))
-        if man:
+        if man and r is None and not ("out" in man and "in" in man): raise SystemExit(f"manual cut after word {i}: no silence found, give both 'out' and 'in'")
+        if man:                      # a manual cut also works where the room never falls silent (events, crowds): give both 'out' and 'in'
+            q0, q1 = r if r else (man["out"], man["in"]); sil = q1 - q0
             out_t = man.get("out", q0 + target * TS); in_t = man.get("in", q1 - target * (1 - TS))
             cuts.append((out_t, in_t, {"type": "pause", "kind": kind, "silence": round(sil, 3), "kept": round(target, 3), "manual": True, "after": wi["w"], "before": wj["w"], "wi": i, "wj": j}))
             continue
+        if r is None: continue
+        q0, q1 = r; sil = q1 - q0
         junctions.append({"wi": i, "after": wi["w"], "before": wj["w"], "kind": kind, "q0": round(q0, 3), "q1": round(q1, 3), "silence": round(sil, 3)})
         if sil < target + MINR: continue
         out_t = q0 + target * TS; in_t = q1 - target * (1 - TS)

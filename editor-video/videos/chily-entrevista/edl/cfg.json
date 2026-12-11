@@ -1,0 +1,40 @@
+{
+ "drop": [
+  [
+   148,
+   149,
+   "'Muy bueno.' (respuesta de relleno antes de la pregunta)"
+  ],
+  [
+   176,
+   181,
+   "'se puede sentir que es ronda.' (no se entiende)"
+  ],
+  [
+   227,
+   249,
+   "'Luego después decae y se vuelve mucho más limpio, pero sí, entre unas ocho y diez horas, depende de la cantidad de atomizaciones.' (repite la duración y contradice el 8–9 h)"
+  ],
+  [
+   280,
+   280,
+   "'Gracias.' final (el video termina en 'Gracias por venir')"
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -30.0,
+ "lead_in": 0.08,
+ "lead_out": 0.2,
+ "manual": {
+  "226": {
+   "out": 78.93,
+   "in": 84.06
+  }
+ }
+}

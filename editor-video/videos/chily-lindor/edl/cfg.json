@@ -1,0 +1,44 @@
+{
+ "drop": [
+  [
+   60,
+   65,
+   "'Acá hay nicho en serio, es,' (Lindor repite la frase de Agus)"
+  ],
+  [
+   83,
+   83,
+   "'y…' colgado al final de la frase de Lindor"
+  ],
+  [
+   114,
+   119,
+   "'Bueno, eso me recuerda, la verdad.' (frase que queda sin terminar)"
+  ],
+  [
+   206,
+   208,
+   "'Gracias. Un placer.' (cierra en 'todas las cosas buenas en la vida')"
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -30.0,
+ "lead_in": 0.08,
+ "lead_out": 0.2,
+ "manual": {
+  "59": {
+   "out": 20.26,
+   "in": 22.04
+  },
+  "82": {
+   "out": 28.3,
+   "in": 28.86
+  }
+ }
+}

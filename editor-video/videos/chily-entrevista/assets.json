@@ -1,0 +1,35 @@
+[
+ {
+  "file": "fragrantica/note_bergamot.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.75.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "fragrantica/note_seasalt.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.231.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "stock/gunpowder.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Barut_2346918_01.jpg",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "author": "Satirdan kahraman",
+  "note": "recorte cuadrado"
+ },
+ {
+  "file": "fragrantica/note_mineral.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.457.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "fragrantica/note_cedar.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.41.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "fragrantica/note_sea.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.324.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ }
+]

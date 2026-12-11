@@ -5,7 +5,7 @@ S = os.environ.get("VIDEO_EDIT_ROOT") or os.path.dirname(os.path.dirname(os.path
 words = json.load(open(f"{S}/analysis/src_words.json"))["words"]
 vad = json.load(open(f"{S}/analysis/src_vad.json")); db = np.array(vad["db"]); HOP = vad["hop"]
 def lv(a, b): return db[int(a / HOP):max(int(a / HOP) + 1, int(b / HOP))]
-def sil(a, b, thr=-46):
+def sil(a, b, thr=float(os.environ.get("SIL_THR", -46))):   # SIL_THR=-33 for noisy rooms (events)
     seg = lv(a, b) < thr; best = 0; cur = 0; start = None; bs = None
     for k, v in enumerate(seg):
         if v:

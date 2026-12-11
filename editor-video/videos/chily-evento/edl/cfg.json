@@ -1,0 +1,42 @@
+{
+ "drop": [
+  [
+   18,
+   61,
+   "Primera parte del discurso de Chily ('Salada, esa parte cítrica amarga, esa parte de pólvora… Es una fragancia que para mí consta con muchos factores… una evolución muy linda.'): lo mismo lo cuenta mejor en la frase siguiente"
+  ],
+  [
+   97,
+   107,
+   "'Y creo que estar acá enfrente de ustedes, hablando sobre esto…' (frase que deja sin terminar)"
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -33.0,
+ "lead_in": 0.13,
+ "lead_out": 2.1,
+ "manual": {
+  "11": {
+   "out": 12.95,
+   "in": 18.22
+  },
+  "17": {
+   "out": 20.95,
+   "in": 41.4
+  },
+  "96": {
+   "out": 52.05,
+   "in": 57.4
+  },
+  "141": {
+   "out": 68.05,
+   "in": 69.55
+  }
+ }
+}
