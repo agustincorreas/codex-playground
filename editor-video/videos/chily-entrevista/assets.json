@@ -1,10 +1,5 @@
 [
  {
-  "file": "fragrantica/note_bergamot.jpg",
-  "source_url": "https://fimgs.net/mdimg/sastojci/o.75.jpg",
-  "source": "Fragrantica (CDN fimgs.net)"
- },
- {
   "file": "fragrantica/note_seasalt.jpg",
   "source_url": "https://fimgs.net/mdimg/sastojci/o.231.jpg",
   "source": "Fragrantica (CDN fimgs.net)"
@@ -18,18 +13,59 @@
   "note": "recorte cuadrado"
  },
  {
-  "file": "fragrantica/note_mineral.jpg",
-  "source_url": "https://fimgs.net/mdimg/sastojci/o.457.jpg",
-  "source": "Fragrantica (CDN fimgs.net)"
+  "file": "stock/peaky_panel.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Peaky_Bliders.jpg",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "author": "desconocido (fichas policiales de Birmingham, 1904)",
+  "note": "recorte ancho de la franja de fotos"
  },
  {
-  "file": "fragrantica/note_cedar.jpg",
-  "source_url": "https://fimgs.net/mdimg/sastojci/o.41.jpg",
-  "source": "Fragrantica (CDN fimgs.net)"
+  "file": "stock/aurora_panel.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Cruiser_Aurora_in_Reval_1908.jpg",
+  "source": "Wikimedia Commons",
+  "license": "dominio público",
+  "author": "A. de Hahn-Jagelsky",
+  "note": "recorte ancho"
  },
  {
-  "file": "fragrantica/note_sea.jpg",
-  "source_url": "https://fimgs.net/mdimg/sastojci/o.324.jpg",
-  "source": "Fragrantica (CDN fimgs.net)"
+  "file": "stock/bitter_orange.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Turunç_-_Citrus_aurantium_02.JPG",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "author": "Zeynel Cebeci",
+  "note": "recorte cuadrado (naranja amarga)"
+ },
+ {
+  "file": "stock/wet_stones.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Wet_pebbles_(Unsplash).jpg",
+  "source": "Wikimedia Commons (Unsplash)",
+  "license": "CC0",
+  "author": "Wil Stewart",
+  "note": "recorte cuadrado (mineral)"
+ },
+ {
+  "file": "stock/wet_wood.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Driftwood_on_a_wet_beach_-_geograph.org.uk_-_6625488.jpg",
+  "source": "Wikimedia Commons (geograph.org.uk)",
+  "license": "CC BY-SA 2.0",
+  "author": "Alan Hughes",
+  "note": "recorte cuadrado (madera húmeda)"
+ },
+ {
+  "file": "stock/ship_deck.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Saga_Oseberg_Details_orehole_wood_deck_rope_knee_etc_(årehull_skipsdekk_reling_fortøyningstau)._Viking_ship_replica_2012_Tønsberg_harbour_Norway_2019-08-16_04316.jpg",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "author": "Wolfmann",
+  "note": "recorte cuadrado (madera de barco)"
+ },
+ {
+  "file": "stock/rough_sea.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Brighton_stormy_sea_November_2009.jpg",
+  "source": "Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "author": "Dominic Alves",
+  "note": "recorte cuadrado (marino)"
  }
 ]

@@ -28,6 +28,15 @@ dueño que lo haga: resolverlo solo.
 - Resolver solo; preguntar únicamente si es imprescindible. Avisar al terminar.
 - **Notas**: cada ingrediente que nombra aparece como medallón (`medal`), no solo algunos. Las imágenes de notas
   salen de `https://fimgs.net/mdimg/sastojci/o.<id>.jpg` (lavanda = 1, vainilla = 74, coco = 138, ananá = 170…).
+- **Imágenes de referencia, con criterio** (regla del dueño, 11/12/2026): la foto muestra **lo que se dice**, no la nota
+  genérica de Fragrantica. «Madera húmeda» → madera mojada; «madera de barco» → cubierta o casco de madera viejo;
+  «mineral» → piedras mojadas; «cítrico amargo» → naranja amarga. Fragrantica sirve cuando la nota es literal
+  (bergamota, vainilla, cedro dicho como cedro); si no, stock libre (Wikimedia Commons) anotado en `assets.json`.
+  Nunca la misma foto en dos medallones del mismo video. Lo mismo con referencias culturales o históricas que
+  aparezcan (una banda, un barco, una época, un lugar): una foto de referencia libre (archivo de dominio público,
+  Commons), nunca fotogramas de series o películas con derechos ni logos.
+- **Entrevistas**: va solo la toma de la entrevista. No intercalar otras tomas del evento de fondo (por ejemplo, el
+  entrevistado presentando con micrófono) salvo que el dueño lo pida.
 - **Marca**: cuando dice la marca, va el **nombre en letras** (`brand_badge` sin `logo=`, o el título del producto).
   **No usar logos de marcas** (ni bajados de internet ni recreados): es fácil poner uno equivocado o viejo y trae
   problemas con la marca. Solo se usa un logo si el dueño manda el archivo y lo pide para ese video.
@@ -150,4 +159,6 @@ dueño que lo haga: resolverlo solo.
 ## Límites conocidos
 - No se puede escuchar el audio: todo control de sonido es por medición; pedir siempre una escucha.
 - Instagram no es navegable desde acá; para contexto de la cuenta usar Metricool y los `editado.mov` de Drive.
+- Wikimedia Commons corta con 429 a los user-agent genéricos: usar uno descriptivo propio (sin datos del dueño), una
+  consulta cada ~10 s, `filetype:bitmap` e `intitle:` en la búsqueda, y bajar el `thumburl` de 800 px.
 - El pipeline es intensivo: usar pocos subagentes y verificar con los scripts antes que con revisores.
