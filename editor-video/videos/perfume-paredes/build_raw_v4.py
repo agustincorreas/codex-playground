@@ -12,7 +12,7 @@ out = []
 for k, (clip, ss, n, kind) in enumerate(PIECES):
     o = f"{T}/h{k}.mov"; D = n / 30
     if kind == "raw":
-        src = f"{R}/v2bak/raw_v2.mov"
+        src = f"{R}/dl/src/raw_v2.mov"   # raw v2: build_raw.py + B-roll
         vf = f"[0:v]trim=start_frame={ss}:end_frame={ss+n},setpts=PTS-STARTPTS[v]"
         af = f"[0:a]atrim=start_sample={ss*1600}:end_sample={(ss+n)*1600},asetpts=PTS-STARTPTS[a]"
         cmd = ["ffmpeg", "-v", "error", "-y", "-i", src]
@@ -31,3 +31,5 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i
 H = sum(n for _, _, n, kd in PIECES if kd != "raw") / 30
 json.dump({"hook_dur": H, "map": [[0, 554 / 30, H], [644 / 30, 5379 / 30, H - 90 / 30]]}, open(f"{R}/dl/src/v4_map.json", "w"))
 print("hook", H)
+
+# Palabras: las de la calle (oraciones 3–5) quedan 2,1 s antes que en v3; las 0–15 (Paredes) con tiempos de faster-whisper.
