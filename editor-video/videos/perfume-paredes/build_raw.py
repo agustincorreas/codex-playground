@@ -31,8 +31,8 @@ json.dump(table, open(f"{R}/dl/src/pieces.json", "w"), indent=1)
 for r in table: print(r)
 
 # Pasos hechos a mano después (para reproducir raw.mov):
-# 1) p01 (IMG_7688): rehecho sin su primer cuadro (duplicado tras el seek):
-#    -vf "select='gte(n\,1)',setpts=N/30/TB" con el audio del p01 anterior; volver a concatenar.
+# 1) p02 (IMG_7688): rehecho sin su primer cuadro (duplicado tras el seek):
+#    -vf "select='gte(n\,1)',setpts=N/30/TB" con el audio del p02 anterior; volver a concatenar.
 # 2) B-roll de imagen sobre raw_nobroll.mov (audio intacto, MD5 del audio sin cambios):
 #    IMG_7694 (-ss 0.15, 4,75 s) en raw 88,94 s (mostrador con los 4 lanzamientos);
 #    IMG_7696 a velocidad normal (3,16 s) en raw 144,00 s (paneo de la góndola, "modo bestia").
