@@ -1,4 +1,7 @@
-# Verbatim transcript of the SOURCE video (raw.mov = IMG_7686, 7687, 7688, 7693b, 7697, 7689, 7690, 7691a, 7692, 7691b, 7693a). One sentence per line. Token = display or display|spoken.
+# Verbatim transcript of the SOURCE video (raw.mov v3 = gancho: Paredes en ESPN [contexto.mov 3.26/12.18/0.00] + IMG_7687 llegada; luego IMG_7686, 7688, 7693b, 7697, 7689, 7690, 7691a, 7692, 7691b, 7693a). One sentence per line. Token = display or display|spoken.
+Yo compré acá ese perfume,
+Sí, está rebajado con agua.
+Yo lo consigo en París,|parís nomás.
 Tanto que se habla de si a Paredes|paredes le vendieron un perfume de trucho.
 Tanto que se habla de si a Paredes|paredes le vendieron un perfume de trucho de Montale,|montale me vine acá a la perfumería para ver,
 me vine a la única perfumería que lo tiene en la Argentina para ver si está, cómo huele y si son originales.

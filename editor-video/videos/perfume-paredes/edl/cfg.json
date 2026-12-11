@@ -1,39 +1,84 @@
 {
  "drop": [
   [
-   0,
-   13,
-   "primera toma del gancho, cortada ('Tanto que se habla de si a Paredes le vendieron un perfume de trucho.')"
+   16,
+   29,
+   "primera toma del gancho"
   ],
   [
-   30,
-   37,
-   "arranque repetido ('me vine acá a la perfumería para ver,')"
+   46,
+   53,
+   "'me vine acá a la perfumería para ver,'"
   ],
   [
-   73,
-   93,
-   "'Pero más allá de los perfumes que puede ser el gusto de cada uno, lo que les quiero decir es que,' (en el crudo venía después de los perfumes)"
+   88,
+   109,
+   "'Impresionante.' + 'Pero más allá de los perfumes… lo que les quiero decir es que,'"
   ],
   [
-   112,
-   116,
-   "muletilla ('o sea, de verdad que')"
+   128,
+   132,
+   "'o sea, de verdad que'"
   ],
   [
-   233,
-   267,
-   "dos tomas cortadas + 'Bueno, el de Paredes no estaba,' (lo acaba de decir)"
+   143,
+   150,
+   "'y se los compran directo a ellos, además,'"
   ],
   [
-   303,
-   305,
+   198,
+   204,
+   "'el que usa él, y adivinen qué,'"
+  ],
+  [
+   208,
+   210,
+   "'obviamente, está agotadísimo,'"
+  ],
+  [
+   240,
+   241,
+   "'lo tenían'"
+  ],
+  [
+   249,
+   283,
+   "dos tomas cortadas + 'Bueno, el de Paredes no estaba,'"
+  ],
+  [
+   315,
+   317,
+   "'bastante fresco, versátil,'"
+  ],
+  [
+   319,
+   321,
    "'Este se llama…' repetido"
   ],
   [
-   442,
-   443,
-   "'Aoud Night' repetido (queda el segundo)"
+   347,
+   347,
+   "'también'"
+  ],
+  [
+   351,
+   357,
+   "'bastante punzante, creo que no lo elegiría,'"
+  ],
+  [
+   380,
+   382,
+   "'fougère marino, cítrico,'"
+  ],
+  [
+   435,
+   439,
+   "'este es un perfume súper,'"
+  ],
+  [
+   458,
+   459,
+   "'Aoud Night' repetido"
   ]
  ],
  "pause": {
@@ -47,25 +92,52 @@
  "lead_in": 0.08,
  "lead_out": 0.45,
  "pause_override": {
-  "59": 99,
-  "62": 0.55,
-  "63": 0.55,
-  "71": 0.6,
-  "164": 0.3,
-  "409": 0.35
+  "78": 0.35,
+  "79": 0.35,
+  "87": 0.4,
+  "180": 0.3,
+  "425": 0.35
  },
  "manual": {
-  "232": {
-   "out": 78.5,
-   "in": 89.19
+  "15": {
+   "out": 5.6667,
+   "in": 10.666
   },
-  "29": {
-   "out": 8.29,
-   "in": 12.03
+  "248": {
+   "out": 81.1667,
+   "in": 91.8567
   },
-  "111": {
-   "out": 41.62,
-   "in": 42.89
+  "45": {
+   "out": 13.9567,
+   "in": 17.6967
+  },
+  "127": {
+   "out": 44.2867,
+   "in": 45.5567
+  },
+  "142": {
+   "out": 48.31,
+   "in": 50.13
+  },
+  "346": {
+   "out": 125.42,
+   "in": 126.29
+  },
+  "350": {
+   "out": 128.18,
+   "in": 131.75
+  },
+  "379": {
+   "out": 141.11,
+   "in": 142.62
+  },
+  "434": {
+   "out": 168.0,
+   "in": 169.57
+  },
+  "457": {
+   "out": 177.36,
+   "in": 178.44
   }
  }
 }

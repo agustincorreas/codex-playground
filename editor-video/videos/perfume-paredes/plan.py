@@ -1,15 +1,16 @@
 # El perfume de Paredes — vlog en Édition Privée (Buenos Aires): ¿está el Montale de Paredes? ¿son originales? + 4 novedades + los más modo bestia.
-# Crudo armado con dl/clips/IMG_7686…7697 (ver dl/src/pieces.json); B-roll de imagen: IMG_7687 (entrada), IMG_7694 (mesa), IMG_7696 (estante).
+# Crudo v3: gancho = Paredes en ESPN (recorte del video de contexto, oraciones 0–2) + IMG_7687 (llegada a Privée, sin voz);
+# después IMG_7686…7697 (ver build_raw.py). B-roll de imagen: IMG_7694 (mesa), IMG_7696 (estante).
 # Tema neutro (default, acento dorado sobre la remera azul): títulos y nombres en grande, pocas tarjetas.
 HFLIP = False                     # el texto de los frascos ya se lee derecho
-END_WORD = (23, "Impresionante")
+END_WORD = (26, "Impresionante")
 EMPH = {"trucho", "originales", "unica", "oficiales", "agotadisimo", "discontinuando", "bestia", "hypeado", "vendido", "bomba",
-        "impresionante", "encanto", "paris", "comprado", "intenso", "intensos"}
-HIDE = {19: "los perfumes más modo bestia de la marca"}
-CAP_DY = {13: 300}
+        "impresionante", "encanto", "paris", "rebajado", "agua", "comprado", "intenso", "intensos"}
+HIDE = {22: "los perfumes más modo bestia de la marca"}
+CAP_DY = {16: 300}
 CAPTIONS = {
- 9: "claro~ que~ sí | nosotros | somos~ los | *únicos* | distribuidores | en~ la~ Argentina | *oficiales* | tratamos | directamente | con~ la~ marca | así~ que~ sí | obvio~ que~ sí | que~ son | *originales*",
- 10: "ahora | me~ puse | a~ buscar | el~ de~ Paredes | el~ que~ usa~ él | y~ adivinen~ qué | ese~ no~ está | obviamente | [está agotadísimo y no solo está agotado sino que me dicen que la marca lo está discontinuando y que no se va a conseguir más] | pero~ sí | que~ lo~ tenían | acá | lo~ tenían | y~ él~ lo | podría~ haber | *comprado* | acá",
+ 12: "claro~ que~ sí | nosotros | somos~ los | *únicos* | distribuidores | en~ la~ Argentina | *oficiales* | tratamos | directamente | con~ la~ marca | así~ que~ sí | obvio~ que~ sí | que~ son | *originales*",
+ 13: "ahora | me~ puse | a~ buscar | el~ de~ Paredes | ese~ no~ está | [y no solo está agotado sino que me dicen que la marca lo está discontinuando y que no se va a conseguir más] | pero~ sí | que~ lo~ tenían | acá | y~ él~ lo | podría~ haber | *comprado* | acá",
 }                # frascos sobre la mesa (B-roll): subtítulos por debajo de las etiquetas
 
 def plan():
@@ -41,55 +42,78 @@ def plan():
         snd(t - 0.05, sound, POP_SND, pan=0.3)
         LAYOUT.append(("note " + nm, round(t, 2), round(t_out, 2), MED))
 
+    def hook_at(t, t_out, kicker, question, cx=540, top=800, size=112):
+        """El título del gancho, centrado como hook_tag, pero entrando en t (después de la cita de Paredes)."""
+        t_out = out_on_cut(t_out)
+        item(t - 0.05, t_out + 0.25, f"""
+ <div class="center" style="left:{_dx(cx)}px;top:{top}px"><div class="titlebox">
+   <div class="glow" {d(in_=t, anim="fade", dur=0.3, out=t_out, outanim="fade", outdur=0.18)}></div>
+   <div class="kw-num goldtext" style="font-size:{size}px;line-height:.96;letter-spacing:-0.01em;white-space:nowrap" {d(in_=t, anim="scale", dur=0.42, out=t_out, outanim="down", outdur=0.18)}>{question}</div><br>
+   <div class="kw-lab pill" {d(in_=t + 0.18, anim="up", dist=18, dur=0.30, out=t_out, outanim="down", outdur=0.18)}>{kicker}</div>
+ </div></div>""", cls="kw")
+        snd(t - 0.03, "sub_hit", -25.5, hp=38, max_peak_db=-12.0); snd(t - 0.01, "shimmer_short", -27.0)
+        LAYOUT.append(("hook title", round(t, 2), round(t_out, 2), 0))
+
+    def jump_zooms(t_from, s=1.07):
+        """Ritmo: en tramos sin otro zoom, uno sí y uno no entra un poco más cerrado desde el corte (vuelve en el corte siguiente)."""
+        segs = [(0.0 if k == 0 else CUTS[k - 1] + 0.002, CUTS[k] if k < len(CUTS) else DUR) for k in range(len(CUTS) + 1)]
+        flip = False
+        for a, b in segs:
+            if a < t_from or b - a < 0.9: continue
+            if any(a + 0.01 < z["t"] < b - 0.01 for z in ZOOM): flip = False; continue
+            flip = not flip
+            if flip: zkey(a - 0.0015, s, "cut", ax=C); zkey(b - 0.0005, s + 0.006, "linear", ax=C); zkey(b, 1.0, "cut", ax=C)
+
     zkey(0.0, 1.08, ax=C); zkey(0.40, 1.0, "out", ax=C)
 
-    # ---- gancho (calle, frente a la perfumería)
-    hook_tag(te(1, "Montale") + 0.20, "Buscándolo en Argentina", "El perfume<br>de <i>Paredes</i>", size=112)
-    gesture(ts(2, "si son originales") - 0.05, 1.08, until_cut=True, ax=C)
+    # ---- gancho: Paredes en ESPN → llegada a Privée (título) → calle, frente a la perfumería
+    hook_at(te(2, "nomás") + 0.03, te(4, "Montale") + 0.20, "Buscándolo en Argentina", "El perfume<br>de <i>Paredes</i>", size=112)
+    gesture(ts(1, "rebajado") - 0.05, 1.08, until_cut=True, ax=C)
+    gesture(ts(5, "si son originales") - 0.05, 1.08, until_cut=True, ax=C)
 
     # ---- adentro: la marca
-    t = ts(4, "Montale") - 0.05
-    brand_badge(t, min(te(5, "marca") + 0.30, next_cut(te(5, "marca")) - 0.20), "Montale", kicker="Marca")
-    gesture(ts(6, "Impresionante") - 0.05, 1.07, until_cut=True, ax=C)
+    t = ts(7, "Montale") - 0.05
+    brand_badge(t, min(te(8, "marca") + 0.30, next_cut(te(8, "marca")) - 0.20), "Montale", kicker="Marca")
 
     # ---- Montale Paris ≠ solo en París
-    gesture(ts(7, "solo se consigan") - 0.05, 1.08, hold=0.8, release=2.0, ax=C)
-    name(7, "Édition Privée", "Privée", "ÉDITION", "Privée", "Distribuidor oficial", last="oficiales", zoom=False)
+    gesture(ts(10, "solo se consigan") - 0.05, 1.08, hold=0.8, release=2.0, ax=C)
+    name(10, "Édition Privée", "Privée", "ÉDITION", "Privée", "Distribuidor oficial", last="oficiales", zoom=False)
 
     # ---- el empleado: ¿son originales?
-    t = ts(9, "nosotros somos") - 0.05
-    check_list(t, min(te(9, "son originales") + 0.40, next_cut(t) - 0.20), "Édition Privée",
-               [("Distribuidor oficial", ts(9, "únicos distribuidores")), ("Directo con la marca", ts(9, "tratamos")), ("Originales", ts(9, "son originales"))])
-    gesture(ts(9, "obvio que sí") - 0.05, 1.08, until_cut=True, ax=C)
+    t = ts(12, "nosotros somos") - 0.05
+    check_list(t, min(te(12, "son originales") + 0.40, next_cut(t) - 0.20), "Édition Privée",
+               [("Distribuidor oficial", ts(12, "únicos distribuidores")), ("Directo con la marca", ts(12, "tratamos")), ("Originales", ts(12, "son originales"))])
+    gesture(ts(12, "obvio que sí") - 0.05, 1.08, until_cut=True, ax=C)
 
     # ---- el de Paredes no está
-    t = ts(10, "agotadísimo"); t_out = min(te(10, "conseguir más") + 0.10, next_cut(t) - 0.20)
-    no_caps(t - 0.05, t_out)
-    big_title(t, t_out, "Agotado", "Y discontinuado", cx=C, label_delay=ts(10, "discontinuando") - t)
-    gesture(ts(10, "él lo podría") - 0.05, 1.09, until_cut=True, ax=C)
+    t = ts(13, "agotado"); t_out = min(te(13, "conseguir más") + 0.10, next_cut(t) - 0.20)
+    no_caps(ts(13, "y no solo") - 0.05, t_out)
+    big_title(t, t_out, "Agotado", "Y discontinuado", cx=C, label_delay=ts(13, "discontinuando") - t)
+    gesture(ts(13, "él lo podría") - 0.05, 1.09, until_cut=True, ax=C)
 
     # ---- 4 novedades
-    name(14, "Cedrat", "Lova", "CEDRAT", "Lova", "Montale&nbsp;·&nbsp;<b>Novedad</b>")
-    name(16, "Wild", "Pears", "WILD", "Pears", "Montale&nbsp;·&nbsp;<b>Novedad</b>")
-    t = ts(16, "pera")
-    note_right("fragrantica/note_pear.jpg", "Huele a", "Pera", t, min(te(16, "intensa") + 0.6, next_cut(t) - 0.25))
-    name(17, "Mango", "Manga", "MANGO", "Manga", "Montale&nbsp;·&nbsp;<b>Novedad</b>")
-    t = ts(17, "frutal")
-    note_right("fragrantica/note_mango.jpg", "Frutal", "Mango", t, min(te(17, "punzante") + 0.20, next_cut(t) - 0.25))
-    name(18, "Fougères", "Marine", "FOUGÈRES", "Marine", "Montale&nbsp;·&nbsp;<b>Novedad</b>")
-    gesture(ts(18, "mi estilo") - 0.05, 1.08, until_cut=True, ax=C)
+    name(17, "Cedrat", "Lova", "CEDRAT", "Lova", "Montale&nbsp;·&nbsp;<b>Novedad</b>")
+    name(19, "Wild", "Pears", "WILD", "Pears", "Montale&nbsp;·&nbsp;<b>Novedad</b>")
+    t = ts(19, "pera")
+    note_right("fragrantica/note_pear.jpg", "Huele a", "Pera", t, min(te(19, "intensa") + 0.6, next_cut(t) - 0.25))
+    name(20, "Mango", "Manga", "MANGO", "Manga", "Montale&nbsp;·&nbsp;<b>Novedad</b>")
+    t = ts(20, "frutal")
+    note_right("fragrantica/note_mango.jpg", "Frutal", "Mango", t, min(te(20, "tropical") + 0.50, next_cut(t) - 0.25))
+    name(21, "Fougères", "Marine", "FOUGÈRES", "Marine", "Montale&nbsp;·&nbsp;<b>Novedad</b>")
+    gesture(ts(21, "mi estilo") - 0.05, 1.08, until_cut=True, ax=C)
 
     # ---- los más modo bestia
-    t = ts(19, "modo bestia")
-    big_title(t, min(te(19, "la marca") + 0.10, next_cut(t) - 0.20), "Modo bestia", "Los más potentes de Montale", cx=C)
-    name(19, "Arabians", "Tonka", "ARABIANS", "Tonka", "El más vendido", last="todos", cx=282, scale=0.64)
-    t_r, t_c = ts(20, "rosas"), ts(20, "café")
+    t = ts(22, "modo bestia")
+    big_title(t, min(te(22, "la marca") + 0.10, next_cut(t) - 0.20), "Modo bestia", "Los más potentes de Montale", cx=C)
+    name(22, "Arabians", "Tonka", "ARABIANS", "Tonka", "El más vendido", last="todos", cx=282, scale=0.64)
+    t_r, t_c = ts(23, "rosas"), ts(23, "café")
     t_o = min(t_c + 0.75, next_cut(t_r) - 0.25)                       # antes de que levante el frasco hasta arriba
     note_right("fragrantica/note_rose.jpg", "Nota", "Rosa", t_r, t_o, 0)
     note_right("fragrantica/note_coffee.jpg", "Nota", "Café", t_c, t_o, 1, sound="pop_high")
-    name(20, "este es", "impresionante", "RISTRETTO", "Café", "Montale&nbsp;·&nbsp;<b>Intense</b>", last="impresionante")
-    name(21, "Starry", "Nights", "STARRY", "Nights", "Montale&nbsp;·&nbsp;<b>Intense</b>", last="bomba", cx=250, scale=0.6)
-    gesture(ts(21, "súper intenso") - 0.05, 1.08, until_cut=True, ax=C)
-    name(22, "Aoud", "Night", "AOUD", "Night", "Montale", last="Night", zoom=False)
-    gesture(ts(23, "Impresionante") - 0.05, 1.10, until_cut=True, ax=C)
+    name(23, "este es", "impresionante", "RISTRETTO", "Café", "Montale&nbsp;·&nbsp;<b>Intense</b>", last="impresionante")
+    name(24, "Starry", "Nights", "STARRY", "Nights", "Montale&nbsp;·&nbsp;<b>Intense</b>", last="bomba", cx=250, scale=0.6)
+    gesture(ts(24, "súper intenso") - 0.05, 1.08, until_cut=True, ax=C)
+    name(25, "Aoud", "Night", "AOUD", "Night", "Montale", last="Night", zoom=False)
+    gesture(ts(26, "Impresionante") - 0.05, 1.10, until_cut=True, ax=C)
+    jump_zooms(te(4, "Montale") + 0.5)
     zkey(DUR, 1.04, "inout")
