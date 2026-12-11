@@ -51,7 +51,7 @@ def plan():
    <div class="kw-num goldtext" style="font-size:{size}px;line-height:.96;letter-spacing:-0.01em;white-space:nowrap" {d(in_=t, anim="scale", dur=0.42, out=t_out, outanim="down", outdur=0.18)}>{question}</div><br>
    <div class="kw-lab pill" {d(in_=t + 0.18, anim="up", dist=18, dur=0.30, out=t_out, outanim="down", outdur=0.18)}>{kicker}</div>
  </div></div>""", cls="kw")
-        snd(t - 0.03, "sub_hit", -25.5, hp=38, max_peak_db=-12.0); snd(t - 0.01, "shimmer_short", -27.0)
+        snd(t - 0.03, "sub_hit", -28.5, hp=38, max_peak_db=-12.0); snd(t - 0.01, "shimmer_short", -30.0)
         LAYOUT.append(("hook title", round(t, 2), round(t_out, 2), 0))
 
     def jump_zooms(t_from, s=1.07):
