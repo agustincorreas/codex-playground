@@ -16,7 +16,7 @@ CAPTIONS = {
  15: "y~ para *ellas* | no puede~ haber | [otro que el Maleka]",
  17: "[Rayhaan Obsidian saben que] | es mi *top 1* | de~ la marca",
  19: "[Y Al Wataniah] | [Oud Mystery Intense] | que va por~ el lado | del Oud~ for~ Glory | *perfumazo*",
- 20: "dejen ustedes ahora | en~ los~ *comentarios* | cuál es~ su | *favorito* | de cada *marca*",
+ 20: "déjenme | ustedes~ ahora | en~ los~ *comentarios* | cuál es~ su | *favorito* | de cada *marca*",
 }
 import json as _json
 _MAP = _json.load(open(f"{VIDEO}/caba_path.json"))       # contorno de CABA (OpenStreetMap) y las dos sucursales
@@ -71,3 +71,6 @@ def plan():
     flyby("fragrantica/bottle_oud-for-glory.png", ts(19, "Oud", 1) - 0.10, y=300, h=460)     # el que nombra de referencia: pasa por detrás, sin nombre
     # ---- comentarios
     cta_card(ts(20, "en los comentarios") - 0.06, 3.0, "Comenten", "¿Su favorito<br>de cada<br><i>marca</i>?")
+    # ---- efectos que quedaban a menos de 7 dB de la voz (qa_auto): 2,5 dB más abajo
+    for s in SFX:
+        if any(abs(s["t"] - x) < 0.35 for x in (8.557, 19.271, 19.291, 40.68)): s["k100"] -= 2.5

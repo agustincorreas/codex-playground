@@ -60,3 +60,7 @@ def plan():
     check_list(t, next_cut(t) - 0.22, "Hay para todos", [("Masculino", ts(10, "Masculino")), ("Unisex", ts(10, "unisex")), ("Femenino", ts(10, "femenino"))])
     # ---- comentarios
     cta_card(ts(14, "en los comentarios") - 0.06, 3.0, "Comenten", "¿Cuál vas<br>a <i>elegir</i>?")
+    # ---- efectos que quedaban a menos de 7 dB de la voz (qa_auto)
+    for s in SFX:
+        if abs(s["t"] - 8.149) < 0.35: s["k100"] -= 2.5
+        if abs(s["t"] - 32.536) < 0.2: s["k100"] -= 6.0
