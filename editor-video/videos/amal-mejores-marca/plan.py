@@ -74,4 +74,4 @@ def plan():
     cta_card(ts(20, "en los comentarios") - 0.06, 3.0, "Comenten", "¿Su favorito<br>de cada<br><i>marca</i>?")
     # ---- efectos que quedaban a menos de 7 dB de la voz (qa_auto): 2,5 dB más abajo
     for s in SFX:
-        if any(abs(s["t"] - x) < 0.1 for x in (7.324, 16.604, 16.624, 34.747)): s["k100"] -= 2.5
+        if any(abs(s["t"] - x) < 0.1 for x in (7.477, 16.757, 16.777, 34.900)): s["k100"] -= 2.5
