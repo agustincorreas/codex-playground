@@ -1,0 +1,76 @@
+{
+ "pause": {
+  "sentence": 0.2,
+  "clause": 0.14,
+  "inner": 0.1
+ },
+ "min_removal": 0.18,
+ "tail_share": 0.58,
+ "thr_db": -46.0,
+ "lead_in": 0.08,
+ "lead_out": 0.2,
+ "drop": [
+  [
+   8,
+   12,
+   "'Los mejores de cada marca.' (él repite el gancho de la intro)"
+  ],
+  [
+   104,
+   106,
+   "'Raza, no, perdón.' (traspié de ella; queda su 'Rayhaan.')"
+  ]
+ ],
+ "manual": {
+  "7": {
+   "out": 6.645,
+   "in": 11.36
+  },
+  "23": {
+   "out": 16.72,
+   "in": 18.267
+  },
+  "31": {
+   "out": 20.795,
+   "in": 24.65
+  },
+  "33": {
+   "out": 25.88,
+   "in": 28.333
+  },
+  "53": {
+   "out": 38.247,
+   "in": 41.47
+  },
+  "66": {
+   "out": 50.896,
+   "in": 55.76
+  },
+  "81": {
+   "out": 66.807,
+   "in": 71.08
+  },
+  "103": {
+   "out": 83.639,
+   "in": 90.68
+  },
+  "67": {
+   "out": 56.6,
+   "in": 58.12
+  },
+  "82": {
+   "out": 71.8,
+   "in": 74.12
+  }
+ },
+ "pause_override": {
+  "13": 0.3,
+  "33": 0.3,
+  "54": 0.3,
+  "67": 0.3,
+  "82": 0.3,
+  "107": 0.3,
+  "120": 0.3
+ },
+ "_nota": "La chica que anuncia cada marca desde afuera queda en el corte. falign ubica mal su 'Maison Alhambra.' (palabras 32-33): se corrigieron a mano en src_words.json a 24.75-25.15 y 25.20-25.74 (medido con Whisper y la envolvente)."
+}
