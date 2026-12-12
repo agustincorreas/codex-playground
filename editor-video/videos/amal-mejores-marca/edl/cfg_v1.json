@@ -1,0 +1,82 @@
+{
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -46.0,
+ "lead_in": 0.08,
+ "lead_out": 0.2,
+ "drop": [
+  [
+   8,
+   13,
+   "'Los mejores de cada marca. Rasasi.' (repite el gancho de la intro; queda la marca dicha en la frase)"
+  ],
+  [
+   32,
+   33,
+   "'Maison Alhambra.' suelto (lo repite enseguida)"
+  ],
+  [
+   54,
+   54,
+   "'Lattafa.' suelto"
+  ],
+  [
+   67,
+   67,
+   "'Afnan.' suelto"
+  ],
+  [
+   82,
+   82,
+   "'Armaf.' suelto"
+  ],
+  [
+   104,
+   107,
+   "'Raza, no, perdón. Rayhaan.' (traspié)"
+  ],
+  [
+   119,
+   120,
+   "'Al Wataniah.' suelto"
+  ]
+ ],
+ "manual": {
+  "7": {
+   "out": 7.33,
+   "in": 13.867
+  },
+  "31": {
+   "out": 21.35,
+   "in": 28.333
+  },
+  "53": {
+   "out": 38.75,
+   "in": 43.333
+  },
+  "66": {
+   "out": 51.4,
+   "in": 58.1
+  },
+  "81": {
+   "out": 67.3,
+   "in": 74.1
+  },
+  "103": {
+   "out": 84.15,
+   "in": 94.0
+  }
+ },
+ "pause_override": {
+  "23": 0.7,
+  "46": 0.55,
+  "62": 0.7,
+  "74": 0.7,
+  "93": 0.7
+ }
+}

@@ -1,0 +1,6 @@
+[
+ {"file": "fragrantica/bottle_la-bomba.png", "source_url": "https://fimgs.net/mdimg/perfume/o.105931.jpg", "source": "Fragrantica", "notes": "La Bomba (Carolina Herrera), id 105931; recorte sin fondo, pasa detrás sin nombre"},
+ {"file": "caba_path.json", "source_url": "https://nominatim.openstreetmap.org (Ciudad Autónoma de Buenos Aires, contorno)", "source": "OpenStreetMap", "license": "ODbL", "notes": "Contorno de CABA simplificado a un path SVG; pin Flores = Pedernera 87 (OSM/Google Maps), pin Almagro = centro del barrio (no se encontró la dirección exacta)"},
+ {"file": "(texto)", "source_url": "https://amalstore.com.ar", "source": "Sitio de Amal Store", "notes": "Instagram @amalstore.arg (sameAs del sitio) y sucursales en Almagro y Flores"},
+ {"file": "(fichas)", "source": "Fragrantica (fragmentos de búsqueda; la página bloquea robots)", "notes": "Hawas Fire: Rasasi 2025, salvia, notas marinas, jazmín, ámbar gris. Tropical Vibe: Rayhaan 2025, mango, ananá, coco, vetiver. Jouri: Lattafa 2026, pitaya, cereza, peonía, vainilla"}
+]

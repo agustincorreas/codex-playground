@@ -136,3 +136,11 @@ body { width: 1080px; height: 1920px; overflow: hidden; -webkit-font-smoothing: 
 .duo-line { font: 700 22px/1.14 var(--sans); color: var(--white); }
 .map-name { margin-top: 8px; font: italic 400 50px/1 var(--serif); color: var(--white); }
 .store-price { font: 400 84px/0.95 var(--serif); display: inline-block; margin: 0 0 4px; padding: 0 0.04em 0.06em 0; transform-origin: left center; white-space: nowrap; }
+
+/* ---------- ficha técnica ---------- */
+.spec-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 12px; padding-bottom: 9px; border-bottom: 1px solid rgba(255,255,255,.14); }
+.spec-lab { font: 700 21px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,.62); white-space: nowrap; }
+.spec-val { font: 800 27px/1.05 var(--sans); color: var(--white); text-align: right; }
+.spec-notes { margin-top: 14px; }
+.spec-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.spec-chip { display: inline-block; padding: 8px 14px 9px; border-radius: 999px; background: rgba(244,198,83,.14); border: 1.5px solid var(--glass-border); font: 700 23px/1 var(--sans); color: var(--gold); white-space: nowrap; }

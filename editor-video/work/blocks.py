@@ -147,13 +147,14 @@ def place_panel(t, t_out, photo, country, flag, kicker="Viaje", y=292, h=440):
     snd(t, "whoosh_soft", CARD_SND - 1.0, pre=0.22)
 
 
-def big_title(t, t_out, big, label, unit="", cx=CX, top=1052, hit=(-25.5, -27.0), riser=None, label_delay=0.10):
-    """Big serif keyword (a number, a word) with a pill label under it; replaces the captions while it is up."""
+def big_title(t, t_out, big, label, unit="", cx=CX, top=1052, hit=(-25.5, -27.0), riser=None, label_delay=0.10, size=None):
+    """Big serif keyword (a number, a word) with a pill label under it; replaces the captions while it is up.
+    size: font size in px for words (a brand name): the default 330 px is for short numbers."""
     u = f'<span style="font-size:.42em;letter-spacing:0;margin-left:.08em">{unit}</span>' if unit else ""
     item(t - 0.05, t_out + 0.25, f"""
  <div class="center" style="left:{_dx(cx)}px;top:{top}px"><div class="titlebox">
    <div class="glow" {d(in_=t - 0.03, anim="fade", dur=0.3, out=t_out, outanim="fade", outdur=0.18)}></div>
-   <div class="kw-num goldtext" {d(in_=t - 0.03, anim="scale", dur=0.42, out=t_out, outanim="down", outdur=0.18)}>{big}{u}</div><br>
+   <div class="kw-num goldtext"{f' style="font-size:{size}px;line-height:.92;white-space:nowrap"' if size else ""} {d(in_=t - 0.03, anim="scale", dur=0.42, out=t_out, outanim="down", outdur=0.18)}>{big}{u}</div><br>
    <div class="kw-lab pill" {d(in_=t + label_delay, anim="up", dist=18, dur=0.30, out=t_out, outanim="down", outdur=0.18)}>{label}</div>
  </div></div>""", cls="kw")
     if riser is not None: snd(t - 0.85, "riser", riser)
@@ -165,8 +166,8 @@ def lockup(t, t_script, t_pill, t_out, main, script, pill_html, cx=410, top=1056
  <div class="center lockup" style="left:{cx / scale - 540:.0f}px;top:{top / scale:.0f}px;zoom:{scale}">
    <div class="glow" style="width:880px;margin-left:-440px" {d(in_=t - 0.03, anim="fade", dur=0.3, out=t_out, outanim="fade", outdur=0.18)}></div>
    <div class="lk-main" style="word-spacing:0.16em" {d(in_=t - 0.03, anim="up", dist=44, dur=0.36, out=t_out, outanim="down", outdur=0.18)}>{main}</div>
-   <div class="lk-script goldtext" {d(in_=t_script - 0.03, anim="up", dist=30, dur=0.36, out=t_out, outanim="down", outdur=0.18)}>{script}</div>
-   <div class="lk-kick pill" {d(in_=t_pill - 0.03, anim="up", dist=14, dur=0.30, out=t_out, outanim="fade", outdur=0.16)}>{pill_html}</div>
+   {f'<div class="lk-script goldtext" {d(in_=t_script - 0.03, anim="up", dist=30, dur=0.36, out=t_out, outanim="down", outdur=0.18)}>{script}</div>' if script else '<div style="height:16px"></div>'}
+   {f'<div class="lk-kick pill" {d(in_=t_pill - 0.03, anim="up", dist=14, dur=0.30, out=t_out, outanim="fade", outdur=0.16)}>{pill_html}</div>' if pill_html else ''}
  </div>""", cls="lk")
     snd(t - 0.05, "whoosh_soft", -24.0, pre=0.22)
 
@@ -394,3 +395,36 @@ def shot(img, t, t_out, x=None, y=290, w=330, layer="back"):
     t_out = out_on_cut(t_out)
     item(t - 0.05, t_out + 0.3, f"""<img class="abs" src="{src}" style="left:{x}px;top:{y}px;width:{w}px;height:auto;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.42)" {d(in_=t, anim="up", dist=26, dur=0.36, drift="0,-5,0.010", out=t_out, outanim="fade", outdur=0.2)}>""", layer=layer)
     snd(t, "whoosh_short", CARD_SND - 2.0, pre=0.14, pan=0.3)
+
+
+def pins_map_card(t, t_out, kicker, place, path, pins, box="0 0 100 100"):
+    """A city/region outline that draws in with SEVERAL pins (e.g. a shop's branches). pins = [(x, y, label, time it drops)]
+    in the outline's viewBox; each label sits under its pin. place: the line under the map (e.g. 'CABA')."""
+    fs = {212: 38, 240: 44}.get(column(t, out_on_cut(t_out), TOP, TOP + 400, w_max=300), 50)
+    marks = ""
+    for pin in pins:
+        x, y, lab, tp = pin[:4]; ldx, ldy, anc = (tuple(pin[4:7]) + (0, 14, "middle")[len(pin[4:7]):])[:3]
+        marks += (f'<circle cx="{x}" cy="{y}" r="2.6" fill="var(--gold)" {d(in_=tp, anim="pop", dur=0.3)}/>'
+                  f'<circle cx="{x}" cy="{y}" r="6" fill="none" stroke="var(--gold)" stroke-width="0.9" {d(in_=tp + 0.08, anim="pop", dur=0.4)}/>'
+                  f'<text x="{x + ldx}" y="{y + ldy}" text-anchor="{anc}" font-family="Inter Tight, Inter, sans-serif" font-weight="800" font-size="8.6" letter-spacing="0.6" fill="#fff" '
+                  f'style="paint-order:stroke" stroke="rgba(0,0,0,.55)" stroke-width="2.2" {d(in_=tp + 0.12, anim="up", dist=4, dur=0.3)}>{lab}</text>')
+    card(t, t_out, f"""<div class="kicker gold pk" style="white-space:normal;line-height:1.2">{kicker}</div>
+   <svg viewBox="{box}" width="100%" style="display:block;overflow:visible;margin-top:6px"><path d="{path}" fill="rgba(255,255,255,.10)" stroke="var(--gold)" stroke-width="1.2" stroke-linejoin="round" {d(in_=t + 0.10, anim="wipe", dur=0.6)}/>{marks}</svg>
+   <div class="map-name" style="font-size:{fs}px" {d(in_=t + 0.45, anim="up", dist=12, dur=0.3)}>{place}</div>""", 420, w_max=300, name="map")
+    snd(t, "whoosh_short", CARD_SND, pre=0.16)
+    for pin in pins: snd(pin[3], "pop_high", POP_SND, pan=-0.3)
+
+def spec_card(t, t_out, title, rows, notes=None, t_notes=None):
+    """Ficha técnica: short label/value rows that light up one after the other, and optionally the key notes as chips.
+    rows = [(label, value, time)]; notes = ["Mango", "Ananá", ...] (verified on Fragrantica), shown at t_notes."""
+    body = ""
+    for lab, val, ti in rows:
+        body += (f'<div class="spec-row" {d(in_=ti - 0.04, anim="up", dist=10, dur=0.28)}><span class="spec-lab">{lab}</span>'
+                 f'<span class="spec-val">{val}</span></div>')
+    if notes:
+        tn = t_notes if t_notes is not None else rows[-1][2] + 0.35
+        chips = "".join(f'<span class="spec-chip" {d(in_=tn + 0.10 * k, anim="pop", dur=0.28)}>{n}</span>' for k, n in enumerate(notes))
+        body += f'<div class="spec-notes"><div class="spec-lab" {d(in_=tn - 0.05, anim="fade", dur=0.25)}>Notas</div><div class="spec-chips">{chips}</div></div>'
+    card(t, t_out, f'<div class="kicker gold pk">{title}</div>{body}', 130 + 58 * len(rows) + (60 + 52 * ((len(notes) + 1) // 2) if notes else 0), name="spec")
+    snd(t, "whoosh_short", CARD_SND, pre=0.16)
+    for _, _, ti in rows[1:]: snd(ti - 0.04, "tick", TICK_SND, pan=-0.3)
