@@ -26,7 +26,8 @@ def plan():
     def marca(n, t, t_out, name, size=170):
         big_title(t, t_out, name, f"Marca&nbsp;<b>{n}</b>/{NB}", cx=C, top=TT, size=size, hit=(-27.0, -28.5))
     def perfume(t, t_script, t_out, main, script, pill, scale=1.0):
-        lockup(t, t_script, t + 0.10, t_out, main, script, pill, cx=C, top=TT, scale=scale)
+        t_script = max(t, min(t_script, t_out - 0.75))          # con los cortes más cortos: la segunda línea entra a tiempo de leerse
+        lockup(t, t_script, min(t + 0.10, t_out - 0.75), t_out, main, script, pill, cx=C, top=TT, scale=scale)
 
     # ---- zooms
     zkey(0.0, 1.08, ax=C); zkey(0.40, 1.0, "out", ax=C)
@@ -35,12 +36,12 @@ def plan():
     gesture(ts(19, "Perfumazo") - 0.05, 1.08, until_cut=True, ax=C)
 
     # ---- gancho y la perfumería
-    hook_tag(ts(0, "desde") - 0.10, "7 marcas", "Los mejores<br>de cada marca", size=112, top=1040)
-    t = ts(0, "Amal")
-    perfume(t - 0.08, ts(0, "Store"), next_cut(t) - 0.22, "AMAL", "Store", 'Instagram&nbsp;·&nbsp;<b style="text-transform:none;letter-spacing:.04em">@amalstore.arg</b>')
-    t = ts(0, "desde") - 0.02
-    pins_map_card(t, next_cut(t) - 0.22, "2 locales", "CABA", _MAP["path"],
-                  [(*_MAP["flores"], "FLORES", t + 0.55, -2, 15, "middle"), (*_MAP["almagro"], "ALMAGRO", t + 0.75, 2, -9, "middle")], box=f"-6 -4 {_MAP['w'] + 12} {_MAP['h'] + 8}")
+    hook_tag(ts(0, "desde") - 0.10, "7 marcas", "Los mejores perfumes<br>de cada marca", size=90, top=1040)
+    t = ts(0, "desde") + 0.02      # el tramo es corto (1,2 s): el nombre y la cuenta entran juntos con "desde"
+    shot("owner/ig_amalstore.jpg", t, next_cut(t) - 0.12, x=100, y=1080, w=880, layer="front")     # captura del Instagram que mandó el dueño
+    t = ts(0, "desde") + 0.02
+    pins_map_card(t, next_cut(t) - 0.12, "2 locales", "CABA", _MAP["path"],
+                  [(*_MAP["flores"], "FLORES", t + 0.30, -2, 15, "middle"), (*_MAP["almagro"], "ALMAGRO", t + 0.45, 2, -9, "middle")], box=f"-6 -4 {_MAP['w'] + 12} {_MAP['h'] + 8}")
 
     # ---- 1 Rasasi
     marca(1, ts(3, "Rasasi") - 0.05, ts(3, "Hawas") - 0.25, "Rasasi")
@@ -73,4 +74,4 @@ def plan():
     cta_card(ts(20, "en los comentarios") - 0.06, 3.0, "Comenten", "¿Su favorito<br>de cada<br><i>marca</i>?")
     # ---- efectos que quedaban a menos de 7 dB de la voz (qa_auto): 2,5 dB más abajo
     for s in SFX:
-        if any(abs(s["t"] - x) < 0.35 for x in (8.557, 19.271, 19.291, 40.68)): s["k100"] -= 2.5
+        if any(abs(s["t"] - x) < 0.1 for x in (7.324, 16.604, 16.624, 34.747)): s["k100"] -= 2.5

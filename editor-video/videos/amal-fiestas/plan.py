@@ -5,7 +5,7 @@ HFLIP = False
 END_WORD = (14, "fiestas")
 CAPTIONS = {
  0: "[Tres perfumes que te recomiendo para usar en las fiestas]",
- 1: "y lo bueno | y que ustedes | siempre | me *preguntan* | es~ que~ se | consiguen | *originales* | y~ de manera | *confiable* | [en Amal Store]",
+ 1: "y lo bueno | y que ustedes | siempre | me *preguntan* | es~ que~ se | consiguen | *originales* | [y de manera confiable en Amal Store]",
  2: "[El primero es este Hawas Fire que es una cosa] | *tremenda* | *aromático* | *amaderado* | *potente* | gusta | se siente | es~ *realmente* | una *bomba*",
  4: "el segundo | que te recomiendo | es~ uno~ de~ los | más *hypeados* | más *virales* | y~ más *vendidos* | de esta marca | [Tropical Vibe de Rayhaan]",
  9: "y el *tercero* | es un perfume | de Lattafa | que~ se llama | [Jouri y va por la onda de] | La *Bomba*",
@@ -29,9 +29,8 @@ def plan():
     t = ts(1, "consiguen") - 0.05
     pins_map_card(t, next_cut(t) - 0.22, "2 locales", "CABA", _MAP["path"],
                   [(*_MAP["flores"], "FLORES", t + 0.55, -2, 15, "middle"), (*_MAP["almagro"], "ALMAGRO", t + 0.75, 2, -9, "middle")], box=f"-6 -4 {_MAP['w'] + 12} {_MAP['h'] + 8}")
-    t = ts(1, "en Amal")
-    lockup(t - 0.05, ts(1, "Store"), ts(1, "Store"), next_cut(t) - 0.20, "AMAL", "Store",
-           'Instagram&nbsp;·&nbsp;<b style="text-transform:none;letter-spacing:.04em">@amalstore.arg</b>', cx=C, top=1060)
+    t = ts(1, "y de") - 0.03     # entra un poco antes de que lo nombre, para que la cuenta se alcance a leer
+    shot("owner/ig_amalstore.jpg", t, next_cut(t) - 0.12, x=100, y=1090, w=880, layer="front")     # captura del Instagram que mandó el dueño
 
     # ---- 1. Hawas Fire (Rasasi)
     t = ts(2, "Hawas")
@@ -60,7 +59,6 @@ def plan():
     check_list(t, next_cut(t) - 0.22, "Hay para todos", [("Masculino", ts(10, "Masculino")), ("Unisex", ts(10, "unisex")), ("Femenino", ts(10, "femenino"))])
     # ---- comentarios
     cta_card(ts(14, "en los comentarios") - 0.06, 3.0, "Comenten", "¿Cuál vas<br>a <i>elegir</i>?")
-    # ---- efectos que quedaban a menos de 7 dB de la voz (qa_auto)
+    # ---- efecto que quedaba a menos de 7 dB de la voz (qa_auto)
     for s in SFX:
-        if abs(s["t"] - 8.149) < 0.35: s["k100"] -= 2.5
-        if abs(s["t"] - 32.536) < 0.2: s["k100"] -= 6.0
+        if abs(s["t"] - 30.603) < 0.1: s["k100"] -= 6.0
