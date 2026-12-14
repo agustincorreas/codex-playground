@@ -7,6 +7,7 @@ def B(clip, t_in, dur, label=None, k="amb", vol=None): return {"k": k, "clip": c
 HK = 14 / 30
 import os
 HOOK = os.environ.get("HOOK", "quorum")      # quorum | raton | palacio | paella: versiones que solo cambian el gancho
+if HOOK == "corto": HOOK = "palacio"   # la corta usa el gancho del palacio (lista propia al final)
 ENTRIES = [
     # ---- gancho: el precio del Quorum en Padilla, después siete fogonazos con el título
     *({"quorum": [T("IMG_7594", "el", "regalado", after=52.75, fix={"cuero": "Quorum"})],
@@ -87,3 +88,29 @@ ENTRIES = [
     # ---- despedida: embarcando, saludo a cámara (sin voz, con la música)
     B("IMG_7666", 0.5, 2.5),
 ]
+
+# ---- versión corta (60-90 s) para Instagram: gancho del Palacio, lo mejor de cada parte
+if os.environ.get("HOOK") == "corto":
+    ENTRIES = [
+        T("IMG_7559", "este", "Buckingham", after=10.5),
+        B("IMG_7652", 0.6, HK, k="hook"), B("IMG_7645", 12.3, HK, k="hook"), B("IMG_7539", 8.2, HK, k="hook"), B("IMG_7611", 9.3, HK, k="hook"),
+        B("IMG_7657", 21.2, HK, k="hook"), B("IMG_7520", 1.2, HK, k="hook"), B("IMG_7642", 1.6, 16 / 30, k="hook"),
+        T("IMG_7559", "tiene", "zarzuela", after=16.0),
+        B("IMG_7524", 1.0, 1.4, "Catedral de la Almudena"),
+        T("IMG_7558", "acá", "Leticia"),
+        T("IMG_7571", "Esto sí es", "marisco", "Mercado de San Miguel", after=25.0),
+        T("IMG_7593", "Miren", "gas"),
+        T("IMG_7593", "En Navidad", "Pérez", after=5.0, spans=[(6.5, 10.7), (12.3, 14.75)], pic=[("same", None, 4.2), ("IMG_7593", 10.7, None)]),
+        T("IMG_7594", "Miren", "Madrid", "Perfumería Padilla", gap_max=9.0),
+        T("IMG_7594", "el", "euros", after=38.7, fix={"super": "Sculpture", "cool": ""}),
+        T("IMG_7594", "este", "9", after=42.9, fix={"la": "Lafayette", "fayette": ""}),
+        T("IMG_7594", "el", "regalado", after=52.75, fix={"cuero": "Quorum"}),
+        T("IMG_7604", "Cool", "44", after=6.0, fix={"jodo": "Eau", "rollas": "Rochas"}),
+        T("IMG_7604", "CK", "29", after=22.0, fix={"shop": "Shock"}),
+        T("IMG_7604", "acá", "18", after=36.0, out=38.86),
+        T("IMG_7610", "Vine", "Picasso", "Museo Reina Sofía"),
+        B("IMG_7611", 8.6, 2.6),
+        B("IMG_7637", 4.0, 2.2, "Tablao Torres Bermejas", k="live"), B("IMG_7642", 1.0, 3.4, k="live"), B("IMG_7645", 11.0, 3.0, k="live"),
+        T("IMG_7657", "Y cerramos", "feria", "Plaza Mayor", pic=[("same", None, 4.6), ("IMG_7657", 21.0, None)]),
+        B("IMG_7666", 0.5, 2.5),
+    ]

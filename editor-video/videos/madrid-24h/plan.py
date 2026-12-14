@@ -67,32 +67,48 @@ def plan():
         place(t0 + 0.08, min(t0 + 2.6, max(t1 - 0.25, t0 + 1.6)), e["label"])
 
     # ---- catedral
-    fact(at("del árabe") - 0.05, end("Ciudadela") + 0.6, "Del árabe", "al-mudayna", "= la ciudadela")
-    t = at("1993"); big_title(t, at("con Juan") - 0.22, "1993", "Se terminó", cx=540, top=1150)
-    t = at("110 años"); big_title(t, end("hacerla") + 0.35, "110", "años de obra", cx=540, top=1150)
-    fact(at("se casaron") - 0.05, end("Letizia") + 0.4, "Boda real · 2004", "Felipe y Letizia")
-    if at("más grande") > fl[0]["_t"][0]: fact(at("más grande") - 0.05, end("Buckingham") + 0.5, "Palacio Real", "+3.400", "salas · 135.000 m²")
-    else: fact(at("tiene miles") - 0.05, end("habitaciones") + 0.5, "Palacio Real", "+3.400", "salas · 135.000 m²")   # versión con el palacio de gancho
-    fact(at("viven en las afueras") - 0.05, end("zarzuela") + 0.45, "Los reyes viven en", "La Zarzuela")
+    try: fact(at("del árabe") - 0.05, end("Ciudadela") + 0.6, "Del árabe", "al-mudayna", "= la ciudadela")
+    except SystemExit as e: print('  (opt)', e)
+    try: t = at("1993"); big_title(t, at("con Juan") - 0.22, "1993", "Se terminó", cx=540, top=1150)
+    except SystemExit as e: print('  (opt)', e)
+    try: t = at("110 años"); big_title(t, end("hacerla") + 0.35, "110", "años de obra", cx=540, top=1150)
+    except SystemExit as e: print('  (opt)', e)
+    try: fact(at("se casaron") - 0.05, end("Letizia") + 0.4, "Boda real · 2004", "Felipe y Letizia")
+    except SystemExit as e: print('  (opt)', e)
+    try:
+        if at("más grande") > fl[0]["_t"][0]: fact(at("más grande") - 0.05, end("Buckingham") + 0.5, "Palacio Real", "+3.400", "salas · 135.000 m²")
+        else: fact(at("tiene miles") - 0.05, end("habitaciones") + 0.5, "Palacio Real", "+3.400", "salas · 135.000 m²")   # versión con el palacio de gancho
+    except SystemExit as e: print('  (opt)', e)
+    try: fact(at("viven en las afueras") - 0.05, end("zarzuela") + 0.45, "Los reyes viven en", "La Zarzuela")
+    except SystemExit as e: print('  (opt)', e)
     # ---- San Miguel
-    t = at("las 11 y 50"); big_title(t, at("con copa") - 0.22, "11:50", "de la mañana", cx=540, top=1150)
+    try: t = at("las 11 y 50"); big_title(t, at("con copa") - 0.22, "11:50", "de la mañana", cx=540, top=1150)
+    except SystemExit as e: print('  (opt)', e)
     # ---- perfumerías: lo que tiene Padilla, se va tildando a medida que lo nombra
-    t = at("Charlie") - 0.1; its = [(x, at(x)) for x in ["Charlie", "Obsession", "Cabotín", "4711"]]
-    card(t, end("4711") + 0.5, '<div class="kicker gold pk">En Padilla</div>' + "".join(_li("check", x, ti, t) for x, ti in its), 120 + 62 * len(its), layer="front", name="list")
-    snd(t, "whoosh_short", CARD_SND, pre=0.16)
-    for _, ti in its: snd(ti - 0.04, "tick", TICK_SND, pan=-0.3)
+    try:
+        t = at("Charlie") - 0.1; its = [(x, at(x)) for x in ["Charlie", "Obsession", "Cabotín", "4711"]]
+        card(t, end("4711") + 0.5, '<div class="kicker gold pk">En Padilla</div>' + "".join(_li("check", x, ti, t) for x, ti in its), 120 + 62 * len(its), layer="front", name="list")
+        snd(t, "whoosh_short", CARD_SND, pre=0.16)
+        for _, ti in its: snd(ti - 0.04, "tick", TICK_SND, pan=-0.3)
+    except (SystemExit, IndexError) as e: print('  (opt)', e)
     # ---- colonia clásica
-    t = at("Huele") - 0.05; its = [("Cítricos", at("cítrica")), ("Lavanda", at("lavanda")), ("Hierbas verdes", at("hierbas verdes"))]
-    card(t, end("verdes") + 0.45, '<div class="kicker gold pk">Álvarez Gómez</div>' + "".join(_li("check", x, ti, t) for x, ti in its), 120 + 62 * len(its), layer="front", name="list")
-    snd(t, "whoosh_short", CARD_SND, pre=0.16)
-    for _, ti in its: snd(ti - 0.04, "tick", TICK_SND, pan=-0.3)
+    try:
+        t = at("Huele") - 0.05; its = [("Cítricos", at("cítrica")), ("Lavanda", at("lavanda")), ("Hierbas verdes", at("hierbas verdes"))]
+        card(t, end("verdes") + 0.45, '<div class="kicker gold pk">Álvarez Gómez</div>' + "".join(_li("check", x, ti, t) for x, ti in its), 120 + 62 * len(its), layer="front", name="list")
+        snd(t, "whoosh_short", CARD_SND, pre=0.16)
+        for _, ti in its: snd(ti - 0.04, "tick", TICK_SND, pan=-0.3)
+    except (SystemExit, IndexError) as e: print('  (opt)', e)
     # ---- Guernica
-    g = [e for e in TL["entries"] if e["k"] == "amb" and e["clip"] == "IMG_7611"][0]["_t"]
-    fact(g[0] + 0.05, g[1] - 0.25, "Picasso · 1937", "Guernica")
+    try:
+        g = [e for e in TL["entries"] if e["k"] == "amb" and e["clip"] == "IMG_7611"][0]["_t"]
+        fact(g[0] + 0.05, g[1] - 0.25, "Picasso · 1937", "Guernica")
+    except (SystemExit, IndexError) as e: print('  (opt)', e)
     # ---- tablao
-    tb = [e for e in TL["entries"] if (e.get("label") or "").startswith("Tablao")][0]["_t"]
-    lockup(tb[0] + 0.15, tb[0] + 0.45, tb[0] + 0.8, tb[0] + 5.6, "TORRES BERMEJAS", "tablao",
-           '<span style="font-size:62px;letter-spacing:.04em">Acá tocaron Camarón y Paco de Lucía</span>', cx=540, top=1290, scale=0.8)
+    try:
+        tb = [e for e in TL["entries"] if (e.get("label") or "").startswith("Tablao")][0]["_t"]
+        lockup(tb[0] + 0.15, tb[0] + 0.45, tb[0] + 0.8, tb[0] + 5.6, "TORRES BERMEJAS", "tablao",
+               '<span style="font-size:62px;letter-spacing:.04em">Acá tocaron Camarón y Paco de Lucía</span>', cx=540, top=1290, scale=0.8)
+    except (SystemExit, IndexError) as e: print('  (opt)', e)
 
     # ---- zooms suaves en palabras clave (solo donde habla a cámara)
     for p, s in [("Ciudadela", 1.08), ("Buckingham", 1.09), ("españoles", 1.09), ("romanos", 1.08), ("el 25", 1.08), ("Ratón Pérez", 1.09), ("Picasso", 1.08), ("vibra navideña", 1.07)]:
