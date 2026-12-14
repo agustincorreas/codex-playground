@@ -187,12 +187,17 @@ def rating_card(t, t_out, value, votes, source="Fragrantica", snd_db=None):
     snd(t, "whoosh_short", CARD_SND - 1.5 if snd_db is None else snd_db, pre=0.16)
 
 MED = 190; TOP_M = 240; PITCH = 306      # medallions start a little higher than the cards (pictures, not text) so two fit above his shoulder
-def medal(img, kick, name, t, t_out, slot, pan=-0.3, sound="pop_soft"):
-    """Round note picture with a glass label (kicker: Salida / Corazón / Fondo). slot 0 = top, 1 = under it."""
+def medal(img, kick, name, t, t_out, slot, pan=-0.3, sound="pop_soft", side="left"):
+    """Round note picture with a glass label (kicker: Salida / Corazón / Fondo). slot 0 = top, 1 = under it.
+    side="right": the same column on the right edge (when he leans to the left and would cover it)."""
     src = asset(img)
     if not src: return
-    w = column(t, t_out, TOP_M + slot * PITCH, TOP_M + slot * PITCH + 290, w_max=300)
-    x = LEFT + 44 + max(0, (min(w, 270) - MED - 88) // 2); y = TOP_M   # the label under the medallion is 44 px wider on each side: it too stays inside the margin + slot * PITCH
+    y = TOP_M + slot * PITCH
+    if side == "right":
+        x = W_ - SAFE - 44 - MED       # the label under the medallion is 44 px wider on each side: it too stays inside the margin
+    else:
+        w = column(t, t_out, y, y + 290, w_max=300)
+        x = LEFT + 44 + max(0, (min(w, 270) - MED - 88) // 2)
     item(t - 0.08, t_out + 0.3, f"""<div class="abs medal" style="left:{x}px;top:{y}px" {d(in_=t - 0.05, anim="pop", dur=0.36, out=t_out, outanim="shrink", outdur=0.18)}>
         <img src="{src}" style="transform:scale(1.06)" {d(in_=t - 0.05, anim="none", drift="0,0,0.014")}></div>""", layer="back")
     item(t - 0.08, t_out + 0.3, f"""<div class="abs note-lab" style="left:{x - 44}px;top:{y + MED + 10}px;width:{MED + 88}px" {d(in_=t + 0.06, anim="up", dist=16, dur=0.3, out=t_out, outanim="fade", outdur=0.14)}>
