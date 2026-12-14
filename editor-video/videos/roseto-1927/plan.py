@@ -45,8 +45,9 @@ def plan():
     t = ts(6, "discovery") - 0.05
     check_list(t, te(6, "probar") + 0.05, "Discovery set", [("4 nuevos", ts(6, "lanzamientos")), ("99 años", ts(6, "lanzamientos") + 0.5)])
     # ---- Bruno (fotos que mandó el dueño)
-    shot("owner/bruno_bolsa.jpg", ts(8, "Bruno") - 0.05, ts(8, "le dije") - 0.10, y=290, w=300)
-    shot("owner/bruno_selfie.jpg", ts(8, "le dije") - 0.05, te(8, "perfume") + 0.10, y=290, w=300)
+    # la foto con la bolsa es de cuando vino a traerlos: va con "me trajo este discovery set"
+    shot("owner/bruno_bolsa.jpg", ts(6, "bisnieto") - 0.05, te(6, "probar") + 0.05, y=290, w=300)
+    shot("owner/bruno_selfie.jpg", ts(8, "Bruno") - 0.05, te(8, "perfume") + 0.10, y=290, w=300)
 
     # ---- N° 6 (el que tenía puesto Bruno)
     t = ts(12, "el número")
