@@ -5,7 +5,7 @@ END_WORD = (48, "Roseto")
 EMPH = {"argentina", "bomba", "impresionante", "lujo", "acaramelado", "dulce", "amaderado", "especiado", "nicho", "oscuro", "profundo", "intenso",
         "tremendo", "encanto", "verde", "fresco", "aromatico", "floral", "diurno", "calor", "espectacular", "riquisimo", "fresca", "citrica",
         "bergamota", "lavanda", "clasicos", "oficina", "versatil", "raro", "limpia", "sutil", "comentarios", "trayectoria", "historia",
-        "originales", "unicas", "recomendadisimos", "spoiler", "bisnieto", "lanzamientos"}
+        "originales", "unicas", "recomendadisimos", "spoiler", "bisnieto", "lanzamientos", "oud"}
 CAP_DY = {k: -220 for k in (33, 35, 40, 43, 45, 46, 48)}     # desde el N° 94 los cuatro frascos quedan parados en la mesa: los subtítulos suben para no taparlos
 CAPTIONS = {
  2: "existe | una~ marca | *argentina* | de perfumes | que~ cumple | casi~ 100~ años | y~ estoy seguro | que~ no~ lo~ sabías",
@@ -53,8 +53,9 @@ def plan():
     # ---- N° 6 (el que tenía puesto Bruno)
     t = ts(12, "el número")
     lockup(t, t, t + 0.15, next_cut(t) - 0.20, "ROSETO", "N°&nbsp;6", "El&nbsp;que&nbsp;tenía&nbsp;Bruno", cx=C, top=1056)
-    t_ca, t_wd, t_sp = ts(14, "acaramelado"), ts(15, "amaderado"), ts(15, "especiado")
-    medal("fragrantica/note_caramel.jpg", "N° 6", "Caramelo", t_ca, t_wd - 0.12, 0)
+    t_ou, t_ca, t_wd, t_sp = ts(14, "oud"), ts(14, "acaramelado"), ts(15, "amaderado"), ts(15, "especiado")
+    medal("fragrantica/note_oud.jpg", "N° 6", "Oud", t_ou, t_wd - 0.12, 0)
+    medal("fragrantica/note_caramel.jpg", "N° 6", "Caramelo", t_ca, t_wd - 0.12, 0, side="right", pan=0.3, sound="pop_high")
     medal("fragrantica/note_woods.jpg", "N° 6", "Maderas", t_wd, te(16, "poner") + 0.05, 0, sound="pop_high")
     medal("fragrantica/note_spices.jpg", "N° 6", "Especias", t_sp, te(16, "poner") + 0.05, 0, side="right", pan=0.3)
     flyby("fragrantica/bottle_stronger_with_you.png", ts(17, "Stronger") - 0.05, y=330, h=480)

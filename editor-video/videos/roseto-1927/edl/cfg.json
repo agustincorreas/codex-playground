@@ -26,53 +26,53 @@
    "'Y ya mismo voy a ir al que más me llamó la atención, por lo menos de lo que probé,' (queda: 'Y es este, el número 6.')"
   ],
   [
-   231,
    232,
+   233,
    "'Vamos ahora,' repetido"
   ],
   [
-   283,
-   289,
+   284,
+   290,
    "'Distinto a cualquier cosa que haya probado.'"
   ],
   [
-   331,
-   352,
+   332,
+   353,
    "repite las notas ya dichas: 'Esos perfumes que se destacan, o el Invictus, por tener una salida cítrica, hierbas aromáticas con lavanda y una base dulcecita amaderada.'"
   ],
   [
-   372,
-   384,
+   373,
+   385,
    "preparación sin contenido ('Voy a hacer esto, voy a poner esto acá, me falta uno.') + 'Bueno,'"
   ],
   [
-   396,
-   407,
+   397,
+   408,
    "le pregunta a otra persona ('A ver, ¿vos lo sentís? ¿A qué te huele? No sé.') + 'Bueno,'"
   ],
   [
-   436,
-   491,
+   437,
+   492,
    "'Me termina oliendo a limpio, pero casi que no lo puedo sentir. Ya me confirmará la marca si es así, si tiene predominancia de un ingrediente que a veces algunas narices lo sentimos y en determinados momentos no. Eso pasa con algunos ingredientes en los perfumes. Bueno, casi que no lo sentí y les, les digo.'"
   ],
   [
-   503,
-   506,
+   504,
+   507,
    "'Después el… Ay. No.' (se interrumpe)"
   ],
   [
-   523,
-   528,
+   524,
+   529,
    "insulto ('Uy, la puta que me parió.')"
   ],
   [
-   563,
-   572,
+   564,
+   573,
    "arranque repetido ('Celebro que haya una opción de este nivel de calidad.')"
   ],
   [
-   607,
-   633,
+   608,
+   634,
    "cierre doble: 'Les dejo todos los detalles en la descripción de este video. Y comenten todos los que ya hayan, y comenten los que ya conozcan a la marca.' (ya pidió comentarios con el 94)"
   ]
  ],
@@ -85,13 +85,13 @@
  "tail_share": 0.58,
  "thr_db": -46.0,
  "lead_in": 0.08,
- "lead_out": 0.2,
+ "lead_out": 0.1,
  "manual": {
   "30": {
    "out": 16.13,
    "in": 28.9
   },
-  "418": {
+  "419": {
    "in": 363.52
   },
   "26": {
@@ -104,32 +104,32 @@
   "147": {
    "out": 57.64
   },
-  "204": {
+  "205": {
    "out": 112.91,
    "in": 119.57
   },
-  "238": {
+  "239": {
    "out": 145.15
   },
-  "424": {
+  "425": {
    "in": 366.167
   },
-  "493": {
+  "494": {
    "out": 394.36
   },
-  "596": {
+  "597": {
    "out": 460.74
   },
   "87": {
    "out": 36.66
   },
-  "217": {
+  "218": {
    "out": 124.17
   },
-  "355": {
+  "356": {
    "out": 229.78
   },
-  "371": {
+  "372": {
    "out": 244.367,
    "in": 326.767
   }
