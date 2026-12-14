@@ -1,12 +1,12 @@
 # Roseto 1927 — discovery set de los nuevos lanzamientos (N° 6, 76, 90 y 94) por los 99 años de la marca; se lo trajo Bruno, uno de los dueños.
 # Tema amber (acento dorado sobre la remera negra; orador centrado, subtítulos más abajo). Sin logos: la marca va en letras.
 HFLIP = False
-END_WORD = (48, "Roseto")
+END_WORD = (49, "video")
 EMPH = {"argentina", "bomba", "impresionante", "lujo", "acaramelado", "dulce", "amaderado", "especiado", "nicho", "oscuro", "profundo", "intenso",
         "tremendo", "encanto", "verde", "fresco", "aromatico", "floral", "diurno", "calor", "espectacular", "riquisimo", "fresca", "citrica",
         "bergamota", "lavanda", "clasicos", "oficina", "versatil", "raro", "limpia", "sutil", "comentarios", "trayectoria", "historia",
         "originales", "unicas", "recomendadisimos", "spoiler", "bisnieto", "lanzamientos", "oud"}
-CAP_DY = {k: -220 for k in (33, 35, 40, 43, 45, 46, 48)}     # desde el N° 94 los cuatro frascos quedan parados en la mesa: los subtítulos suben para no taparlos
+CAP_DY = {k: -220 for k in (33, 35, 40, 43, 45, 46, 48, 49)}     # desde el N° 94 los cuatro frascos quedan parados en la mesa: los subtítulos suben para no taparlos
 CAPTIONS = {
  2: "existe | una~ marca | *argentina* | de perfumes | que~ cumple | casi~ 100~ años | y~ estoy seguro | que~ no~ lo~ sabías",
  3: "se llama | [Roseto 1927]",

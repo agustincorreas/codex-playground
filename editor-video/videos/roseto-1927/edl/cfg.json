@@ -71,9 +71,9 @@
    "arranque repetido ('Celebro que haya una opción de este nivel de calidad.')"
   ],
   [
-   608,
+   619,
    634,
-   "cierre doble: 'Les dejo todos los detalles en la descripción de este video. Y comenten todos los que ya hayan, y comenten los que ya conozcan a la marca.' (ya pidió comentarios con el 94)"
+   "segundo pedido de comentarios ('Y comenten todos los que ya hayan, y comenten los que ya conozcan a la marca.'); ya lo pidió con el 94. Queda el cierre 'Les dejo todos los detalles en la descripción de este video.'"
   ]
  ],
  "pause": {
@@ -85,7 +85,7 @@
  "tail_share": 0.58,
  "thr_db": -46.0,
  "lead_in": 0.08,
- "lead_out": 0.1,
+ "lead_out": 0.2,
  "manual": {
   "30": {
    "out": 16.13,

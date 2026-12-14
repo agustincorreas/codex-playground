@@ -33,6 +33,8 @@ dueño que lo haga: resolverlo solo.
   problemas con la marca. Solo se usa un logo si el dueño manda el archivo y lo pide para ese video.
 - **Sin frase de cierre**: nada de placas tipo "Perfumazo." al final; queda publicitario. El video termina en su
   última palabra (no usar `end_plate`).
+- **"Les dejo todos los detalles en la descripción"** (o parecido): **nunca se corta**, es su cierre. Si después
+  repite un pedido de comentarios, se puede sacar eso, pero el video termina con esa frase.
 - **Otros perfumes que nombra**: el frasco recortado sin fondo pasa rápido por detrás de él (`flyby`, menos de 1 s),
   nunca fijo en pantalla ni con su nombre, para no dar protagonismo a otras marcas.
 - **Países**: cuando nombra el país de origen de un perfume, mostrar su bandera (`country_badge`, imagen de
