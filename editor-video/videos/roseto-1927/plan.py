@@ -91,3 +91,4 @@ def plan():
     # ---- cierre: la marca en letras
     t = ts(48, "Argentina")
     brand_badge(t, te(48, "historia") + 0.30, "Roseto 1927", kicker="Perfumería argentina")
+    for e in SFX: e["k100"] -= 1.5      # efectos 1,5 dB más abajo para esta voz (margen ≥ 7 dB)
