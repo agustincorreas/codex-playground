@@ -18,6 +18,7 @@ CAPTIONS = {
  21: "pero~ lo~ que~ sí | les~ puedo decir | es~ que~ tiene | un perfil | más *verde* | *fresco* | *aromático* | *floral*",
  25: "[y ahora el número 90]",
  27: "y~ me remite | al~ estilo | de~ perfumes | *clásicos* | masculinos | de~ los~ que | me~ gustan~ a~ mí | como~ podría~ ser | el~ Sauvage | el~ Bleu | de~ Chanel",
+ 30: "este | lo~ veo~ más | de~ *oficina* | también | *versátil* | de~ uso~ diario",
  31: "y~ por~ último | [el número 94]",
  35: "esto | probablemente | tenga | un~ ingrediente | que~ se~ llama | Iso~ E~ Super | que~ termina | oliendo | como~ a~ una | madera *limpia* | un~ poquito | aterciopelado | *cálido* | pero~ muy | imperceptible | muy *sutil*",
  40: "número~ 6 | a~ primeras | impresiones | se~ lleva | el~ puesto | número~ 1",
