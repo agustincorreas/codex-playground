@@ -37,7 +37,7 @@ def plan():
     gesture(ts(48, "recomendadísimos") - 0.05, 1.08, until_cut=True, ax=C)
 
     # ---- gancho: marca argentina de casi 100 años
-    hook_tag(te(2, "sabías") - 0.05, "Marca argentina", "Casi 100 años", top=1150, size=120)
+    hook_tag(te(2, "sabías") - 0.05, "Marca argentina", "99 años", top=1150, size=120)
     t = ts(2, "argentina")
     country_badge(t, te(2, "sabías") - 0.10, "Argentina", "flags/ar.png", kicker="Marca")
     t = ts(3, "Roseto")
