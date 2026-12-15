@@ -1,0 +1,80 @@
+{
+ "drop": [
+  [
+   38,
+   63,
+   "apertura de bolsas, prescindible"
+  ],
+  [
+   72,
+   98,
+   "talles (lo dice la tarjeta del talle L)"
+  ],
+  [
+   124,
+   155,
+   "repite que está bien / no me vuelve loco (lo dice la conclusión)"
+  ],
+  [
+   168,
+   181,
+   "remera para combinar (lo resume el 'me voy a poner una blanca')"
+  ],
+  [
+   194,
+   201,
+   "creo que va a ser más fácil probar"
+  ],
+  [
+   210,
+   219,
+   "muy raro, muy de China"
+  ],
+  [
+   225,
+   261,
+   "repeticiones: bolsillos, camisa, está buena"
+  ],
+  [
+   271,
+   286,
+   "última bolsa / qué es esto"
+  ],
+  [
+   294,
+   314,
+   "remera blanca propia + remera negra (se presenta después)"
+  ],
+  [
+   351,
+   352,
+   "está bien"
+  ],
+  [
+   358,
+   362,
+   "está buena la negra también"
+  ],
+  [
+   366,
+   385,
+   "enumeración de la conclusión (la muestra la tarjeta)"
+  ],
+  [
+   407,
+   424,
+   "otra persona más grandota + primer déjenme"
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -46.0,
+ "lead_in": 0.08,
+ "lead_out": 0.2,
+ "manual": {}
+}
