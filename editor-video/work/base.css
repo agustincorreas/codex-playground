@@ -39,6 +39,7 @@ body { width: 1080px; height: 1920px; overflow: hidden; -webkit-font-smoothing: 
 .lk-script { position: relative; font: italic 400 170px/0.86 var(--serif); margin: -34px 0 0 230px; padding: 0 0.08em 0.1em; }
 .lk-kick { position: relative; margin-top: 20px; }
 .lk-kick.pill { font-size: 46px; letter-spacing: .09em; padding: 16px 36px 17px; }   /* la marca bajo el nombre: se tiene que leer (pedido del dueño, 15/12/2026) */
+.hk-kick.pill { font-size: 42px; letter-spacing: .1em; padding: 15px 34px 16px; }   /* bajada del título del gancho: legible también en la portada */
 
 /* ---------- side cards: one slim column top-left over the shelves, behind the speaker ---------- */
 .pad { padding: 22px 22px 22px 22px; box-sizing: border-box; }

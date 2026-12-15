@@ -3,10 +3,10 @@
 HFLIP = True
 END_WORD = (19, "perfumazos")
 EMPH = {"recomiendo", "oscuro", "intenso", "profundo", "espectacular", "fresco", "diurno", "marino", "salado", "impresionante", "tremendos"}
-HIDE = {2: "Anfar Midnight Frost Arctic y Anfar Midnight Frost Eclipse"}
+HIDE = {0: "Estos que tengo acá son dos de los mejores lanzamientos de perfumes que probé este año", 2: "Anfar Midnight Frost Arctic y Anfar Midnight Frost Eclipse"}
 CAP_DY = {k: 125 for k in range(20)}
 CAPTIONS = {
- 0: "estos~ que~ tengo~ acá | son~ dos | de~ los~ mejores | lanzamientos | de~ perfumes | que~ probé | este~ año | y~ te~ los~ *recomiendo* | totalmente | cada~ uno | en~ su~ estilo",
+ 0: "[estos que tengo acá son dos de los mejores lanzamientos de perfumes que probé este año] | y~ te~ los~ *recomiendo* | totalmente | cada~ uno | en~ su~ estilo",
  3: "este~ va | por~ el~ lado | de~ lo~ que~ es | el~ Invictus | Elixir | un~ perfume | del~ que~ está | hablando | todo~ el~ mundo | por~ lo~ bueno | que~ es",
  4: "un~ aroma | dulce | frutal | mineral | con~ la~ vibra | de~ Invictus | pero~ con~ un~ giro | más~ *oscuro* | más~ *intenso* | más~ *profundo*",
  8: "no~ sé~ si | lo~ usaría | tanto | para~ salir | de~ noche | sí~ en~ verano | de~ día",
@@ -21,6 +21,7 @@ MF = '<span style="font-size:.62em;letter-spacing:-.01em">MIDNIGHT FROST</span>'
 def plan():
     C = 540
     zkey(0.0, 1.06, ax=C); zkey(0.45, 1.0, "out", ax=C)
+    hook_tag(ts(0, "y te los") - 0.22, "Dos lanzamientos", "Lo mejor<br><i>del año</i>")   # título del gancho = portada
     def perfume(t, t_out, main, script, brand, cx=712, top=1000, scale=0.85):
         lockup(t, t + 0.18, t + 0.32, t_out, main, script, brand, cx=cx, top=top, scale=scale)
         gesture(t - 0.05, 1.05, ax=C)

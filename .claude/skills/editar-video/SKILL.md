@@ -72,6 +72,8 @@ dueño que lo haga: resolverlo solo.
    - si el gancho arranca con algo negativo que después él mismo corrige («los más quemados… pero también los más
      vendidos… los que más gustan»), el título lo acompaña: aparece lo primero, se **tacha** y lo reemplaza lo
      siguiente (`hook_swap`). En pantalla no queda la idea negativa;
+   - **todo video lleva título** (pedido del dueño, 15/12/2026): el gancho como título centrado desde el cuadro 0, y ese
+     cuadro es la **portada** en Metricool. No se entrega ni se programa un video sin título;
    - el gancho va como **título centrado** (`hook_tag`: serif grande en el medio del cuadro, desde el cuadro 0, encima
      de los subtítulos). **Nunca** como etiqueta o tarjeta chica arriba a la izquierda: si no da para título centrado,
      no se pone nada. El costado de arriba a la izquierda es solo para datos (listas, banderas, marcas, medallones);

@@ -5,10 +5,10 @@ HFLIP = True                     # crudo espejado (la etiqueta de Kevingston se 
 END_WORD = (23, "probar")
 EMPH = {"fresco", "oficina", "mar", "mujeres", "barato", "personalidad", "oscuro", "maduro", "locura", "traje",
         "revelacion", "raro", "calido", "original", "accesibles", "navidad"}
-HIDE = {2: "Nómade Ocean y es de Kevingston", 8: "Giesso 01", 15: "Balzac 8 Balzac Huit de Burgues"}
+HIDE = {0: "Te voy a decir cuáles son para mí los tres mejores perfumes económicos nacionales", 2: "Nómade Ocean y es de Kevingston", 8: "Giesso 01", 15: "Balzac 8 Balzac Huit de Burgues"}
 CAP_DY = {k: 125 for k in range(24)}   # sostiene el frasco a la izquierda a la altura del pecho: subtítulos debajo de la etiqueta (dentro de la zona segura)
 CAPTIONS = {
- 0: "te~ voy~ a~ decir | cuáles~ son~ para~ mí | los~ tres~ mejores | perfumes | económicos | nacionales | que~ te~ podés | comprar | o~ regalar | para~ esta | *Navidad* | y~ que~ salen | menos~ de | 60~ mil~ pesos",
+ 0: "[te voy a decir cuáles son para mí los tres mejores perfumes económicos nacionales] | que~ te~ podés | comprar | o~ regalar | para~ esta | *Navidad* | y~ que~ salen | menos~ de | 60~ mil~ pesos",
  3: "y~ esto~ sería | como | ir~ a~ la~ *oficina* | frente~ al~ *mar* | porque~ es | elegante | serio | pero~ a~ la~ vez | tiene~ una~ parte | cítrica | y~ marina | que~ lo~ hacen | increíblemente | rico~ y~ atractivo",
  5: "para~ todos | los~ hombres | que~ sean | fanáticos | del~ famoso | Acqua~ di~ Giò | Profondo | el~ azul | vayan~ por~ este | sin~ dudarlo | a~ ciegas | total",
  7: "el~ segundo | que~ te~ recomiendo | pero~ este~ ya | tiene~ un~ poco~ más | de~ *personalidad* | es~ un~ poco | más~ *oscuro* | amaderado | e~ intenso",
@@ -27,6 +27,7 @@ AUDIO = {"music": {"file": f"{S}/build/music_loval.wav", "under_db": 18.0, "duck
 def plan():
     C = 540
     zkey(0.0, 1.06, ax=C); zkey(0.45, 1.0, "out", ax=C)
+    hook_tag(ts(0, "que te podés") - 0.22, "Para regalar en Navidad", "3 perfumes<br><i>nacionales</i>")   # título del gancho = portada
 
     def perfume(sent, first, last, main, script, brand, cx=712, top=1000, scale=0.85):
         t = ts(sent, first)

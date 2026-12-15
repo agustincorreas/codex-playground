@@ -4,7 +4,7 @@ HFLIP = True
 END_WORD = (26, "perfumazo")
 EMPH = {"hombre", "elegante", "seguro", "niño", "cumplidos", "serio", "maduro", "atractiva", "calidad", "intensos", "ananá", "piña", "ahumada",
         "amaderada", "masculino", "versatilidad", "colaboracion"}
-HIDE = {8: "Inferno de Mykonos"}
+HIDE = {0: "Si querés oler a hombre elegante y seguro, quedate viendo este video.", 8: "Inferno de Mykonos"}
 CAP_DY = {k: 125 for k in range(27)}
 CAPTIONS = {
  2: "este~ es | un~ perfume | que~ huele | a~ *hombre*",
@@ -26,6 +26,7 @@ AUDIO = {"music": {"file": f"{S}/build/music.wav", "under_db": 18.0, "duck_db": 
 def plan():
     C = 540
     zkey(0.0, 1.06, ax=C); zkey(0.45, 1.0, "out", ax=C)
+    hook_tag(ts(1, "Si") - 0.22, "Elegante y seguro", "Oler a<br><i>hombre</i>", top=1110, size=116)   # título del gancho = portada; más abajo porque el frasco va a la altura del pecho
     t = ts(8, "Inferno")
     lockup(t, t + 0.18, t + 0.32, min(max(te(8, "Mykonos") + 0.6, t + 1.8), next_cut(t) - 0.2), "INFERNO", "", "Mykonos", cx=745, top=1040, scale=0.85)
     gesture(t - 0.05, 1.05, ax=C)

@@ -106,7 +106,7 @@ def hook_tag(t_out, kicker, question, cx=540, top=800, size=128):
  <div class="center" style="left:{_dx(cx)}px;top:{top}px"><div class="titlebox">
    <div class="glow" {d(in_=0.0, anim="none", out=t_out, outanim="fade", outdur=0.18)}></div>
    <div class="kw-num goldtext" style="font-size:{size}px;line-height:.96;letter-spacing:-0.01em;white-space:nowrap" {d(in_=0.0, anim="none", out=t_out, outanim="down", outdur=0.18)}>{question}</div><br>
-   <div class="kw-lab pill" {d(in_=0.0, anim="none", out=t_out, outanim="down", outdur=0.18)}>{kicker}</div>
+   <div class="kw-lab pill hk-kick" {d(in_=0.0, anim="none", out=t_out, outanim="down", outdur=0.18)}>{kicker}</div>
  </div></div>""", cls="kw")
     LAYOUT.append(("hook title", 0.0, round(t_out, 2), 0))
 
@@ -126,7 +126,7 @@ def hook_swap(steps, t_out, kicker, cx=540, top=820, size=112):
    <div class="glow" {d(in_=t0, anim="none", out=t1, outanim="fade" if last else "cut", outdur=0.18)}></div>
    <div style="position:relative;display:inline-block" {d(in_=t0, anim="none" if n == 0 else "pop", dur=0.34, out=t1, outanim="down" if last else "shrink", outdur=0.18 if last else 0.12)}>
      <div class="kw-num goldtext" style="font-size:{size}px;line-height:1.0;letter-spacing:-0.01em;white-space:nowrap">{text}</div>{strike}</div><br>
-   <div class="kw-lab pill" {d(in_=t0, anim="none", out=t1, outanim="down" if last else "cut", outdur=0.18)}>{kicker}</div>
+   <div class="kw-lab pill hk-kick" {d(in_=t0, anim="none", out=t1, outanim="down" if last else "cut", outdur=0.18)}>{kicker}</div>
  </div></div>""", cls="kw")
         if t_strike is not None: snd(t_strike, "tick", TICK_SND)
         if n: snd(t0 - 0.02, "pop_high", POP_SND)
