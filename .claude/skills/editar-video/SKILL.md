@@ -22,13 +22,18 @@ dueño que lo haga: resolverlo solo.
 - Cortar silencios **sin cortar palabras**. Sacar muletillas, repeticiones y frases redundantes o prescindibles.
 - Duración: en general **hasta 1:30**; solo si el video lo amerita puede pasar, y **nunca más de 3:00**.
 - Estilo elegante, moderno y minimalista. No sobre-editar, pero con ritmo.
-- **Sin música.** Efectos de sonido solo los sintetizados por `work/sfx.py`, al menos 8 dB bajo la voz.
+- **Música**: en prueba desde el 15/12/2026, a pedido del dueño: una base suave y original hecha por `work/music.py` (sin
+  derechos de terceros), ~18 dB bajo la voz y un poco más baja mientras habla (`AUDIO = {"music": {...}}` en `plan.py`).
+  Nunca música bajada de internet. Si el dueño dice que no suma, se vuelve a sacar. Efectos de sonido solo los
+  sintetizados por `work/sfx.py`, al menos 8 dB bajo la voz.
 - Imágenes: Fragrantica (botellas, notas, puntaje) y stock con licencia libre. No saltear bloqueos anti-bots.
 - Entender de qué perfume o tema se habla antes de editar; verificar cada dato que aparezca en pantalla.
 - Resolver solo; preguntar únicamente si es imprescindible. Avisar al terminar.
 - **Notas**: cada ingrediente que nombra aparece como medallón (`medal`), no solo algunos. Las imágenes de notas
   salen de `https://fimgs.net/mdimg/sastojci/o.<id>.jpg` (lavanda = 1, vainilla = 74, coco = 138, ananá = 170…).
 - **Marca**: cuando dice la marca, va el **nombre en letras** (`brand_badge` sin `logo=`, o el título del producto).
+  En el título del producto la marca va en la píldora de abajo y **se tiene que leer** (pedido del dueño, 15/12/2026:
+  antes quedaba muy chica al lado del nombre); no achicarla con estilos propios.
   **No usar logos de marcas** (ni bajados de internet ni recreados): es fácil poner uno equivocado o viejo y trae
   problemas con la marca. Solo se usa un logo si el dueño manda el archivo y lo pide para ese video.
 - **Sin frase de cierre**: nada de placas tipo "Perfumazo." al final; queda publicitario. El video termina en su

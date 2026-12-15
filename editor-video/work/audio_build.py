@@ -119,6 +119,23 @@ def k100(sig):
     return -0.691 + 10 * np.log10(c.max() + 1e-12)
 voice_k = k100(v)
 mix = v.copy(); placed = []
+# 4a) optional music bed (audio_cfg.music = {file, under_db, duck_db, fade_in, fade_out}): only an original track (work/music.py) or one
+#     with a free licence; integrated loudness set under_db below the voice, a few dB lower again while he talks, soft fades
+MU = A.get("music")
+if MU:
+    mu, _ = sf.read(MU["file"]); mu = mu.astype(np.float64)
+    if mu.ndim == 1: mu = np.stack([mu, mu], 1)
+    if len(mu) < len(mix): mu = np.concatenate([mu, np.zeros((len(mix) - len(mu), 2))])
+    mu = mu[:len(mix)]
+    sf.write(f"{outdir}/music_raw.wav", mu.astype(np.float32), SR, subtype="FLOAT")
+    mu *= 10 ** ((target - MU.get("under_db", 22.0) - loud(f"{outdir}/music_raw.wav")["I"]) / 20)
+    g = np.ones(len(mix)); dk = 10 ** (-MU.get("duck_db", 3.0) / 20)
+    for w in W: g[int(max(0, w["s"] - 0.10) * SR):int(min(len(mix), (w["e"] + 0.25) * SR))] = dk
+    kk = np.hanning(int(0.6 * SR)); kk /= kk.sum(); g = np.convolve(g, kk, mode="same")
+    fi, fo = int(MU.get("fade_in", 0.8) * SR), int(MU.get("fade_out", 1.5) * SR)
+    g[:fi] *= np.sin(np.linspace(0, np.pi / 2, fi)) ** 2; g[-fo:] *= np.cos(np.linspace(0, np.pi / 2, fo)) ** 2
+    mu *= g[:, None]; mix += mu
+    sf.write(f"{outdir}/music.wav", mu.astype(np.float32), SR, subtype="FLOAT")
 for e in proj.get("sfx", []):
     s, _ = sf.read(f"{A['sfx_dir']}/{e['name']}.wav"); s = s.astype(np.float64)
     if e.get("hp"):

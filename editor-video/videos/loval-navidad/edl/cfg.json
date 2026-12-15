@@ -1,0 +1,45 @@
+{
+ "drop": [
+  [
+   31,
+   41,
+   "toma repetida: 'El primero es el más fresco de todos, se llama Nómade.'"
+  ],
+  [
+   180,
+   193,
+   "toma repetida: 'Este está en mi top 3 de mejores perfumes que existen en la Argentina.'"
+  ],
+  [
+   274,
+   282,
+   "arranque cortado: 'Y por último el perfume que quizás para mí'"
+  ],
+  [
+   331,
+   338,
+   "toma repetida: 'una parte alicorada que lo hacen increíblemente raro'"
+  ],
+  [
+   381,
+   414,
+   "dos tomas del cierre ('Me gustaría saber en los comentarios…'); queda la última"
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -46.0,
+ "lead_in": 0.08,
+ "lead_out": 0.2,
+ "manual": {
+  "179": {
+   "out": 66.36,
+   "in": 71.2
+  }
+ }
+}

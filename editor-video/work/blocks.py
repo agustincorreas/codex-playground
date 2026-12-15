@@ -160,9 +160,10 @@ def big_title(t, t_out, big, label, unit="", cx=CX, top=1052, hit=(-25.5, -27.0)
     snd(t - 0.03, "sub_hit", hit[0], hp=38, max_peak_db=-12.0); snd(t - 0.01, "shimmer_short", hit[1])
 
 def lockup(t, t_script, t_pill, t_out, main, script, pill_html, cx=410, top=1056, scale=1.0):
-    """Product name: heavy sans line + gold italic serif line + pill (brand · launch)."""
+    """Product name: heavy sans line + gold italic serif line + pill (brand · launch). scale uses a transform (CSS zoom confused the fit check
+    in runtime.js, which then shrank the brand pill to 55 %)."""
     item(t - 0.05, t_out + 0.25, f"""
- <div class="center lockup" style="left:{cx / scale - 540:.0f}px;top:{top / scale:.0f}px;zoom:{scale}">
+ <div class="center lockup" style="left:{cx - 540:.0f}px;top:{top:.0f}px;transform:scale({scale});transform-origin:50% 0">
    <div class="glow" style="width:880px;margin-left:-440px" {d(in_=t - 0.03, anim="fade", dur=0.3, out=t_out, outanim="fade", outdur=0.18)}></div>
    <div class="lk-main" style="word-spacing:0.16em" {d(in_=t - 0.03, anim="up", dist=44, dur=0.36, out=t_out, outanim="down", outdur=0.18)}>{main}</div>
    <div class="lk-script goldtext" {d(in_=t_script - 0.03, anim="up", dist=30, dur=0.36, out=t_out, outanim="down", outdur=0.18)}>{script}</div>

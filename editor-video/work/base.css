@@ -37,7 +37,8 @@ body { width: 1080px; height: 1920px; overflow: hidden; -webkit-font-smoothing: 
 .lockup { display: flex; flex-direction: column; align-items: center; }
 .lk-main { position: relative; font: 900 128px/0.95 var(--sans); letter-spacing: -0.035em; color: var(--white); text-shadow: 0 0 7px rgba(0,0,0,.40), 0 3px 3px rgba(0,0,0,.58), 0 8px 26px rgba(0,0,0,.5); }
 .lk-script { position: relative; font: italic 400 170px/0.86 var(--serif); margin: -34px 0 0 230px; padding: 0 0.08em 0.1em; }
-.lk-kick { position: relative; margin-top: 18px; }
+.lk-kick { position: relative; margin-top: 20px; }
+.lk-kick.pill { font-size: 46px; letter-spacing: .09em; padding: 16px 36px 17px; }   /* la marca bajo el nombre: se tiene que leer (pedido del dueño, 15/12/2026) */
 
 /* ---------- side cards: one slim column top-left over the shelves, behind the speaker ---------- */
 .pad { padding: 22px 22px 22px 22px; box-sizing: border-box; }
@@ -109,7 +110,7 @@ body { width: 1080px; height: 1920px; overflow: hidden; -webkit-font-smoothing: 
 .final { font: italic 400 110px/0.9 var(--serif); display: inline-block; padding: 0 0.05em 0.06em; }
 .endk { margin-top: 18px; }
 
-.brand-word { font: 800 38px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--white); white-space: nowrap; }
+.brand-word { font: 800 44px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--white); white-space: nowrap; }
 
 /* ---------- infographics: moving picture behind the speaker, gauges, comparisons, map ---------- */
 .broll { border-radius: 34px; overflow: hidden; border: 1.5px solid var(--glass-border); box-shadow: 0 22px 60px rgba(0,0,0,.42); background: #0c0c0e; transform-origin: center; }

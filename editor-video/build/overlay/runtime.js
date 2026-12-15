@@ -29,7 +29,7 @@
     const shrink = (el, k) => { el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * k).toFixed(2) + 'px'; };
     const report = [];
     for (const card of document.querySelectorAll('.glass, .note-chip, .pill, .tile .txt')) {
-      const pr = parseFloat(getComputedStyle(card).paddingRight) || 0;
+      const pr = (parseFloat(getComputedStyle(card).paddingRight) || 0) * (card.getBoundingClientRect().width / (card.offsetWidth || 1));   // padding in screen px (cards inside a scaled lockup)
       const texts = [...card.querySelectorAll('*')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
       if (!texts.length && card.textContent.trim()) texts.push(card);
       const over = () => { const lim = card.getBoundingClientRect().right - pr + 0.5;
