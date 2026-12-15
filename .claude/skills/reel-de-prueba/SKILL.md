@@ -46,7 +46,8 @@ lo tome como el mismo video.
   (`https://drive.google.com/drive/folders/1A3m4KN6w0CbWyQ9gRAfDxL7aHAGk5nD_`) con `work/drive_upload.py`
   (configuración del puente como en `editar-video`, paso 9).
 - Igual que en `editar-video`: **el dueño aprueba la variante antes de programarla** y **él elige fecha y hora**.
-  Si pide programarlo sin dar hora, dejarlo como borrador y preguntar.
+  Si pide programarlo sin dar hora, dejarlo como borrador y preguntar. Preferencia que dio (15/12/2026): uno por
+  día, a la tarde; dentro de la tarde, la hora con más valor en `getBestTimeToPostByNetwork`.
 - Metricool: solo Instagram, `instagramData.type = "TRIAL_REEL"`; el archivo va por Git LFS (`entregas-video`),
   como en `editar-video`, paso 10. Texto nuevo (otro planteo del mismo tema, sin hashtags, sin adelantar el
   veredicto); mantener las etiquetas o colaboradores del original solo si el dueño lo indica.
@@ -59,6 +60,6 @@ abajo qué receta funcionó mejor.
 ## Registro
 | Fecha | Original (reproducciones) | Receta | Estado |
 |---|---|---|---|
-| 15/12/2026 | Spider-Man, 11/12 (1,03 M) | 0,93 · 1,04× · warm | en Drive (Reels de prueba), falta OK y fecha del dueño |
-| 15/12/2026 | Un perfume seductor (Proud of You), 3/12 (138 k) | 0,95 · 1,05× · warm | en Drive (Reels de prueba), falta OK y fecha del dueño |
-| 15/12/2026 | Perfume de Paredes, 11/12 (122 k) | 0,94 · 1,03× · neutral | en Drive (Reels de prueba), falta OK y fecha del dueño |
+| 15/12/2026 | Spider-Man, 11/12 (1,03 M) | 0,93 · 1,04× · warm | programado 18/12 17:00 |
+| 15/12/2026 | Un perfume seductor (Proud of You), 3/12 (138 k) | 0,95 · 1,05× · warm | programado 16/12 18:00 |
+| 15/12/2026 | Perfume de Paredes, 11/12 (122 k) | 0,94 · 1,03× · neutral | programado 17/12 18:00 |
