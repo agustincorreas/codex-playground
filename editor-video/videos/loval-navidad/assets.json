@@ -1,4 +1,15 @@
 {
  "fragrantica/bottle_profondo.png": "https://fimgs.net/mdimg/perfume-thumbs/375x500.59532.jpg (Giorgio Armani Acqua di Giò Profondo, recortado; pasa de fondo menos de 2 s)",
- "build/music_loval.wav": "música original sintetizada por work/music.py (mood warm, seed 7): sin derechos de terceros"
+ "build/music_loval.wav": "música original sintetizada por work/music.py (mood warm, seed 7): sin derechos de terceros",
+ "fragrantica/note_lemon.jpg": "https://fimgs.net/mdimg/sastojci/o.77.jpg (Fragrantica, nota: Limón (cítricos))",
+ "fragrantica/note_sea.jpg": "https://fimgs.net/mdimg/sastojci/o.324.jpg (Fragrantica, nota: Notas marinas)",
+ "fragrantica/note_leather.jpg": "https://fimgs.net/mdimg/sastojci/o.156.jpg (Fragrantica, nota: Cuero)",
+ "fragrantica/note_whisky.jpg": "https://fimgs.net/mdimg/sastojci/o.210.jpg (Fragrantica, nota: Whiskey)",
+ "fragrantica/note_cardamom.jpg": "https://fimgs.net/mdimg/sastojci/o.63.jpg (Fragrantica, nota: Cardamomo)",
+ "fragrantica/note_spices.jpg": "https://fimgs.net/mdimg/sastojci/o.321.jpg (Fragrantica, nota: Especias)",
+ "fragrantica/note_cedar.jpg": "https://fimgs.net/mdimg/sastojci/o.41.jpg (Fragrantica, nota: Cedro (maderas))",
+ "fragrantica/note_tonka.jpg": "https://fimgs.net/mdimg/sastojci/o.73.jpg (Fragrantica, nota: Haba tonka)",
+ "fragrantica/note_amber.jpg": "https://fimgs.net/mdimg/sastojci/o.54.jpg (Fragrantica, nota: Ámbar)",
+ "fragrantica/note_vanilla.jpg": "https://fimgs.net/mdimg/sastojci/o.74.jpg (Fragrantica, nota: Vainilla)",
+ "fragrantica/note_cognac.jpg": "https://fimgs.net/mdimg/sastojci/o.280.jpg (Fragrantica, nota: Coñac (licor))"
 }

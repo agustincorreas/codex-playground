@@ -27,4 +27,6 @@ def plan():
         gesture(t - 0.05, 1.05, ax=C)
     perfume(2, "Rayhaan", "Aquatica", "AQUATICA", "", "Rayhaan", cx=770, top=1040, scale=0.75)
     perfume(12, "Jungle", "Vibe", "JUNGLE", "Vibe", "Rayhaan", cx=740)
+    note_seq([("fragrantica/note_lime.jpg", "Lima", ts(4, "lima")), ("fragrantica/note_coconut.jpg", "Coco", ts(4, "coco")), ("fragrantica/note_cognac.jpg", "Licor", ts(4, "licor"))], sent_span(4)[1] + 0.30)
+    note_seq([("fragrantica/note_green.jpg", "Verde", ts(16, "verdoso")), ("fragrantica/note_fig.jpg", "Higo", ts(16, "higo")), ("fragrantica/note_sandalwood.jpg", "Sándalo", ts(16, "sándalo"))], sent_span(16)[1] + 0.30)
     zkey(DUR, 1.03, "inout")

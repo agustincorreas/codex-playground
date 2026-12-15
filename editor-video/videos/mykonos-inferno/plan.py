@@ -30,4 +30,6 @@ def plan():
     t = ts(8, "Inferno")
     lockup(t, t + 0.18, t + 0.32, min(max(te(8, "Mykonos") + 0.6, t + 1.8), next_cut(t) - 0.2), "INFERNO", "", "Mykonos", cx=745, top=1040, scale=0.85)
     gesture(t - 0.05, 1.05, ax=C)
+    note_seq([("fragrantica/note_pineapple.jpg", "Ananá", ts(18, "ananá")), ("fragrantica/note_smoke.jpg", "Ahumado", ts(18, "ahumada")),
+              ("fragrantica/note_oakmoss.jpg", "Musgo", ts(18, "musgo")), ("fragrantica/note_cedar.jpg", "Maderas", ts(18, "amaderado"))], sent_span(18)[1] + 0.30)
     zkey(DUR, 1.03, "inout")

@@ -2,5 +2,10 @@
  "fragrantica/bottle_invictus_elixir.png": "https://fimgs.net/mdimg/perfume-thumbs/375x500.126365.jpg (Rabanne Invictus Elixir 2026, recortado; pasa de fondo 1,5 s)",
  "fragrantica/bottle_invictus.png": "https://fimgs.net/mdimg/perfume-thumbs/375x500.18471.jpg (Rabanne Invictus, recortado; pasa de fondo 1,5 s)",
  "fragrantica/bottle_black_sea.png": "https://fimgs.net/mdimg/perfume-thumbs/375x500.69652.jpg (Lorenzo Pazzaglia Black Sea, recortado; pasa de fondo 1,5 s)",
- "build/music.wav": "música original sintetizada por work/music.py (mood night, seed 11)"
+ "build/music.wav": "música original sintetizada por work/music.py (mood night, seed 11)",
+ "fragrantica/note_bergamot.jpg": "https://fimgs.net/mdimg/sastojci/o.75.jpg (Fragrantica, nota: Bergamota)",
+ "fragrantica/note_lavender.jpg": "https://fimgs.net/mdimg/sastojci/o.1.jpg (Fragrantica, nota: Lavanda)",
+ "fragrantica/note_sea.jpg": "https://fimgs.net/mdimg/sastojci/o.324.jpg (Fragrantica, nota: Notas marinas)",
+ "fragrantica/note_salt.jpg": "https://fimgs.net/mdimg/sastojci/o.231.jpg (Fragrantica, nota: Sal)",
+ "fragrantica/note_cedar.jpg": "https://fimgs.net/mdimg/sastojci/o.41.jpg (Fragrantica, nota: Cedro (maderas))"
 }

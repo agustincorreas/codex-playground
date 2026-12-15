@@ -187,18 +187,27 @@ def rating_card(t, t_out, value, votes, source="Fragrantica", snd_db=None):
    <div class="rate-votes" {d(in_=t + 0.45, anim="fade", dur=0.3)}>{votes}</div>""", 300, name="rating")
     snd(t, "whoosh_short", CARD_SND - 1.5 if snd_db is None else snd_db, pre=0.16)
 
-MED = 190; TOP_M = 240; PITCH = 306      # medallions start a little higher than the cards (pictures, not text) so two fit above his shoulder
-def medal(img, kick, name, t, t_out, slot, pan=-0.3, sound="pop_soft"):
+MED = 200; TOP_M = 292; PITCH = 320      # medallions start at the safe top (y >= 285, 4:5 feed crop); two fit one under the other
+def medal(img, kick, name, t, t_out, slot, pan=-0.3, sound="pop_soft", layer="back"):
     """Round note picture with a glass label (kicker: Salida / Corazón / Fondo). slot 0 = top, 1 = under it."""
     src = asset(img)
     if not src: return
     w = column(t, t_out, TOP_M + slot * PITCH, TOP_M + slot * PITCH + 290, w_max=300)
-    x = LEFT + 44 + max(0, (min(w, 270) - MED - 88) // 2); y = TOP_M   # the label under the medallion is 44 px wider on each side: it too stays inside the margin + slot * PITCH
+    x = LEFT + 44 + max(0, (min(w, 270) - MED - 88) // 2); y = TOP_M + slot * PITCH   # the label under the medallion is 44 px wider on each side: it too stays inside the margin
     item(t - 0.08, t_out + 0.3, f"""<div class="abs medal" style="left:{x}px;top:{y}px" {d(in_=t - 0.05, anim="pop", dur=0.36, out=t_out, outanim="shrink", outdur=0.18)}>
-        <img src="{src}" style="transform:scale(1.06)" {d(in_=t - 0.05, anim="none", drift="0,0,0.014")}></div>""", layer="back")
+        <img src="{src}" style="transform:scale(1.06)" {d(in_=t - 0.05, anim="none", drift="0,0,0.014")}></div>""", layer=layer)
     item(t - 0.08, t_out + 0.3, f"""<div class="abs note-lab" style="left:{x - 44}px;top:{y + MED + 10}px;width:{MED + 88}px" {d(in_=t + 0.06, anim="up", dist=16, dur=0.3, out=t_out, outanim="fade", outdur=0.14)}>
-        <div class="note-chip"><div class="kicker gold">{kick}</div><div class="note-name">{name}</div></div></div>""", layer="back")
+        <div class="note-chip"><div class="kicker gold">{kick}</div><div class="note-name">{name}</div></div></div>""", layer=layer)
     snd(t - 0.05, sound, POP_SND, pan=pan)
+
+def note_seq(seq, end, kick="Nota"):
+    """Every ingredient he names, as a medallion in order: seq = [(img, name, time he says it)]. One at a time, top left, IN FRONT
+    of him (behind him the label got cut by his head or the bottle); each gives way to the next, the last leaves at `end`; nothing
+    crosses a cut."""
+    for k, (img, name, t) in enumerate(seq):
+        t_out = seq[k + 1][2] - 0.10 if k + 1 < len(seq) else end
+        t_out = min(t_out, next_cut(t) - 0.20)
+        medal(img, kick, name, t, t_out, 0, sound="pop_soft" if k % 2 == 0 else "pop_high", layer="front")
 
 def _li(ic, txt, ti, t_card):
     return (f'<div class="li"><div class="li-dim" {d(in_=t_card + 0.18, anim="fade", dur=0.3)}>{icon(ic, 24)}<span>{txt}</span></div>'

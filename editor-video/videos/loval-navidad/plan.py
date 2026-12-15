@@ -39,4 +39,9 @@ def plan():
     flyby("fragrantica/bottle_profondo.png", ts(5, "Acqua") - 0.10, dur=1.5)
     perfume(8, "Giesso", "01", "Nº 01", "Men", "Giesso")
     perfume(15, "Balzac", "Burgues", "BALZAC", "8", "Burgues")
+    note_seq([("fragrantica/note_lemon.jpg", "Cítricos", ts(3, "cítrica")), ("fragrantica/note_sea.jpg", "Marino", ts(3, "marina"))], sent_span(3)[1] + 0.30)
+    note_seq([("fragrantica/note_leather.jpg", "Cuero", ts(11, "cuero")), ("fragrantica/note_whisky.jpg", "Whisky", ts(11, "whisky")), ("fragrantica/note_cardamom.jpg", "Cardamomo", ts(11, "cardamomo")),
+              ("fragrantica/note_spices.jpg", "Especias", ts(11, "especias")), ("fragrantica/note_cedar.jpg", "Maderas", ts(11, "maderas"))], sent_span(11)[1] + 0.30)
+    note_seq([("fragrantica/note_tonka.jpg", "Tonka", ts(17, "tonka")), ("fragrantica/note_amber.jpg", "Ámbar", ts(17, "ámbar")), ("fragrantica/note_vanilla.jpg", "Vainilla", ts(17, "vainilla")),
+              ("fragrantica/note_cognac.jpg", "Licor", ts(19, "alicorada"))], sent_span(19)[1] + 0.30)
     zkey(DUR, 1.03, "inout")

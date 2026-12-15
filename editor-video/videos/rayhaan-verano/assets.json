@@ -1,3 +1,9 @@
 {
- "build/music.wav": "música original sintetizada por work/music.py (mood fresh, seed 5)"
+ "build/music.wav": "música original sintetizada por work/music.py (mood fresh, seed 5)",
+ "fragrantica/note_lime.jpg": "https://fimgs.net/mdimg/sastojci/o.78.jpg (Fragrantica, nota: Lima)",
+ "fragrantica/note_coconut.jpg": "https://fimgs.net/mdimg/sastojci/o.138.jpg (Fragrantica, nota: Coco)",
+ "fragrantica/note_cognac.jpg": "https://fimgs.net/mdimg/sastojci/o.280.jpg (Fragrantica, nota: Coñac (licor))",
+ "fragrantica/note_green.jpg": "https://fimgs.net/mdimg/sastojci/o.318.jpg (Fragrantica, nota: Notas verdes)",
+ "fragrantica/note_fig.jpg": "https://fimgs.net/mdimg/sastojci/o.247.jpg (Fragrantica, nota: Higo)",
+ "fragrantica/note_sandalwood.jpg": "https://fimgs.net/mdimg/sastojci/o.33.jpg (Fragrantica, nota: Sándalo)"
 }

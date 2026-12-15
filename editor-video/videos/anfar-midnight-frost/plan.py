@@ -31,4 +31,6 @@ def plan():
     flyby("fragrantica/bottle_invictus_elixir.png", ts(3, "Invictus") - 0.10, dur=1.5)
     flyby("fragrantica/bottle_invictus.png", ts(9, "Invictus") - 0.10, dur=1.5, rtl=True)
     flyby("fragrantica/bottle_black_sea.png", ts(10, "Black") - 0.10, dur=1.5)
+    note_seq([("fragrantica/note_bergamot.jpg", "Bergamota", ts(12, "bergamota")), ("fragrantica/note_lavender.jpg", "Lavanda", ts(12, "lavanda")),
+              ("fragrantica/note_sea.jpg", "Marino", ts(13, "marina")), ("fragrantica/note_salt.jpg", "Sal", ts(13, "salada")), ("fragrantica/note_cedar.jpg", "Maderas", ts(13, "amaderada"))], sent_span(13)[1] + 0.30)
     zkey(DUR, 1.03, "inout")

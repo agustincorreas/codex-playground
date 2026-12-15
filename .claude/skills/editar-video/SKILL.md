@@ -29,7 +29,8 @@ dueño que lo haga: resolverlo solo.
 - Imágenes: Fragrantica (botellas, notas, puntaje) y stock con licencia libre. No saltear bloqueos anti-bots.
 - Entender de qué perfume o tema se habla antes de editar; verificar cada dato que aparezca en pantalla.
 - Resolver solo; preguntar únicamente si es imprescindible. Avisar al terminar.
-- **Notas**: cada ingrediente que nombra aparece como medallón (`medal`), no solo algunos. Las imágenes de notas
+- **Notas**: cada ingrediente que nombra aparece como medallón (`medal`), no solo algunos. Van **siempre**, también cuando el
+  dueño pide un video "minimalista" (15/12/2026: "tampoco pusiste referencias de las notas"); usar `note_seq`. Las imágenes de notas
   salen de `https://fimgs.net/mdimg/sastojci/o.<id>.jpg` (lavanda = 1, vainilla = 74, coco = 138, ananá = 170…).
 - **Marca**: cuando dice la marca, va el **nombre en letras** (`brand_badge` sin `logo=`, o el título del producto).
   En el título del producto la marca va en la píldora de abajo y **se tiene que leer** (pedido del dueño, 15/12/2026:
