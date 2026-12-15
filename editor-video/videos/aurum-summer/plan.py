@@ -91,3 +91,5 @@ def plan():
     lockup(t, ts(27, "Aurum") + 0.12, ts(27, "Summer"), ts(28, "Y me") - 0.30, "AURUM", "Summer", "Ajmal", cx=262, top=1180, scale=0.74)
     cta_card(ts(28, "ya") - 0.05, 3.0, "Comenten", "¿Ya lo<br><i>probaron</i>?")
     zkey(DUR, 1.04, "inout")
+    for e in SFX:                       # voz fuerte al aire libre pero con picos: efectos 2,5 dB más abajo (y la ficha, 1,5 más)
+        e["k100"] -= 2.5 + (1.5 if ts(6, "cremoso") < e["t"] < ts(6, "dulce") else 0.0)

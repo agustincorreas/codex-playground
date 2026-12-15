@@ -3,12 +3,12 @@
   [
    121,
    132,
-   "frases abandonadas: 'Es uno de los frascos…' + 'Creo que es uno de los mejores…' (las rearranca enseguida)"
+   "frases abandonadas: 'Es uno de los frascos\u2026' + 'Creo que es uno de los mejores\u2026' (las rearranca enseguida)"
   ],
   [
    161,
    182,
-   "'Tengan en cuenta eso. Para mí es un perfume bastante frutal, floral, y eso me da un perfil más hacia lo femenino.' (repite lo que ya dijo y lo que muestra la ficha)"
+   "'Tengan en cuenta eso. Para m\u00ed es un perfume bastante frutal, floral, y eso me da un perfil m\u00e1s hacia lo femenino.' (repite lo que ya dijo y lo que muestra la ficha)"
   ],
   [
    289,
@@ -31,5 +31,8 @@
    "out": 57.335,
    "in": 64.66
   }
+ },
+ "pause_override": {
+  "34": 9.0
  }
 }

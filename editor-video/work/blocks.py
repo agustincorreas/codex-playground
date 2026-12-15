@@ -429,7 +429,9 @@ def spec_card(t, t_out, title, rows, chips=(), chips_title=None):
     card(t, t_out, f'<div class="kicker gold pk">{title}</div>{body}', h, name="spec")
     snd(t, "whoosh_short", CARD_SND, pre=0.16)
     for _, _, ti in rows[1:]: snd(ti - 0.04, "tick", TICK_SND, pan=0.3)
-    for _, ti in chips: snd(ti - 0.04, "tick", TICK_SND - 1.0, pan=0.3)
+    row_t = [ti for _, _, ti in rows[1:]]
+    for _, ti in chips:                                   # one click per moment: a chip that lights with a row has the row's
+        if all(abs(ti - r) > 0.05 for r in row_t): snd(ti - 0.04, "tick", TICK_SND - 1.0, pan=0.3)
 
 def photo_panel(t, t_out, photo, label, kicker=None, y=292, h=440):
     """A stock photo (a beach, a season, a mood he names) as a wide panel across the top, BEHIND the speaker (matte), with a short chip.
