@@ -24,8 +24,12 @@ lo tome como el mismo video.
 ## 2. Conseguir el archivo final
 - Lo programado por Metricool tiene el original: `getScheduledPosts` en el rango de la fecha de publicación →
   campo `media` (`https://static.metricool.com/planner/...mp4`), se baja con `curl`.
-- Si no está ahí: los `editado*.mov` de Drive (buscar por fecha y carpeta). Lo publicado antes de octubre de 2026
-  no está en Metricool: pedirle al dueño el archivo (no bajar de Instagram).
+- Si no está ahí: la carpeta **Originales para republicar** de Drive
+  (`https://drive.google.com/drive/folders/11M_dxKOrxiSZwjR5RtHnfp5_52jChK4S`), donde el dueño sube los que no
+  están en Metricool (lo publicado antes de octubre de 2026), y los `editado*.mov` de Drive (buscar por fecha).
+  Los archivos grandes se bajan con `https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t`.
+- Instagram no entrega el video sin sesión iniciada (la página vuelve vacía): no intentar saltearlo. Si falta un
+  archivo, pedírselo al dueño: el export final de su galería o del de Meli, o desde la app (reel → ⋯ → Descargar).
 - No usar copias de baja resolución (por ejemplo, el video de LinkedIn de 512×910).
 
 ## 3. Hacer la variante
