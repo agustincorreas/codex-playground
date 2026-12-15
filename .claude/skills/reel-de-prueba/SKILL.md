@@ -59,6 +59,6 @@ abajo qué receta funcionó mejor.
 ## Registro
 | Fecha | Original (reproducciones) | Receta | Estado |
 |---|---|---|---|
-| 15/12/2026 | Spider-Man, 11/12 (1,03 M) | 0,93 · 1,04× · warm | variante lista, falta OK del dueño |
-| 15/12/2026 | Un perfume seductor (Proud of You), 3/12 (138 k) | 0,95 · 1,05× · warm | variante lista, falta OK del dueño |
-| 15/12/2026 | Perfume de Paredes, 11/12 (122 k) | 0,94 · 1,03× · neutral | variante lista, falta OK del dueño |
+| 15/12/2026 | Spider-Man, 11/12 (1,03 M) | 0,93 · 1,04× · warm | en Drive (Reels de prueba), falta OK y fecha del dueño |
+| 15/12/2026 | Un perfume seductor (Proud of You), 3/12 (138 k) | 0,95 · 1,05× · warm | en Drive (Reels de prueba), falta OK y fecha del dueño |
+| 15/12/2026 | Perfume de Paredes, 11/12 (122 k) | 0,94 · 1,03× · neutral | en Drive (Reels de prueba), falta OK y fecha del dueño |
