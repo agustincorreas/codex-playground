@@ -195,7 +195,8 @@ proj = {"src": f"{S}/dl/src/raw.mov", "fps": FPS, "w": 1080, "h": 1920, "segment
         "matte_cache": f"{S}/build/matte_cache",
         "overlay_dir": f"{OUT}/ov_front", "overlay_back_dir": f"{OUT}/ov_back", "audio": f"{OUT}/audio/mix.wav",
         "audio_cfg": {"voice_chain": OPT.get("voice_chain", VOICE), "target_lufs": -14.0, "true_peak": -1.0, "sfx_dir": f"{S}/build/sfx", "end_fade_ms": 130, "pause_duck_soft_db": 4.0,
-                      "pause_duck_db": float(OPT.get("pause_duck_db", 9.0)), "fade_out_ms": 70, "fade_in_ms": 12, **AUDIO},
+                      "pause_duck_db": float(OPT.get("pause_duck_db", 9.0)), "fade_out_ms": 70, "fade_in_ms": 12,
+                      **{k: (os.path.join(S, v) if k == "voice_src" and not os.path.isabs(v) else v) for k, v in AUDIO.items()}},
         "words": [{"w": w["w"], "s": w["s"], "e": w["e"]} for w in WORDS],
         "sfx": sorted(SFX, key=lambda e: e["t"]), "captions": CAPS}
 json.dump(proj, open(f"{OUT}/project.json", "w"), ensure_ascii=False, indent=1)

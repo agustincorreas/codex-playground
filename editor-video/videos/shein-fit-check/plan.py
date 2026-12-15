@@ -3,6 +3,10 @@
 # sobre el short, nunca sobre la prenda que está mostrando. Campaña: SHEIN + tema en la portada, tiendas a buscar y seguir, cupón.
 HFLIP = False            # la cámara no espeja: el logo de su remera queda del lado correcto y el anillo en la mano izquierda
 END_WORD = (50, "especial")
+# habitación vacía, paredes duras: la voz sonaba "adentro de una campana" (T60 medido 0,64 s graves / 0,82 s medios).
+# python3 -I work/dereverb.py audio/src_48k.wav audio/src_dry.wav --words analysis/src_words.json --strength 0.8 --floor_db -12
+#   -> 0,43 / 0,51 s ("bajale un poco el eco": una reducción clara sin que la voz suene procesada)
+AUDIO = {"voice_src": "audio/src_dry.wav"}
 EMPH = {"china", "semana", "vale", "pena", "bomber", "abrigado", "espectacular", "higienico", "cierre", "gamuza", "blanca",
         "bolsillos", "mentira", "tela", "suavecita", "franela", "calce", "elastizada", "recomiendo", "calidad", "cupon", "descuento"}
 HIDE = {0: "una semana.", 10: "el L, me queda pero espectacular.", 24: "Está espectacular esta camperita.", 38: "Esta es la remera blanca.", 50: "cupón de descuento por si quieren hacer un pedido y van a tener un precio especial."}
@@ -100,6 +104,11 @@ def plan():
     t = ts(50, "déjenme") - 0.05
     stores_card(t, DUR, [("AKNOTIC", t + 0.35), ("VeloEdit", t + 0.70)])
     coupon_title(ts(50, "cupón") - 0.05, DUR, "M123aguscorreas5301")
-    for e in SFX:   # entradas que caen sobre voz fuerte («el cierre», «de franela»): más bajas, ≥8 dB bajo la voz
+    # con la voz sin eco hay menos voz alrededor de los efectos: todos 1 dB más bajos, y más los que caen sobre
+    # «el cierre» y «de franela / suavecita» (≥8 dB bajo la voz)
+    for e in SFX:
+        e["k100"] -= 1.0
         if e["name"] == "whoosh_short" and (abs(e["t"] - (ts(12, "el cierre") - 0.05)) < 0.06 or abs(e["t"] - (ts(40, "de franela") - 0.30)) < 0.06):
-            e["k100"] -= 3.5
+            e["k100"] -= 5.0
+        elif e["name"] == "tick" and (abs(e["t"] - (ts(12, "cierre") - 0.04)) < 0.06 or ts(40, "de franela") - 0.5 < e["t"] < te(41, "suavecita") + 0.2):
+            e["k100"] -= 2.0

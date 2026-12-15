@@ -3,7 +3,7 @@
 3) static gain to the loudness target, 4) place SFX levelled by K-weighted 100 ms loudness, 5) mix-bus limiter, 6) report.
 
 usage: audio_build.py <project.json> <outdir>
-project.json: src, segments[{in,out}], audio_cfg{xfade_ms, voice_chain, target_lufs, true_peak, sfx_dir}, sfx[{t, name, k100 (LUFS target) | gain_db, pan, pre, max_peak_db}]
+project.json: src, segments[{in,out}], audio_cfg{xfade_ms, voice_src, voice_chain, target_lufs, true_peak, sfx_dir}, sfx[{t, name, k100 (LUFS target) | gain_db, pan, pre, max_peak_db}]
 """
 import sys, json, os, subprocess, re
 import numpy as np, soundfile as sf
@@ -17,7 +17,8 @@ chain = A.get("voice_chain") or "pan=mono|c0=c0,highpass=f=85:poles=2"
 # 1) full-file voice processing (mono in, mono out)
 key = re.sub(r"[^a-z0-9]", "", chain.lower())[-40:] + f"_{abs(hash(chain)) % 10**8}"
 proc = f"{outdir}/src_processed.wav"
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", proj["src"], "-vn", "-af", f"aresample={SR},{chain}", "-ac", "1", "-c:a", "pcm_f32le", proc], check=True)
+voice_in = A.get("voice_src") or proj["src"]          # voice_src: the source audio after dereverb.py (same timeline as src)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", voice_in, "-vn", "-af", f"aresample={SR},{chain}", "-ac", "1", "-c:a", "pcm_f32le", proc], check=True)
 x, _ = sf.read(proc); x = x.astype(np.float64)
 if x.ndim > 1: x = x.mean(1)
 
