@@ -166,7 +166,7 @@ def lockup(t, t_script, t_pill, t_out, main, script, pill_html, cx=410, top=1056
  <div class="center lockup" style="left:{cx - 540:.0f}px;top:{top:.0f}px;transform:scale({scale});transform-origin:50% 0">
    <div class="glow" style="width:880px;margin-left:-440px" {d(in_=t - 0.03, anim="fade", dur=0.3, out=t_out, outanim="fade", outdur=0.18)}></div>
    <div class="lk-main" style="word-spacing:0.16em" {d(in_=t - 0.03, anim="up", dist=44, dur=0.36, out=t_out, outanim="down", outdur=0.18)}>{main}</div>
-   <div class="lk-script goldtext" {d(in_=t_script - 0.03, anim="up", dist=30, dur=0.36, out=t_out, outanim="down", outdur=0.18)}>{script}</div>
+   {f'<div class="lk-script goldtext" {d(in_=t_script - 0.03, anim="up", dist=30, dur=0.36, out=t_out, outanim="down", outdur=0.18)}>{script}</div>' if script else ''}
    <div class="lk-kick pill" {d(in_=t_pill - 0.03, anim="up", dist=14, dur=0.30, out=t_out, outanim="fade", outdur=0.16)}>{pill_html}</div>
  </div>""", cls="lk")
     snd(t - 0.05, "whoosh_soft", -24.0, pre=0.22)

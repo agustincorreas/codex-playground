@@ -1,0 +1,39 @@
+{
+ "drop": [
+  [
+   26,
+   27,
+   "arranque cortado: Se llaman..."
+  ],
+  [
+   84,
+   99,
+   "toma repetida: para salir de noche y de verdad que la gente te diga cosas, te genera cumplidos"
+  ],
+  [
+   277,
+   285,
+   "toma repetida del cierre: porque de verdad que son dos bombas de perfumazos"
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -46.0,
+ "lead_in": 0.08,
+ "lead_out": 0.2,
+ "manual": {
+  "25": {
+   "out": 10.18,
+   "in": 13.24
+  },
+  "276": {
+   "out": 130.79,
+   "in": 135.1
+  }
+ }
+}
