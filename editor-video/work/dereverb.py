@@ -5,7 +5,7 @@ earlier, decayed by the room's T60; that estimate is subtracted as a smoothed Wi
 early reflections stay; the ringing between words and under the next syllables goes down. WPE (linear prediction) was tried on
 a phone recording of a bare room and removed almost nothing, so this is the method.
 
-usage: dereverb.py <in.wav> <out.wav> [--t60 auto|SECONDS] [--strength 1.0] [--floor_db -14] [--late_ms 40]
+usage: dereverb.py <in.wav> <out.wav> [--t60 auto|SECONDS] [--strength 1.0] [--floor_db -10] [--late_ms 50] [--mix 0.85]
   in.wav: source audio (channel 0 is used, as the voice chain does); out.wav: mono float, same rate and length.
   --t60 auto: measured on the file from the decay after phrase ends (needs --words analysis/src_words.json), else seconds.
   Point the plan at the output with AUDIO = {"voice_src": "<abs path>/audio/src_dry.wav"}.
@@ -14,16 +14,16 @@ Check with the decay measure it prints (T60 before/after): aim for roughly half,
 import argparse, json
 import numpy as np, soundfile as sf
 from scipy.signal import stft, istft
-from scipy.ndimage import uniform_filter
+from scipy.ndimage import uniform_filter1d
 
 ap = argparse.ArgumentParser(); ap.add_argument("src"); ap.add_argument("out")
 ap.add_argument("--t60", default="auto"); ap.add_argument("--words", default=None)
-ap.add_argument("--strength", type=float, default=1.0); ap.add_argument("--floor_db", type=float, default=-14.0)
-ap.add_argument("--late_ms", type=float, default=40.0)
+ap.add_argument("--strength", type=float, default=1.0); ap.add_argument("--floor_db", type=float, default=-10.0)
+ap.add_argument("--late_ms", type=float, default=50.0); ap.add_argument("--mix", type=float, default=0.85)
 A = ap.parse_args()
 
 x, sr = sf.read(A.src, always_2d=True); x = x[:, 0].astype(np.float64)
-NP, HOP = 1024, 256
+NP, HOP = 2048, 256                                     # 43 ms window: fine frequency resolution, gains that move slowly
 f, t, Y = stft(x, sr, nperseg=NP, noverlap=NP - HOP)
 P = np.abs(Y) ** 2
 
@@ -55,12 +55,23 @@ Ps = np.empty_like(P); acc = P[:, 0]; al = 0.6
 for k in range(P.shape[1]): acc = al * acc + (1 - al) * P[:, k]; Ps[:, k] = acc
 N = max(1, int(round(A.late_ms / 1000 * sr / HOP))); Td = N * HOP / sr
 decay = np.exp(-2 * (3 * np.log(10) / T60) * Td)[:, None]
-Pr = np.zeros_like(P); Pr[:, N:] = decay * Ps[:, :-N]
+Pr = np.zeros_like(P); Pr[:, N:] = decay * Ps[:, :-N]; Pr = A.strength * Pr + 1e-14
 
-snr = np.maximum(P / (A.strength * Pr + 1e-14) - 1, 0)              # posterior -> a priori (simple)
-G = snr / (1 + snr)
-G = uniform_filter(G, size=(3, 3))                                  # a little smoothing against musical noise
-G = np.maximum(G, 10 ** (A.floor_db / 20))
+# Gains that do not "warble" (the robotic / metallic sound of a raw spectral gain):
+#  1) decision-directed a-priori SNR (Ephraim-Malah): the gain follows the voice, not every random flicker of the spectrum;
+#  2) smoothed across ~200 Hz and over time (falls slower than it rises), with a floor;
+#  3) only part of the effect is applied (--mix), so the voice keeps its body and a little of the room.
+ad, gmin = 0.97, 10 ** (A.floor_db / 20)
+G = np.ones_like(P); g_prev = np.ones(P.shape[0]); p_prev = P[:, 0]
+for k in range(P.shape[1]):
+    gam = P[:, k] / Pr[:, k]
+    xi = ad * (g_prev ** 2 * p_prev) / Pr[:, k] + (1 - ad) * np.maximum(gam - 1, 0)
+    g = np.maximum(xi / (1 + xi), gmin); G[:, k] = g; g_prev = g; p_prev = P[:, k]
+G = uniform_filter1d(G, size=9, axis=0)                              # across frequency: 9 bins = ~210 Hz
+Gs = np.empty_like(G); acc = G[:, 0]
+for k in range(G.shape[1]):                                         # over time: rises in ~8 ms, falls in ~40 ms
+    c = np.where(G[:, k] > acc, 0.5, 0.88); acc = c * acc + (1 - c) * G[:, k]; Gs[:, k] = acc
+G = (1 - A.mix) + A.mix * Gs
 _, y = istft(Y * G, sr, nperseg=NP, noverlap=NP - HOP)
 y = y[:len(x)]; y = np.pad(y, (0, len(x) - len(y)))
 sf.write(A.out, y.astype(np.float32), sr, subtype="FLOAT")

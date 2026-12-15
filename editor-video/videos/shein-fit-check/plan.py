@@ -3,10 +3,12 @@
 # sobre el short, nunca sobre la prenda que está mostrando. Campaña: SHEIN + tema en la portada, tiendas a buscar y seguir, cupón.
 HFLIP = False            # la cámara no espeja: el logo de su remera queda del lado correcto y el anillo en la mano izquierda
 END_WORD = (50, "especial")
-# habitación vacía, paredes duras: la voz sonaba "adentro de una campana" (T60 medido 0,64 s graves / 0,82 s medios).
-# python3 -I work/dereverb.py audio/src_48k.wav audio/src_dry.wav --words analysis/src_words.json --strength 0.8 --floor_db -12
-#   -> 0,43 / 0,51 s ("bajale un poco el eco": una reducción clara sin que la voz suene procesada)
-AUDIO = {"voice_src": "audio/src_dry.wav"}
+# habitación vacía, paredes duras: la voz sonaba "adentro de una campana" (T60 0,65 s graves / 0,75-1 s en 630 Hz-1 kHz y 2,5-3 kHz).
+# python3 -I work/dereverb.py audio/src_48k.wav audio/src_dry.wav --words analysis/src_words.json   (mix 0.85, piso -10 dB)
+#   ganancia suavizada: la primera versión (sin suavizar) sonaba robótica; esta tiembla 3 veces menos (0,58 -> 0,18 dB)
+# y en la cadena: sin el realce de 1,3 kHz y -1,5 dB en 900 Hz, la zona que más resuena en la sala
+AUDIO = {"voice_src": "audio/src_dry.wav",
+         "voice_chain": VOICE.replace("equalizer=f=1300:t=q:w=0.8:g=1.5", "equalizer=f=900:t=q:w=1.0:g=-1.5")}
 EMPH = {"china", "semana", "vale", "pena", "bomber", "abrigado", "espectacular", "higienico", "cierre", "gamuza", "blanca",
         "bolsillos", "mentira", "tela", "suavecita", "franela", "calce", "elastizada", "recomiendo", "calidad", "cupon", "descuento"}
 HIDE = {0: "una semana.", 10: "el L, me queda pero espectacular.", 24: "Está espectacular esta camperita.", 38: "Esta es la remera blanca.", 50: "cupón de descuento por si quieren hacer un pedido y van a tener un precio especial."}
