@@ -100,3 +100,6 @@ def plan():
     t = ts(50, "déjenme") - 0.05
     stores_card(t, DUR, [("AKNOTIC", t + 0.35), ("VeloEdit", t + 0.70)])
     coupon_title(ts(50, "cupón") - 0.05, DUR, "M123aguscorreas5301")
+    for e in SFX:   # entradas que caen sobre voz fuerte («el cierre», «de franela»): más bajas, ≥8 dB bajo la voz
+        if e["name"] == "whoosh_short" and (abs(e["t"] - (ts(12, "el cierre") - 0.05)) < 0.06 or abs(e["t"] - (ts(40, "de franela") - 0.30)) < 0.06):
+            e["k100"] -= 3.5
