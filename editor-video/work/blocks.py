@@ -154,7 +154,7 @@ def big_title(t, t_out, big, label, unit="", cx=CX, top=1052, hit=(-25.5, -27.0)
  <div class="center" style="left:{_dx(cx)}px;top:{top}px"><div class="titlebox">
    <div class="glow" {d(in_=t - 0.03, anim="fade", dur=0.3, out=t_out, outanim="fade", outdur=0.18)}></div>
    <div class="kw-num goldtext" {d(in_=t - 0.03, anim="scale", dur=0.42, out=t_out, outanim="down", outdur=0.18)}>{big}{u}</div><br>
-   <div class="kw-lab pill" {d(in_=t + label_delay, anim="up", dist=18, dur=0.30, out=t_out, outanim="down", outdur=0.18)}>{label}</div>
+   <div class="kw-lab pill hk-kick" {d(in_=t + label_delay, anim="up", dist=18, dur=0.30, out=t_out, outanim="down", outdur=0.18)}>{label}</div>
  </div></div>""", cls="kw")
     if riser is not None: snd(t - 0.85, "riser", riser)
     snd(t - 0.03, "sub_hit", hit[0], hp=38, max_peak_db=-12.0); snd(t - 0.01, "shimmer_short", hit[1])
@@ -204,6 +204,9 @@ def note_seq(seq, end, kick="Nota"):
     """Every ingredient he names, as a medallion in order: seq = [(img, name, time he says it)]. One at a time, top left, IN FRONT
     of him (behind him the label got cut by his head or the bottle); each gives way to the next, the last leaves at `end`; nothing
     crosses a cut."""
+    seq = list(seq)
+    for k in range(1, len(seq)):                       # names said very fast: each medallion stays at least 0.55 s
+        if seq[k][2] < seq[k - 1][2] + 0.55: seq[k] = (seq[k][0], seq[k][1], seq[k - 1][2] + 0.55)
     for k, (img, name, t) in enumerate(seq):
         t_out = seq[k + 1][2] - 0.10 if k + 1 < len(seq) else end
         t_out = min(t_out, next_cut(t) - 0.20)

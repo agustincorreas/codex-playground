@@ -32,4 +32,24 @@ def plan():
     gesture(t - 0.05, 1.05, ax=C)
     note_seq([("fragrantica/note_pineapple.jpg", "Ananá", ts(18, "ananá")), ("fragrantica/note_smoke.jpg", "Ahumado", ts(18, "ahumada")),
               ("fragrantica/note_oakmoss.jpg", "Musgo", ts(18, "musgo")), ("fragrantica/note_cedar.jpg", "Maderas", ts(18, "amaderado"))], sent_span(18)[1] + 0.30)
+    # ---- datos (edición completa)
+    t = ts(7, "serio") - 0.30
+    check_list(t, min(te(7, "atractiva") + 1.0, next_cut(t) - 0.20), "Cómo es", [("Serio", ts(7, "serio")), ("Maduro", ts(7, "maduro")), ("Elegante", ts(7, "elegancia")),
+                                                                                ("Atractivo", ts(7, "atractiva"))])
+    t = ts(9, "Indonesia") - 0.10
+    country_badge(t, min(sent_span(9)[1] + 0.40, next_cut(t) - 0.20), "Indonesia", "flags/id.png")
+    t = ts(11, "extracto") - 0.10
+    check_list(t, min(sent_span(11)[1] + 0.30, next_cut(t) - 0.20), "Extracto", [("Más concentración", ts(11, "concentración")), ("Se siente más", ts(11, "se sientan")),
+                                                                                 ("Dura más", ts(11, "duren"))])
+    gesture(ts(13, "impresionante") - 0.05, 1.09, hold=0.5, release=1.5)
+    t = ts(15, "más de") - 0.05
+    ring_card(t, min(te(15, "piel") + 1.2, next_cut(t) - 0.20), "Duración", "+7", "En mi piel", 0.62, t_fill=ts(15, "7"), unit="h")
+    t = ts(21, "oficina") - 0.30
+    check_list(t, min(sent_span(21)[1] + 0.30, next_cut(t) - 0.20), "Para usar en", [("La oficina", ts(21, "oficina")), ("Una fiesta", ts(21, "fiesta")),
+                                                                                    ("Un casamiento", ts(21, "casamiento"))])
+    t = ts(22, "seguridad") - 0.30
+    check_list(t, min(sent_span(22)[1] + 0.30, next_cut(t) - 0.20), "Proyecta", [("Seguridad", ts(22, "seguridad")), ("Confianza", ts(22, "confianza")),
+                                                                                ("Elegancia", ts(22, "elegancia"))])
+    cta_card(ts(24, "en los comentarios") - 0.06, 3.4, "Comenten", "¿Lo<br><i>probaste</i>?")
+    cta_card(ts(26, "en los comentarios") - 0.06, 3.4, "Comenten", "¿Dónde se<br><i>consigue</i>?")
     zkey(DUR, 1.03, "inout")

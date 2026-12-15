@@ -29,4 +29,26 @@ def plan():
     perfume(12, "Jungle", "Vibe", "JUNGLE", "Vibe", "Rayhaan", cx=740)
     note_seq([("fragrantica/note_lime.jpg", "Lima", ts(4, "lima")), ("fragrantica/note_coconut.jpg", "Coco", ts(4, "coco")), ("fragrantica/note_cognac.jpg", "Licor", ts(4, "licor"))], sent_span(4)[1] + 0.30)
     note_seq([("fragrantica/note_green.jpg", "Verde", ts(16, "verdoso")), ("fragrantica/note_fig.jpg", "Higo", ts(16, "higo")), ("fragrantica/note_sandalwood.jpg", "Sándalo", ts(16, "sándalo"))], sent_span(16)[1] + 0.30)
+    # ---- datos (edición completa)
+    t = next_cut(ts(1, "árabes") - 0.30) + 0.05   # entra después del corte que hay en medio de la frase
+    check_list(t, min(sent_span(1)[1] + 0.30, next_cut(t) - 0.20), "Rayhaan", [("Marca árabe", max(ts(1, "árabes"), t + 0.20)), ("La está rompiendo", ts(1, "rompiendo")),
+                                                                              ("Buenos precios", ts(1, "precios"))])
+    gesture(ts(3, "favorito") - 0.05, 1.08, hold=0.5, release=1.5)
+    t = next_cut(ts(6, "piña colada")) + 0.05     # entra después del corte que hay en medio de la frase
+    check_list(t, min(sent_span(6)[1] + 0.30, next_cut(t) - 0.20), "Me remite a", [("Piña colada", t + 0.20), ("La playa", t + 0.40),
+                                                                                  ("Hotel 5 estrellas", ts(6, "hotel")), ("Caribe", ts(6, "Caribe"))])
+    gesture(ts(7, "locura") - 0.05, 1.09, hold=0.5, release=1.5)
+    t = ts(8, "informal") - 0.30
+    check_list(t, min(sent_span(8)[1] + 0.30, next_cut(t) - 0.20), "Para usar", [("Informal", ts(8, "informal")), ("Playero", ts(8, "playero")),
+                                                                                ("Día a día", ts(8, "día a día")), ("Verano", ts(8, "verano"))])
+    t = ts(10, "hombres") - 0.30
+    check_list(t, min(sent_span(11)[1] + 0.30, next_cut(t) - 0.20), "¿Para quién?", [("Más hombres", ts(10, "hombres")), ("Totalmente unisex", ts(10, "unisex"))])
+    t = ts(13, "fresco") - 0.30
+    check_list(t, min(sent_span(14)[1] + 0.30, next_cut(t) - 0.20), "Jungle Vibe", [("Fresco", ts(13, "fresco")), ("Veraniego", ts(13, "veraniego")),
+                                                                                   ("Más elegante", ts(13, "elegante")), ("Noches de verano", ts(14, "noches"))])
+    gesture(ts(20, "joyas") - 0.05, 1.09, hold=0.5, release=1.5)
+    t = ts(20, "duración") - 0.05
+    ring_card(t, min(sent_span(20)[1] + 0.30, next_cut(t) - 0.20), "Duración", "+6", "Los dos", 0.55, t_fill=ts(20, "6"), unit="h")
+    t = ts(21, "Uruguay") - 0.20
+    check_list(t, min(sent_span(21)[1] + 0.40, next_cut(t) - 0.20), "Dónde", [("Uruguay", ts(21, "Uruguay")), ("Conecta Fragrance Club", ts(21, "Conecta"))])
     zkey(DUR, 1.03, "inout")

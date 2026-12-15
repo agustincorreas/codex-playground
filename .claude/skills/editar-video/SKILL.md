@@ -22,6 +22,9 @@ dueño que lo haga: resolverlo solo.
 - Cortar silencios **sin cortar palabras**. Sacar muletillas, repeticiones y frases redundantes o prescindibles.
 - Duración: en general **hasta 1:30**; solo si el video lo amerita puede pasar, y **nunca más de 3:00**.
 - Estilo elegante, moderno y minimalista. No sobre-editar, pero con ritmo.
+- Siempre la **edición completa** de la cuenta (título del gancho, nombre del producto, notas, listas con checks, duración,
+  bandera, comentarios). Si el dueño dice "minimalista" o "simple", no es sacar bloques: él aclaró (15/12/2026) que fue un
+  error decirlo y que se edita como siempre.
 - **Música**: en prueba desde el 15/12/2026, a pedido del dueño: una base suave y original hecha por `work/music.py` (sin
   derechos de terceros), ~18 dB bajo la voz y un poco más baja mientras habla (`AUDIO = {"music": {...}}` en `plan.py`).
   Nunca música bajada de internet. Si el dueño dice que no suma, se vuelve a sacar. Efectos de sonido solo los

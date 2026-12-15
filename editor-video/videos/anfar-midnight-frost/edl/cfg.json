@@ -11,8 +11,13 @@
    "toma repetida: para salir de noche y de verdad que la gente te diga cosas, te genera cumplidos"
   ],
   [
-   277,
-   285,
+   189,
+   189,
+   "«con» repetido (1:03): aromático con… con bergamota"
+  ],
+  [
+   278,
+   286,
    "toma repetida del cierre: porque de verdad que son dos bombas de perfumazos"
   ]
  ],
@@ -31,9 +36,13 @@
    "out": 10.18,
    "in": 13.24
   },
-  "276": {
+  "277": {
    "out": 130.79,
    "in": 135.1
+  },
+  "188": {
+   "out": 94.1,
+   "in": 96.17
   }
  }
 }
