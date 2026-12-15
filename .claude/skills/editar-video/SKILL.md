@@ -78,7 +78,12 @@ dueño que lo haga: resolverlo solo.
      siguiente). Ningún subtítulo ni título cae sobre la caja o el frasco que se está mostrando: se corren los
      subtítulos de esa oración con `CAP_DY = {oración: px}` en `plan.py` (+ baja, − sube) y, si la caja llena el
      cuadro, no va texto encima (el nombre entra cuando baja, en zona libre; `lockup(..., scale=)` para achicarlo).
-     Se verifica con `preview.py` en cada momento en que hay un objeto en mano o sobre la mesa.
+     Si el frasco se mueve dentro de una misma oración, `CAP_AT = {(oración, n.º de tarjeta): (dx, dy)}` corre una sola
+     tarjeta, y `None` la saca (cuando el frasco llena la línea). Nunca subir un subtítulo por encima de la línea base:
+     cae sobre la boca. Se verifica con `preview.py` en cada momento en que hay un objeto en mano o sobre la mesa.
+   - si la cabeza ocupa el costado izquierdo, `CARD_SIDE = "right"` en `plan.py` pasa tarjetas y medallones a la derecha.
+     Ficha técnica: `spec_card` (filas dato/valor + acordes que se encienden al nombrarlos); foto ancha sin bandera
+     (playa, paisaje): `photo_panel`;
    - **margen de seguridad**: Instagram se come una franja de cada borde al publicar. Ninguna tarjeta, foto o
      medallón queda a menos de 72 px de los costados (`LEFT`/`SAFE` en `blocks.py`; `shot` se acomoda solo) ni por
      encima de y = 285; no pasar `x`/`y` a mano que rompan ese margen y revisarlo en la hoja de `preview.py`;

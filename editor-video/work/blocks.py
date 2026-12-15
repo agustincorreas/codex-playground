@@ -52,9 +52,28 @@ LEFT, TOP = 72, 292                    # safety margin: Instagram eats a strip o
 SAFE = LEFT
 WIDTHS = [212, 240, 270, 300]          # the slot has four widths only, so card edges do not wander
 LAYOUT = []
+def person_right(t0, t1, y0, y1, pct=4):
+    """Right-most x of the speaker on screen for rows y0..y1 during [t0,t1]; free space is x > this (mirror of person_left)."""
+    rows = SIL["rows"]; vals = []
+    for smp in SIL["samples"]:
+        if smp["t"] < t0 - 0.15 or smp["t"] > t1 + 0.15: continue
+        s, ax = zoom_sa(smp["t"]); best = -1
+        for y, xr, xl in zip(rows, smp["right"], smp["left"]):
+            if xr < 0: continue
+            ys = AY + s * (y - AY); xs = (W_ - xl) if HFLIP else xr
+            if y0 - 10 <= ys <= y1 + 10: best = max(best, ax + s * (xs - ax))
+        if best >= 0: vals.append(best)
+    if not vals: return W_ - 380
+    vals.sort(); return vals[max(0, len(vals) - 1 - int(len(vals) * pct / 100))]
+def side_of(t_in, t_out, y0, y1):
+    if CARD_SIDE != "auto": return CARD_SIDE
+    l = person_left(t_in, t_out, y0, y1) - LEFT; r = W_ - LEFT - person_right(t_in, t_out, y0, y1)
+    return "right" if r > l + 20 else "left"
 def column(t_in, t_out, y0, y1, w_max=300):
-    free = person_left(t_in, t_out, y0, y1) - 18 - LEFT
+    side = side_of(t_in, t_out, y0, y1)
+    free = (person_left(t_in, t_out, y0, y1) - 18 - LEFT) if side == "left" else (W_ - LEFT - 18 - person_right(t_in, t_out, y0, y1))
     return max([w for w in WIDTHS if w <= min(free, w_max)] or [WIDTHS[0]])
+def slot_x(side, w): return LEFT if side == "left" else W_ - LEFT - w
 def out_on_cut(t_out, outdur=0.20):
     """No element straddles a hard cut: if its exit would cross one, it finishes exactly on the cut."""
     for c in CUTS:
@@ -63,8 +82,8 @@ def out_on_cut(t_out, outdur=0.20):
 def card(t_in, t_out, inner, h_est, y=TOP, cls="glass pad", layer="back", w_max=300, instant=False, name=""):
     """Slim glass card, top-left, behind the speaker; width follows the free column next to him for the time it is up."""
     t_out = out_on_cut(t_out)
-    w = column(t_in, t_out, y, y + h_est, w_max=w_max)
-    body = f'<div class="abs {cls}" style="left:{LEFT}px;top:{y}px;width:{w}px" {d(in_=t_in, anim="none" if instant else "up", dur=0.36, dist=30, out=t_out, outanim="down", outdur=0.20)}>{inner}</div>'
+    w = column(t_in, t_out, y, y + h_est, w_max=w_max); x = slot_x(side_of(t_in, t_out, y, y + h_est), w)
+    body = f'<div class="abs {cls}" style="left:{x}px;top:{y}px;width:{w}px" {d(in_=t_in, anim="none" if instant else "up", dur=0.36, dist=30, out=t_out, outanim="down", outdur=0.20)}>{inner}</div>'
     item(t_in, t_out + 0.3, body, layer=layer)
     LAYOUT.append((name, round(t_in, 2), round(t_out, 2), w))
     return w, t_out
@@ -192,7 +211,8 @@ def medal(img, kick, name, t, t_out, slot, pan=-0.3, sound="pop_soft"):
     src = asset(img)
     if not src: return
     w = column(t, t_out, TOP_M + slot * PITCH, TOP_M + slot * PITCH + 290, w_max=300)
-    x = LEFT + 44 + max(0, (min(w, 270) - MED - 88) // 2); y = TOP_M   # the label under the medallion is 44 px wider on each side: it too stays inside the margin + slot * PITCH
+    x = LEFT + 44 + max(0, (min(w, 270) - MED - 88) // 2); y = TOP_M + slot * PITCH   # the label under the medallion is 44 px wider on each side: it too stays inside the margin
+    if side_of(t, t_out, TOP_M + slot * PITCH, TOP_M + slot * PITCH + 290) == "right": x = W_ - x - MED
     item(t - 0.08, t_out + 0.3, f"""<div class="abs medal" style="left:{x}px;top:{y}px" {d(in_=t - 0.05, anim="pop", dur=0.36, out=t_out, outanim="shrink", outdur=0.18)}>
         <img src="{src}" style="transform:scale(1.06)" {d(in_=t - 0.05, anim="none", drift="0,0,0.014")}></div>""", layer="back")
     item(t - 0.08, t_out + 0.3, f"""<div class="abs note-lab" style="left:{x - 44}px;top:{y + MED + 10}px;width:{MED + 88}px" {d(in_=t + 0.06, anim="up", dist=16, dur=0.3, out=t_out, outanim="fade", outdur=0.14)}>
@@ -213,10 +233,10 @@ def pros_cons(t, t_out, t_cons, pros, cons, head_pro="A favor", head_con="En con
 
 def photo_tiles(t, t_out, tiles):
     """Stacked photo tiles: list of (image, big word, small line, time)."""
-    w = column(t, t_out, TOP, TOP + 360)
+    w = column(t, t_out, TOP, TOP + 360); x = slot_x(side_of(t, t_out, TOP, TOP + 360), w)
     tile = lambda img, big, small, ti: (f'<div class="tile" {d(in_=ti, anim="up", dist=22, dur=0.32, out=t_out, outanim="down", outdur=0.2)}><img src="{asset(img)}" {d(in_=ti, anim="none", drift="0,0,0.012")}>'
                                         f'<div class="shade"></div><div class="txt"><b>{big}</b><span>{small}</span></div></div>')
-    item(t, t_out + 0.3, f'<div class="abs tiles" style="left:{LEFT}px;top:{TOP}px;width:{w}px">{"".join(tile(*x) for x in tiles)}</div>', layer="back")
+    item(t, t_out + 0.3, f'<div class="abs tiles" style="left:{x}px;top:{TOP}px;width:{w}px">{"".join(tile(*x) for x in tiles)}</div>', layer="back")
     LAYOUT.append(("when", round(t, 2), round(t_out, 2), w))
     snd(t, "whoosh_short", CARD_SND, pre=0.16)
 
@@ -394,3 +414,33 @@ def shot(img, t, t_out, x=None, y=290, w=330, layer="back"):
     t_out = out_on_cut(t_out)
     item(t - 0.05, t_out + 0.3, f"""<img class="abs" src="{src}" style="left:{x}px;top:{y}px;width:{w}px;height:auto;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.42)" {d(in_=t, anim="up", dist=26, dur=0.36, drift="0,-5,0.010", out=t_out, outanim="fade", outdur=0.2)}>""", layer=layer)
     snd(t, "whoosh_short", CARD_SND - 2.0, pre=0.14, pan=0.3)
+
+
+def spec_card(t, t_out, title, rows, chips=(), chips_title=None):
+    """Ficha técnica: rows = [(label, value, time it appears)] as short label/value lines; chips = [(word, time)] (accords, uses)
+    that sit dim and light up as he says them, under chips_title. Keep values to one or two words: the slot is narrow."""
+    body = "".join(f'<div class="spec-row" {d(in_=ti - 0.04, anim="up", dist=12, dur=0.28)}><div class="spec-lab">{lab}</div><div class="spec-val">{val}</div></div>'
+                   for lab, val, ti in rows)
+    if chips:
+        ch = "".join(f'<div class="chip"><span class="chip-dim" {d(in_=t + 0.18, anim="fade", dur=0.3)}>{w}</span>'
+                     f'<span class="chip-on" {d(in_=ti - 0.04, anim="pop", dur=0.22)}>{w}</span></div>' for w, ti in chips)
+        body += f'<div class="sec"><div class="kicker gold" style="font-size:22px;margin-bottom:4px">{chips_title or ""}</div><div class="chips">{ch}</div></div>'
+    h = 90 + 66 * len(rows) + (70 + 54 * math.ceil(len(chips) / 2) if chips else 0)
+    card(t, t_out, f'<div class="kicker gold pk">{title}</div>{body}', h, name="spec")
+    snd(t, "whoosh_short", CARD_SND, pre=0.16)
+    for _, _, ti in rows[1:]: snd(ti - 0.04, "tick", TICK_SND, pan=0.3)
+    for _, ti in chips: snd(ti - 0.04, "tick", TICK_SND - 1.0, pan=0.3)
+
+def photo_panel(t, t_out, photo, label, kicker=None, y=292, h=440):
+    """A stock photo (a beach, a season, a mood he names) as a wide panel across the top, BEHIND the speaker (matte), with a short chip.
+    Same look as place_panel, without a flag: for moods and seasons, not countries."""
+    src = asset(photo)
+    if not src: return
+    t_out = out_on_cut(t_out); w = W_ - 2 * SAFE
+    k = f'<span style="color:var(--gold)">{kicker}</span> · ' if kicker else ""
+    item(t - 0.05, t_out + 0.3, f"""<div class="abs broll" style="left:{SAFE}px;top:{y}px;width:{w}px;height:{h}px" {d(in_=t, anim="scale", dur=0.40, out=t_out, outanim="fade", outdur=0.22)}>
+      <img src="{src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1 !important;transform:scale(1.06)" {d(in_=t - 0.05, anim="none", drift="0,0,0.014")}>
+      <div class="broll-shade"></div>
+      <div class="broll-chip" {d(in_=t + 0.18, anim="up", dist=14, dur=0.3)}>{k}{label}</div></div>""", layer="back")
+    LAYOUT.append(("photo", round(t, 2), round(t_out, 2), w))
+    snd(t, "whoosh_soft", CARD_SND - 1.0, pre=0.22)

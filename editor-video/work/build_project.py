@@ -50,13 +50,18 @@ END_HOLD, END_DIM = 0.45, 0.0     # no closing plate by default: the video ends 
 EMPH = set()      # words shown in the accent colour when captions are grouped automatically
 HIDE = {}         # {sentence: "phrase"}: spoken words covered by a title (no caption)
 CAP_DY = {}       # {sentence: px}: captions of that sentence move down (+) or up (-) so they never sit on the product, the box or a title
+CAP_DX = {}       # {sentence: px}: captions of that sentence move right (+) or left (-), for a product held on the caption side
+CAP_AT = {}       # {(sentence, card number in it): (dx, dy) or None}: one caption card moved when the product crosses the caption line mid-sentence,
+                  # or left out (None) when the product fills the line and there is no free place for it
+CAP_CHARS = 16      # longest automatic caption card, in characters (lower it when the product is held beside the captions)
+CARD_SIDE = "left"  # side of the card slot: "left", "right" (the speaker fills the left half, e.g. a selfie) or "auto" (each card on the freer side)
 exec(open(f"{VIDEO}/plan.py").read())
 # the picture holds on a clean frame under the end card, just after the last word has finished
 _last_e = te(*END_WORD) if END_WORD else WORDS[-1]["e"]
 FREEZE_AT = min(_last_e + 0.05, SPEECH_END - 0.04)
 DUR = FREEZE_AT + float(OPT.get("end_hold", END_HOLD))
 
-# sentences without a hand-written script are grouped automatically: 1-3 words, <= 16 characters, new card after a pause or punctuation,
+# sentences without a hand-written script are grouped automatically: 1-3 words, <= CAP_CHARS characters, new card after a pause or punctuation,
 # and a function word never closes a card (it waits for the word it belongs to)
 FUNC = set("a al con de del e el en la las lo los me mi ni no o por que se su te tu un una y es si muy más".split())
 _PROPER = {_n(w["w"]) for k, w in enumerate(WORDS) if w["w"][:1].isupper() and k > 0 and WORDS[k - 1]["w"][-1] not in ".?!" and WORDS[k - 1]["sent"] == w["sent"]}
@@ -72,7 +77,7 @@ def auto_script(ws):
         if id(w) in hid: txt = "[" + txt + "]"
         paused = k > 0 and (w["s"] - ws[k - 1]["e"] > 0.28 or ws[k - 1]["w"][-1] in ".,;:!?" or (id(w) in hid) != (id(ws[k - 1]) in hid))
         if id(w) in hid and cur and cur[-1].startswith("["): paused = False
-        if cur and (paused or (not txt.startswith("[") and (len(cur) >= 3 or len(" ".join(cur + [txt])) > 16))):
+        if cur and (paused or (not txt.startswith("[") and (len(cur) >= 3 or len(" ".join(cur + [txt])) > CAP_CHARS))):
             carry = []
             while not paused and len(cur) > 1 and _n(cur[-1]) in FUNC and len(carry) < 2: carry.insert(0, cur.pop())   # a function word never closes a card
             cards.append(cur); cur = carry
@@ -164,12 +169,16 @@ def asset(rel):
     return "file://" + p
 
 # ---------------------------------------------------------------- CAPTIONS -> items
-CAPS = build_captions()
+CAPS = build_captions(); _CAPN = {}
 if OPT["captions"] == "on":
     for c in CAPS:
         spans = "".join(f'<span class="w{" em" if w["em"] else ""}" {d(in_=max(0.0, w["t"]), anim="none" if w.get("instant") else "word", dur=0.10)}>{esc(w["text"])}</span>' for w in c["words"])
-        dy = CAP_DY.get(c["sent"], 0)
-        item(c["t0"], c["t1"], f'<div class="cap"{f" style=\"margin-top:{dy}px\"" if dy else ""}>{spans}</div>', cls="capitem")
+        _k = _CAPN[c["sent"]] = _CAPN.get(c["sent"], -1) + 1
+        _at = CAP_AT.get((c["sent"], _k), (CAP_DX.get(c["sent"], 0), CAP_DY.get(c["sent"], 0)))
+        if _at is None: continue                          # card left out: the product fills the caption line there
+        dx, dy = _at
+        st = (f"margin-top:{dy}px;" if dy else "") + (f"margin-left:{dx}px;" if dx else "")
+        item(c["t0"], c["t1"], f'<div class="cap"{f" style=\"{st}\"" if st else ""}>{spans}</div>', cls="capitem")
 
 exec(open(f"{S}/work/blocks.py").read())          # reusable blocks (titles, cards, zoom gestures, sounds)
 plan()                                            # the video's own sequence of blocks

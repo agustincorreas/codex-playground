@@ -1,0 +1,35 @@
+{
+ "drop": [
+  [
+   121,
+   132,
+   "frases abandonadas: 'Es uno de los frascos…' + 'Creo que es uno de los mejores…' (las rearranca enseguida)"
+  ],
+  [
+   161,
+   182,
+   "'Tengan en cuenta eso. Para mí es un perfume bastante frutal, floral, y eso me da un perfil más hacia lo femenino.' (repite lo que ya dijo y lo que muestra la ficha)"
+  ],
+  [
+   289,
+   294,
+   "arranque repetido: 'Y ahora que estamos en verano,' (lo vuelve a decir enseguida)"
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -46.0,
+ "lead_in": 0.08,
+ "lead_out": 0.2,
+ "manual": {
+  "160": {
+   "out": 57.335,
+   "in": 64.66
+  }
+ }
+}

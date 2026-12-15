@@ -1,0 +1,73 @@
+[
+ {
+  "file": "fragrantica/note_pear.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.182.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "fragrantica/note_redberries.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.163.jpg",
+  "source": "Fragrantica (CDN fimgs.net)",
+  "notes": "Frutos rojos"
+ },
+ {
+  "file": "fragrantica/note_rose.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.105.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "fragrantica/note_vanilla.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.74.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "flags/ae.png",
+  "source_url": "https://flagcdn.com/w320/ae.png",
+  "source": "flagcdn",
+  "license": "Dominio público"
+ },
+ {
+  "file": "flags/ar.png",
+  "source_url": "https://flagcdn.com/w320/ar.png",
+  "source": "flagcdn",
+  "license": "Dominio público"
+ },
+ {
+  "file": "stock/beach_parasols.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Parasols,_Evening,_Beach,_Rincon_de_la_Victoria,_Andalusia,_Spain.jpg",
+  "source": "Wikimedia Commons",
+  "author": "Jebulon",
+  "license": "CC0",
+  "notes": "Foto de verano sobre «verano embotellado»"
+ },
+ {
+  "file": "stock/beach_lagoon.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Koh_Mak_(island),_Thailand,_Solitary_tree_in_tropical_lagoon.jpg",
+  "source": "Wikimedia Commons",
+  "author": "Vyacheslav Argenberg",
+  "license": "CC BY 4.0",
+  "notes": "Sobre «huele literalmente a verano»"
+ },
+ {
+  "file": "stock/dubai.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Dubai_Skyline_mit_Burj_Khalifa_(cropped).jpg",
+  "source": "Wikimedia Commons",
+  "author": "Tim Reckmann",
+  "license": "CC BY-SA 3.0",
+  "notes": "place_panel de Dubái (viaje)"
+ },
+ {
+  "file": "stock/beach_argentina.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:BalnearioAlfonsina-LaPerlaMDP-feb2017.jpg",
+  "source": "Wikimedia Commons",
+  "author": "Ezarate",
+  "license": "CC BY-SA 4.0",
+  "notes": "Playa La Perla, Mar del Plata, sobre «verano en Argentina»"
+ },
+ {
+  "file": "(datos de la ficha técnica)",
+  "source_url": "Tienda oficial de Ajmal (EE. UU.)",
+  "source": "Ajmal",
+  "notes": "Eau de Parfum, 75 ml, origen Emiratos Árabes Unidos. Fragrantica y Parfumo devolvieron 403: año y perfumista sin verificar, no se muestran"
+ }
+]
