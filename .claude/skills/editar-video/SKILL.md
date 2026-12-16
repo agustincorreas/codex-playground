@@ -136,7 +136,9 @@ dueño que lo haga: resolverlo solo.
     - **Primero el OK del dueño al video editado** (regla clave, 4/12/2026): aunque haya pedido programarlo en el
       mismo mensaje, entregar el editado, esperar a que lo vea y lo apruebe, y recién ahí programarlo. Si hay
       apuro, dejarlo como **borrador** (`draft: true`) y avisarle; nunca programado para salir solo sin su OK.
-    - Redes por defecto: Instagram (Reel), TikTok y Facebook (Reel). Si las pide, también historias de Instagram o
+    - Redes por defecto: Instagram (Reel), TikTok y Facebook (Reel).
+    - Antes de programar, mirar si ya hay otro post a la misma hora y avisar. Los Trial Reels no cuentan: pueden
+      superponerse con cualquier cosa. Si las pide, también historias de Instagram o
       Facebook (`type: STORY`, van sin texto).
     - Texto: un título en línea con el tema del video, en forma de hipótesis o planteo ("Un perfume seductor no tiene
       por qué costar 300 lucas. Este cuesta 40. Te digo qué me pareció."). Sin hashtags y sin adelantar el veredicto.
