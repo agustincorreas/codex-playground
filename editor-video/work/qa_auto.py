@@ -25,27 +25,31 @@ lo = lo[lo.rfind("Summary:"):]; I = float(re.search(r"I:\s+(-?[\d.]+) LUFS", lo)
 res(abs(I + 14) <= 0.6 and TP <= -0.9, "sonoridad", f"{I:.1f} LUFS, pico real {TP:.1f} dBTP (objetivo -14 / -1)")
 res(dv <= 90.5 or None, "duración", f"{dv:.1f} s (regla general: hasta 90 s; tope 180 s)") if dv <= 180 else res(False, "duración", f"{dv:.1f} s supera el tope de 180 s")
 
-# ---- word integrity
-src = json.load(open(f"{S}/analysis/src_words.json"))["words"]
-toks = []
-for line in [l.strip() for l in open(f"{S}/work/src_transcript.txt") if l.strip() and not l.startswith("#")]: toks += line.split()
 os.makedirs(f"{pd}/qa", exist_ok=True)
-open(f"{pd}/qa/kept.txt", "w").write(" ".join(toks[w["i"]] for w in E["words"]) + "\n")
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{pd}/audio/voice_final.wav", "-ac", "1", "-ar", "16000", f"{pd}/qa/voice16k.wav"], check=True)
-subprocess.run(["python3", "-I", f"{S}/work/falign.py", f"{pd}/qa/voice16k.wav", f"{pd}/qa/kept.txt", f"{pd}/qa/align.json"], check=True, capture_output=True)
-al = json.load(open(f"{pd}/qa/align.json"))["words"]
-ds = np.array([a["s"] - w["s"] for a, w in zip(al, E["words"])])
-drops = [(w["w"], round(w["s"], 2)) for a, w in zip(al, E["words"]) if a["score"] < src[w["i"]]["score"] - 1.5]
-res(len(al) == len(E["words"]) and not drops and np.abs(ds).max() < 0.15, "palabras enteras",
-    f"{len(al)}/{len(E['words'])} alineadas; desfase mediano {np.median(ds) * 1000:.0f} ms, máx {np.abs(ds).max() * 1000:.0f} ms; caídas de confianza: {drops or 'ninguna'}")
-if ASR:
-    subprocess.run(["python3", "-I", f"{S}/work/transcribe.py", f"{pd}/qa/voice16k.wav", f"{pd}/qa/asr.json"], check=True, capture_output=True)
-    def norm(s):
-        s = unicodedata.normalize("NFD", s.lower()); s = "".join(c for c in s if unicodedata.category(c) != "Mn"); return re.sub(r"[^a-z0-9% ]", " ", s).split()
-    hyp = norm(" ".join(s["text"] for s in json.load(open(f"{pd}/qa/asr.json"))["segments"])); ref = norm(" ".join(w["w"] for w in E["words"]))
-    sm = difflib.SequenceMatcher(a=ref, b=hyp, autojunk=False)
-    dif = [f"{' '.join(ref[i1:i2])!r}→{' '.join(hyp[j1:j2])!r}" for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag != "equal"]
-    res(True if sm.ratio() > 0.985 else None, "segunda transcripción", f"coincidencia {sm.ratio():.3f}; diferencias (revisar que no caigan en un empalme): {dif or 'ninguna'}")
+# ---- word integrity (a montage without speech has no words to check)
+if not E["words"]:
+    res(None, "palabras enteras", "montaje sin voz: no hay palabras que verificar")
+else:
+    src = json.load(open(f"{S}/analysis/src_words.json"))["words"]
+    toks = []
+    for line in [l.strip() for l in open(f"{S}/work/src_transcript.txt") if l.strip() and not l.startswith("#")]: toks += line.split()
+    os.makedirs(f"{pd}/qa", exist_ok=True)
+    open(f"{pd}/qa/kept.txt", "w").write(" ".join(toks[w["i"]] for w in E["words"]) + "\n")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{pd}/audio/voice_final.wav", "-ac", "1", "-ar", "16000", f"{pd}/qa/voice16k.wav"], check=True)
+    subprocess.run(["python3", "-I", f"{S}/work/falign.py", f"{pd}/qa/voice16k.wav", f"{pd}/qa/kept.txt", f"{pd}/qa/align.json"], check=True, capture_output=True)
+    al = json.load(open(f"{pd}/qa/align.json"))["words"]
+    ds = np.array([a["s"] - w["s"] for a, w in zip(al, E["words"])])
+    drops = [(w["w"], round(w["s"], 2)) for a, w in zip(al, E["words"]) if a["score"] < src[w["i"]]["score"] - 1.5]
+    res(len(al) == len(E["words"]) and not drops and np.abs(ds).max() < 0.15, "palabras enteras",
+        f"{len(al)}/{len(E['words'])} alineadas; desfase mediano {np.median(ds) * 1000:.0f} ms, máx {np.abs(ds).max() * 1000:.0f} ms; caídas de confianza: {drops or 'ninguna'}")
+    if ASR:
+        subprocess.run(["python3", "-I", f"{S}/work/transcribe.py", f"{pd}/qa/voice16k.wav", f"{pd}/qa/asr.json"], check=True, capture_output=True)
+        def norm(s):
+            s = unicodedata.normalize("NFD", s.lower()); s = "".join(c for c in s if unicodedata.category(c) != "Mn"); return re.sub(r"[^a-z0-9% ]", " ", s).split()
+        hyp = norm(" ".join(s["text"] for s in json.load(open(f"{pd}/qa/asr.json"))["segments"])); ref = norm(" ".join(w["w"] for w in E["words"]))
+        sm = difflib.SequenceMatcher(a=ref, b=hyp, autojunk=False)
+        dif = [f"{' '.join(ref[i1:i2])!r}→{' '.join(hyp[j1:j2])!r}" for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag != "equal"]
+        res(True if sm.ratio() > 0.985 else None, "segunda transcripción", f"coincidencia {sm.ratio():.3f}; diferencias (revisar que no caigan en un empalme): {dif or 'ninguna'}")
 
 # ---- gain on every word + SFX margins
 v, _ = sf.read(f"{pd}/audio/voice_final.wav"); mp, _ = sf.read(f"{pd}/audio/mix_pre.wav"); x, _ = sf.read(f"{pd}/audio/src_processed.wav")
