@@ -9,7 +9,10 @@ HIDE = {0: "Yo la verdad que no la voy con esos términos de baja panty, baja ta
 HIDE.update({3: "El primero es el femenino y se llama Marbella.", 4: "Es un perfume frutal,",   # la caja llena el cuadro: sin texto encima
              14: "Y el masculino se llama Inferno.", 15: "Y este es un perfume que si te gusta"})
 CAP_DY = {k: 200 for k in range(24)}   # sostiene frascos a la altura del pecho: subtítulos debajo
-CAPTIONS = {}
+CAPTIONS = {   # escritas a mano para que ninguna tarjeta cruce un corte
+ 6: "*espectacular* | el~ Marbella | y~ obviamente | que~ te~ puede | recordar | al~ Power of You | pero~ esto | está~ bien | logrado",
+ 19: "proyecta | se~ siente | la~ gente | te~ lo~ nota | y~ gusta | aunque~ sí~ es | un~ poquito más | tirando | a~ lo~ *maduro*",
+}
 AUDIO = {"music": {"file": f"{S}/build/music.wav", "under_db": 18.0, "duck_db": 3.0, "fade_in": 1.0, "fade_out": 1.2}}
 
 def after_cut(t):
@@ -58,3 +61,4 @@ def plan():
     t = ts(23, "Elite") - 0.15
     check_list(t, min(sent_span(23)[1] + 0.45, next_cut(t) - 0.20), "En Chile", [("Elite Perfumes", ts(23, "Elite"))])
     zkey(DUR, 1.03, "inout")
+    for e in SFX: e["k100"] -= 5.0       # la voz de este crudo es suave: efectos al menos 7 dB debajo (qa_auto)

@@ -12,7 +12,13 @@ HIDE = {2: "Tres perfumes de la marca Mykonos que te recomiendo para usar en cal
         20: "Y por último, Imperium.", 21: "Esto es una bomba de coco,"}
 CAP_DY = {k: 200 for k in range(28)}   # sostiene frascos a la altura del pecho: subtítulos debajo
 CAP_DY[4] = -260                        # «…Bal d'Afrique Absolu…»: la caja de Untamed queda abajo a la izquierda
-CAPTIONS = {}
+CAPTIONS = {   # escritas a mano: sin palabras sueltas de una fracción de segundo
+ 4: "[se llama Untamed y va por la onda] | de~ lo~ que~ es~ Bal | d'afrique Absolu | un~ perfume | *nicho* | de~ Byredo | carísimo",
+ 9: "pero huele | a~ *caro* | huele a~ *sofisticado* | sutil | sin invadir | pero se siente | bastante | *intenso* | aunque | una~ proyección | cercana",
+ 16: "esto te puede | recordar | a~ lo~ que~ es~ Blue | Talisman",
+ 24: "déjame | en~ los~ comentarios | cuál de~ los~ tres | es~ el~ que~ más~ va | con~ tu~ onda | o~ el~ que~ probaste | o~ te~ gustaría | probar",
+ 26: "y~ dónde | conseguirlos | que~ es~ lo~ que~ ustedes | más~ me~ preguntan",
+}
 AUDIO = {"music": {"file": f"{S}/build/music.wav", "under_db": 18.0, "duck_db": 3.0, "fade_in": 1.0, "fade_out": 1.2}}
 
 def after_cut(t):
@@ -37,7 +43,7 @@ def plan():
     note_seq([("fragrantica/note_musk.jpg", "Almizcle", ts(7, "almizcle")), ("fragrantica/note_floral.jpg", "Floral", ts(7, "floral")),
               ("fragrantica/note_citrus.jpg", "Cítrico", ts(7, "cítrico"))], sent_span(7)[1] + 0.30)
     t = after_cut(ts(9, "caro") - 0.6)           # corte de pausa justo antes de «caro»: la lista entra después
-    check_list(t, min(sent_span(9)[1] + 0.30, next_cut(t) - 0.20), "Untamed", [("Unisex", t + 0.20), ("Huele a caro", ts(9, "caro")),
+    check_list(t, min(sent_span(9)[1] + 0.30, next_cut(t) - 0.20), "Untamed", [("Unisex", t + 0.04), ("Huele a caro", ts(9, "caro")),
                                                                               ("Sofisticado", ts(9, "sofisticado")), ("Proyección cercana", ts(9, "proyección"))])
     # ---- 2. Nautilus
     t = ts(15, "Y") - 0.10; perfume(t, ts(15, "azul") - 0.32, "NAUTILUS", cx=330, top=1250, scale=0.65)   # entra cuando baja la caja
@@ -67,3 +73,4 @@ def plan():
     cta_card(ts(24, "Déjame") - 0.06, 3.4, "Comenten", "¿Cuál va con<br><i>tu onda</i>?")
     cta_card(ts(27, "que comenten") - 0.06, 3.4, "Comenten", "¿Dónde se<br><i>consigue</i>?")
     zkey(DUR, 1.03, "inout")
+    for e in SFX: e["k100"] -= 5.5 if 29.0 < e["t"] < 29.4 else 4.0   # la voz de este crudo es suave: efectos al menos 7 dB debajo (qa_auto)
