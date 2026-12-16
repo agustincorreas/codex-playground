@@ -126,6 +126,10 @@ dueño que lo haga: resolverlo solo.
     - **Primero el OK del dueño al video editado** (regla clave, 4/12/2026): aunque haya pedido programarlo en el
       mismo mensaje, entregar el editado, esperar a que lo vea y lo apruebe, y recién ahí programarlo. Si hay
       apuro, dejarlo como **borrador** (`draft: true`) y avisarle; nunca programado para salir solo sin su OK.
+    - **Nunca dos videos el mismo día** (regla clave, 16/12/2026). Antes de programar, revisar el calendario con
+      `getScheduledPosts`. Los Trial Reels de prueba no cuentan. Si un día queda con dos, uno se pasa al próximo día
+      libre, a la misma hora. Avisarle al dueño qué se movió. Si la fecha que pidió ya tiene otro video, preguntarle
+      cuál se mueve.
     - Redes por defecto: Instagram (Reel), TikTok y Facebook (Reel). Si las pide, también historias de Instagram o
       Facebook (`type: STORY`, van sin texto).
     - Texto: un título en línea con el tema del video, en forma de hipótesis o planteo ("Un perfume seductor no tiene
