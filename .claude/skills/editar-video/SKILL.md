@@ -32,6 +32,10 @@ dueño que lo haga: resolverlo solo.
 - Imágenes: Fragrantica (botellas, notas, puntaje) y stock con licencia libre. No saltear bloqueos anti-bots.
 - Entender de qué perfume o tema se habla antes de editar; verificar cada dato que aparezca en pantalla.
 - Resolver solo; preguntar únicamente si es imprescindible. Avisar al terminar.
+- **No preguntar lo que ya está a mano** (regla del dueño, 16/12/2026): antes de preguntar un dato (cuenta de una
+  marca, colaborador, link, precio, fecha de un acuerdo) buscarlo en lo que ya hay: esta conversación, los posts
+  anteriores en Metricool (`getScheduledPosts` también trae los publicados), el Drive (planilla «Colaboraciones —
+  tablero de marcas», nombres de carpetas) y la web. Solo si no aparece en ningún lado, preguntar.
 - **Notas**: cada ingrediente que nombra aparece como medallón (`medal`), no solo algunos. Van **siempre**, también cuando el
   dueño pide un video "minimalista" (15/12/2026: "tampoco pusiste referencias de las notas"); usar `note_seq`. Las imágenes de notas
   salen de `https://fimgs.net/mdimg/sastojci/o.<id>.jpg` (lavanda = 1, vainilla = 74, coco = 138, ananá = 170…).
@@ -137,7 +141,11 @@ dueño que lo haga: resolverlo solo.
     - Texto: un título en línea con el tema del video, en forma de hipótesis o planteo ("Un perfume seductor no tiene
       por qué costar 300 lucas. Este cuesta 40. Te digo qué me pareció."). Sin hashtags y sin adelantar el veredicto.
       Si el video abre con una intro misteriosa, no nombrar el perfume en el texto ni en el título de TikTok.
-    - Etiqueta de marca o colaboración: solo si el dueño lo indica.
+    - Etiqueta de marca o colaboración: solo si el dueño lo indica. La cuenta se saca de un post anterior con esa
+      marca en Metricool (`instagramData.collaborators`), sin preguntarla. Conecta Fragance Club (Uruguay) =
+      `@conectafraganceclub`, colaboradora en Instagram + «Si estás en Uruguay, los conseguís en @conectafraganceclub:
+      conectafraganceclub.com» en el texto + `commercialContentThirdParty` en TikTok. Si la carpeta del crudo dice
+      «(conecta)», va así.
     - Archivo: va **el render original, sin recomprimir**. El editado ya está en Drive (paso 9), así que si el dueño
       lo programa a mano lo elige desde Drive en Metricool. Si lo programa la sesión, usar Git LFS
       (probado el 4/12/2026: Metricool **no** toma el link de Drive de un video de 228 MB, ni el `directUrl` ni el
