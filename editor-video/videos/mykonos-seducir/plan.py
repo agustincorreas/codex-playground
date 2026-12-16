@@ -56,9 +56,8 @@ def plan():
     t = after_cut(ts(21, "Ideal") - 0.20)
     check_list(t, min(sent_span(21)[1] + 0.50, next_cut(t) - 0.20, ts(22, "Déjenme") - 0.35), "Ideal para", [("Regalar", ts(21, "regalar"))])
     cta_card(ts(22, "Déjenme") - 0.06, 3.4, "Comenten", "¿Cuál va con<br><i>tu estilo</i>?")
+    # Chile es dónde se consigue, no el origen (Mykonos es de Indonesia): sin bandera, para no confundir
     t = ts(23, "Chile") - 0.10
-    country_badge(t, min(ts(23, "Elite") - 0.25, next_cut(t) - 0.20), "Chile", "flags/cl.png", kicker="Dónde comprar")
-    t = ts(23, "Elite") - 0.15
     check_list(t, min(sent_span(23)[1] + 0.45, next_cut(t) - 0.20), "En Chile", [("Elite Perfumes", ts(23, "Elite"))])
     zkey(DUR, 1.03, "inout")
     for e in SFX: e["k100"] -= 5.0       # la voz de este crudo es suave: efectos al menos 7 dB debajo (qa_auto)
