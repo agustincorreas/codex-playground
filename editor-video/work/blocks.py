@@ -98,6 +98,11 @@ def title_out(sent, phrase, gap=0.22):
 CX = 490                                # caption/title centre (the speaker and the product usually sit right of centre)
 def _dx(cx): return int(cx - 540)
 
+def insert(t, src_in, dur):
+    """B-roll over the voice (a product shot without sound, cut in while he talks): from edit second t the picture shows source
+    second src_in onward for dur seconds; the audio goes on. Hard cuts in and out; keep it out of other cards' way."""
+    INSERTS.append({"t": round(t, 3), "in": round(src_in, 3), "dur": round(dur, 3)})
+
 def hook_tag(t_out, kicker, question, cx=540, top=800, size=128, t_in=0.0):
     """The hook as a TITLE in the middle of the frame, on screen from frame 0 (never a small tag in a corner: if it is not worth a
     centred title, do not show it). question: a few words (use <br> for two lines); kicker: the pill under it. Sits above the captions.

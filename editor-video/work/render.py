@@ -8,6 +8,8 @@ project.json:
   grade: ffmpeg filter chain applied on decode (optional)
   zoom: keyframes over OUTPUT time [{t, s, cx, cy, ease}] ; s>=1, (cx,cy) = source pixel kept at frame centre.
         ease on a keyframe describes how we ARRIVE at it from the previous one: 'cut' (hold previous, jump at t), 'linear', 'inout', 'out'.
+  inserts: [{t, in, dur}] (optional) cutaways: from edit second t, show source second `in` onward for dur seconds while the
+        edit's audio goes on (b-roll laid over the voice); no zoom there, and back-layer cards are not hidden behind anybody
   overlay_dir: directory with manifest.json + RGBA PNGs (optional)
   audio: wav to mux (optional)
 """
@@ -38,6 +40,11 @@ def src_frame_for(k):
     return int(math.floor((segs[i]["in"] + (t - acc[i])) * FPS + 1e-6))
 
 src_idx = [src_frame_for(min(k, int(round(FRZ["at"] * FPS))) if FRZ else k) for k in range(N)]
+INS = set()
+for ins in P.get("inserts") or []:
+    ka, kb = int(round(ins["t"] * FPS)), int(round((ins["t"] + ins["dur"]) * FPS))
+    for k in range(max(0, ka), min(N, kb)):
+        src_idx[k] = int(round(ins["in"] * FPS)) + (k - ka); INS.add(k)
 
 EASE = {
     "linear": lambda u: u,
@@ -124,10 +131,10 @@ def matte_src(frame, k):
 
 OCC = {}     # output frame -> share of the back-layer card pixels hidden by the speaker (for the automatic QA)
 def compose(frame, k):
-    s, cx, cy = zoom_at(k / FPS)
+    s, cx, cy = (1.0, W / 2, H / 2) if k in INS else zoom_at(k / FPS)
     zoomed = abs(s - 1.0) > 1e-4 or abs(cx - W / 2) > 0.01 or abs(cy - H / 2) > 0.01
     need_m = bool(manifest_b) and (has_back(k) or any(has_back(k + j) for j in range(1, 9)))
-    msmall = matte_src(frame, k) if need_m else None                 # on the un-zoomed frame (also a few frames ahead, to warm the temporal state)
+    msmall = (np.zeros((MATTE_H, MATTE_W), np.uint8) if k in INS else matte_src(frame, k)) if need_m else None                 # on the un-zoomed frame (also a few frames ahead, to warm the temporal state)
     if zoomed:
         frame = cv2.warpAffine(frame, affine(s, cx, cy), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     amt = P.get("sharpen", 0.0) * (1.5 if s > 1.04 else 1.0)       # a little more on punch-ins (the picture is scaled up there)

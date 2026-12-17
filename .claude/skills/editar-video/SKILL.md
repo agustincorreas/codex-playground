@@ -46,11 +46,13 @@ dueño que lo haga: resolverlo solo.
 1. **Bajar el crudo** (`https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t`) a `dl/src/raw.mov`.
    Si la red lo bloquea, usar el entorno `codex-playground-video` o pedir los hosts de Drive, fimgs.net, Mixkit,
    Wikimedia y Hugging Face.
-   **Varios clips o «versiones» en la carpeta**: transcribir cada clip y entender qué parte del video es (intro, reseña,
-   cierre, tomas sin voz) antes de combinarlos. Cada versión entregada es el **video completo** (todo lo que grabó, menos
-   tomas repetidas y redundancias) y **solo cambia la intro**, salvo que pida otra cosa (Hada, 17/12/2026: el clip de
-   «Version 1» era otra parte del cierre, no otra reseña). El orden de las partes se arma con `edl_reorder.py` y las tomas
-   sin voz van al principio o después de la intro con `edl_prepend.py [--at <t>]`.
+   **Varios clips o «versiones» en la carpeta**: listar la carpeta y sus subcarpetas **de nuevo justo antes de editar**
+   (puede seguir subiendo archivos), transcribir cada clip y entender qué es cada uno antes de combinarlos (Hada,
+   17/12/2026). Lo que el dueño llama «versión» es un video completo con su propia intro; el clip que tiene «intro» en el
+   nombre es una intro alternativa que reemplaza a la propia. **Las tomas sin voz del producto (caja, frasco) son inserts**
+   sobre la voz mientras describe el perfume (`insert()` en `plan.py`), **nunca una intro**. Un clip corto que repite el
+   cierre es una toma mejor de ese cierre: va en lugar del final trabado (`edl_reorder.py` arma el orden). Un clip que llega
+   después se agrega al final de `raw.mov` (con el audio completado hasta el largo del video, para no desincronizar).
 2. **Preparar**: wav a 16 k y 48 k (`audio/src_16k.wav`, `audio/src_48k.wav`). Revisar si el crudo está espejado (texto de la botella al revés) → `hflip`.
 3. **Transcribir y alinear**: `transcribe.py` → corregir a mano una transcripción literal en `work/src_transcript.txt`
    (formato `mostrado|pronunciado`) → `falign.py` → `vad.py`.

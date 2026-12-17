@@ -1,36 +1,4 @@
 {
- "drop": [
-  [
-   0,
-   26,
-   "intro suelta"
-  ],
-  [
-   90,
-   111,
-   "'Déjenme en los comentarios cuántas son fanáticas del Féerie y cuántas estaban esperando… que las leo' (repite el pedido de comentarios del final)"
-  ],
-  [
-   137,
-   150,
-   "primera toma: 'Bueno, yo sé que eso les pasó a muchísimas de ustedes cuando Van Cleef.'"
-  ],
-  [
-   197,
-   206,
-   "primera toma: 'decidimos hacer lo mismo con esta joya de la perfumería.'"
-  ],
-  [
-   224,
-   253,
-   "primera toma: 'Lo estuve testeando… los frutos rojos, las bayas.'"
-  ],
-  [
-   455,
-   458,
-   "arranque cortado: 'Déjenme en los comentarios.'"
-  ]
- ],
  "pause": {
   "sentence": 0.24,
   "clause": 0.17,
@@ -40,21 +8,51 @@
  "tail_share": 0.58,
  "thr_db": -46.0,
  "lead_in": 0.08,
- "lead_out": 0.2,
+ "lead_out": 0.28,
+ "drop": [
+  [
+   0,
+   26,
+   "intro suelta"
+  ],
+  [
+   112,
+   501,
+   "Versión 2"
+  ],
+  [
+   595,
+   596,
+   "primera toma: 'y creamos…'"
+  ],
+  [
+   604,
+   626,
+   "arranques: 'Estuve bastante tiempo testeándolo… y la verdad… y la verdad es que…'"
+  ],
+  [
+   717,
+   726,
+   "arranque: 'Este es un perfume para las mujeres que les gustan,'"
+  ],
+  [
+   807,
+   814,
+   "primera toma: 'y mantiene las características del perfume original porque…'"
+  ],
+  [
+   911,
+   941,
+   "final trabado: 'que muy pronto ya va a estar a la venta en todas las sucursales… Haedo, Villa Crespo, Ramos Mejía…' (va el cierre grabado aparte)"
+  ]
+ ],
  "pause_override": {
-  "222": 0.4,
-  "223": 0.9,
-  "217": 0.4,
-  "454": 0.7
+  "111": 0.5
  },
  "manual": {
-  "89": {
-   "out": 43.0,
-   "in": 56.03
-  },
-  "476": {
-   "out": 206.933,
-   "in": 207.067
+  "716": {
+   "out": 312.233,
+   "in": 315.9
   }
  }
 }

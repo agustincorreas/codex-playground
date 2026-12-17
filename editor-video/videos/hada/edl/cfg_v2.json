@@ -1,4 +1,14 @@
 {
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -46.0,
+ "lead_in": 0.08,
+ "lead_out": 0.2,
  "drop": [
   [
    0,
@@ -6,9 +16,14 @@
    "intro suelta"
   ],
   [
-   90,
+   27,
    111,
-   "'Déjenme en los comentarios cuántas son fanáticas del Féerie y cuántas estaban esperando… que las leo' (repite el pedido de comentarios del final)"
+   "cierre de la Versión 1 ('Lo van a poder conseguir…', grabado aparte)"
+  ],
+  [
+   502,
+   941,
+   "Versión 1"
   ],
   [
    137,
@@ -31,30 +46,11 @@
    "arranque cortado: 'Déjenme en los comentarios.'"
   ]
  ],
- "pause": {
-  "sentence": 0.24,
-  "clause": 0.17,
-  "inner": 0.12
- },
- "min_removal": 0.24,
- "tail_share": 0.58,
- "thr_db": -46.0,
- "lead_in": 0.08,
- "lead_out": 0.2,
  "pause_override": {
   "222": 0.4,
   "223": 0.9,
-  "217": 0.4,
-  "454": 0.7
+  "454": 0.7,
+  "217": 0.4
  },
- "manual": {
-  "89": {
-   "out": 43.0,
-   "in": 56.03
-  },
-  "476": {
-   "out": 206.933,
-   "in": 207.067
-  }
- }
+ "start": 56.03
 }
