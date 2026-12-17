@@ -130,6 +130,8 @@ dueño que lo haga: resolverlo solo.
       apuro, dejarlo como **borrador** (`draft: true`) y avisarle; nunca programado para salir solo sin su OK.
     - Redes por defecto: Instagram (Reel), TikTok y Facebook (Reel). Si las pide, también historias de Instagram o
       Facebook (`type: STORY`, van sin texto).
+    - **Reels de prueba** (`instagramData.type: TRIAL_REEL`, pedido del dueño el 17/12/2026): siempre van también a
+      TikTok, en la misma publicación y a la misma hora (`tiktokData` con título corto). Vale para los ya programados.
     - Texto: un título en línea con el tema del video, en forma de hipótesis o planteo ("Un perfume seductor no tiene
       por qué costar 300 lucas. Este cuesta 40. Te digo qué me pareció."). Sin hashtags y sin adelantar el veredicto.
       Si el video abre con una intro misteriosa, no nombrar el perfume en el texto ni en el título de TikTok.
