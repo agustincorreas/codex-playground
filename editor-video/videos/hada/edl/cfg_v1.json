@@ -6,6 +6,11 @@
    "intro suelta"
   ],
   [
+   90,
+   111,
+   "'Déjenme en los comentarios cuántas son fanáticas del Féerie y cuántas estaban esperando… que las leo' (repite el pedido de comentarios del final)"
+  ],
+  [
    137,
    150,
    "primera toma: 'Bueno, yo sé que eso les pasó a muchísimas de ustedes cuando Van Cleef.'"
@@ -22,8 +27,8 @@
   ],
   [
    455,
-   501,
-   "cierre de la Versión 2 ('Muy pronto…'): va el cierre de la Versión 1"
+   458,
+   "arranque cortado: 'Déjenme en los comentarios.'"
   ]
  ],
  "pause": {
@@ -35,16 +40,21 @@
  "tail_share": 0.58,
  "thr_db": -46.0,
  "lead_in": 0.08,
- "lead_out": 0.35,
+ "lead_out": 0.2,
  "pause_override": {
   "222": 0.4,
   "223": 0.9,
-  "217": 0.4
+  "217": 0.4,
+  "454": 0.7
  },
  "manual": {
-  "111": {
-   "out": 53.5,
+  "89": {
+   "out": 43.0,
    "in": 56.03
+  },
+  "476": {
+   "out": 206.933,
+   "in": 207.067
   }
  }
 }

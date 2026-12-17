@@ -1,14 +1,14 @@
 {
  "drop": [
   [
-   27,
+   90,
    111,
-   "cierre de la Versión 1 ('Lo van a poder conseguir…')"
+   "'Déjenme en los comentarios cuántas son fanáticas del Féerie y cuántas estaban esperando… que las leo' (repite el pedido de comentarios del final)"
   ],
   [
-   112,
-   170,
-   "intro de la Versión 2 ('Imaginate…' y 'Van Cleef decidió dejar de fabricar el Féerie'): la reemplaza la intro suelta"
+   137,
+   150,
+   "primera toma: 'Bueno, yo sé que eso les pasó a muchísimas de ustedes cuando Van Cleef.'"
   ],
   [
    197,
@@ -41,5 +41,15 @@
   "223": 0.9,
   "217": 0.4,
   "454": 0.7
+ },
+ "manual": {
+  "89": {
+   "out": 43.0,
+   "in": 56.03
+  },
+  "476": {
+   "out": 206.933,
+   "in": 207.067
+  }
  }
 }

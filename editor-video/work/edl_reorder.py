@@ -1,14 +1,21 @@
-"""Move a block of the edit to the end (e.g. a closing recorded in a separate clip that sits earlier in raw.mov).
-usage: edl_reorder.py <edl.json> <out.json> <a>-<b>      (source seconds: every segment whose in-point is in [a, b) goes last, in order)
+"""Play the kept segments in another order than the source (e.g. a closing recorded in a separate clip that sits earlier in raw.mov).
+usage: edl_reorder.py <edl.json> <out.json> <a>-<b> [<a>-<b> ...]
+  one range (source seconds): every segment whose in-point is in [a, b) goes last, in order;
+  several ranges: they are the play order, and every segment has to start inside one of them.
 Words are re-timed and listed in play order; each cut keeps its info when its two sides stay neighbours, and the new joins are
 listed as type "reorder". render.py re-seeks the source when the edit jumps back. Run it before edl_prepend.py."""
 import sys, json
 E = json.load(open(sys.argv[1]))
-a, b = (float(x) for x in sys.argv[3].split("-"))
+R = [tuple(float(x) for x in r.split("-")) for r in sys.argv[3:]]
 old = E["segments"]
-moved = [s for s in old if a <= s["in"] < b]
-assert moved, "no segment starts inside that range"
-segs = [s for s in old if not (a <= s["in"] < b)] + moved
+if len(R) == 1:
+    a, b = R[0]; R = [(-1e9, a), (b, 1e9), (a, b)]
+def rank(s):
+    ks = [k for k, (a, b) in enumerate(R) if a <= s["in"] < b]
+    assert ks, f"segment {s} starts outside every range"
+    return ks[0]
+segs = sorted(old, key=rank)          # stable: keeps the source order inside each range
+moved = [s for s, o in zip(segs, old) if s is not o]
 acc = [0.0]
 for s in segs: acc.append(acc[-1] + s["out"] - s["in"])
 def to_out(t):
@@ -31,8 +38,8 @@ for k in range(len(segs) - 1):
                                "cut_out": o, "cut_in": i, "removed": 0.0}
     c["out_time"] = round(acc[k + 1], 3); cuts.append(c)
 E["segments"] = segs; E["cuts"] = cuts; E["duration"] = round(acc[-1], 3)
-E["reorder"] = [a, b]
+E["reorder"] = R
 json.dump(E, open(sys.argv[2], "w"), ensure_ascii=False, indent=1)
-print(f"moved {len(moved)} segments ({sum(s['out'] - s['in'] for s in moved):.2f}s) to the end -> {E['duration']:.2f}s")
+print(f"reordered {len(segs)} segments -> {E['duration']:.2f}s")
 for c in cuts:
     if c["type"] == "reorder": print(f"  new join @out {c['out_time']:.2f}: …{c['after']} | {c['before']}…  (src {c['cut_out']} -> {c['cut_in']})")

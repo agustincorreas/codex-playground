@@ -1,17 +1,16 @@
 # Hada (Yasmin Aste) — lanzamiento de su perfume femenino inspirado en un clásico discontinuado. Un solo plan para las cuatro versiones.
-# La reseña está en el video largo (carpeta «Version 2»); el clip de la carpeta «Version 1» es otro cierre (dónde se consigue).
-#   v1 = b-roll del frasco + «Imaginate…» + reseña + cierre «Lo van a poder conseguir…» (cierre de la Versión 1)
-#   v2 = b-roll del frasco + «Imaginate…» + reseña + cierre «Muy pronto…» (cierre de la Versión 2)
-#   v3 = intro suelta + reseña + cierre de la Versión 1           v4 = intro suelta + reseña + cierre de la Versión 2
-# (la intro suelta reemplaza a «Imaginate…» y «Van Cleef decidió dejar de fabricar el Féerie»; el cierre de la Versión 1 va al final
-#  con edl_reorder.py 23.6-54.2)
+# Las cuatro son el video completo y solo cambia la intro (pedido del dueño, 17/12/2026):
+#   cuerpo = «Imaginate…» + historia + reseña + «Muy pronto…» + dónde se consigue (clip de la carpeta «Version 1») + «Les dejo…»
+#   v1 = b-roll del frasco + cuerpo        v2 = cuerpo (arranca directo en «Imaginate…»)
+#   v3 = intro suelta + cuerpo              v4 = intro suelta + b-roll + cuerpo
+# El clip de dónde se consigue queda antes en raw.mov: edl_reorder.py lo pone entre «Muy pronto…» y «Les dejo…».
 # El crudo (raw.mov) une intro hablada (0–11,5), b-roll mudo (11,5–23,6), Versión 1 (23,6–54,2) y Versión 2 (54,2–215); las tomas a
 # cámara ya vienen desespejadas en raw.mov (el b-roll es de la cámara trasera y no se toca), por eso HFLIP = False.
 # Cada bloque se arma solo si su frase está en el EDL de esa versión.
 HFLIP = False
 SENTS = {w["sent"] for w in WORDS}
-BROLL = E.get("broll")
-END_WORD = (5, "leo") if 5 in SENTS else (21, "Hada")
+BROLL = E.get("broll"); BROLL_AT = E.get("broll_at", 0.0)     # el b-roll puede ir al principio o después de la intro suelta
+END_WORD = (21, "Hada") if 21 in SENTS else (5, "leo")
 EMPH = {"problema", "imposible", "ahora", "fisicas", "online", "argentina", "lamentablemente", "solo", "imperatore", "comentarios",
         "fanaticas", "esperando", "desaparece", "siempre", "identificaba", "recuerdos", "vos", "muchisimas", "fabricar", "femenina", "joya",
         "masculino", "testeando", "frescura", "acidez", "delicadeza", "limpio", "sutil", "elegante", "sumamente", "femenino", "sofisticado",
@@ -55,8 +54,8 @@ def plan():
     # ---------------------------------------------------------------- apertura
     if BROLL:
         b0 = BROLL[0]["out"] - BROLL[0]["in"]     # primer plano del b-roll: el frasco de frente
-        hook_tag(b0 - 0.25, "Nuevo · Yasmin Aste", "<i>Hada</i>", cx=540, top=1470, size=150)
-        snd(0.02, "shimmer_low", -27.0)
+        hook_tag(BROLL_AT + b0 - 0.25, "Nuevo · Yasmin Aste", "<i>Hada</i>", cx=540, top=1470, size=150, t_in=BROLL_AT)
+        snd(BROLL_AT + 0.02, "shimmer_low", -27.0)
     if 0 in SENTS:
         zkey(0.0, 1.08, ax=AXF); zkey(0.40, 1.0, "out", ax=AXF)
         hook_tag(te(0, "historia") + 0.15, "Femeninos de la historia", "Uno de los<br><i>mejores</i>", cx=790, top=1330, size=92)

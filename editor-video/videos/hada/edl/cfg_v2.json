@@ -3,12 +3,12 @@
   [
    0,
    26,
-   "intro hablada (esta versión abre con el b-roll del frasco)"
+   "intro suelta"
   ],
   [
-   27,
+   90,
    111,
-   "cuerpo de la Versión 1"
+   "'Déjenme en los comentarios cuántas son fanáticas del Féerie y cuántas estaban esperando… que las leo' (repite el pedido de comentarios del final)"
   ],
   [
    137,
@@ -44,8 +44,17 @@
  "pause_override": {
   "222": 0.4,
   "223": 0.9,
-  "454": 0.7,
-  "217": 0.4
+  "217": 0.4,
+  "454": 0.7
  },
- "start": 56.03
+ "manual": {
+  "89": {
+   "out": 43.0,
+   "in": 56.03
+  },
+  "476": {
+   "out": 206.933,
+   "in": 207.067
+  }
+ }
 }
