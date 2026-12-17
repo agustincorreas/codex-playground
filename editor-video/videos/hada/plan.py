@@ -58,12 +58,12 @@ CAPTIONS = {
  30: "y~ después | aparece~ un | *corazón* | de~ flores | sutiles | femeninas | flores~ blancas | un~ puntito | de~ *rosa* | para~ terminar | en~ un~ fondo | levemente | *amaderado* | dulcecito | rico",
  32: "si~ te~ gustan | los~ perfumes | *intensos* | creo~ que~ Hada | no~ es~ para~ *vos*",
  34: "esto~ creo~ que | es~ un~ perfume | para~ las~ mujeres | que~ les~ gustan | [los aromas que acompañan que no avasallan que no se sienten ni intensos ni empalagosos] | y~ que~ sirven | para~ el | día~ a~ día | para~ *trabajar* | o~ para~ hacer | actividades | donde~ no~ querés | que~ el~ perfume | sobresalga | de~ una~ manera | demasiado | *intensa*",
- 37: "y~ creo~ que | mantiene~ las | características | del~ perfume | *original* | porque~ este | por~ lo~ menos | en~ mi~ *experiencia* | no~ es~ un | perfume | ni~ muy~ intenso | ni~ que | proyecte~ tanto | ni~ que | dure~ tanto",
- 38: "esto~ tiene | materias~ primas | *naturales* | adentro~ de | su~ composición | lo~ que | lo~ hacen | bastante | más~ *volátil* | y~ justamente | queríamos | mantener | la~ *esencia* | y~ la~ *personalidad* | del~ perfume | original | porque | creo~ que | no~ todos~ los | perfumes | tienen~ que | *invadir* | una~ habitación | o~ anunciar | tu~ llegada | 5~ metros | antes",
+ 37: "y~ creo~ que | mantiene~ las | características | del~ perfume | *original* | porque~ este | por~ lo~ menos | en~ mi~ *experiencia* | no~ es~ un | perfume | ni~ muy~ intenso | ni~ que~ proyecte | tanto | ni~ que | dure~ tanto",
+ 38: "esto~ tiene | materias~ primas | *naturales* | adentro~ de | su~ composición | lo~ que~ lo~ hacen | bastante | más~ *volátil* | y~ justamente | queríamos | mantener | la~ *esencia* | y~ la~ *personalidad* | del~ perfume | original | porque~ creo~ que | no~ todos~ los | perfumes | tienen~ que | *invadir* | una~ habitación | o~ anunciar | tu~ llegada | 5~ metros | antes",
  31: "agradable | *elegante* | *sutil* | *fresco* | acompaña | se~ siente | [como una segunda piel]",
  35: "en~ todos~ los | *testeos* | que~ hicimos | *Hada*~ tiene~ una | *duración* | [de entre 4 y 5 horas] | con~ una | *proyección* | bastante | *intensa* | la~ primera~ hora | hora~ y~ media",
  39: "así~ que | para~ todas | las~ mujeres | que~ *extrañaban* | Féerie | o~ que~ lo | quieren | conocer | [les presento Hada]",
- 21: "les~ dejo | todos~ los | detalles | en~ la~ descripción | de~ este~ video | y~ déjenme~ en~ los | *comentarios* | cuántas | *fanáticas* | del~ Féerie | les~ gustaría | *probar* | el~ *Hada*",
+ 21: "les~ dejo | todos~ los | detalles | en~ la~ descripción | de~ este~ video | y~ déjenme~ en~ los | *comentarios* | cuántas~ *fanáticas* | del~ Féerie | les~ gustaría | *probar* | el~ *Hada*",
 }
 C = 660           # columna de títulos y subtítulos: él queda a la derecha y el frasco a la izquierda, abajo
 
@@ -214,6 +214,10 @@ def plan():
     # efectos que quedaban a menos de 7 dB de la voz (qa_auto)
     if 3 in SENTS: soften(ts(3, "sucursales") - 0.45, ts(3, "sucursales") + 0.05, 5.0)
     if 13 in SENTS: soften(ts(13, "frutos rojos") - 0.45, ts(13, "frutos rojos") + 0.05, 2.0, {"whoosh_short"})
+    if 29 in SENTS: soften(ts(29, "frutos rojos") - 0.45, ts(29, "frutos rojos") + 0.05, 2.5, {"whoosh_short"})
+    if 31 in SENTS: soften(ts(31, "elegante") - 0.5, ts(31, "elegante") + 0.1, 3.5)
+    if 18 in SENTS: soften(ts(18, "creamos") - 0.1, ts(18, "creamos") + 0.05, 2.5)
+    if 34 in SENTS: soften(ts(34, "día a día") - 0.1, ts(34, "actividades") + 0.1, 2.0, {"tick"})
 
 def soften(t0, t1, db, names=None):
     for e in SFX:
