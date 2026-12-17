@@ -16,6 +16,7 @@ modelos ni las imágenes de terceros (Fragrantica, stock): eso vive en la carpet
 | Alineación forzada | `work/falign.py` | `analysis/src_words.json`: cada palabra con inicio y fin (20 ms) |
 | Nivel / silencios | `work/vad.py` | `analysis/src_vad.json`: nivel cada 5 ms |
 | Lista de cortes | `work/edl.py` + `build/edl/cfg_*.json` | `build/edl/edl_*.json`: segmentos, cortes y palabras en tiempo de edición |
+| B-roll al principio | `work/edl_prepend.py` | planos sin voz (frasco, caja) delante de la edición, en el orden en que se grabaron |
 | Silueta del orador | `work/silhouette.py` | `analysis/silhouette_*.json`: dónde hay lugar libre para tarjetas |
 | Plan de la edición | `work/build_project.py` + `work/blocks.py` + `videos/<video>/plan.py` | `project.json` + `overlay/index.html` (subtítulos, gráficos, zooms, sonidos) |
 | Sonido | `work/sfx.py`, `work/audio_build.py` | voz procesada a −14 LUFS, pausas atenuadas, efectos sintetizados |

@@ -7,7 +7,8 @@ config: {
   "min_removal": 0.17,                                              # do not cut unless at least this much is removed
   "tail_share": 0.58,                                               # share of the kept silence that stays after the previous word
   "thr_db": -46.0,                                                  # level below which audio counts as silence
-  "lead_in": 0.10, "lead_out": 0.45
+  "lead_in": 0.10, "lead_out": 0.45,
+  "start": 56.03                                                    # optional: fixed source start of the edit
 }
 Output: segments [{in, out}] (source seconds), cut table, and words mapped to output time.
 """
@@ -73,6 +74,7 @@ first = words[kept[0]]
 r = silence_run(max(0.0, first["s"] - 1.5), first["s"] + 0.06)
 speech_on = r[1] if r else first["s"]
 start = max(0.0, speech_on - cfg.get("lead_in", 0.10))
+if "start" in cfg: start = cfg["start"]          # source second where the picture starts (e.g. after he sits down before the first word)
 for n in range(len(kept) - 1):
     i, j = kept[n], kept[n + 1]
     wi, wj = words[i], words[j]
