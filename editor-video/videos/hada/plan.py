@@ -99,19 +99,18 @@ def plan():
     if 26 in SENTS:
         t = ts(26, "Hada")
         t_out = min(te(26, "femenino") + 0.35, next_cut(t) - 0.20)
-        lockup(t, t + 0.12, t + 0.26, t_out, "HADA", "Mi nuevo", "Yasmin Aste · Femenino", cx=700, top=1330, scale=0.72)
+        lockup(t, t + 0.12, t + 0.26, t_out, "HADA", "Mi nuevo", "", cx=700, top=1330, scale=0.72)
         gesture(t - 0.05, 1.09, until_cut=True, ax=AXF)
     if 29 in SENTS:
         t1, t2 = ts(29, "frutos rojos"), ts(29, "mandarina")
-        photo_tiles(t1 - 0.05, ts(30, "corazón") - 0.25, [("fragrantica/note_redberries.jpg", "Frutos rojos", "Salida", t1 - 0.05),
-                                                          ("fragrantica/note_mandarin.jpg", "Mandarina", "Salida", t2 - 0.03)])
-        snd(t2 - 0.04, "pop_high", POP_SND, pan=-0.3)
+        t_out = ts(30, "corazón") - 0.25
+        medal("fragrantica/note_redberries.jpg", "Salida", "Frutos rojos", t1, t_out, 0)
+        medal("fragrantica/note_mandarin.jpg", "Salida", "Mandarina", t2, t_out, 1, sound="pop_high")
     if 30 in SENTS:
         t3, t4, t5 = ts(30, "flores blancas"), ts(30, "rosa"), ts(30, "amaderado")
-        photo_tiles(t3 - 0.05, t5 - 0.25, [("fragrantica/note_whiteflowers.jpg", "Flores blancas", "Corazón", t3 - 0.05),
-                                           ("fragrantica/note_rose.jpg", "Rosa", "Corazón", t4 - 0.03)])
-        snd(t4 - 0.04, "pop_high", POP_SND, pan=-0.3)
-        photo_tiles(t5 - 0.05, te(30, "rico") + 0.3, [("fragrantica/note_woody.jpg", "Amaderado", "Fondo", t5 - 0.05)])
+        medal("fragrantica/note_whiteflowers.jpg", "Corazón", "<span style=\"font-size:34px\">Flores blancas</span>", t3, t5 - 0.25, 0)
+        medal("fragrantica/note_rose.jpg", "Corazón", "Rosa", t4, t5 - 0.25, 1, sound="pop_high")
+        medal("fragrantica/note_woody.jpg", "Fondo", "Amaderado", t5, te(30, "rico") + 0.3, 0)
     if 31 in SENTS:
         t = ts(31, "elegante")
         check_list(t - 0.05, te(31, "acompaña") + 0.3, "Se siente", [("Elegante", t), ("Sutil", ts(31, "sutil")), ("Fresco", ts(31, "fresco"))])
@@ -170,16 +169,14 @@ def plan():
     if 11 in SENTS:
         t = ts(11, "Hada")
         t_out = min(te(11, "Hada") + 0.9, next_cut(t) - 0.20)
-        lockup(t, t + 0.12, t + 0.26, t_out, "HADA", "Así nació", "Yasmin Aste · Femenino", cx=640, top=1330, scale=0.72)
+        lockup(t, t + 0.12, t + 0.26, t_out, "HADA", "Así nació", "", cx=640, top=1330, scale=0.72)
         gesture(ts(11, "Hada") - 0.05, 1.09, until_cut=True, ax=AXF)
     if 13 in SENTS:
         t1, t2, t3, t4 = ts(13, "frutos rojos"), ts(13, "cítricos"), ts(13, "flores"), ts(13, "almizclado")
-        photo_tiles(t1 - 0.05, t3 - 0.25, [("fragrantica/note_redberries.jpg", "Frutos rojos", "Acidez", t1 - 0.05),
-                                           ("fragrantica/note_citruses.jpg", "Cítricos", "Frescura", t2 - 0.03)])
-        snd(t2 - 0.04, "pop_high", POP_SND, pan=-0.3)
-        photo_tiles(t3 - 0.05, ts(13, "huele") - 0.15, [("fragrantica/note_jasmine.jpg", "Flores", "Delicadeza", t3 - 0.05),
-                                                        ("fragrantica/note_musk.jpg", "Almizcle", "Fondo", t4 - 0.03)])
-        snd(t4 - 0.04, "pop_high", POP_SND, pan=-0.3)
+        medal("fragrantica/note_redberries.jpg", "Salida", "Frutos rojos", t1, t3 - 0.25, 0)
+        medal("fragrantica/note_citruses.jpg", "Salida", "Cítricos", t2, t3 - 0.25, 1, sound="pop_high")
+        medal("fragrantica/note_jasmine.jpg", "Corazón", "Flores", t3, ts(13, "huele") - 0.15, 0)
+        medal("fragrantica/note_musk.jpg", "Fondo", "Almizcle", t4, ts(13, "huele") - 0.15, 1, sound="pop_high")
         t = ts(13, "limpio")
         check_list(t - 0.05, te(13, "dulce") + 0.7, "Huele a", [("Limpio", t), ("Sutil", ts(13, "sutil")), ("Elegante", ts(13, "elegante")),
                                                                 ("Apenas dulce", ts(13, "apenitas"))])
