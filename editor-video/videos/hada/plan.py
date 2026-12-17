@@ -1,6 +1,10 @@
-# Hada (Yasmin Aste) — lanzamiento de su perfume femenino inspirado en un clásico discontinuado. Un solo plan para las cuatro versiones:
-#   v1 = b-roll del frasco + Versión 1 (dónde se consigue)      v2 = b-roll del frasco + Versión 2 (la historia y cómo huele)
-#   v3 = intro hablada + Versión 1                               v4 = intro hablada + Versión 2
+# Hada (Yasmin Aste) — lanzamiento de su perfume femenino inspirado en un clásico discontinuado. Un solo plan para las cuatro versiones.
+# La reseña está en el video largo (carpeta «Version 2»); el clip de la carpeta «Version 1» es otro cierre (dónde se consigue).
+#   v1 = b-roll del frasco + «Imaginate…» + reseña + cierre «Lo van a poder conseguir…» (cierre de la Versión 1)
+#   v2 = b-roll del frasco + «Imaginate…» + reseña + cierre «Muy pronto…» (cierre de la Versión 2)
+#   v3 = intro suelta + reseña + cierre de la Versión 1           v4 = intro suelta + reseña + cierre de la Versión 2
+# (la intro suelta reemplaza a «Imaginate…» y «Van Cleef decidió dejar de fabricar el Féerie»; el cierre de la Versión 1 va al final
+#  con edl_reorder.py 23.6-54.2)
 # El crudo (raw.mov) une intro hablada (0–11,5), b-roll mudo (11,5–23,6), Versión 1 (23,6–54,2) y Versión 2 (54,2–215); las tomas a
 # cámara ya vienen desespejadas en raw.mov (el b-roll es de la cámara trasera y no se toca), por eso HFLIP = False.
 # Cada bloque se arma solo si su frase está en el EDL de esa versión.

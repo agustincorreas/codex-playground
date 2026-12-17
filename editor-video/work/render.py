@@ -167,10 +167,12 @@ if a.stills:
 first_src = src_idx[k0]
 grade = P.get("grade") or "null"
 seek_frame = max(0, first_src - FPS)
-dec = ["ffmpeg", "-v", "fatal"] + (["-ss", f"{(seek_frame - 0.5) / FPS:.6f}"] if seek_frame > 0 else []) + ["-i", P["src"], "-an",
-       "-vf", f"scale={W}:{H}:in_color_matrix=bt709:in_range=tv:out_range=pc:flags=lanczos,format=gbrp,{'hflip,' if P.get('hflip') else ''}{grade},format=bgr24",
-       "-f", "rawvideo", "-pix_fmt", "bgr24", "-vsync", "0", "-"]
-pd = subprocess.Popen(dec, stdout=subprocess.PIPE, bufsize=W * H * 3 * 4)
+def open_decoder(seek_frame):
+    dec = ["ffmpeg", "-v", "fatal"] + (["-ss", f"{(seek_frame - 0.5) / FPS:.6f}"] if seek_frame > 0 else []) + ["-i", P["src"], "-an",
+           "-vf", f"scale={W}:{H}:in_color_matrix=bt709:in_range=tv:out_range=pc:flags=lanczos,format=gbrp,{'hflip,' if P.get('hflip') else ''}{grade},format=bgr24",
+           "-f", "rawvideo", "-pix_fmt", "bgr24", "-vsync", "0", "-"]
+    return subprocess.Popen(dec, stdout=subprocess.PIPE, bufsize=W * H * 3 * 4)
+pd = open_decoder(seek_frame)
 
 enc = None
 if not still_ks:
@@ -189,7 +191,7 @@ if not still_ks:
 
 fsz = W * H * 3
 class Reader:
-    """Sequential source-frame access with a one-frame look-ahead (needed to repair the exporter's periodic chroma glitch)."""
+    """Source-frame access with a one-frame look-ahead (needed to repair the exporter's periodic chroma glitch); sequential, re-seeks on a jump."""
     def __init__(self, first): self.idx = first - 1; self.buf = {}
     def _read(self):
         b = pd.stdout.read(fsz)
@@ -198,6 +200,9 @@ class Reader:
         for old in [i for i in self.buf if i < self.idx - 3]: del self.buf[old]
         return True
     def get(self, f):
+        if f not in self.buf and (f <= self.idx or f > self.idx + 20 * FPS):   # the edit jumps back (or far ahead) in the source: re-seek
+            global pd
+            pd.kill(); sk = max(0, f - FPS); pd = open_decoder(sk); self.idx = sk - 1; self.buf = {}
         while self.idx < f:
             if not self._read(): break
         return self.buf.get(f)

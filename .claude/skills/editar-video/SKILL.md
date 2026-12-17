@@ -46,6 +46,10 @@ dueño que lo haga: resolverlo solo.
 1. **Bajar el crudo** (`https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t`) a `dl/src/raw.mov`.
    Si la red lo bloquea, usar el entorno `codex-playground-video` o pedir los hosts de Drive, fimgs.net, Mixkit,
    Wikimedia y Hugging Face.
+   **Varios clips o «versiones» en la carpeta**: transcribir cada clip y entender qué parte del video es (intro, reseña,
+   cierre, tomas sin voz) antes de combinarlos. Cada versión entregada tiene que llevar la reseña completa; lo que cambia
+   entre versiones suele ser la intro o el cierre (Hada, 17/12/2026: el clip de «Version 1» era solo otro cierre, no otra
+   reseña). Un cierre que en el crudo queda antes se pasa al final con `edl_reorder.py`.
 2. **Preparar**: wav a 16 k y 48 k (`audio/src_16k.wav`, `audio/src_48k.wav`). Revisar si el crudo está espejado (texto de la botella al revés) → `hflip`.
 3. **Transcribir y alinear**: `transcribe.py` → corregir a mano una transcripción literal en `work/src_transcript.txt`
    (formato `mostrado|pronunciado`) → `falign.py` → `vad.py`.

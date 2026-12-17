@@ -1,6 +1,6 @@
 """Put wordless source clips (b-roll: product shots without voice) in front of an edit.
 usage: edl_prepend.py <edl.json> <out.json> <in>-<out> [<in>-<out> ...]      (source seconds, in play order)
-The clips must go forward in the source (render.py decodes it in one pass): pick b-roll shots in their recorded order.
+Pick the b-roll shots in their recorded order (render.py re-seeks on a jump back, but forward is cheaper).
 Every word, cut and the duration move later by the b-roll length; build_project, audio_build, render and qa_auto read the result
 like any other EDL (the b-roll joins are hard cuts)."""
 import sys, json

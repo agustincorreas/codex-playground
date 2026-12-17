@@ -3,12 +3,12 @@
   [
    27,
    111,
-   "cuerpo de la Versión 1"
+   "cierre de la Versión 1 ('Lo van a poder conseguir…')"
   ],
   [
-   137,
-   150,
-   "primera toma: 'Bueno, yo sé que eso les pasó a muchísimas de ustedes cuando Van Cleef.'"
+   112,
+   170,
+   "intro de la Versión 2 ('Imaginate…' y 'Van Cleef decidió dejar de fabricar el Féerie'): la reemplaza la intro suelta"
   ],
   [
    197,
@@ -39,7 +39,7 @@
  "pause_override": {
   "222": 0.4,
   "223": 0.9,
-  "454": 0.7,
-  "217": 0.4
+  "217": 0.4,
+  "454": 0.7
  }
 }
