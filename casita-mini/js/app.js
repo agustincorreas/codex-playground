@@ -58,7 +58,7 @@
       '<div class="home">' +
         '<div class="hero">' + heroSvg() + '</div>' +
         '<h1 class="logo"><span>Cajitas</span> <em>de</em> <span>Luz</span></h1>' +
-        '<p class="tagline">Armá miniaturas, tendé el cable y prendeles la luz.</p>' +
+        '<p class="tagline">Acomodá los mueblecitos de cada cuartito, tendé el cable y prendele las luces.</p>' +
         '<div class="home-btns">' +
           (target ? '<button class="btn big two-line" data-go="continue"><b>Seguir jugando</b><small>Kit ' + target.n + ' · ' + esc(target.name) + (Store.starsOf(target.id) ? ' ' + starsHtml(Store.starsOf(target.id), 13) : (doing ? ' · a medio armar' : '')) + '</small></button>'
             : '<button class="btn big" data-go="map">Jugar</button>') +
@@ -67,6 +67,7 @@
           '<button class="btn ghost' + (Store.freeOpen() ? '' : ' is-locked') + '" data-go="free">' + Art.icon(Store.freeOpen() ? 'taller' : 'candado', 18) + 'Taller libre</button>' +
         '</div>' +
         '<div class="home-foot"><span class="total">' + Art.icon('estrella', 18) + total + ' / 90</span>' +
+          '<button class="btn ghost small how-btn" data-go="howto">¿Cómo se juega?</button>' +
           '<button class="ibtn" data-go="settings" aria-label="Ajustes">' + Art.icon('ajustes', 26) + '</button></div>' +
       '</div>';
   }
@@ -391,6 +392,36 @@
   }
   function toast(t, ms) { Play.toast(t, ms); }
 
+  /* ---------- ¿Cómo se juega? ----------
+   * El objetivo dicho en palabras, en tres pasos con dibujito. Sale sola la primera vez que se abre un kit
+   * y queda a mano en el inicio y tocando la barrita de objetivo. */
+  var HOW_PICS = [
+    // 1: un mueble que baja al cuartito
+    '<svg viewBox="0 0 80 64" width="80" height="64" aria-hidden="true"><rect x="8" y="6" width="50" height="50" rx="4" fill="#E9C592" stroke="#3A2E27" stroke-width="3"/><path d="M8 22h50M8 39h50M25 6v50M42 6v50" stroke="#3A2E27" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="3 3"/><rect x="12" y="10" width="26" height="12" rx="3" fill="#C9674A" stroke="#3A2E27" stroke-width="2.5"/><rect x="46" y="34" width="26" height="18" rx="4" fill="#8FB7A0" stroke="#3A2E27" stroke-width="2.5" transform="rotate(8 59 43)"/><path d="M52 30l-9 0M47 26l-5 4 5 4" fill="none" stroke="#3A2E27" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    // 2: una tarjeta que se pone verde
+    '<svg viewBox="0 0 80 64" width="80" height="64" aria-hidden="true"><rect x="5" y="8" width="70" height="22" rx="8" fill="#FBF7EE" stroke="#C9674A" stroke-width="3"/><rect x="12" y="14" width="18" height="10" rx="2.5" fill="#C9674A" stroke="#3A2E27" stroke-width="2"/><rect x="36" y="13" width="14" height="4" rx="1" fill="#3A2E27"/><rect x="39" y="18" width="8" height="7" rx="2" fill="none" stroke="#3A2E27" stroke-width="2"/><circle cx="63" cy="19" r="7" fill="none" stroke="#C9674A" stroke-width="2.5" stroke-dasharray="3 3"/><rect x="5" y="36" width="70" height="22" rx="8" fill="#E6F2E4" stroke="#3F7F5A" stroke-width="3"/><rect x="12" y="42" width="18" height="10" rx="2.5" fill="#C9674A" stroke="#3A2E27" stroke-width="2"/><rect x="36" y="41" width="14" height="4" rx="1" fill="#3A2E27"/><rect x="39" y="46" width="8" height="7" rx="2" fill="none" stroke="#3A2E27" stroke-width="2"/><circle cx="63" cy="47" r="7.5" fill="#3F7F5A"/><path d="M59 47l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    // 3: pila, cable y lucecita prendida
+    '<svg viewBox="0 0 80 64" width="80" height="64" aria-hidden="true"><rect x="4" y="38" width="16" height="20" rx="3" fill="#E0A93B" stroke="#3A2E27" stroke-width="2.5"/><rect x="9" y="34" width="6" height="5" rx="1" fill="#3A2E27"/><path d="M20 48h22V20h16" fill="none" stroke="#3A2E27" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 48h22V20h16" fill="none" stroke="#C9674A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="20" r="14" fill="#FFE08A" opacity=".55"/><circle cx="64" cy="20" r="8" fill="#FFD25A" stroke="#3A2E27" stroke-width="2.5"/><path d="M64 2v4M64 34v4M46 20h0M78 8l-3 3M50 8l3 3M78 32l-3-3" stroke="#E0A93B" stroke-width="2.5" stroke-linecap="round"/></svg>'
+  ];
+  function howTo(onClose) {
+    Store.markTip('howto');
+    var steps = [
+      ['Poné todos los muebles', 'Arrastralos desde abajo hasta el cuartito. Para girar uno, tocalo y volvé a tocarlo.'],
+      ['Cumplí las tarjetas de arriba', 'Cada tarjeta es una regla del pedido, por ejemplo «la biblioteca contra la pared». Se pone verde cuando está bien. Si no entendés una, tocala.'],
+      ['Llevá el cable a las lucecitas', 'Arrastrá el cable desde la pila, por el piso que quedó libre, hasta cada luz. Si no llega, mové los muebles. (Las luces aparecen en el kit 4.)']
+    ];
+    var html = '<p class="sheet-note">Cada kit es un cuartito en miniatura. Para terminarlo tenés que hacer estas cosas:</p><ol class="how">';
+    steps.forEach(function (s, i) {
+      html += '<li><span class="how-pic">' + HOW_PICS[i] + '</span><span class="how-txt"><b><i>' + (i + 1) + '</i>' + s[0] + '</b><small>' + s[1] + '</small></span></li>';
+    });
+    html += '</ol><p class="how-end">' + Art.icon('luna', 16) + '<span>Cuando está todo, aparece <b>¡Listo!</b>: decorás el cuartito, apagás la luz del taller y tu miniatura se enciende.</span></p>' +
+      '<p class="how-foot">Arriba del cuartito siempre ves qué te falta. No hay reloj ni se pierde: probá tranquila.</p>' +
+      '<div class="panel-actions"><button class="btn" data-how="ok">¡A armar!</button></div>';
+    sheet('¿Cómo se juega?', html, function (e, close) {
+      if (e.target.closest('[data-how]')) { Sfx.tap(); close(); if (onClose) onClose(); }
+    }, 'how-sheet', onClose);
+  }
+
   /* ---------- clics generales ---------- */
   function onClick(e) {
     var t = e.target;
@@ -399,6 +430,7 @@
     if (go) {
       Sfx.unlock(); Sfx.tap();
       var where = go.getAttribute('data-go');
+      if (where === 'howto') { howTo(); return; }
       if (where === 'land-ok') { document.body.classList.add('land-ok'); if (Play.isOpen()) Play.layout(); return; }
       if (where === 'continue') { var l = Store.nextTarget(); show('map'); if (l) openLid(l); }
       else if (where === 'free') openFreeChooser();
@@ -461,7 +493,7 @@
     else if (hot.at && hot.at.screen && hot.at.screen !== 'play' && $('screen-' + hot.at.screen)) show(hot.at.screen);
   }
 
-  window.CDLApp = { show: show, sheet: sheet, confirm: confirmBox, toast: toast, start: start };
+  window.CDLApp = { show: show, howTo: howTo, sheet: sheet, confirm: confirmBox, toast: toast, start: start };
 
   try {
     if (window.claude && window.claude.hot && window.claude.hot.snapshot) {

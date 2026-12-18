@@ -189,6 +189,7 @@
     refresh({ first: true });
     if (opts.phase === 'deco') setPhase('deco');
     else if (opts.phase === 'night') setPhase('night');
+    else if (!level.free && !Store.tipSeen('howto')) App().howTo(function () { if (P && P.phase === 'build') showCoach(); });   // primera vez: el objetivo, antes que nada
     else showCoach();
     window.setTimeout(layout, 60);
   }
@@ -237,6 +238,7 @@
         '<div class="ptitle"><small>' + (lv.free ? 'Taller libre' : 'Kit ' + lv.n + ' · ' + ch.name) + '</small><b>' + lv.name + '</b></div>' +
         '<div class="pstars" id="pstars"></div>' +
       '</header>' +
+      '<button class="goal" id="goal" data-act="howto" hidden></button>' +
       '<div class="chips" id="chips"></div>' +
       '<div class="stage" id="stage">' +
         '<svg class="board-svg" id="board"><g id="L-room"></g><g id="L-extra"></g><g id="L-cables"></g><g id="L-pieces"></g><g id="L-over"></g><g id="L-hint"></g><g id="L-ghost"></g><g id="L-night"></g></svg>' +
@@ -254,7 +256,7 @@
         '</nav>' +
         '<div class="panel" id="panel" hidden></div>' +
       '</div>';
-    ['pstars', 'chips', 'stage', 'board', 'info', 'coach', 'bubble', 'cta', 'trayrow', 'fx', 'meter', 'lower', 'tray', 'tools', 'panel'].forEach(function (id) { els[id] = document.getElementById(id); });
+    ['pstars', 'goal', 'chips', 'stage', 'board', 'info', 'coach', 'bubble', 'cta', 'trayrow', 'fx', 'meter', 'lower', 'tray', 'tools', 'panel'].forEach(function (id) { els[id] = document.getElementById(id); });
     els.root = root;
     els.float = document.getElementById('dragfloat');
     els.layer = {};
@@ -581,6 +583,36 @@
     }
     els.meter.innerHTML = html;
   }
+  /* Barrita de objetivo: los pasos del kit dichos en palabras, con su cuenta en vivo.
+   * Paso 1 muebles, paso 2 tarjetas del pedido, paso 3 luces (si el kit trae pila). Tocarla abre «¿Cómo se juega?». */
+  function goalSteps() {
+    var lv = P.level, v = P.v, req = Core.pieceList(lv).filter(function (p) { return !p.surprise; });
+    var placed = req.filter(function (p) { return !!P.state.place[p.id]; }).length;
+    var steps = [{ label: 'Poné los muebles', short: 'Muebles', n: placed, of: req.length }];
+    var rules = v.rules.filter(function (r) { return !r.surprise; });
+    if (rules.length) steps.push({ label: 'Cumplí las tarjetas', short: 'Tarjetas', n: rules.filter(function (r) { return r.ok; }).length, of: rules.length });
+    var leds = v.leds.filter(function (l) { return !l.surprise; });
+    if (leds.length) steps.push({ label: 'Llevá el cable a las luces', short: 'Luces', n: leds.filter(function (l) { return l.lit; }).length, of: leds.length });
+    return steps;
+  }
+  function renderGoal() {
+    var lv = P.level;
+    if (lv.free || P.phase !== 'build') { els.goal.hidden = true; return; }
+    var steps = goalSteps(), cur = -1, html = '';
+    steps.forEach(function (s, i) { s.done = s.n >= s.of; if (!s.done && cur < 0) cur = i; });
+    if (P.v.won) {
+      html = '<span class="goal-won">' + Art.icon('ok', 16) + '¡Kit armado! Tocá «¡Listo!» para encenderlo.</span>';
+    } else {
+      steps.forEach(function (s, i) {
+        html += '<span class="gstep' + (s.done ? ' done' : '') + (i === cur ? ' cur' : '') + '"><i>' + (s.done ? Art.icon('ok', 13) : (i + 1)) + '</i>' +
+          '<span class="g-long">' + s.label + '</span><span class="g-short">' + s.short + '</span> <b>' + s.n + '/' + s.of + '</b></span>';
+      });
+    }
+    els.goal.className = 'goal n' + steps.length + (P.v.won ? ' won' : '');
+    els.goal.setAttribute('aria-label', 'Objetivo: ' + steps.map(function (s) { return s.label + ' ' + s.n + ' de ' + s.of; }).join(', ') + '. Tocá para ver cómo se juega.');
+    els.goal.innerHTML = html;
+    els.goal.hidden = false;
+  }
   function renderStars() {
     if (P.level.free) { els.pstars.innerHTML = ''; return; }
     // llenas = las del armado de ahora; con borde dorado = las que ya ganaste antes en este kit (no se pierden)
@@ -623,6 +655,7 @@
     var stars = lv.free ? 0 : Core.stars(lv, P.state, P.v);
     if (!lv.free && !o.first) progress(stars);
     renderBoard(o);
+    renderGoal();
     renderChips();
     renderInfo();
     renderMeter();
@@ -1126,10 +1159,10 @@
   function showCoach() {
     var lv = P.level, tip = null;
     if (lv.free) tip = ['libre', 'Taller libre: usá cada mueble las veces que quieras. Acá el cable no se acaba.'];
-    else if (lv.n === 1) tip = ['drag', 'Las tarjetitas de arriba son el pedido: se ponen verdes cuando se cumplen.'];
+    else if (lv.n === 1) tip = ['drag', 'Tu objetivo: meter todos los muebles en el cuartito. Las tarjetas de arriba dicen dónde va cada uno.'];
     else if (lv.n === 2) tip = ['rotate', 'Tocá un mueble y volvé a tocarlo: gira. El estante no entra arriba, donde está la puerta.'];
     else if (lv.n === 3) tip = ['frente', 'La flechita marca el frente del ropero: ahí adelante no puede ir otro mueble.'];
-    else if (lv.n === 4) tip = ['cable', 'Arrastrá el cable desde la pila (o tocá el piso) hasta el cuadrito punteado de cada lucecita.'];
+    else if (lv.n === 4) tip = ['cable', '¡Llegaron las luces! Primero acomodá los muebles. Después arrastrá el cable desde la pila hasta el cuadrito punteado de cada lucecita.'];
     else if (lv.n === 5) tip = ['ficha', 'Mirá para dónde apunta la ficha de cada lucecita. Si da contra la pared, girá el mueble.'];
     else if (lv.n === 19) tip = ['dos', 'Dos pilas, dos cables: las luces de sol con el liso, las de copo con el punteado. Y no se pueden cruzar.'];
     if (!tip || Store.tipSeen(tip[0])) { els.coach.hidden = true; return; }
@@ -1198,6 +1231,7 @@
     var btn = e.target.closest('[data-act]');
     if (!btn) return;
     Sfx.unlock();
+    if (btn.getAttribute('data-act') === 'howto') { Sfx.tap(); App().howTo(); return; }
     var act = btn.getAttribute('data-act');
     // con un dedo apoyado en el tablero (arrastrando un mueble o el cable) los botones que cambian
     // el armado no hacen nada: si no, el estado cambiaría debajo del arrastre
