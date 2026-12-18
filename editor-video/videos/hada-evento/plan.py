@@ -3,13 +3,12 @@
 HFLIP = False
 END_HOLD = 0.05          # termina con la última toma, sin congelar el cuadro
 END_WORD = (6, "Hada")
-EMPH = {"santi", "vino", "edita", "darks", "perfumeria"}
+EMPH = {"santi", "vino", "darks", "perfumeria"}
 HIDE = {1: "boludo", 6: "Hada"}
 CAPTIONS = {
  0: "*Santi* | ¿cómo~ lo~ estás | pasando?",
  1: "obvio | siempre | [boludo]",
  2: "tranquilo | con~ el~ *vino* | Pablo",
- 3: "esto~ lo~ *edita*",
  4: "¿ustedes son | las~ *darks* | de~ la~ *perfumería?*",
  5: "¡obvio!",
  6: "[Hada]",

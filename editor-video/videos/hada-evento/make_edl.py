@@ -11,8 +11,7 @@ SEGS = [(0.0, 4.9),        # 7931 llegada: brindis, salón, el fotógrafo
         (10.6, 13.0),      # 7933 «Santi, ¿cómo lo estás pasando?»
         (22.3, 24.6),      # 7933 «Obvio, siempre»
         (25.1, 27.5),      # 7934 «Tranquilo con el vino, Pablo»
-        (29.25, 30.9),     # 7934 risa
-        (32.3, 35.5),      # 7934 «esto lo edita»
+        (29.25, 30.9),     # 7934 risa (la toma de la chica comiendo se sacó a pedido del dueño)
         (36.4, 38.9),      # 7935 los sillones
         (43.1, 47.1),      # 7936 «¿Ustedes son las darks de la perfumería?» «¡Obvio!»
         (48.9333, 50.6)]   # 7930 cierre en la cava
@@ -20,7 +19,6 @@ SEGS = [(0.0, 4.9),        # 7931 llegada: brindis, salón, el fotógrafo
 W = [("Santi,", 0, 10.967, 11.267), ("¿cómo", 0, 11.667, 11.827), ("lo", 0, 11.867, 11.907), ("estás", 0, 11.907, 12.047), ("pasando?", 0, 12.067, 12.45),
      ("Obvio,", 1, 22.52, 22.90), ("siempre,", 1, 23.15, 23.42), ("boludo.", 1, 23.55, 23.85),
      ("Tranquilo", 2, 25.636, 26.036), ("con", 2, 26.076, 26.216), ("el", 2, 26.256, 26.336), ("vino,", 2, 26.356, 26.616), ("Pablo.", 2, 26.816, 27.257),
-     ("Esto", 3, 34.321, 34.481), ("lo", 3, 34.501, 34.581), ("edita.", 3, 34.581, 34.901),
      ("¿Ustedes", 4, 43.707, 43.947), ("son", 4, 43.987, 44.127), ("las", 4, 44.507, 44.647), ("darks", 4, 44.727, 45.007), ("de", 4, 45.027, 45.087), ("la", 4, 45.127, 45.187),
      ("perfumería?", 4, 45.227, 45.768), ("¡Obvio!", 5, 45.968, 46.368),
      ("Hada.", 6, 50.30, 50.50)]   # marca de final (no se dice ni se muestra): el pipeline cierra el video en la última palabra
