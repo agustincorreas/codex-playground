@@ -59,8 +59,8 @@ function renderCatalog(){
   }
  }
  if(homes){
-  // Piezas propias de las casas 18 en adelante (catálogo 100+).
-  for(let j=0;j<homeSets.length*4;j++)tile(furniture([homeBase+j,0,0,0,0,[]],true),j,.25,.27)
+  // Piezas propias de las casas 18 en adelante y piezas para todas las casas (catálogo 100+).
+  for(let k=homeBase;k<catalog.length;k++)tile(furniture([k,0,0,0,0,[]],true),k-homeBase,.25,.27)
   fs.writeFileSync('dist/homes.png',PNG.sync.write(img));return
  }
  if(friends){

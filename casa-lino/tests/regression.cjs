@@ -11,7 +11,7 @@ global.ResizeObserver=class{observe(){}}`
 const tests=`global.localStorage={}
 const nodeFs=require('node:fs'),nodeCrypto=require('node:crypto'),{PNG}=require('pngjs')
 // Todas las casas por su número de guardado. Casa Lino es -1 y el 8 queda reservado para ella.
-const allHomes=[-1,0,1,2,3,4,5,6,7,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]
+const allHomes=[-1,0,1,2,3,4,5,6,7,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26]
 function legacySample(w){
  let a=realms[w],item=(k,x,z,v=0,stuff=[])=>[k,x,z,0,v,stuff.map((t,i)=>t<0?null:[t,(i+w+2)%8,0])]
  let signature=[8,16,14,15,27,21,19,9][w]??3
@@ -32,7 +32,7 @@ function loadPrevious(w){
 assert(inMenu&&!kit&&!state,'starts in the menu')
 assert($('modal').innerHTML.includes('Día')&&$('modal').innerHTML.includes('Noche'),'lighting control')
 assert($('modal').innerHTML.includes('class="welcome"')&&$('modal').innerHTML.includes('class="goal"'),'first visit explains the game')
-assert($('modal').innerHTML.includes('Retos 0 / 96')&&(($('modal').innerHTML.match(/newTag/g)||[]).length===6),'star total and new houses')
+assert($('modal').innerHTML.includes('Retos 0 / 108')&&(($('modal').innerHTML.match(/newTag/g)||[]).length===9),'star total and new houses')
 // Sin casa ni misión abierta, los botones del juego llevan al menú en vez de fallar.
 for(const action of [verify,cut,help,nightMode,snap]){inMenu=false;action();assert((inMenu||action===snap)&&!kit&&!state,'button without a house')}
 mainMenu()
@@ -156,9 +156,9 @@ for(let i of allHomes){
  }
  db=JSON.parse(localStorage.lino);openKit(i);assert(kit.night&&medalCount()===4,'progress reload')
 }
-assert(Object.values(db.medals).flat().filter(Boolean).length===96&&starTotal===96,'award')
-kitMenu();assert($('modal').innerHTML.includes('Retos 96 / 96'),'menu total');leaveMenu()
-console.log('All 96 room challenges passed')
+assert(Object.values(db.medals).flat().filter(Boolean).length===108&&starTotal===108,'award')
+kitMenu();assert($('modal').innerHTML.includes('Retos 108 / 108'),'menu total');leaveMenu()
+console.log('All 108 room challenges passed')
 start(4,true)
 for(let i=0;i<6;i++)add(i)
 assert(objs.length===6&&objs.every(o=>o.parent===scene),'mission objects missing')
@@ -228,7 +228,7 @@ console.log('Double taps, all previews, upper floors, drop targets and mission i
 for(let w=-1;w<8;w++){
  openKit(w);kitMenu()
  const html=$('modal').innerHTML
- assert((html.match(/class="miniHouse"/g)||[]).length===24,'twenty-four houses')
+ assert((html.match(/class="miniHouse"/g)||[]).length===27,'twenty-seven houses')
  assert((html.match(/aria-current="true"/g)||[]).length===1,'current house')
  assert(html.includes('class="hereTag"')&&!html.includes('undefined'),'current and valid icons')
  notebook()
@@ -329,8 +329,8 @@ for(let w of allHomes){
  if(w<9)loadPrevious(w)
  assert(JSON.stringify(db.kits[w])===preserved,'archive affected')
 }
-assert(shapes.size===24&&roomTotal===107&&roomTotal===roomCount,'layouts')
-console.log('24 distinct empty houses, 107 rooms, independent saves and archive passed')
+assert(shapes.size===27&&roomTotal===120&&roomTotal===roomCount,'layouts')
+console.log('27 distinct empty houses, 120 rooms, independent saves and archive passed')
 db={};openKit(2);go(3)
 for(const [kind,max] of [[2,6],[6,10],[41,10]]){
  current().pieces=[[kind,0,0,1,0,[]]];focus=0;rebuild()
@@ -379,7 +379,10 @@ assert(work()[0]===88,'drag scratching post')
 console.log('Story props, kittens on desk and shelf, save and reload passed')
 
 // ---- Totales: todo lo que depende de la cantidad de casas tiene que coincidir.
-assert(houseCount===24&&roomCount===107&&missionTotal===28&&catalog.length===homeBase+4*homeSets.length,'totals')
+assert(houseCount===27&&roomCount===120&&missionTotal===28&&catalog.length===homeBase+4*homeSets.length+gifts.length&&catalog.length===141,'totals')
+assert(giftBase===136&&ownBase(18)===100&&ownBase(23)===120&&ownBase(26)===132&&ownBase(27)===141,'piece numbers stay put')
+assert(new Set(catalog.slice(homeBase).map(p=>p[0])).size===catalog.length-homeBase&&catalog.every(p=>p[0]&&p[2]>0&&p[3]>0),'every new piece has its own name and size')
+assert(new Set([24,25,26].map(w=>planFor(w).tasks[0][1])).size===3,'the three newest houses start with different furniture')
 assert(sky.length===houseCount&&motifs.length===houseCount&&scores.length===houseCount,'one sky, one set of retos and one melody per house')
 assert(allHomes.length===houseCount&&allHomes.every(w=>w<0||realms[w]),'every house has a name')
 assert(galleryOrder.length===houseCount&&allHomes.every(w=>galleryOrder.includes(w)),'menu lists every house once')
@@ -401,7 +404,7 @@ console.log('Totals, names, sprite sheets and page checks passed')
 // ---- Casas nuevas: fachada, día y noche, piezas propias, arrastre, vista de cerca y guardado.
 db={}
 for(let w=18;w<houseCount;w++){
- const base=homeBase+4*(w-18),own=[base+2,base+3,base,base+1]
+ const base=ownBase(w),own=[base+2,base+3,base,base+1]
  openKit(w,true)
  assert(plan.kind===homeKinds[w-18]&&plan.rooms.length>=3&&plan.rooms.length<=5&&plan.tasks.length===4,'plan '+w)
  let lamps=0;cottage.traverse(o=>{if(o.isPointLight)lamps++})
@@ -434,7 +437,7 @@ for(let w=18;w<houseCount;w++){
  assert(JSON.stringify(kit)===saved&&db.lastKit===w,'reload '+w)
  kitMenu();assert($('modal').innerHTML.includes(realms[w][0])&&!$('modal').innerHTML.includes('NaN'),'menu card '+w);leaveMenu()
 }
-console.log('Six new houses: roofs, day and night, own pieces, drag, close view, undo and reload passed')
+console.log((houseCount-18)+' new houses: roofs, day and night, own pieces, drag, close view, undo and reload passed')
 
 // ---- Una partida guardada con el build original se abre igual en este.
 const fixture=JSON.parse(nodeFs.readFileSync('tests/fixtures/original-save.json','utf8')),oldSave=JSON.parse(fixture.save)
@@ -485,6 +488,50 @@ for(const [file,hashes] of Object.entries(fixture.tiles)){
 }
 console.log('Original save: 18 houses, '+oldPieces+' pieces, stars, missions, earlier design and every old thumbnail intact')
 
+// ---- Una partida guardada con el build de 24 casas (antes de las casas 24 a 26) se abre igual.
+const fixture24=JSON.parse(nodeFs.readFileSync('tests/fixtures/save-24-houses.json','utf8')),save24=JSON.parse(fixture24.save)
+localStorage.lino=fixture24.save
+db=cleanSave(JSON.parse(localStorage.lino))
+assert(JSON.stringify(db)===fixture24.save,'a healthy 24-house save must not be rewritten')
+kit=null;state=undefined;mainMenu()
+assert($('modal').innerHTML.includes('chooseHome('+save24.lastKit+')')&&($('modal').innerHTML.match(/newTag/g)||[]).length===3,'only the three newest houses are marked as new')
+const ids24=new Set()
+for(const w of Object.keys(save24.homes).map(Number)){
+ openKit(w)
+ assert(JSON.stringify(kit)===JSON.stringify(save24.homes[w]),'24-house save changed '+w)
+ assert(medalCount()===save24.medals[w].filter(Boolean).length,'24-house stars '+w)
+ kit.rooms.forEach((r,i)=>{assert(models[i].length===r.pieces.length,'24-house pieces rebuilt '+w);r.pieces.forEach(p=>ids24.add(p[0]))})
+ const own=styleIds().slice(0,4)
+ assert(own.every(k=>ids24.has(k))&&own.every(k=>catalog[k][0]===fixture24.names[k]),'own pieces kept their numbers and names '+w)
+}
+for(let k=100;k<124;k++)assert(ids24.has(k)&&thumb(k+60).includes(sheetSpot('homePieces',k-100)),'piece '+k+' keeps its picture')
+assert(JSON.stringify(JSON.parse(localStorage.lino).homes)===JSON.stringify(save24.homes)&&JSON.stringify(JSON.parse(localStorage.lino).medals)===JSON.stringify(save24.medals),'24-house save rewritten')
+for(const [file,hashes] of Object.entries(fixture24.tiles)){
+ const img=PNG.sync.read(nodeFs.readFileSync('dist/'+file)),side=file==='houses.png'?352:128
+ hashes.forEach((hash,t)=>assert(tileHash(img,side,t)===hash,'24-house picture changed '+file+' '+t))
+}
+console.log('24-house save: '+ids24.size+' kinds of pieces, stars and every earlier thumbnail intact')
+
+// ---- Piezas para todas las casas: se consiguen en una casa vieja, en una de las 24 y en una nueva.
+for(const w of [-1,0,12,18,23,24,26]){
+ db={};openKit(w);go(0)
+ const big=plan.rooms.reduce((best,r,i)=>r.style!=='deck'&&r.w*r.d>plan.rooms[best].w*plan.rooms[best].d?i:best,plan.rooms.findIndex(r=>r.style!=='deck'))
+ go(big)
+ for(let j=0;j<gifts.length;j++){
+  const k=giftBase+j,group=kitGroups.findIndex(g=>g.includes(k))
+  assert(group>=0&&group<5,'gift '+k+' has a tray')
+  kitCategory(group);assert($('list').innerHTML.includes('buy('+k+')')&&$('list').innerHTML.includes(catalog[k][0]),'gift '+k+' is offered in house '+w)
+  assert(thumb(k+60).includes('homeArt')&&thumb(k+60).includes(sheetSpot('homePieces',k-homeBase)),'gift thumbnail '+k)
+  emptyRoom(true);buy(k);assert(work()[0]===k&&kitValid(work(),focus),'place gift '+k+' in house '+w+' '+$('note').textContent)
+  let meshes=0;models[room][focus].traverse(o=>{if(o.isMesh)meshes++})
+  assert(meshes>=8,'gift model '+k)
+  alter(1);assert(work()[4]===1,'gift takes a colour');alter(0);assert(kitValid(work(),focus),'gift turns')
+  preview(focus);assert(viewer&&viewer.size>0,'gift close view '+k);leaveViewer();finishKit()
+  const saved=JSON.stringify(kit);db=JSON.parse(localStorage.lino);openKit(w);assert(JSON.stringify(kit)===saved&&kit.rooms[big].pieces[0][0]===k,'gift reload '+k);go(big)
+ }
+}
+console.log('Five pieces for every house: offered, placed, tinted, turned and reloaded in old and new houses')
+
 // ---- Partidas rotas: se repara lo que se puede y el juego abre igual.
 for(const junk of ['[]','null','7','"x"','{"homes":5,"medals":[],"kits":"no","awards":3,"last":99,"oldMedals":1}']){
  db=cleanSave(JSON.parse(junk));kit=null;state=undefined
@@ -511,10 +558,10 @@ openKit(20)
  assert(kit.rooms[0].pieces[1][1]===.4&&kit.rooms[0].pieces[1][2]===-.3,'sound piece untouched')}
 start(3);assert(valid(state.pieces[0],0),'far mission piece returns to the room '+state.pieces[0])
 // Girar un mueble recién colocado: se corre lo justo en vez de negarse.
-for(const w of [18,19,20,21,22,23]){
+for(let w=18;w<houseCount;w++){
  db={};openKit(w)
  for(let i=0;i<plan.rooms.length;i++){
-  go(i);buy(100+(w-18)*4)
+  go(i);buy(ownBase(w))
   const before=work().slice(),id=focus
   alter(0)
   assert(focus===id&&work()[3]===before[3]+1&&kitValid(work(),focus),'fresh seat rotates '+w+' room '+i+' '+$('note').textContent)
@@ -602,7 +649,8 @@ assert(state.pieces[sel][5][3][0]===2&&state.mounts.at(-1)[0]===7,'mission conte
 let sounds=[]
 const param={setValueAtTime(v){if(!Number.isFinite(v))throw Error('bad pitch')},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}}
 window.AudioContext=class{currentTime=0;createGain(){return {gain:param,connect(){}}}createOscillator(){return {frequency:param,connect(){},start(t){sounds.push(t)},stop(){}}}}
-for(let k=28;k<32;k++){let l=sounds.length;heard(k,false);assert(sounds.length>=l+8,'instrument '+k)}
+for(const k of [28,29,30,31,xylo]){let l=sounds.length;heard(k,false);assert(sounds.length>=l+8,'instrument '+k)}
+assert(extras(xylo).includes('keys('+xylo+')')&&!extras(giftBase).includes('keys'),'only the xylophone plays');keys(xylo);assert($('modal').innerHTML.includes('Xilófono')&&$('modal').innerHTML.includes('playNote('+xylo+',7)'),'xylophone keyboard');closeDialog()
 audioPanel(2);let countNotes=sounds.length;effect();assert(countNotes===sounds.length,'quiet')
 audioPanel(1);assert(db.song&&sounds.length>countNotes,'song started')
 const setList=new Set(),durations=[]
@@ -618,7 +666,7 @@ for(let j=0;j<houseCount;j++){
  }
  assert(playing!==track&&Math.abs(audioCtx.currentTime-firstTime-seconds)<.25,'automatic transition '+track)
 }
-assert(setList.size===24&&houseCount===24,'playlist repeated')
+assert(setList.size===27&&houseCount===27,'playlist repeated')
 console.log('Full playlist passed',Math.round(Math.min(...durations)),Math.round(Math.max(...durations)),'seconds')
 for(let w=0;w<houseCount;w++){
  openKit(w===8?-1:w)

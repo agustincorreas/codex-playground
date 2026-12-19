@@ -47,7 +47,7 @@ dialog::backdrop{background:#291f1bc4;backdrop-filter:blur(3px)}
 .landscape{position:relative;display:block;width:100%;aspect-ratio:1.26;overflow:hidden;background:radial-gradient(circle at 83% 17%,#fff7d0 0 6%,#fff4cd42 6.5% 10%,transparent 11%),linear-gradient(165deg,var(--sky),var(--land))}
 .landscape:before,.landscape:after{content:"";position:absolute;width:120%;height:52%;left:-40%;bottom:-29%;border-radius:100%;background:#fffbe875;transform:rotate(8deg)}
 .landscape:after{bottom:-32%;left:8%;transform:rotate(-12deg);background:#342a4a21}
-.miniHouse{position:absolute;display:block;width:96%;left:2%;bottom:-11%;aspect-ratio:1;background-image:url(houses.png);background-size:300% 800%;background-repeat:no-repeat;filter:drop-shadow(0 3px 2px #24100542);z-index:1}
+.miniHouse{position:absolute;display:block;width:96%;left:2%;bottom:-11%;aspect-ratio:1;background-image:url(houses.png);background-size:300% 900%;background-repeat:no-repeat;filter:drop-shadow(0 3px 2px #24100542);z-index:1}
 .hereTag{position:absolute;left:5px;top:5px;z-index:2;color:white;background:var(--forest);padding:3px 7px;border-radius:13px;font-size:10px}
 .hereTag .ico{width:14px;height:14px}
 .houseCard b{display:flex;align-items:center;justify-content:center;padding:4px 5px 2px;font:700 clamp(13px,3.8vw,17px)/1.1 Georgia;min-height:2.7em;text-wrap:balance}
@@ -138,7 +138,7 @@ dialog.mainPicker.moonlit{--menu-bg:#19253e;--title:#fff0cc;--muted:#cecde5;--ra
 #removePiece .ico{color:#ab3629}
 
 .houseCard small{font-size:11px;font-weight:600;line-height:1.1;margin:0 0 6px}
-.roomShot{display:block;width:70px;height:70px;margin:auto;background:url(rooms.png) no-repeat;background-size:600% 1800%;filter:drop-shadow(0 3px 2px #40261024);pointer-events:none}
+.roomShot{display:block;width:70px;height:70px;margin:auto;background:url(rooms.png) no-repeat;background-size:600% 2000%;filter:drop-shadow(0 3px 2px #40261024);pointer-events:none}
 #list button.roomChip{flex:0 0 auto;max-width:120px;white-space:normal}
 .roomChip span:nth-child(2){max-width:104px}
 @media(max-height:740px){.roomShot{width:49px;height:49px}}
@@ -172,7 +172,7 @@ dialog.mainPicker.moonlit{--menu-bg:#19253e;--title:#fff0cc;--muted:#cecde5;--ra
 
 /* Láminas de las casas nuevas. Las filas de houses.png, rooms.png y homes.png salen de
    los totales de plans.js; tests/regression.cjs comprueba que coincidan con este archivo. */
-.thumb.homeArt{background-image:url(homes.png);background-size:800% 300%}
+.thumb.homeArt{background-image:url(homes.png);background-size:800% 600%}
 
 /* Zonas táctiles de 44 px como mínimo */
 button{min-height:44px}

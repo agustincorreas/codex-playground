@@ -96,7 +96,20 @@ const plans=[
  {kind:'hive',stairs:4.6,rooms:[
   ['Cocina de miel',0,0,7.4,5.8],['Jardín de flores',-6,0,4.6,5,'deck'],
   ['Taller de cera',0,1,6.2,5.2],['Celda real',0,2,4.8,4.4]],
-  tasks:[[0,41],[3,39],[1,43],[2,40]]}
+  tasks:[[0,41],[3,39],[1,43],[2,40]]},
+ // Casas 24 a 26. Cada una empieza por un mueble distinto en su primer reto.
+ {kind:'lookout',stairs:3.6,rooms:[
+  ['Refugio de la entrada',0,0,5.6,5.2],['Sala de mapas',0,1,5.2,5],
+  ['Dormitorio del bosque',0,2,4.8,4.8],['Mirador',0,3,4.6,4.4]],
+  tasks:[[1,6],[0,41],[3,43],[2,40]]},
+ {kind:'thrush',stairs:-5.8,rooms:[
+  ['Cocina de las tortas',-2.3,0,5.4,5.6],['Sala de canto',2.9,0,5,5.4],['Porche de las hamacas',7.7,0,4.6,5,'deck'],
+  ['Cuarto de los pichones',-2.3,1,5.4,5],['Altillo de las plumas',2.9,1,5,4.8]],
+  tasks:[[0,41],[4,39],[2,43],[3,40]]},
+ {kind:'wool',stairs:-5.5,rooms:[
+  ['Cocina del trébol',-2.4,0,4.6,5.2],['Sala de la estufa',2.3,0,4.8,5.4],['Jardín de tréboles',7,0,4.6,5,'deck'],
+  ['Cuarto de los ovillos',0,1,6.4,5]],
+  tasks:[[1,2],[0,41],[2,43],[3,40]]}
 ]
 // Totales derivados del plano. El juego y las pruebas los usan en vez de números fijos.
 export const houseCount=plans.length,roomCount=plans.reduce((n,p)=>n+p.rooms.length,0)
