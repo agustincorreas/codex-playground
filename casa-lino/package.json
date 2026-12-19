@@ -6,7 +6,7 @@
     "build": "esbuild main.js --bundle --minify --outfile=dist/app.js",
     "test": "node tests/regression.cjs",
     "icons": "node tools/icons.cjs",
-    "catalog": "node tools/catalog.cjs && node tools/catalog.cjs --extras && node tools/catalog.cjs --decor && node tools/catalog.cjs --friends && node tools/catalog.cjs --houses && node tools/catalog.cjs --rooms"
+    "catalog": "node tools/catalog.cjs && node tools/catalog.cjs --extras && node tools/catalog.cjs --decor && node tools/catalog.cjs --friends && node tools/catalog.cjs --houses && node tools/catalog.cjs --rooms && node tools/catalog.cjs --homes"
   },
   "dependencies": {"three":"0.170.0"},
   "devDependencies": {"esbuild":"0.28.2","lucide-static":"0.468.0","pngjs":"7.0.0"}

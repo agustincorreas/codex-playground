@@ -70,8 +70,36 @@ const plans=[
  {kind:'orbit',stairs:-6.3,rooms:[
   ['Hangar',0,0,7.6,5.4],['Jardín orbital',-2.6,1,5.2,5.1],['Cápsula',2.6,1,5.2,5.1],
   ['Centro de control',0,2,7,4.6]],
-  tasks:[[0,41],[3,6],[2,43],[1,40]]}
+  tasks:[[0,41],[3,6],[2,43],[1,40]]},
+ // Casas 18 a 23. Se agregan siempre al final para no mover los índices guardados.
+ {kind:'gelato',stairs:6.4,rooms:[
+  ['Mostrador',-1.9,0,6.4,5.6],['Fábrica de helado',3.4,0,4.2,5],
+  ['Terraza de las copas',-2.8,1,4.6,4.4,'deck'],['Cuarto de la osa',2.4,1,5.8,5]],
+  tasks:[[0,41],[2,42],[3,43],[1,40]]},
+ {kind:'carousel',stairs:-7.8,rooms:[
+  ['Pista del carrusel',0,0,6.6,6.2,'vault'],['Camarín',-5.1,0,3.6,4.6],['Establo de nubes',5.2,0,3.8,4.8],
+  ['Taller de cintas',-5.1,1,3.6,4.6],['Mirador de la feria',5.2,1,3.8,4.6,'deck']],
+  tasks:[[0,41],[1,39],[4,43],[3,6]]},
+ {kind:'barn',stairs:7.9,rooms:[
+  ['Huerta',-5.6,0,4.4,5,'deck'],['Cocina de campo',-.6,0,5.6,5.6],['Granero',4.6,0,4.8,5.8],
+  ['Altillo del heno',1.8,1,7.2,5.2]],
+  tasks:[[1,41],[2,4],[0,43],[3,40]]},
+ {kind:'sub',stairs:7.7,rooms:[
+  ['Sala de máquinas',-5,0,4.4,4.8],['Laboratorio marino',-.2,0,5.2,5],['Camarote',4.6,0,4.4,4.8],
+  ['Puente de mando',4.6,1,4.4,4.4]],
+  tasks:[[1,41],[3,6],[2,43],[0,40]]},
+ {kind:'den',stairs:-5.7,rooms:[
+  ['Cueva comedor',-1.6,0,6.4,5.8],['Museo de huesos',4,0,4.8,5],
+  ['Nido',-2.2,1,5.2,4.8],['Mirador del volcán',2.9,1,5,4.4,'deck'],
+  ['Guarida de Roco',-2.2,2,4.4,4.2]],
+  tasks:[[0,41],[2,2],[4,43],[1,40]]},
+ {kind:'hive',stairs:4.6,rooms:[
+  ['Cocina de miel',0,0,7.4,5.8],['Jardín de flores',-6,0,4.6,5,'deck'],
+  ['Taller de cera',0,1,6.2,5.2],['Celda real',0,2,4.8,4.4]],
+  tasks:[[0,41],[3,39],[1,43],[2,40]]}
 ]
+// Totales derivados del plano. El juego y las pruebas los usan en vez de números fijos.
+export const houseCount=plans.length,roomCount=plans.reduce((n,p)=>n+p.rooms.length,0)
 export function planFor(world){
  const plan=plans[world<0?8:world]
  if(plan.bounds)return plan

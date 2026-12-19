@@ -5,7 +5,10 @@ const setup=fs.readFileSync('tests/regression.cjs','utf8').split('const setup=`'
 const source=fs.readFileSync('main.js','utf8').replace(/new T.WebGLRenderer\(.*?\)/,'{shadowMap:{},setSize(){},setPixelRatio(){},render(){}}')
 function renderCatalog(){
  const {PNG}=require('pngjs'),fs=require('node:fs')
- const friends=process.argv.includes('--friends'),decor=process.argv.includes('--decor'),extra=process.argv.includes('--extras'),houses=process.argv.includes('--houses'),interiors=process.argv.includes('--rooms'),cols=friends?5:decor?8:extra?4:houses?3:interiors?6:8,side=houses?352:128,aa=houses?2:3,N=side*aa,img=new PNG({width:side*cols,height:side*(friends?4:extra?1:interiors?14:houses?6:cols)})
+ const friends=process.argv.includes('--friends'),decor=process.argv.includes('--decor'),extra=process.argv.includes('--extras'),houses=process.argv.includes('--houses'),interiors=process.argv.includes('--rooms'),homes=process.argv.includes('--homes')
+ // Las láminas de casas, ambientes y piezas nuevas crecen por filas: los mosaicos anteriores no cambian de lugar.
+ const cols=friends?5:decor?8:extra?4:houses?sheets.houses[0]:interiors?sheets.rooms[0]:8,side=houses?352:128,aa=houses?2:3,N=side*aa
+ const img=new PNG({width:side*cols,height:side*(friends?4:extra?1:interiors?sheets.rooms[1]:houses?sheets.houses[1]:homes?sheets.homePieces[1]:cols)})
  const key=new T.Vector3(-.45,.85,.66).normalize()
  function tile(model,id,angle=.38,tilt=.36){
   let meshes=[],bounds=new T.Box3()
@@ -55,6 +58,11 @@ function renderCatalog(){
    if(A){img.data[out]=R/A;img.data[out+1]=G/A;img.data[out+2]=B/A;img.data[out+3]=255*A/(aa*aa)}
   }
  }
+ if(homes){
+  // Piezas propias de las casas 18 en adelante (catálogo 100+).
+  for(let j=0;j<homeSets.length*4;j++)tile(furniture([homeBase+j,0,0,0,0,[]],true),j,.25,.27)
+  fs.writeFileSync('dist/homes.png',PNG.sync.write(img));return
+ }
  if(friends){
   for(let j=0;j<16;j++)tile(furniture([84+j,0,0,0,0,[]],true),j,.25,.27)
   for(let j=0;j<3;j++){
@@ -82,7 +90,7 @@ function renderCatalog(){
   return
  }
  if(interiors){
-  for(let i=0;i<18;i++){
+  for(let i=0;i<houseCount;i++){
    openKit(i===8?-1:i)
    rooms.forEach((g,j)=>tile(g,plan.offset+j,-.19,.29))
   }
@@ -90,7 +98,7 @@ function renderCatalog(){
   return
  }
  if(houses){
-  for(let i=0;i<18;i++){
+  for(let i=0;i<houseCount;i++){
    openKit(i===8?-1:i)
    tile(cottage,i,-.13,.14)
   }
@@ -105,7 +113,15 @@ function renderCatalog(){
   tile(base,44+i,.35,[1,13].includes(i)?.81:.35)
  }
  root=scene
- rooms.slice(0,4).forEach((g,i)=>tile(g,i+60,i%2?-.16:.16,.27))
+ // Las fichas 60 a 63 son los cuatro ambientes de los «Diseños anteriores». Ese plano ya no
+ // se puede armar desde cero, así que se conservan tal cual están en la lámina publicada.
+ const before=fs.existsSync('dist/catalog.png')?PNG.sync.read(fs.readFileSync('dist/catalog.png')):null
+ if(before&&before.width===img.width&&before.height===img.height){
+  for(let id=60;id<64;id++)for(let y=0;y<side;y++){
+   const from=4*((Math.floor(id/cols)*side+y)*img.width+id%cols*side)
+   before.data.copy(img.data,from,from,from+side*4)
+  }
+ }else rooms.slice(0,4).forEach((g,i)=>tile(g,i+60,i%2?-.16:.16,.27))
  fs.writeFileSync('dist/catalog.png',PNG.sync.write(img))
 }
 const out=esbuild.buildSync({stdin:{contents:setup+'\n'+source+'\n;('+renderCatalog.toString()+')()',resolveDir:process.cwd()},external:['pngjs'],bundle:true,platform:'node',write:false})
