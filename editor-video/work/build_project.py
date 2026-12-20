@@ -52,7 +52,7 @@ HIDE = {}         # {sentence: "phrase"}: spoken words covered by a title (no ca
 CAP_DY = {}       # {sentence: px}: captions of that sentence move down (+) or up (-) so they never sit on the product, the box or a title
 exec(open(f"{VIDEO}/plan.py").read())
 # the picture holds on a clean frame under the end card, just after the last word has finished
-_last_e = te(*END_WORD) if END_WORD else WORDS[-1]["e"]
+_last_e = float(OPT["end_at"]) if "end_at" in OPT else te(*END_WORD) if END_WORD else WORDS[-1]["e"]   # end_at: el plan fija el final (cola sin palabras)
 FREEZE_AT = min(_last_e + 0.05, SPEECH_END - 0.04)
 DUR = FREEZE_AT + float(OPT.get("end_hold", END_HOLD))
 

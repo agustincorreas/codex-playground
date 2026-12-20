@@ -1,0 +1,11 @@
+[
+ {
+  "file": "owner/ya_map.png",
+  "source": "Mapa propio; direcciones de los 4 locales tomadas del pie de yasminaste.com.ar (Haedo, Castelar, Villa Crespo, Palermo)"
+ },
+ {
+  "file": "owner/ya_site.png",
+  "source_url": "https://yasminaste.com.ar/",
+  "source": "Captura de la portada del sitio (20/12/2026)"
+ }
+]

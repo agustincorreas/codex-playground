@@ -1,1 +1,1 @@
-{"drop": [[70,70,"'Gracias' final: Facu ya sale de cuadro"]], "pause": {"sentence": 0.24, "clause": 0.17, "inner": 0.12}, "min_removal": 0.24, "tail_share": 0.58, "thr_db": -46.0, "lead_in": 0.36, "lead_out": 0.4}
+{"drop": [[70, 70, "'Gracias' final: queda de fondo bajo el título de envíos"]], "pause": {"sentence": 0.24, "clause": 0.17, "inner": 0.12}, "min_removal": 0.24, "tail_share": 0.58, "thr_db": -46.0, "lead_in": 0.36, "lead_out": 1.95}
