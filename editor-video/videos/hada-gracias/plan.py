@@ -27,4 +27,4 @@ def plan():
     brand_badge(ts(8, "en la tienda") - 0.05, sent_span(8)[1] + 0.25, "Yasmin Aste", kicker="Disponible en")
 
 # grabación muy baja (picos de -23 dBFS): se sube antes de la cadena de voz para que el expansor no muerda inicios y finales suaves
-OPT["voice_chain"] = "volume=8dB," + VOICE
+OPT["voice_chain"] = "volume=12dB," + VOICE
