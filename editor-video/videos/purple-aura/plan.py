@@ -1,6 +1,8 @@
 # Purple Aura (Huelepectacular) — "el perfume del GTA". Toma de pie, plano abierto, frasco violeta. Tema: purple.
 # El orador está al centro-izquierda y la pared libre queda a su DERECHA: las tarjetas van en esa columna (212 px), detrás de él.
 HFLIP = False
+# reencuadre pedido por el dueño: se recortan 120 px (de 1080) del borde izquierdo para sacar los almohadones; zoom 1,125 sobre el crudo 4K
+OPT["src_crop"] = "crop=1920:3414:240:170"
 END_WORD = (19, "video")
 # pedido del dueño: audio ORIGINAL, sin limpieza de ruido (de fondo suena música y tiene que oírse): sin filtros, sin compuerta,
 # sin compresores y sin atenuar las pausas; solo se lleva el nivel a -14 LUFS
@@ -9,7 +11,7 @@ AUDIO = {"pause_duck_db": 0.0, "pause_duck_soft_db": 0.0}
 EMPH = {"gta", "fanatizado", "historia", "dulce", "nochero", "atencion", "proyecta", "lejos", "comentarios", "cumplidos", "proyecte", "rico",
         "verdad", "gusta", "lavanda", "especiada", "amaderada", "vainilla", "inspiracion", "potente", "tremendo", "fuerte", "miami", "vice", "city",
         "online", "descripcion"}
-CAP_DY = {17: -270, 19: 260}
+CAP_DY = {17: -270, 19: 310}
 HIDE = {4: "Purple Aura de mi amigo Huelepectacular", 17: "huele.com.ar"}
 CAPTIONS = {
  0: "el~ perfume | del~ *GTA* | para~ mí | es~ este",
@@ -26,7 +28,7 @@ CAPTIONS = {
 
 def plan():
     global LEFT, SAFE, column, AY, POP_SND
-    AY = 380; C = 540; AXH = 560            # ojos / centro del cuadro / ancla de zoom
+    AY = 332; C = 540; AXH = 495            # ojos / centro del cuadro / ancla de zoom
     RIGHT = 1080 - 72 - 212                 # columna libre a la derecha del orador
     column = lambda *a, **k: 212
     LEFT = RIGHT
@@ -44,7 +46,7 @@ def plan():
     hook_tag(ts(0, "para") - 0.02, "El perfume del juego", "¿A qué huele<br>el GTA VI?", top=760, size=120)
     # ---- producto y marca (en letras)
     t = ts(4, "Purple")
-    lockup(t, ts(4, "Aura,") + 0.12, ts(4, "Huelepectacular?"), next_cut(t) - 0.20, "PURPLE AURA", '<span style="white-space:nowrap;font-size:.5em">Extrait de Parfum</span>', "Huelepectacular", cx=C, top=1185)
+    lockup(t, ts(4, "Aura,") + 0.12, ts(4, "Huelepectacular?"), next_cut(t) - 0.20, "PURPLE AURA", '<span style="white-space:nowrap;font-size:.5em">Extrait de Parfum</span>', "Huelepectacular", cx=C, top=1235)
     # ---- perfil
     check_list(ts(5, "dulce,") - 0.08, ts(5, "que dura") - 0.10, "Perfil",
                [("Dulce", ts(5, "dulce,")), ("Nochero", ts(5, "nochero,")), ("Para salir", ts(5, "salir,"))])
