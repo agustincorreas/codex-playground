@@ -1,0 +1,9 @@
+[
+ {"file": "fragrantica/note_lavender.jpg", "source_url": "https://fimgs.net/mdimg/sastojci/o.1.jpg", "source": "Fragrantica (CDN fimgs.net)"},
+ {"file": "fragrantica/note_cedar.jpg", "source_url": "https://fimgs.net/mdimg/sastojci/o.41.jpg", "source": "Fragrantica (CDN fimgs.net)", "notes": "Usada para el acorde amaderado"},
+ {"file": "fragrantica/note_vanilla.jpg", "source_url": "https://fimgs.net/mdimg/sastojci/o.74.jpg", "source": "Fragrantica (CDN fimgs.net)"},
+ {"file": "fragrantica/bottle_bir_extradose.png", "source_url": "https://fimgs.net/mdimg/perfume/o.101383.jpg", "source": "Fragrantica (CDN fimgs.net)",
+  "notes": "Valentino Born in Roma Extradose Uomo (2025), id 101383. Recorte sin fondo (umbral sobre blanco), 2x. Pasa por detrás con flyby, sin nombre."},
+ {"file": "stock/broll_miami.jpg", "source_url": "https://mixkit.co/free-stock-video/night-lights-across-miami-12028/", "source": "Mixkit",
+  "license": "Mixkit Stock Video Free License", "notes": "Hoja de sprites: work/sprite.py, 9 columnas, 102 cuadros, 675x347 (desde 1,0 s, 3,4 s)"}
+]

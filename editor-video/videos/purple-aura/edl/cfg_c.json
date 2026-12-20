@@ -1,0 +1,35 @@
+{
+ "drop": [
+  [
+   44,
+   46,
+   "arranque en falso («tiene, para mí,»)"
+  ],
+  [
+   209,
+   227,
+   "toma repetida (la frase siguiente es la misma, completa)"
+  ],
+  [
+   272,
+   282,
+   "toma repetida del cierre"
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -33.0,
+ "lead_in": 0.08,
+ "lead_out": 0.2,
+ "manual": {
+  "208": {
+   "out": 71.3,
+   "in": 79.37
+  }
+ }
+}
