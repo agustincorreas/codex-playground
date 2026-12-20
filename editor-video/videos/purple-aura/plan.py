@@ -2,8 +2,10 @@
 # El orador está al centro-izquierda y la pared libre queda a su DERECHA: las tarjetas van en esa columna (212 px), detrás de él.
 HFLIP = False
 END_WORD = (19, "video")
-# el crudo tiene zumbido de red (50/100 Hz): filtro más alto y dos muescas antes del resto de la cadena de voz
-VOICE = VOICE.replace("highpass=f=85:poles=2", "highpass=f=115:poles=2,highpass=f=115:poles=2,equalizer=f=100:t=q:w=8:g=-18,equalizer=f=50:t=q:w=4:g=-18")
+# pedido del dueño: audio ORIGINAL, sin limpieza de ruido (de fondo suena música y tiene que oírse): sin filtros, sin compuerta,
+# sin compresores y sin atenuar las pausas; solo se lleva el nivel a -14 LUFS
+VOICE = "pan=mono|c0=0.5*c0+0.5*c1"
+AUDIO = {"pause_duck_db": 0.0, "pause_duck_soft_db": 0.0}
 EMPH = {"gta", "fanatizado", "historia", "dulce", "nochero", "atencion", "proyecta", "lejos", "comentarios", "cumplidos", "proyecte", "rico",
         "verdad", "gusta", "lavanda", "especiada", "amaderada", "vainilla", "inspiracion", "potente", "tremendo", "fuerte", "miami", "vice", "city",
         "online", "descripcion"}
