@@ -2,7 +2,7 @@
 # sin cortes internos, pocos gráficos (título, nombre, dos listas arriba a la izquierda sobre la cortina, detrás de ellos).
 HFLIP = False
 END_WORD = (6, "Argentina")
-OPT["end_at"] = 23.85     # la cola (el "gracias" de fondo) queda bajo el título de envíos
+OPT["end_hold"] = 0.9     # el dueño pidió cortar el final (se quedaban mirando a cámara); el título de envíos queda sobre el último cuadro
 EMPH = {"hada", "citrico", "floral", "limpio", "sutil", "elegante", "espectacular", "riquisimo", "corazon", "online", "argentina"}
 HIDE = {1: "Hada"}
 CAPTIONS = {
