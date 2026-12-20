@@ -47,9 +47,15 @@ def plan():
     # ---- producto y marca (en letras)
     t = ts(4, "Purple")
     lockup(t, ts(4, "Aura,") + 0.12, ts(4, "Huelepectacular?"), next_cut(t) - 0.20, "PURPLE AURA", '<span style="white-space:nowrap;font-size:.5em">Extrait de Parfum</span>', "Huelepectacular", cx=C, top=1235)
-    # ---- perfil
-    check_list(ts(5, "dulce,") - 0.08, ts(5, "que dura") - 0.10, "Perfil",
-               [("Dulce", ts(5, "dulce,")), ("Nochero", ts(5, "nochero,")), ("Para salir", ts(5, "salir,"))])
+    # ---- cutaways IN FRONT of him (owner: city at night, club, luxury cars; "que se vean en el frente")
+    def cut(sp, n, t, t_out, label=None, db=None):
+        global LEFT
+        LEFT = 72; broll("stock/" + sp, t, t_out, 9, n, 624, 780, y=570, h=930, label=label, layer="front", snd_db=db); LEFT = RIGHT
+    cut("fr_auto_azul.jpg", 51, ts(1, "que me") - 0.04, next_cut(ts(1, "que me")) - 0.22)
+    cut("fr_palmera.jpg", 65, ts(1, "probablemente") - 0.04, te(1, "historia,") + 0.06, label="Vice City")
+    cut("fr_boliche.jpg", 60, ts(5, "nochero,") - 0.06, ts(5, "que llama") - 0.06)
+    cut("fr_auto_rojo.jpg", 36, ts(5, "que llama") - 0.06, te(5, "atención,") - 0.02, db=-99)
+    # (the "Perfil" list went away: the cutaways below fill that stretch)
     t8 = ts(5, "8")
     ring_card(ts(5, "que dura") - 0.02, te(5, "comentarios.") + 0.05, "Duración", "+8", "Y proyecta", 8 / 12, t_fill=t8 - 0.04, unit="h")
     # ---- qué necesita un perfume para generar cumplidos
@@ -65,10 +71,12 @@ def plan():
     # ---- el perfume al que recuerda: pasa por detrás, sin nombre
     flyby("fragrantica/bottle_bir_extradose.png", ts(12, "Valentino") - 0.05)
     # ---- una noche por Miami / Vice City
-    LEFT = 72
-    broll("stock/broll_miami.jpg", ts(16, "una noche") - 0.05, te(16, "City,") + 0.35, 9, 102, 675, 347, label="Miami · Vice City")
-    LEFT = RIGHT
+    t = ts(16, "para salir") - 0.05
+    cut("fr_auto_neon.jpg", 35, t, ts(16, "por Miami") - 0.04)
+    cut("fr_miami.jpg", 30, ts(16, "por Miami") - 0.04, ts(16, "o por") - 0.04, label="Miami", db=-99)
+    cut("fr_dj.jpg", 39, ts(16, "o por") - 0.04, te(16, "City,") + 0.22, label="Vice City", db=-99)
     # ---- dónde se consigue
     t = ts(17, "huele.com.ar")
     big_title(t, next_cut(t) - 0.19, '<span style="font-size:.40em">huele.com.ar</span>', "Solo&nbsp;online", cx=C, top=790, hit=(-27.0, -28.0))
-    for e in SFX: e["k100"] -= 1.5
+    SFX[:] = [e for e in SFX if e["k100"] > -90]
+    for e in SFX: e["k100"] -= 1.5 + (2.0 if e["name"] == "whoosh_short" and abs(e["t"] - (ts(5, "que dura") - 0.02)) < 0.05 else 0)

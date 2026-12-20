@@ -1,9 +1,73 @@
 [
- {"file": "fragrantica/note_lavender.jpg", "source_url": "https://fimgs.net/mdimg/sastojci/o.1.jpg", "source": "Fragrantica (CDN fimgs.net)"},
- {"file": "fragrantica/note_cedar.jpg", "source_url": "https://fimgs.net/mdimg/sastojci/o.41.jpg", "source": "Fragrantica (CDN fimgs.net)", "notes": "Usada para el acorde amaderado"},
- {"file": "fragrantica/note_vanilla.jpg", "source_url": "https://fimgs.net/mdimg/sastojci/o.74.jpg", "source": "Fragrantica (CDN fimgs.net)"},
- {"file": "fragrantica/bottle_bir_extradose.png", "source_url": "https://fimgs.net/mdimg/perfume/o.101383.jpg", "source": "Fragrantica (CDN fimgs.net)",
-  "notes": "Valentino Born in Roma Extradose Uomo (2025), id 101383. Recorte sin fondo (umbral sobre blanco), 2x. Pasa por detrás con flyby, sin nombre."},
- {"file": "stock/broll_miami.jpg", "source_url": "https://mixkit.co/free-stock-video/night-lights-across-miami-12028/", "source": "Mixkit",
-  "license": "Mixkit Stock Video Free License", "notes": "Hoja de sprites: work/sprite.py, 9 columnas, 102 cuadros, 675x347 (desde 1,0 s, 3,4 s)"}
+ {
+  "file": "fragrantica/note_lavender.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.1.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "fragrantica/note_cedar.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.41.jpg",
+  "source": "Fragrantica (CDN fimgs.net)",
+  "notes": "Usada para el acorde amaderado"
+ },
+ {
+  "file": "fragrantica/note_vanilla.jpg",
+  "source_url": "https://fimgs.net/mdimg/sastojci/o.74.jpg",
+  "source": "Fragrantica (CDN fimgs.net)"
+ },
+ {
+  "file": "fragrantica/bottle_bir_extradose.png",
+  "source_url": "https://fimgs.net/mdimg/perfume/o.101383.jpg",
+  "source": "Fragrantica (CDN fimgs.net)",
+  "notes": "Valentino Born in Roma Extradose Uomo (2025), id 101383. Recorte sin fondo (umbral sobre blanco), 2x. Pasa por detrás con flyby, sin nombre."
+ },
+ {
+  "file": "stock/fr_auto_azul.jpg",
+  "source_url": "https://assets.mixkit.co/videos/35577/35577-720.mp4",
+  "source": "Mixkit, clip 35577 (blue luxury sports car in a garage)",
+  "license": "Mixkit Stock Video Free License",
+  "notes": "Hoja de sprites work/sprite.py 624x780, 9 columnas, 30 fps; desde 0,5 s, 51 cuadros"
+ },
+ {
+  "file": "stock/fr_palmera.jpg",
+  "source_url": "https://assets.mixkit.co/videos/5391/5391-720.mp4",
+  "source": "Mixkit, clip 5391 (retro 80s neon palm tree)",
+  "license": "Mixkit Stock Video Free License",
+  "notes": "Hoja de sprites work/sprite.py 624x780, 9 columnas, 30 fps; desde 1,0 s, 64 cuadros"
+ },
+ {
+  "file": "stock/fr_boliche.jpg",
+  "source_url": "https://assets.mixkit.co/videos/303/303-1080.mp4",
+  "source": "Mixkit, clip 303 (couple dancing in nightclub)",
+  "license": "Mixkit Stock Video Free License",
+  "notes": "Hoja de sprites work/sprite.py 624x780, 9 columnas, 30 fps; desde 10,5 s, 60 cuadros"
+ },
+ {
+  "file": "stock/fr_auto_rojo.jpg",
+  "source_url": "https://assets.mixkit.co/videos/35576/35576-720.mp4",
+  "source": "Mixkit, clip 35576 (red luxury sports car with a spotlight)",
+  "license": "Mixkit Stock Video Free License",
+  "notes": "Hoja de sprites work/sprite.py 624x780, 9 columnas, 30 fps; desde 2,0 s, 36 cuadros"
+ },
+ {
+  "file": "stock/fr_auto_neon.jpg",
+  "source_url": "https://assets.mixkit.co/videos/44545/44545-1080.mp4",
+  "source": "Mixkit, clip 44545 (stylish woman sitting on a sports car)",
+  "license": "Mixkit Stock Video Free License",
+  "notes": "Hoja de sprites work/sprite.py 624x780, 9 columnas, 30 fps; desde 6,3 s, 34 cuadros"
+ },
+ {
+  "file": "stock/fr_miami.jpg",
+  "source_url": "https://assets.mixkit.co/videos/11816/11816-720.mp4",
+  "source": "Mixkit, clip 11816 (Miami night life)",
+  "license": "Mixkit Stock Video Free License",
+  "notes": "Hoja de sprites work/sprite.py 624x780, 9 columnas, 30 fps; desde 1,0 s, 30 cuadros"
+ },
+ {
+  "file": "stock/fr_dj.jpg",
+  "source_url": "https://assets.mixkit.co/videos/832/832-1080.mp4",
+  "source": "Mixkit, clip 832 (DJ at a nightclub mixing music)",
+  "license": "Mixkit Stock Video Free License",
+  "notes": "Hoja de sprites work/sprite.py 624x780, 9 columnas, 30 fps; desde 0,4 s, 36 cuadros"
+ }
 ]

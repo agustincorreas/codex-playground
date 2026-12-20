@@ -300,8 +300,9 @@ def country_badge(t, t_out, country, flag, kicker="Origen"):
 
 # ===================================================================================================================== INFOGRAPHICS
 # Extra blocks for rhythm: a moving picture behind the speaker, gauges, comparisons, a map. Same slot, same glass, same sounds.
-def broll(sprite, t, t_out, cols, frames, fw, fh, fps=30, y=292, h=520, label=None, snd_db=None):
+def broll(sprite, t, t_out, cols, frames, fw, fh, fps=30, y=292, h=520, label=None, snd_db=None, layer="back"):
     """A stock clip playing in a wide panel BEHIND the speaker (he stays in front through the matte).
+    layer="front" puts it IN FRONT of him as a cutaway card (captions stay above it).
     sprite = sheet made by work/sprite.py; keep it short (2-3 s) and never together with cards."""
     src = asset(sprite)
     if not src: return
@@ -310,7 +311,9 @@ def broll(sprite, t, t_out, cols, frames, fw, fh, fps=30, y=292, h=520, label=No
     item(t - 0.05, t_out + 0.3, f"""<div class="abs broll" style="left:{LEFT}px;top:{y}px;width:{w}px;height:{h}px" {d(in_=t, anim="scale", dur=0.40, out=t_out, outanim="fade", outdur=0.22)}>
       <div style="position:absolute;left:{(w - fw * k) / 2:.1f}px;top:{(h - fh * k) / 2:.1f}px;width:{fw}px;height:{fh}px;transform:scale({k:.4f});transform-origin:0 0">
         <div style="width:{fw}px;height:{fh}px;background-image:url('{src}');background-repeat:no-repeat;opacity:1 !important" {d(in_=t - 0.05, anim="none", sprite=f"{cols},{frames},{fps},{fw},{fh}")}></div></div>
-      <div class="broll-shade"></div>{chip}</div>""", layer="back")
+      <div class="broll-shade"></div>{chip}</div>""", layer=layer)
+    if layer == "front":   # under the captions and every other card: move it before them, keeping the order among cutaways
+        global _NFRONT; _NFRONT = globals().get("_NFRONT", 0); ITEMS.insert(_NFRONT, ITEMS.pop()); _NFRONT += 1
     LAYOUT.append(("b-roll", round(t, 2), round(t_out, 2), w))
     snd(t, "whoosh_soft", CARD_SND - 1.0 if snd_db is None else snd_db, pre=0.22)
 
