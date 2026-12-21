@@ -137,6 +137,11 @@ dueño que lo haga: resolverlo solo.
       por qué costar 300 lucas. Este cuesta 40. Te digo qué me pareció."). Sin hashtags y sin adelantar el veredicto.
       Si el video abre con una intro misteriosa, no nombrar el perfume en el texto ni en el título de TikTok.
     - Etiqueta de marca o colaboración: solo si el dueño lo indica.
+    - **Colaboración pagada** (regla clave, 21/12/2026): antes de programar, preguntar si el video es una colaboración
+      paga con la marca. Si lo es, en TikTok va la etiqueta de colaboración pagada (`tiktokData.commercialContentThirdParty: true`)
+      y la cuenta de la marca etiquetada en TikTok y en Instagram. Los videos de **Ajmal** son colaboración pagada con
+      **Ajmal USA** (21/12/2026: Aurum Summer salió sin la etiqueta y sin mencionarlos). Un video ya publicado no se
+      puede cambiar desde Metricool: hay que avisarle al dueño para que lo corrija en la app.
     - Archivo: va **el render original, sin recomprimir**. El editado ya está en Drive (paso 9), así que si el dueño
       lo programa a mano lo elige desde Drive en Metricool. Si lo programa la sesión, usar Git LFS
       (probado el 4/12/2026: Metricool **no** toma el link de Drive de un video de 228 MB, ni el `directUrl` ni el
