@@ -60,6 +60,7 @@ abajo qué receta funcionó mejor.
 ## Registro
 | Fecha | Original (reproducciones) | Receta | Estado |
 |---|---|---|---|
-| 15/12/2026 | Spider-Man, 11/12 (1,03 M) | 0,93 · 1,04× · warm | programado 18/12 17:00 |
-| 15/12/2026 | Un perfume seductor (Proud of You), 3/12 (138 k) | 0,95 · 1,05× · warm | programado 16/12 18:00 |
-| 15/12/2026 | Perfume de Paredes, 11/12 (122 k) | 0,94 · 1,03× · neutral | programado 17/12 18:00 |
+| 15/12/2026 | Spider-Man, 11/12 (1,03 M) | 0,93 · 1,04× · warm | publicado 18/12 17:00 (también en TikTok, agregado a mano) · 4,9 k reprod. a los 3 días |
+| 15/12/2026 | Un perfume seductor (Proud of You), 3/12 (138 k) | 0,95 · 1,05× · warm | publicado 16/12 18:00 · 3,9 k reprod. a los 5 días |
+| 15/12/2026 | Perfume de Paredes, 11/12 (122 k) | 0,94 · 1,03× · neutral | publicado 17/12 18:00 · 3,3 k reprod. a los 4 días |
+| 21/12/2026 | L'Oval, 3 nacionales para regalar en Navidad, 16/12 (191 k) | 0,92 · 1,06× · neutral | en Drive, falta OK y fecha (es promo de Navidad: preguntar) |
