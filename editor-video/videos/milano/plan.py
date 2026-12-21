@@ -19,6 +19,9 @@ CAPTIONS = {14: "es | *cítrico* | *amaderado* | *masculino* | *clásico*"}     
 
 def plan():
     _plan()
+    for e in SFX:                                   # pops que caen sobre voz suave: bajan hasta dejar más de 7 dB de margen
+        for t0, cut in ((25.863, 5.0), (112.224, 1.5)):
+            if e["name"].startswith("pop") and abs(e["t"] - t0) < 0.06: e["k100"] = e["k100"] - cut
 
 INS = dict(cx=770, cy=1130, w=240)     # recortes PNG sueltos, chicos, en el medio (nunca a pantalla completa)
 
