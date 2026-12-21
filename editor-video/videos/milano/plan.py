@@ -20,14 +20,14 @@ CAPTIONS = {14: "es | *cítrico* | *amaderado* | *masculino* | *clásico*"}     
 def plan():
     _plan()
     for e in SFX:                                   # pops que caen sobre voz suave: bajan hasta dejar más de 7 dB de margen
-        for t0, cut in ((25.863, 5.0), (112.224, 1.5)):
+        for t0, cut in ((26.963, 5.0), (113.324, 1.5)):
             if e["name"].startswith("pop") and abs(e["t"] - t0) < 0.06: e["k100"] = e["k100"] - cut
 
 INS = dict(cx=770, cy=1130, w=240)     # recortes PNG sueltos, chicos, en el medio (nunca a pantalla completa)
 
 def _plan():
     C = 540
-    zkey(0.0, 1.06, ax=C); zkey(0.5, 1.0, "out", ax=C)
+    zkey(0.0, 1.0); zkey(1.1, 1.06, "cut", ax=C); zkey(1.6, 1.0, "out", ax=C)
     logo_title(ts(1, "Jo") - 0.03, te(1, "Milano") + 0.55, "stock/logo_jomilano.png", top=1150, w=760)
     perf(1, "Terracotta Beige", 2, "Terracotta Beige")
     perf(2, "Terracotta Rust", 3, "Terracotta Rust")

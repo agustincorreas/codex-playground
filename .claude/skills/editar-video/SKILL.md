@@ -61,6 +61,9 @@ dueño que lo haga: resolverlo solo.
    - contenido: solo por unidades con silencio real a ambos lados (`cand_check.py`); nunca terminar en una frase de
      entonación ascendente; revisar cada empalme con `joinspec.py`;
    - apuntar a ≤ 90 s; listar para el dueño cada frase quitada.
+   - arranque: si antes de la primera palabra el dueño hace un gesto de presentación del producto (lo apoya en la mesa,
+     lo muestra cerrado), abrir con ~1 s de eso y después cortar a la primera frase: `"intro": {"in": s, "out": s}` en
+     el `cfg.json` (tiempos del crudo). Sin subtítulos ni títulos encima durante ese segundo.
 5. **Plan de la edición**: crear `videos/<nombre>/plan.py` copiando `videos/1million-black/plan.py`. Usar los bloques de
    `work/blocks.py` (no escribir HTML nuevo salvo que falte un bloque) y dejar que los subtítulos se agrupen solos;
    escribir a mano solo las frases con acentos o con texto oculto bajo un título. Mandarle al dueño el guion

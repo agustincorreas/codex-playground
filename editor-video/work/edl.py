@@ -121,6 +121,11 @@ FPS_ = 30.0
 snap = lambda t: round(t * FPS_) / FPS_
 start = snap(start); end = snap(end)
 segs = []; cur = start; table = []
+# intro opcional: un tramo del crudo anterior al arranque (p. ej. el gesto de apoyar el producto) antes de la primera palabra
+intro = cfg.get("intro")
+if intro:
+    cur = snap(intro["in"])
+    cuts.insert(0, (intro["out"], start, {"type": "content", "kind": "intro", "dropped": "(arranque: tomas previas)", "manual": True, "kept": 0.0, "after": "(intro)", "before": words[kept[0]]["w"], "wi": -1, "wj": kept[0]}))
 for out_t, in_t, info in cuts:
     if out_t is None: table.append(info); continue
     out_t, in_t = snap(out_t), snap(in_t)
