@@ -26,11 +26,18 @@ dueño que lo haga: resolverlo solo.
 - Imágenes: Fragrantica (botellas, notas, puntaje) y stock con licencia libre. No saltear bloqueos anti-bots.
 - Entender de qué perfume o tema se habla antes de editar; verificar cada dato que aparezca en pantalla.
 - Resolver solo; preguntar únicamente si es imprescindible. Avisar al terminar.
-- **Notas**: cada ingrediente que nombra aparece como medallón (`medal`), no solo algunos. Las imágenes de notas
-  salen de `https://fimgs.net/mdimg/sastojci/o.<id>.jpg` (lavanda = 1, vainilla = 74, coco = 138, ananá = 170…).
-- **Marca**: cuando dice la marca, va el **nombre en letras** (`brand_badge` sin `logo=`, o el título del producto).
-  **No usar logos de marcas** (ni bajados de internet ni recreados): es fácil poner uno equivocado o viejo y trae
-  problemas con la marca. Solo se usa un logo si el dueño manda el archivo y lo pide para ese video.
+- **Notas / materias primas**: cada ingrediente o familia que nombra (jazmín, vainilla, "cítrico"…) aparece como un
+  **recorte PNG suelto**: chico, en el medio del cuadro, **sin recuadro, sin fondo, sin rótulo**, con un pop al entrar
+  (`insert()` en `blocks.py`). **Nunca a pantalla completa** y nunca la fotito cuadrada de Fragrantica. La imagen tiene
+  que ser la materia prima que corresponde ("cítrico" = limón y bergamota, no mandarina). Se parte de una foto con
+  licencia libre (Wikimedia Commons, anotada en `assets.json`) y se recorta con `work/cutout.py` (rembg) a
+  `assets/png/<nombre>.png`; mirar el recorte antes de usarlo. No tapa el frasco ni la cara.
+- **Marca**: cuando dice la marca va su **logotipo oficial** (bajado del sitio oficial de la marca, en blanco sobre
+  transparente: `logo_title` o `brand_badge(logo=…)`), anotando el origen en `assets.json`. Si el sitio oficial no
+  tiene un logo utilizable, va el nombre en letras y se le avisa al dueño. Nunca recrear un logo ni tomarlo de un
+  sitio que no sea el de la marca.
+- **Correcciones de un cliente** (historias con pauta): si el dato dicho quedó mal (precio, fecha, "antes de
+  Navidad"), se corta la frase del audio (`drop` + `manual` en el `cfg.json`) y el dato correcto va escrito.
 - **Sin frase de cierre**: nada de placas tipo "Perfumazo." al final; queda publicitario. El video termina en su
   última palabra (no usar `end_plate`).
 - **Otros perfumes que nombra**: el frasco recortado sin fondo pasa rápido por detrás de él (`flyby`, menos de 1 s),

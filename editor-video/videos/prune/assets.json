@@ -1,0 +1,30 @@
+{
+ "stock/flag_ar.png": {
+  "origen": "flagcdn.com",
+  "licencia": "dominio público",
+  "url": "https://flagcdn.com/w320/ar.png"
+ },
+ "stock/logo_prune.png": {
+  "origen": "sitio oficial prune.com.ar (logo del encabezado, pasado a blanco)",
+  "licencia": "marca de Prüne; uso a pedido del dueño",
+  "url": "https://www.prune.com.ar/"
+ },
+ "png/limon.png": {
+  "origen": "Wikimedia Commons, 'Lemon-Whole-Split.jpg' (recortado con transparencia)",
+  "autor": "Evan-Amos",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Lemon-Whole-Split.jpg"
+ },
+ "png/bergamota.png": {
+  "origen": "Wikimedia Commons, 'Bergamot orange - whole and slice.jpg' (recortado con transparencia)",
+  "autor": "Ivar Leidus",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bergamot_orange_-_whole_and_slice.jpg"
+ },
+ "png/torta.png": {
+  "origen": "Wikimedia Commons, 'Piece of chocolate cake on a white plate decorated with chocolate sauce.jpg' (recortado con transparencia)",
+  "autor": "Daria Yakovleva",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Piece_of_chocolate_cake_on_a_white_plate_decorated_with_chocolate_sauce.jpg"
+ }
+}

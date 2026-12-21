@@ -48,7 +48,7 @@ VIDEO = os.path.abspath(A.video); CAPTIONS = {}; AUDIO = {}; END_WORD = None
 HFLIP = True      # the source is a mirrored selfie (set HFLIP = False in plan.py when the product text already reads correctly)
 END_HOLD, END_DIM = 0.45, 0.0     # no closing plate by default: the video ends on his last word (set 1.25 / 0.20 only if a plate is wanted)
 EMPH = set()      # words shown in the accent colour when captions are grouped automatically
-HIDE = {}         # {sentence: "phrase"}: spoken words covered by a title (no caption)
+HIDE = {}         # {sentence: "phrase" or ["phrase", ...]}: spoken words covered by a title (no caption)
 CAP_DY = {}       # {sentence: px}: captions of that sentence move down (+) or up (-) so they never sit on the product, the box or a title
 exec(open(f"{VIDEO}/plan.py").read())
 # the picture holds on a clean frame under the end card, just after the last word has finished
@@ -63,8 +63,8 @@ _PROPER = {_n(w["w"]) for k, w in enumerate(WORDS) if w["w"][:1].isupper() and k
 def auto_script(ws):
     cards = []; cur = []; hid = set()
     hp = HIDE.get(ws[0]["sent"])
-    if hp:
-        hw = find(ws[0]["sent"], hp); hid = {id(x) for x in hw}
+    for ph in ([hp] if isinstance(hp, str) else (hp or [])):      # one phrase or a list of phrases
+        hid |= {id(x) for x in find(ws[0]["sent"], ph)}
     for k, w in enumerate(ws):
         txt = re.sub(r"[.,;:!?¿¡]", "", w["w"])
         if _n(txt) not in _PROPER: txt = txt.lower()

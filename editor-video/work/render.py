@@ -86,6 +86,7 @@ def overlay_for(k, manifest=None, ovdir=None, _cache=None):
     f = manifest[k]
     if _cache["f"] != f:
         im = cv2.imread(os.path.join(ovdir, f), cv2.IMREAD_UNCHANGED)
+        if im.ndim == 3 and im.shape[2] == 3: im = cv2.cvtColor(im, cv2.COLOR_BGR2BGRA)      # a fully opaque frame (full-frame picture) is saved without alpha
         al = im[:, :, 3]
         ys, xs = np.where(al > 0)
         if len(ys) == 0: _cache.update(f=f, img=None)

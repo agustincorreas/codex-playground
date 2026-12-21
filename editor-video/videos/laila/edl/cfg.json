@@ -1,0 +1,39 @@
+{
+ "drop": [
+  [
+   72,
+   77,
+   "toma repetida: 'Lo mejor de este perfume también…'"
+  ],
+  [
+   102,
+   110,
+   "corrección del cliente: 'o sea que te quedan menos de 60.000 pesos' (con el 10% queda en $63.000)"
+  ],
+  [
+   126,
+   128,
+   "corrección del cliente: 'antes de Navidad' (se pauta 45 días)"
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -46.0,
+ "lead_in": 0.1,
+ "lead_out": 0.45,
+ "manual": {
+  "101": {
+   "out": 32.3667,
+   "in": 34.2333
+  },
+  "125": {
+   "out": 38.3,
+   "in": 39.0
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "stock/flag_us.png": {
+  "origen": "flagcdn.com",
+  "licencia": "dominio público",
+  "url": "https://flagcdn.com/w320/us.png"
+ },
+ "png/rosa.png": {
+  "origen": "Wikimedia Commons, 'A red rose.jpg' (recortado con transparencia)",
+  "autor": "Peggy Greb, USDA",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:A_red_rose.jpg"
+ }
+}

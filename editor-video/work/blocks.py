@@ -394,3 +394,20 @@ def shot(img, t, t_out, x=None, y=290, w=330, layer="back"):
     t_out = out_on_cut(t_out)
     item(t - 0.05, t_out + 0.3, f"""<img class="abs" src="{src}" style="left:{x}px;top:{y}px;width:{w}px;height:auto;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.42)" {d(in_=t, anim="up", dist=26, dur=0.36, drift="0,-5,0.010", out=t_out, outanim="fade", outdur=0.2)}>""", layer=layer)
     snd(t, "whoosh_short", CARD_SND - 2.0, pre=0.14, pan=0.3)
+
+# ===================================================================================================================== RAW MATERIALS
+def insert(imgs, t, t_out, cx=660, cy=1290, w=250, gap=24, sound="pop_soft", snd_db=None, pan=0.0):
+    """Materia prima como recorte PNG suelto (sin recuadro, sin fondo, sin rótulo): chico, en el medio del cuadro, entra con un pop cuando
+    la nombra y se va con la palabra. imgs: un archivo o una lista (p. ej. cítrico = limón + bergamota, uno al lado del otro).
+    Los PNG van recortados con transparencia (rembg) en assets/. cx, cy: centro del grupo; w: ancho de cada recorte."""
+    imgs = [imgs] if isinstance(imgs, str) else list(imgs)
+    srcs = [s for s in (asset(i) for i in imgs) if s]
+    if not srcs: return
+    t_out = min(out_on_cut(t_out, 0.0), DUR)
+    n = len(srcs); total = n * w + (n - 1) * gap; x0 = int(cx - total / 2)
+    for k, src in enumerate(srcs):
+        tk = t + 0.09 * k
+        item(tk - 0.06, t_out + 0.25, f"""<div class="abs" style="left:{x0 + k * (w + gap)}px;top:{int(cy - w / 2)}px;width:{w}px;height:{w}px;display:flex;align-items:center;justify-content:center" {d(in_=tk - 0.04, anim="pop", dur=0.34, out=t_out, outanim="shrink", outdur=0.16)}>
+          <img src="{src}" style="max-width:100%;max-height:100%;opacity:1 !important;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45)) drop-shadow(0 0 2px rgba(0,0,0,.35))" {d(in_=tk - 0.04, anim="none", drift="0,-6,0.05")}></div>""", cls="kw")
+        if sound: snd(tk - 0.04, sound if k == 0 else "pop_high", POP_SND if snd_db is None else snd_db, pan=pan)
+    LAYOUT.append(("insert", round(t, 2), round(t_out, 2), total))

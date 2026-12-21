@@ -1,0 +1,54 @@
+{
+ "drop": [
+  [
+   0,
+   0,
+   "falso arranque"
+  ],
+  [
+   64,
+   77,
+   "toma abandonada Rust"
+  ],
+  [
+   101,
+   126,
+   "tomas repetidas 'Y ahora sí' + Face Card"
+  ],
+  [
+   172,
+   199,
+   "tomas abandonadas Payout"
+  ],
+  [
+   262,
+   265,
+   "toma repetida 'También es una bomba'"
+  ],
+  [
+   384,
+   388,
+   "toma abandonada 'Se supone que está inspirado'"
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -46.0,
+ "lead_in": 0.1,
+ "lead_out": 0.45,
+ "manual": {
+  "63": {
+   "out": 39.4667,
+   "in": 69.9
+  },
+  "171": {
+   "out": 117.4667,
+   "in": 134.6667
+  }
+ }
+}
