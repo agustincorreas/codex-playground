@@ -22,52 +22,59 @@
   "notes": "Valentino Born in Roma Extradose Uomo (2025), id 101383. Recorte sin fondo (umbral sobre blanco), 2x. Pasa por detrás con flyby, sin nombre."
  },
  {
-  "file": "stock/fr_auto_azul.jpg",
-  "source_url": "https://assets.mixkit.co/videos/35577/35577-720.mp4",
-  "source": "Mixkit, clip 35577 (blue luxury sports car in a garage)",
-  "license": "Mixkit Stock Video Free License",
-  "notes": "Hoja de sprites work/sprite.py 624x780, 9 columnas, 30 fps; desde 0,5 s, 51 cuadros"
+  "file": "stock/g_cartel.jpg",
+  "source_url": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_01.135x56yoeu.6t.jpg",
+  "source": "Rockstar Games, sitio oficial de GTA VI (rockstargames.com/VI)",
+  "license": "© Rockstar Games. No es licencia libre: usado por pedido expreso del dueño, con crédito en pantalla y en el copy.",
+  "notes": "Hoja de sprites con zoom lento (kb.py: recorte y zoom sobre la captura), 624 px de ancho, 9 columnas"
  },
  {
-  "file": "stock/fr_palmera.jpg",
-  "source_url": "https://assets.mixkit.co/videos/5391/5391-720.mp4",
-  "source": "Mixkit, clip 5391 (retro 80s neon palm tree)",
-  "license": "Mixkit Stock Video Free License",
-  "notes": "Hoja de sprites work/sprite.py 624x780, 9 columnas, 30 fps; desde 1,0 s, 64 cuadros"
+  "file": "stock/g_cheetah.jpg",
+  "source_url": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_GROTTI_CHEETAH_01.0a.wy3s_ogjey.jpg",
+  "source": "Rockstar Games, sitio oficial de GTA VI (rockstargames.com/VI)",
+  "license": "© Rockstar Games. No es licencia libre: usado por pedido expreso del dueño, con crédito en pantalla y en el copy.",
+  "notes": "Hoja de sprites con zoom lento (kb.py: recorte y zoom sobre la captura), 624 px de ancho, 9 columnas"
  },
  {
-  "file": "stock/fr_boliche.jpg",
-  "source_url": "https://assets.mixkit.co/videos/303/303-1080.mp4",
-  "source": "Mixkit, clip 303 (couple dancing in nightclub)",
-  "license": "Mixkit Stock Video Free License",
-  "notes": "Hoja de sprites work/sprite.py 624x780, 9 columnas, 30 fps; desde 10,5 s, 60 cuadros"
+  "file": "stock/g_boliche.jpg",
+  "source_url": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_13.0iq8ff474tsdx.jpg",
+  "source": "Rockstar Games, sitio oficial de GTA VI (rockstargames.com/VI)",
+  "license": "© Rockstar Games. No es licencia libre: usado por pedido expreso del dueño, con crédito en pantalla y en el copy.",
+  "notes": "Hoja de sprites con zoom lento (kb.py: recorte y zoom sobre la captura), 624 px de ancho, 9 columnas"
  },
  {
-  "file": "stock/fr_auto_rojo.jpg",
-  "source_url": "https://assets.mixkit.co/videos/35576/35576-720.mp4",
-  "source": "Mixkit, clip 35576 (red luxury sports car with a spotlight)",
-  "license": "Mixkit Stock Video Free License",
-  "notes": "Hoja de sprites work/sprite.py 624x780, 9 columnas, 30 fps; desde 2,0 s, 36 cuadros"
+  "file": "stock/g_hotel.jpg",
+  "source_url": "https://www.rockstargames.com/VI/_next/static/media/VINTAGE_VICE_CITY_PACK_01.05zaof7o1uz.3.jpg",
+  "source": "Rockstar Games, sitio oficial de GTA VI (rockstargames.com/VI)",
+  "license": "© Rockstar Games. No es licencia libre: usado por pedido expreso del dueño, con crédito en pantalla y en el copy.",
+  "notes": "Hoja de sprites con zoom lento (kb.py: recorte y zoom sobre la captura), 624 px de ancho, 9 columnas"
  },
  {
-  "file": "stock/fr_auto_neon.jpg",
-  "source_url": "https://assets.mixkit.co/videos/44545/44545-1080.mp4",
-  "source": "Mixkit, clip 44545 (stylish woman sitting on a sports car)",
-  "license": "Mixkit Stock Video Free License",
-  "notes": "Hoja de sprites work/sprite.py 624x780, 9 columnas, 30 fps; desde 6,3 s, 34 cuadros"
+  "file": "stock/g_club.jpg",
+  "source_url": "https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_14.10e7v.06pcm_t.jpg",
+  "source": "Rockstar Games, sitio oficial de GTA VI (rockstargames.com/VI)",
+  "license": "© Rockstar Games. No es licencia libre: usado por pedido expreso del dueño, con crédito en pantalla y en el copy.",
+  "notes": "Hoja de sprites con zoom lento (kb.py: recorte y zoom sobre la captura), 624 px de ancho, 9 columnas"
  },
  {
-  "file": "stock/fr_miami.jpg",
-  "source_url": "https://assets.mixkit.co/videos/11816/11816-720.mp4",
-  "source": "Mixkit, clip 11816 (Miami night life)",
-  "license": "Mixkit Stock Video Free License",
-  "notes": "Hoja de sprites work/sprite.py 624x780, 9 columnas, 30 fps; desde 1,0 s, 30 cuadros"
+  "file": "stock/g_noche.jpg",
+  "source_url": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_08.0bbg_xp4hqdvz.jpg",
+  "source": "Rockstar Games, sitio oficial de GTA VI (rockstargames.com/VI)",
+  "license": "© Rockstar Games. No es licencia libre: usado por pedido expreso del dueño, con crédito en pantalla y en el copy.",
+  "notes": "Hoja de sprites con zoom lento (kb.py: recorte y zoom sobre la captura), 624 px de ancho, 9 columnas"
  },
  {
-  "file": "stock/fr_dj.jpg",
-  "source_url": "https://assets.mixkit.co/videos/832/832-1080.mp4",
-  "source": "Mixkit, clip 832 (DJ at a nightclub mixing music)",
-  "license": "Mixkit Stock Video Free License",
-  "notes": "Hoja de sprites work/sprite.py 624x780, 9 columnas, 30 fps; desde 0,4 s, 36 cuadros"
+  "file": "stock/g_calle.jpg",
+  "source_url": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_06.0_tdmr3u9w84x.jpg",
+  "source": "Rockstar Games, sitio oficial de GTA VI (rockstargames.com/VI)",
+  "license": "© Rockstar Games. No es licencia libre: usado por pedido expreso del dueño, con crédito en pantalla y en el copy.",
+  "notes": "Hoja de sprites con zoom lento (kb.py: recorte y zoom sobre la captura), 624 px de ancho, 9 columnas"
+ },
+ {
+  "file": "stock/gta6_logo.png",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Grand_Theft_Auto_VI_logo.svg",
+  "source": "Wikimedia Commons (logo de Grand Theft Auto VI)",
+  "license": "Marca de Rockstar Games / Take-Two; usado por pedido expreso del dueño",
+  "notes": "SVG rasterizado a 1000 px con fondo transparente"
  }
 ]

@@ -43,18 +43,22 @@ def plan():
     zkey(ts(19, "Y les"), 1.0, "cut"); zkey(DUR, 1.05, "inout")
 
     # ---- gancho: título centrado desde el cuadro 0
-    hook_tag(ts(0, "para") - 0.02, "El perfume del juego", "¿A qué huele<br>el GTA VI?", top=760, size=120)
+    hook_tag(ts(0, "para") - 0.02, "El perfume del juego", f'<img src="{asset("stock/gta6_logo.png")}" style="width:520px;display:block;margin:0 auto 14px;filter:drop-shadow(0 14px 34px rgba(0,0,0,.55))">', top=640, size=120)
     # ---- producto y marca (en letras)
     t = ts(4, "Purple")
     lockup(t, ts(4, "Aura,") + 0.12, ts(4, "Huelepectacular?"), next_cut(t) - 0.20, "PURPLE AURA", '<span style="white-space:nowrap;font-size:.5em">Extrait de Parfum</span>', "Huelepectacular", cx=C, top=1235)
-    # ---- cutaways IN FRONT of him (owner: city at night, club, luxury cars; "que se vean en el frente")
-    def cut(sp, n, t, t_out, label=None, db=None):
+    # ---- cutaways IN FRONT of him: official GTA VI screenshots (owner asked for the game itself, credit to Rockstar in the copy)
+    def cut(sp, n, t, t_out, db=None, fh=507, h=760):
         global LEFT
-        LEFT = 72; broll("stock/" + sp, t, t_out, 9, n, 624, 780, y=570, h=930, label=label, layer="front", snd_db=db); LEFT = RIGHT
-    cut("fr_auto_azul.jpg", 51, ts(1, "que me") - 0.04, next_cut(ts(1, "que me")) - 0.22)
-    cut("fr_palmera.jpg", 65, ts(1, "probablemente") - 0.04, te(1, "historia,") + 0.06, label="Vice City")
-    cut("fr_boliche.jpg", 60, ts(5, "nochero,") - 0.06, ts(5, "que llama") - 0.06)
-    cut("fr_auto_rojo.jpg", 36, ts(5, "que llama") - 0.06, te(5, "atención,") - 0.02, db=-99)
+        LEFT = 72; broll("stock/" + sp, t, t_out, 9, n, 624, fh, y=640, h=h, label="GTA VI · © Rockstar Games", layer="front", snd_db=db); LEFT = RIGHT
+    cut("g_cartel.jpg", 52, ts(1, "que me") - 0.04, next_cut(ts(1, "que me")) - 0.22, fh=351, h=527)
+    cut("g_cheetah.jpg", 66, ts(1, "probablemente") - 0.04, te(1, "historia,") + 0.06)
+    cut("g_boliche.jpg", 60, ts(5, "nochero,") - 0.06, ts(5, "que llama") - 0.06)
+    cut("g_hotel.jpg", 38, ts(5, "que llama") - 0.06, te(5, "atención,") - 0.02, db=-99)
+    # ---- the game's logo when he names it
+    t = ts(1, "GTA") - 0.30; t_out = out_on_cut(next_cut(t) - 0.20)
+    item(t - 0.05, t_out + 0.3, f"""<img class="abs" src="{asset('stock/gta6_logo.png')}" style="left:698px;top:330px;width:310px;filter:drop-shadow(0 14px 34px rgba(0,0,0,.55))" {d(in_=t, anim="pop", dur=0.34, out=t_out, outanim="fade", outdur=0.18)}>""")   # free column at his right: the bottle is in his hand at the centre
+    snd(t, "pop_soft", POP_SND)
     # (the "Perfil" list went away: the cutaways below fill that stretch)
     t8 = ts(5, "8")
     ring_card(ts(5, "que dura") - 0.02, te(5, "comentarios.") + 0.05, "Duración", "+8", "Y proyecta", 8 / 12, t_fill=t8 - 0.04, unit="h")
@@ -72,9 +76,9 @@ def plan():
     flyby("fragrantica/bottle_bir_extradose.png", ts(12, "Valentino") - 0.05)
     # ---- una noche por Miami / Vice City
     t = ts(16, "para salir") - 0.05
-    cut("fr_auto_neon.jpg", 35, t, ts(16, "por Miami") - 0.04)
-    cut("fr_miami.jpg", 30, ts(16, "por Miami") - 0.04, ts(16, "o por") - 0.04, label="Miami", db=-99)
-    cut("fr_dj.jpg", 39, ts(16, "o por") - 0.04, te(16, "City,") + 0.22, label="Vice City", db=-99)
+    cut("g_club.jpg", 36, t, ts(16, "por Miami") - 0.04)
+    cut("g_noche.jpg", 32, ts(16, "por Miami") - 0.04, ts(16, "o por") - 0.04, db=-99)
+    cut("g_calle.jpg", 40, ts(16, "o por") - 0.04, te(16, "City,") + 0.22, db=-99)
     # ---- dónde se consigue
     t = ts(17, "huele.com.ar")
     big_title(t, next_cut(t) - 0.19, '<span style="font-size:.40em">huele.com.ar</span>', "Solo&nbsp;online", cx=C, top=790, hit=(-27.0, -28.0))
