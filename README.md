@@ -10,6 +10,13 @@ Son útiles para jugar, mejorar código y experimentar.
 - `lector_excel.py`: lee un archivo de Excel y muestra su contenido (requiere `pandas`).
 - `generador_contraseñas.py`: genera contraseñas aleatorias seguras.
 
+## Proyecto: Imperios en jaque — ajedrez 3D con ejércitos históricos
+
+- [`ajedrez-3d/`](ajedrez-3d/README.md): ajedrez en 3D donde cada bando es un ejército clásico de un
+  país (Roma, Japón, Egipto, vikingos, Inglaterra, Mongolia, aztecas y Argentina). Para un jugador
+  contra la máquina (tres niveles) o dos jugadores en el mismo dispositivo, con reglas completas.
+  Sin build: abrí `ajedrez-3d/index.html` desde un servidor local.
+
 ## Proyecto: Armonía — generador de armonías semi-modular
 
 - [`armonia/`](armonia/README.md): sintetizador generador de acordes inspirado en el Orchid de
