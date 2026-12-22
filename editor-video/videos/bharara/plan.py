@@ -10,6 +10,11 @@ CX_ = 400
 RX, RTOP = 770, 800      # títulos sobre la remera, a la derecha: el frasco en mano queda a la izquierda (el verde va al revés: título abajo a la izquierda)
 
 def plan():
+    _plan()
+    for e in SFX:                                   # pop que cae sobre voz suave: baja para dejar más de 7 dB de margen
+        if e["name"].startswith("pop") and abs(e["t"] - 14.382) < 0.06: e["k100"] = e["k100"] - 1.5
+
+def _plan():
     zkey(0.0, 1.06, ax=540); zkey(0.5, 1.0, "out", ax=540)
     t = ts(0, "Green")
     big_title(t, te(0, "Bharara") + 0.35, '<span style="font-size:.29em;white-space:nowrap">Green Phantom</span>', "Bharara", cx=RX, top=RTOP)

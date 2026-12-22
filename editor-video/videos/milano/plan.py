@@ -15,7 +15,8 @@ def perf(n, name, sent, phrase, hold=1.9, top=1222, size=.36):
     t_out = min(max(te(sent, phrase) + 0.5, t + hold), next_cut(t + 0.6) - 0.05)
     big_title(t, t_out, f'<span style="font-size:{size}em;white-space:nowrap">{name}</span>', f"{n} de 8", top=top, hit=(-27.5, -29.0))
 
-CAPTIONS = {14: "es | *cítrico* | *amaderado* | *masculino* | *clásico*"}     # hay un corte entre "es" y "cítrico": tarjetas separadas
+CAPTIONS = {24: "vendría a~ ser | un~ Imagination | o~ un | Full House | 2.0 | más *intenso* | más *concentrado* | más recargado | más cálido | y~ un~ poquito | más *dulce*",   # corte entre "House" y "2.0"
+            14: "es | *cítrico* | *amaderado* | *masculino* | *clásico*"}     # hay un corte entre "es" y "cítrico": tarjetas separadas
 
 def plan():
     _plan()

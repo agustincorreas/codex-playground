@@ -16,7 +16,7 @@ CAPTIONS = {
 def plan():
     _plan()
     for e in SFX:                                   # efectos que caen sobre voz suave: bajan hasta dejar más de 7 dB de margen
-        for t0, cut in ():
+        for t0, cut in ((16.647, 12.0), (70.929, 3.0)):
             if abs(e["t"] - t0) < 0.06: e["k100"] = e.get("k100", -21.0) - cut
 
 
