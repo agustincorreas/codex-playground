@@ -14,7 +14,7 @@ def plan():
     t = ts(0, "Green")
     big_title(t, te(0, "Bharara") + 0.35, '<span style="font-size:.29em;white-space:nowrap">Green Phantom</span>', "Bharara", cx=RX, top=RTOP)
     gesture(ts(0, "mejor") - 0.05, 1.07, hold=0.9, release=1.6, ax=540)
-    insert("png/rosa.png", ts(2, "rosas") - 0.05, te(2, "intensa") + 0.2, cx=700, cy=1150, w=230)     # materia prima: recorte PNG suelto
+    medal("fragrantica/note_rose.jpg", "Nota", "Rosa", ts(2, "rosas") - 0.05, te(2, "intensa") + 0.5, 0)
     # los tres Rey de Reyes
     for sent, color, tag in ((6, "naranja", "Naranja · frío"), (8, "amarillo", "Amarillo · calor")):
         t = ts(sent, "Rey")

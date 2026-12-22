@@ -26,12 +26,20 @@ dueño que lo haga: resolverlo solo.
 - Imágenes: Fragrantica (botellas, notas, puntaje) y stock con licencia libre. No saltear bloqueos anti-bots.
 - Entender de qué perfume o tema se habla antes de editar; verificar cada dato que aparezca en pantalla.
 - Resolver solo; preguntar únicamente si es imprescindible. Avisar al terminar.
-- **Notas / materias primas**: cada ingrediente o familia que nombra (jazmín, vainilla, "cítrico"…) aparece como un
-  **recorte PNG suelto**: chico, en el medio del cuadro, **sin recuadro, sin fondo, sin rótulo**, con un pop al entrar
-  (`insert()` en `blocks.py`). **Nunca a pantalla completa** y nunca la fotito cuadrada de Fragrantica. La imagen tiene
-  que ser la materia prima que corresponde ("cítrico" = limón y bergamota, no mandarina). Se parte de una foto con
-  licencia libre (Wikimedia Commons, anotada en `assets.json`) y se recorta con `work/cutout.py` (rembg) a
-  `assets/png/<nombre>.png`; mirar el recorte antes de usarlo. No tapa el frasco ni la cara.
+- **Notas / materias primas** (Reels: estilo clásico; el dueño probó recortes sueltos y pantalla completa y pidió
+  volver): cada ingrediente o familia que nombra aparece como **medallón** (`medal`) arriba a la izquierda, detrás de
+  él, con su nombre. Imágenes de `https://fimgs.net/mdimg/sastojci/o.<id>.jpg` (lavanda 1, cedro 41, vainilla 74,
+  bergamota 75, limón 77, lima 78, naranja 80, rosa 105, coco 138, ananá 170, caramelo 183, praliné 198…; la miniatura
+  `t.<id>.jpg` sirve para ubicar un id). "Cítrico" en general = medallón "Cítricos" con varios cítricos juntos (limón,
+  lima, naranja), no un limón solo. Si no conozco la pirámide, el rótulo chico es "Nota" o "Acorde", no
+  Salida/Corazón/Fondo. Nunca a pantalla completa.
+  En **historias** sin subtítulos sí van recortes PNG sueltos (`insert()`, `work/cutout.py`), chicos, sin recuadro.
+- **Silencios**: no dejar ninguno. Además de las pausas al hablar, cortar los tramos en que cambia de frasco o mira el
+  producto sin hablar (el detector no los ve si hay ruido de frascos: revisar en `edl.json` todo hueco de más de
+  0,5 s entre palabras y cortarlo con `manual`). Si el piso de ruido del crudo está cerca de −45 dB, subir `thr_db`
+  a −41 en el `cfg.json`.
+- **Nombres de otros perfumes**: escribirlos como los dice (verificar que existan: sitio oficial o Fragrantica). Si
+  dudo entre dos nombres, escuchar de nuevo antes de escribir; un nombre equivocado en el subtítulo es un error grave.
 - **Marca**: cuando dice la marca va su **logotipo oficial** (bajado del sitio oficial de la marca, en blanco sobre
   transparente: `logo_title` o `brand_badge(logo=…)`), anotando el origen en `assets.json`. Si el sitio oficial no
   tiene un logo utilizable, va el nombre en letras y se le avisa al dueño. Nunca recrear un logo ni tomarlo de un
@@ -40,8 +48,9 @@ dueño que lo haga: resolverlo solo.
   Navidad"), se corta la frase del audio (`drop` + `manual` en el `cfg.json`) y el dato correcto va escrito.
 - **Sin frase de cierre**: nada de placas tipo "Perfumazo." al final; queda publicitario. El video termina en su
   última palabra (no usar `end_plate`).
-- **Otros perfumes que nombra**: el frasco recortado sin fondo pasa rápido por detrás de él (`flyby`, menos de 1 s),
-  nunca fijo en pantalla ni con su nombre, para no dar protagonismo a otras marcas.
+- **Otros perfumes que nombra**: el frasco recortado sin fondo pasa por detrás de él (`flyby`, ~1,2 s para que se
+  llegue a ver), **todos** los que nombra (inspiraciones, comparaciones), nunca fijo en pantalla. Imagen del sitio
+  oficial de la marca o de Fragrantica (`fimgs.net/mdimg/perfume/375x500.<id>.jpg`), recortada con `work/cutout.py`.
 - **Países**: cuando nombra el país de origen de un perfume, mostrar su bandera (`country_badge`, imagen de
   `https://flagcdn.com/w320/<código ISO>.png`, dominio público). Si nombra un país porque viaja ahí, va una foto de
   un lugar muy reconocible de ese país **arriba al medio de la pantalla**, ancha y detrás de él, con la bandera y

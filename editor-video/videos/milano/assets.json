@@ -4,46 +4,68 @@
   "licencia": "marca de Jo Milano Paris; uso a pedido del dueño",
   "url": "https://jomilanoparis.com/"
  },
- "png/limon.png": {
-  "origen": "Wikimedia Commons, 'Lemon-Whole-Split.jpg' (recortado con transparencia)",
-  "autor": "Evan-Amos",
-  "licencia": "dominio público",
-  "url": "https://commons.wikimedia.org/wiki/File:Lemon-Whole-Split.jpg"
+ "fragrantica/note_citrus.jpg": {
+  "origen": "Fragrantica (CDN fimgs.net): limón, lima y naranja juntos en un cuadro",
+  "url": "https://fimgs.net/mdimg/sastojci/o.77.jpg, o.78.jpg, o.80.jpg"
  },
- "png/bergamota.png": {
-  "origen": "Wikimedia Commons, 'Bergamot orange - whole and slice.jpg' (recortado con transparencia)",
-  "autor": "Ivar Leidus",
-  "licencia": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Bergamot_orange_-_whole_and_slice.jpg"
+ "fragrantica/note_cedar.jpg": {
+  "origen": "Fragrantica (CDN fimgs.net)",
+  "url": "https://fimgs.net/mdimg/sastojci/o.41.jpg"
  },
- "png/caramelo.png": {
-  "origen": "Wikimedia Commons, 'Caramels.jpg' (recortado con transparencia)",
-  "autor": "Evan-Amos",
-  "licencia": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Caramels.jpg"
+ "fragrantica/note_caramel.jpg": {
+  "origen": "Fragrantica (CDN fimgs.net)",
+  "url": "https://fimgs.net/mdimg/sastojci/o.183.jpg"
  },
- "png/rosa.png": {
-  "origen": "Wikimedia Commons, 'A red rose.jpg' (recortado con transparencia)",
-  "autor": "Peggy Greb, USDA",
-  "licencia": "dominio público",
-  "url": "https://commons.wikimedia.org/wiki/File:A_red_rose.jpg"
+ "fragrantica/note_rose.jpg": {
+  "origen": "Fragrantica (CDN fimgs.net)",
+  "url": "https://fimgs.net/mdimg/sastojci/o.105.jpg"
  },
- "png/vainilla.png": {
-  "origen": "Wikimedia Commons, 'Vanilla 6beans.JPG' (recortado con transparencia)",
-  "autor": "B.navez",
-  "licencia": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Vanilla_6beans.JPG"
+ "fragrantica/note_vanilla.jpg": {
+  "origen": "Fragrantica (CDN fimgs.net)",
+  "url": "https://fimgs.net/mdimg/sastojci/o.74.jpg"
  },
- "png/coco.png": {
-  "origen": "Wikimedia Commons, 'Coconuts - single and cracked open.jpg' (recortado con transparencia)",
-  "autor": "Ivar Leidus",
-  "licencia": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Coconuts_-_single_and_cracked_open.jpg"
+ "fragrantica/note_praline.jpg": {
+  "origen": "Fragrantica (CDN fimgs.net)",
+  "url": "https://fimgs.net/mdimg/sastojci/o.198.jpg"
  },
- "png/torta.png": {
-  "origen": "Wikimedia Commons, 'Piece of chocolate cake on a white plate decorated with chocolate sauce.jpg' (recortado con transparencia)",
-  "autor": "Daria Yakovleva",
-  "licencia": "CC0",
-  "url": "https://commons.wikimedia.org/wiki/File:Piece_of_chocolate_cake_on_a_white_plate_decorated_with_chocolate_sauce.jpg"
+ "fragrantica/note_coconut.jpg": {
+  "origen": "Fragrantica (CDN fimgs.net)",
+  "url": "https://fimgs.net/mdimg/sastojci/o.138.jpg"
+ },
+ "extra/bottle_mojave.png": {
+  "origen": "Fragrantica, frasco de Byredo Mojave Ghost (recortado con transparencia)",
+  "url": "https://fimgs.net/mdimg/perfume/375x500.27040.jpg"
+ },
+ "extra/bottle_bal.png": {
+  "origen": "Fragrantica, frasco de Byredo Bal d'Afrique Absolu (recortado con transparencia)",
+  "url": "https://fimgs.net/mdimg/perfume/375x500.108421.jpg"
+ },
+ "extra/bottle_vetiver.png": {
+  "origen": "Fragrantica, frasco de Creed Wild Vetiver (recortado con transparencia)",
+  "url": "https://fimgs.net/mdimg/perfume/375x500.125485.jpg"
+ },
+ "extra/bottle_imagination.png": {
+  "origen": "Fragrantica, frasco de Louis Vuitton Imagination (recortado con transparencia)",
+  "url": "https://fimgs.net/mdimg/perfume/375x500.67370.jpg"
+ },
+ "extra/bottle_nebras.png": {
+  "origen": "Fragrantica, frasco de Lattafa Nebras (recortado con transparencia)",
+  "url": "https://fimgs.net/mdimg/perfume/375x500.78560.jpg"
+ },
+ "extra/bottle_valero.png": {
+  "origen": "sitio oficial de la marca, packshot de Parfums de Marly Valero",
+  "url": "https://us.parfums-de-marly.com/products/valero"
+ },
+ "extra/bottle_eragon.png": {
+  "origen": "sitio oficial de la marca, packshot de Parfums de Marly Eragon",
+  "url": "https://us.parfums-de-marly.com/products/eragon"
+ },
+ "extra/bottle_wildrush.png": {
+  "origen": "sitio oficial de la marca, packshot de Initio Wild Rush",
+  "url": "https://us.initioparfums.com/products/wild-rush"
+ },
+ "extra/bottle_sugar.png": {
+  "origen": "sitio oficial de la marca, packshot de Initio Sugar Blast",
+  "url": "https://us.initioparfums.com/products/sugar-blast"
  }
 }

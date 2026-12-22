@@ -1,5 +1,5 @@
 # Prüne Blanc (EDP femenino, Argentina) — reseña a cámara. Tema "low": el frasco va a la altura del pecho casi todo el video,
-# así que los subtítulos bajan a la mesa. Las materias primas entran como recortes PNG sueltos (insert()).
+# así que los subtítulos bajan a la mesa. Estilo clásico: notas como medallón (medal), otros perfumes pasan por detrás (flyby).
 HFLIP = False
 END_WORD = (10, "reseña")
 EMPH = {"argentina", "caro", "citrica", "fresca", "limpia", "elegante", "femenino", "sofisticado", "rico", "proyecta", "comentarios", "cumplidos", "encanta",
@@ -16,10 +16,9 @@ CAPTIONS = {
 def plan():
     _plan()
     for e in SFX:                                   # efectos que caen sobre voz suave: bajan hasta dejar más de 7 dB de margen
-        for t0, cut in ((14.229, 2.5), (17.381, 7.5), (72.43, 3.5)):
+        for t0, cut in ():
             if abs(e["t"] - t0) < 0.06: e["k100"] = e.get("k100", -21.0) - cut
 
-INS = dict(cx=775, cy=1180, w=200)     # recortes PNG sueltos, chicos, en el medio (pedido del dueño: nunca a pantalla completa)
 
 def _plan():
     C = 540
@@ -31,8 +30,9 @@ def _plan():
     big_title(t, min(te(0, "pesos") + 0.25, ts(0, "pero") - 0.24), '<span style="font-size:.40em">$44.000</span>', "70&nbsp;ml", cx=C, top=1436)
     gesture(ts(0, "mucho") - 0.05, 1.08, hold=0.7, release=1.6, ax=C)
     # ---- el perfil: cítrico (pantalla completa, materia prima real)
+    flyby("extra/bottle_goddess.png", ts(1, "Burberry") - 0.05, dur=1.2)          # el perfume con el que lo comparan: pasa por detrás
     t = ts(1, "cítrica")
-    insert(["png/limon.png", "png/bergamota.png"], ts(1, "cítrica"), te(1, "limpia") + 0.15, **INS)
+    medal("fragrantica/note_citrus.jpg", "Acorde", "Cítricos", t, te(1, "limpia") + 0.4, 0)
     # ---- cómo es
     t = ts(2, "elegante")
     check_list(t - 0.10, te(2, "sofisticado") + 0.7, "Cómo es", [("Elegante", t), ("Femenino", ts(2, "femenino")), ("Sofisticado", ts(2, "sofisticado"))])
@@ -41,8 +41,6 @@ def _plan():
     t = ts(4, "equilibrio")
     meter_card(t - 0.08, ts(5, "No") - 0.25, "Equilibrio", [("Cítrico", 3, ts(4, "cítrico")), ("Dulce", 3, ts(4, "dulce") - 0.1)])
     # ---- para quién no: sin tarjeta (se mueve hacia la izquierda y la taparía); queda el postre a pantalla completa
-    t = ts(7, "comestible")
-    insert("png/torta.png", ts(7, "comestible"), te(7, "postre") + 0.15, **INS)
     # ---- veredicto y dónde
     gesture(ts(8, "Prune") - 0.05, 1.08, hold=0.9, release=1.8, ax=C)
     logo_title(ts(8, "Prune") - 0.03, ts(8, "creo") - 0.06, "stock/logo_prune.png", pill_html="Blanc", top=1420, w=520)     # logo oficial (prune.com.ar) cuando nombra la marca
