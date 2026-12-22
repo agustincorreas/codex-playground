@@ -137,6 +137,10 @@ dueño que lo haga: resolverlo solo.
 
 10. **Preguntar por Metricool** (siempre, al entregar cada video): "¿Lo dejo programado en Metricool?". No programar
     sin que el dueño lo pida y **nunca elegir fecha ni hora por cuenta propia**: las da él.
+    - **Horario fijo hasta el 31/12/2026** (indicación del dueño, 22/12/2026): los Reels ya programados salen a las
+      18:00; cada video nuevo que se edite y él pida programar va al **mediodía (12:00, hora de Buenos Aires)** del
+      primer día libre a esa hora, uno por día, hasta fin de año. Mirar antes el calendario (`getScheduledPosts`) para
+      no pisar otra publicación de las 12:00. Pasado el 31/12/2026 esta indicación vence: volver a preguntarle.
     - **Primero el OK del dueño al video editado** (regla clave, 4/12/2026): aunque haya pedido programarlo en el
       mismo mensaje, entregar el editado, esperar a que lo vea y lo apruebe, y recién ahí programarlo. Si hay
       apuro, dejarlo como **borrador** (`draft: true`) y avisarle; nunca programado para salir solo sin su OK.
