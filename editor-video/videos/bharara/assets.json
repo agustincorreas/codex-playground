@@ -1,0 +1,11 @@
+{
+ "stock/flag_us.png": {
+  "origen": "flagcdn.com",
+  "licencia": "dominio público",
+  "url": "https://flagcdn.com/w320/us.png"
+ },
+ "fragrantica/note_rose.jpg": {
+  "origen": "Fragrantica (CDN fimgs.net)",
+  "url": "https://fimgs.net/mdimg/sastojci/o.105.jpg"
+ }
+}

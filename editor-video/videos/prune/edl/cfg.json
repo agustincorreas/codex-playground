@@ -1,0 +1,29 @@
+{
+ "drop": [
+  [
+   124,
+   130,
+   "toma repetida: 'Tampoco lo recomendaría para que les gusta…'"
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -41.0,
+ "lead_in": 0.1,
+ "lead_out": 0.45,
+ "manual": {
+  "123": {
+   "out": 46.3333,
+   "in": 50.3333
+  },
+  "155": {
+   "out": 62.0,
+   "in": 63.6333
+  }
+ }
+}

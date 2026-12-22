@@ -1,0 +1,20 @@
+{
+ "stock/flag_ar.png": {
+  "origen": "flagcdn.com",
+  "licencia": "dominio público",
+  "url": "https://flagcdn.com/w320/ar.png"
+ },
+ "stock/logo_prune.png": {
+  "origen": "sitio oficial prune.com.ar (logo del encabezado, pasado a blanco)",
+  "licencia": "marca de Prüne; uso a pedido del dueño",
+  "url": "https://www.prune.com.ar/"
+ },
+ "fragrantica/note_citrus.jpg": {
+  "origen": "Fragrantica (CDN fimgs.net): limón, lima y naranja juntos en un cuadro",
+  "url": "https://fimgs.net/mdimg/sastojci/o.77.jpg, o.78.jpg, o.80.jpg"
+ },
+ "extra/bottle_goddess.png": {
+  "origen": "Fragrantica, frasco de Burberry Goddess (recortado con transparencia)",
+  "url": "https://fimgs.net/mdimg/perfume/375x500.83483.jpg"
+ }
+}
