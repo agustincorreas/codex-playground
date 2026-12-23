@@ -33,13 +33,22 @@ lo tome como el mismo video.
 - No usar copias de baja resolución (por ejemplo, el video de LinkedIn de 512×910).
 
 ## 3. Hacer la variante
-`editor-video/work/trial_variant.sh <entrada> <salida.mp4> [escala] [velocidad] [tono]`
-- Achica el cuadro (0,93–0,95) sobre una copia desenfocada de sí mismo, acelera 3–5 % sin cambiar el tono de la
-  voz, corrige el color (warm/cool/neutral) y ecualiza la voz. Codificación nueva CRF 16.
-- **No espejar** (subtítulos y tarjetas quemados quedan al revés) y **no acercar** (corta las tarjetas de los
-  costados y rompe el margen de seguridad).
-- Variar la receta entre videos (escala, velocidad, tono) y anotar cuál se usó, para comparar resultados.
-- Mirar una hoja de contactos del resultado (un cuadro cada 4 s) y comparar duración con el original.
+**Regla del dueño (23/12/2026): título y subtítulos nuevos, con fondo sólido, encima de los viejos.** Es lo que hizo
+él con "cómo ponerse perfume" (el único que funcionó, más de 600 mil) y **no hace falta el crudo**: alcanza el video
+final en buena calidad. El retoque anterior (achicar sobre fondo desenfocado, velocidad y color, `trial_variant.sh`)
+no funcionó: 3–5 mil reproducciones por video. No usarlo más, ni ponerle marco o borde al video.
+1. `pip install rapidocr-onnxruntime faster-whisper opencv-python-headless pillow`; letra Poppins Bold (Google Fonts).
+2. `work/trial_ocr.py <video> ocr.json 10`: dónde y cuándo está cada texto quemado (unos 2 min por minuto de video).
+   `work/trial_asr.py <wav 16 k mono> asr.json [modelo]`: lo que dice, con tiempos y acentos.
+3. Escribir el plan (ejemplo: `videos/spiderman-prueba/plan.json`): frases de 2 a 5 palabras que cambian **en el mismo
+   instante** en que cambiaban las viejas, a la misma altura (`zones`); título con otro planteo del tema, sin adelantar
+   el veredicto (`blocks`, con `cover` = zona del título viejo). Las etiquetas quemadas también se tapan.
+4. `work/trial_restyle.py <video> ocr.json plan.json salida.png --still 0,1.2,…` para mirar cuadros sueltos; después
+   sin `--still` para el video entero. El ancho de cada fondo sale solo, para cubrir lo de abajo.
+5. Verificar: OCR sobre el resultado (ningún texto viejo) y tiras cuadro por cuadro en cada pausa y cambio de escena
+   (ahí es donde se escapa un cuadro). Ortografía y acentos rioplatenses.
+- **No espejar** (las tarjetas y las cajas quedan al revés).
+- Variar el estilo entre videos (colores del fondo, letra) y anotar cuál se usó, para comparar.
 
 ## 4. Entregar y programar
 - Subir cada variante a la carpeta **Reels de prueba** de Drive
@@ -64,3 +73,4 @@ abajo qué receta funcionó mejor.
 | 15/12/2026 | Un perfume seductor (Proud of You), 3/12 (138 k) | 0,95 · 1,05× · warm | publicado 16/12 18:00 · 3,9 k reprod. a los 5 días |
 | 15/12/2026 | Perfume de Paredes, 11/12 (122 k) | 0,94 · 1,03× · neutral | publicado 17/12 18:00 · 3,3 k reprod. a los 4 días |
 | 21/12/2026 | L'Oval, 3 nacionales para regalar en Navidad, 16/12 (191 k) | 0,92 · 1,06× · neutral | publicado 22/12 18:00 |
+| 23/12/2026 | Spider-Man, 11/12 (1,22 M), segunda versión | título rojo y subtítulos blancos con fondo, sobre los viejos · 1,04× | en Drive, espera aprobación |
