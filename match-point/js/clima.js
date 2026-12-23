@@ -1,0 +1,58 @@
+// Hora, sol geográfico, cielo HDR, niebla, lluvia y luz artificial.
+import * as THREE from 'three';
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+import { U } from './materiales.js';
+
+const LAT = -34.5297066, LON = -59.1296496, RAD = Math.PI / 180;
+export function sol(fecha) { // posición solar (NOAA): azimut desde el norte en sentido horario y elevación
+  const d = fecha / 864e5 + 2440587.5 - 2451545, g = (357.529 + .98560028 * d) * RAD, q = 280.459 + .98564736 * d, L = (q + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * RAD, e = (23.439 - .00000036 * d) * RAD, ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)), de = Math.asin(Math.sin(e) * Math.sin(L)), gm = (18.697374558 + 24.06570982441908 * d) % 24, H = (gm * 15 + LON) * RAD - ra, el = Math.asin(Math.sin(LAT * RAD) * Math.sin(de) + Math.cos(LAT * RAD) * Math.cos(de) * Math.cos(H)), az = Math.atan2(-Math.sin(H), Math.tan(de) * Math.cos(LAT * RAD) - Math.sin(LAT * RAD) * Math.cos(H)); return { az: (az / RAD + 360) % 360, el: el / RAD };
+}
+// Busca en el día de referencia (10 de abril, sol del mediodía a 48°) el instante en que el sol tiene la altura fotografiada en cada cielo
+function hora(el, tarde) { const b = Date.UTC(2026, 3, 10, 3); let m = [1e9]; for (let k = tarde ? 780 : 300; k < (tarde ? 1200 : 775); k++) { const s = sol(b + k * 6e4), q = Math.abs(s.el - el); if (q < m[0]) m = [q, k, s]; } return { min: m[1], ...m[2] }; }
+// el: elevación en la foto; u: columna del sol en la foto; I: irradiancia solar relativa al cielo (mediana del cielo = 1)
+const CIELOS = {
+  manana: { el: 8.3, u: .597, I: 3.6, c: [1, .70, .42], amb: 1.15, exp: .50, nd: .00042, hz: [1.5, 1.3, 1.2] },
+  parcial: { el: 48, u: .595, I: 15, c: [1, .95, .86], amb: 1.0, exp: .34, nd: .00016, hz: [1.75, 1.95, 2.35] },
+  limpio: { el: 49.7, u: .6, I: 17, c: [1, .95, .87], amb: 1.0, exp: .32, nd: .00014, hz: [2.0, 2.35, 2.8] },
+  tarde: { el: 4.7, u: .613, I: 4.4, c: [1, .58, .27], amb: .95, exp: .52, nd: .00036, hz: [1.55, 1.3, 1.1], pm: 1 },
+  tardenub: { el: 2.6, u: .605, I: 1.5, c: [1, .52, .28], amb: 1, exp: .55, nd: .00045, hz: [1.35, 1.15, 1.15], pm: 1 },
+  nublado: { el: 40, u: .582, I: 1.0, c: [1, .98, .94], amb: 1.1, exp: .56, nd: .0007, hz: [1.0, 1.07, 1.18] },
+  noche: { el: 32, u: .6, I: .11, c: [.62, .76, 1], amb: .052, exp: 2.6, nd: .0003, hz: [.022, .030, .045], noche: 1 },
+};
+export const TABLA = { amanecer: { despejado: 'manana', parcial: 'manana', nublado: 'nublado', lluvia: 'nublado' }, mediodia: { despejado: 'limpio', parcial: 'parcial', nublado: 'nublado', lluvia: 'nublado' }, atardecer: { despejado: 'tarde', parcial: 'tarde', nublado: 'tardenub', lluvia: 'nublado' }, noche: { despejado: 'noche', parcial: 'noche', nublado: 'noche', lluvia: 'noche' } };
+
+export class Clima {
+  constructor(scene, renderer, cal, matVidrio) {
+    Object.assign(this, { scene, renderer, cal, matVidrio }); this.pm = new THREE.PMREMGenerator(renderer); this.env = {}; this.f = { exp: 1 };
+    const s = this.solL = new THREE.DirectionalLight(0xffffff, 1), l = this.solF = new THREE.DirectionalLight(0, 0); const N = { baja: 1536, alta: 3072, ultra: 4096 }[cal], r = this.rS = { baja: 34, alta: 62, ultra: 85 }[cal]; s.castShadow = l.castShadow = true; s.shadow.mapSize.set(N, N); l.shadow.mapSize.set(cal === 'baja' ? 2048 : 4096, cal === 'baja' ? 2048 : 4096); Object.assign(s.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 1, far: 420 }); Object.assign(l.shadow.camera, { left: -800, right: 800, top: 720, bottom: -720, near: 1, far: 2600 }); l.shadow.camera.userData.lejana = true; s.shadow.bias = -.0004; s.shadow.normalBias = .045; l.shadow.bias = -.0012; l.shadow.normalBias = .35; l.shadow.autoUpdate = false; scene.add(s, s.target, l, l.target); s.shadow.intensity = l.shadow.intensity = 1;
+    scene.fog = new THREE.FogExp2(0xffffff, .0002);
+    this.dom = new THREE.Mesh(new THREE.SphereGeometry(7600, 48, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { m: { value: null }, m2: { value: null }, k: { value: 1 }, mez: { value: 0 }, giro: { value: 0 }, hz: { value: new THREE.Color() }, sd: U.solDir, sc: { value: new THREE.Color() }, no: { value: 0 }, llu: U.mojado, ds: { value: 0 }, T: U.t }, vertexShader: 'varying vec3 d; void main(){ d = normalize( position ); vec4 p = projectionMatrix * vec4( mat3( viewMatrix ) * position, 1. ); gl_Position = p.xyww; }',
+      fragmentShader: `varying vec3 d; uniform sampler2D m; uniform float k; uniform float giro; uniform vec3 hz; uniform vec3 sd; uniform vec3 sc; uniform float no; uniform float llu; uniform float ds;
+      void main(){ vec3 v = normalize( d ); float az = atan( v.x, - v.z ) / 6.2831853; float el = asin( clamp( v.y, -1., 1. ) ) / 3.14159265; vec2 u = vec2( fract( az - giro ), 1. - ( .5 - max( el, .0015 ) ) / .51953 );
+        vec2 gx = dFdx( v.xy ), gy = dFdy( v.xy ); float px = max( length( dFdx( v ) ), length( dFdy( v ) ) ) / 6.2831853; vec3 c = textureGrad( m, u, vec2( px, 0. ), vec2( 0., px * 1.93 ) ).rgb; c = c * c * 6. * k; float dt = fract( sin( dot( gl_FragCoord.xy, vec2( 12.98, 78.23 ) ) ) * 43758.5 ) - .5; c += dt * .004 * k;
+        if ( no > .5 ) { float l = dot( c, vec3( .33 ) ) / k; vec3 e = vec3( .010, .016, .034 ) * ( .7 + .6 * smoothstep( .3, 0., v.y ) ); float es = max( 0., l - 1.15 ) * smoothstep( .16, .4, v.y ); c = e + min( es, 4. ) * vec3( .035, .038, .045 ) * ( 1. - llu ) + max( 0., l - .8 ) * smoothstep( .02, .3, v.y ) * smoothstep( .8, .3, l - .9 ) * vec3( .006, .008, .014 ); float mo = dot( v, sd ); c += ( smoothstep( .99994, .99997, mo ) * 1.6 + pow( max( mo, 0. ), 900. ) * .06 + pow( max( mo, 0. ), 60. ) * .012 ) * vec3( .85, .92, 1. ) * ( 1. - llu ); }
+        else c += sc * smoothstep( .99997, .99999, dot( v, sd ) ) * ds * ( 1. - llu );
+        c = mix( c, vec3( dot( c, vec3( .3, .5, .2 ) ) ) * vec3( .62, .66, .70 ), llu * .75 * ( 1. - no ) ); c = mix( c, hz, exp( - max( v.y, 0. ) * mix( 26., 7., llu ) ) * .85 ); gl_FragColor = vec4( c, 1. );
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        }` })); this.dom.frustumCulled = false; this.dom.renderOrder = 5; scene.add(this.dom);
+    { const n = cal === 'baja' ? 2500 : 7000, p = new Float32Array(n * 6), a = new Float32Array(n * 2); for (let i = 0; i < n; i++) { const x = Math.random(), y = Math.random(), z = Math.random(); p.set([x, y, z, x, y, z], i * 6); a[i * 2 + 1] = 1; } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('k', new THREE.BufferAttribute(a, 1)); this.gotas = new THREE.LineSegments(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: U.t, cam: U.cam, col: { value: new THREE.Color() } }, vertexShader: 'attribute float k; uniform float t; uniform vec3 cam; varying float a; void main(){ vec3 L = vec3( 26., 16., 26. ); vec3 p = position * L; p.y -= t * ( 9.5 + position.x * 2. ); p.x += t * 1.4; p = mod( p - cam, L ) - L * .5 + cam; p.y += k * .42; p.x -= k * .06; a = ( 1. - k ) * .30 + .05; gl_Position = projectionMatrix * viewMatrix * vec4( p, 1. ); }', fragmentShader: 'uniform vec3 col; varying float a; void main(){ gl_FragColor = vec4( col, a );\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n }' })); this.gotas.frustumCulled = false; this.gotas.visible = false; this.gotas.renderOrder = 9; scene.add(this.gotas); }
+    this.focos = Array.from({ length: cal === 'baja' ? 3 : 6 }, () => { const p = new THREE.PointLight(0xffb469, 0, 26, 1.7); p.visible = false; scene.add(p); return p; });
+  }
+  async cargar(k) { return this.env[k] ??= (async () => { const [h, w] = await Promise.all([new HDRLoader().loadAsync(`assets/cielo/${k}.hdr`), new THREE.TextureLoader().loadAsync(`assets/cielo/${k}${this.cal === 'baja' ? '_m' : ''}.webp`)]); h.mapping = THREE.EquirectangularReflectionMapping; const rt = this.pm.fromEquirectangular(h); h.dispose(); w.wrapS = THREE.RepeatWrapping; w.generateMipmaps = true; w.minFilter = THREE.LinearMipmapLinearFilter; w.colorSpace = THREE.NoColorSpace; w.needsUpdate = true; return { env: rt.texture, w }; })(); }
+  async poner(h, c) {
+    const k = TABLA[h][c], P = CIELOS[k], r = await this.cargar(k), llu = c === 'lluvia' ? 1 : 0, ref = h === 'mediodia' ? { ...hora(48), min: 0 } : null, s = k === 'noche' ? { az: 48, el: 32 } : k === 'nublado' ? { ...hora(h === 'mediodia' ? 40 : 14, h === 'atardecer') } : hora(P.el, P.pm); const pen = k === 'nublado' && h !== 'mediodia' ? (h === 'amanecer' ? .62 : .5) : 1;
+    const a = s.az * RAD, e = s.el * RAD, D = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)); U.solDir.value.copy(D); this.dir = D; this.sol = s;
+    const giro = s.az / 360 - P.u, amb = P.amb * (llu ? .62 : 1) * pen; this.scene.environment = r.env; this.scene.environmentIntensity = amb; // equirect de three: u = atan(z,x)/2π + .5; norte (−z) queda en u = .25
+    this.scene.environmentRotation.set(0, -(giro + .25) * 2 * Math.PI, 0); const u = this.dom.material.uniforms; u.m.value = r.w; u.k.value = k === 'noche' ? 1 : pen * (llu ? .7 : 1); u.giro.value = giro; u.no.value = P.noche ? 1 : 0; u.ds.value = k === 'nublado' ? 0 : P.pm ? 3 : 25; u.sc.value.setRGB(...P.c);
+    const hz = new THREE.Color(...P.hz).multiplyScalar(pen * (llu ? .62 : 1)); u.hz.value.copy(hz); this.scene.fog.color.copy(hz); this.scene.fog.density = P.nd * (llu ? 2.6 : 1);
+    this.solL.color.setRGB(...P.c); this.solL.intensity = P.I * (llu ? .25 : 1) * pen; U.noche.value = P.noche || (h !== 'mediodia' && llu) ? 1 : P.pm ? .75 : 0; this.nocheL = P.noche ? 1 : P.pm ? .35 : 0; U.mojado.value = llu; U.viento.value = llu ? 1.7 : c === 'nublado' ? 1.25 : .85; this.gotas.visible = !!llu; this.gotas.material.uniforms.col.value.setRGB(.7, .75, .8).multiplyScalar(P.noche ? .05 : 1.2 * pen);
+    this.expo = this.renderer.toneMappingExposure = P.exp / (pen * (llu ? .74 : 1)); this.matVidrio.uAmb.value = P.noche ? .02 : (3.2 + P.I * .22) * .55 * pen * (llu ? .6 : 1); this.brillo = P.noche ? 1 : .0;
+    this.solF.position.set(30, 0, 60).addScaledVector(D, 1300); this.solF.target.position.set(30, 0, 60); this.solF.target.updateMatrixWorld(); this.solF.updateMatrixWorld(); this.solF.shadow.needsUpdate = true; this.h = h; this.c = c; this.k = k; this.focos.forEach(f => { f.visible = this.nocheL > 0; });
+    const min = s.min ?? 1290; this.texto = `Sol calculado para Luján, 10 de abril · ${String(Math.floor(min / 60)).padStart(2, '0')}:${String(Math.round(min % 60)).padStart(2, '0')} · azimut ${Math.round(s.az)}° · altura ${Math.round(s.el)}°`; if (P.noche) this.texto = 'Noche con luna · iluminación artificial encendida';
+  }
+  seguir(cam, dir, luces) { // cascada cercana centrada adelante de la cámara y alineada a téxeles
+    const s = this.solL, r = this.rS, c = cam.clone().addScaledVector(new THREE.Vector3(dir.x, 0, dir.z).normalize(), r * .62), D = this.dir, X = new THREE.Vector3(0, 1, 0).cross(D).normalize(), Y = D.clone().cross(X), q = 2 * r / s.shadow.mapSize.x * 2; const a = Math.round(c.dot(X) / q) * q, b = Math.round(c.dot(Y) / q) * q, z = c.dot(D); s.target.position.set(0, 0, 0).addScaledVector(X, a).addScaledVector(Y, b).addScaledVector(D, z); s.position.copy(s.target.position).addScaledVector(D, 230); s.target.updateMatrixWorld();
+    if (this.nocheL > 0 && (this._n = (this._n || 0) + 1) % 15 === 1) { const L = luces.map(l => [Math.hypot(l[0] - c.x, l[1] + c.z), l]).sort((a, b) => a[0] - b[0]); this.focos.forEach((f, i) => { const l = L[i]?.[1]; if (l) { f.position.set(l[0], l[2], -l[1]); f.intensity = (l[3] ? 1.5 : 1.0) * this.nocheL * (this.k === 'noche' ? 1.4 : 6); } }); }
+  }
+}

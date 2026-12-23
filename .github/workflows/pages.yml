@@ -2,12 +2,13 @@
 #   - armonia/  →  https://agustincorreas.github.io/codex-playground/
 #   - ensayo/   →  https://agustincorreas.github.io/codex-playground/ensayo/
 #   - pulso/    →  https://agustincorreas.github.io/codex-playground/pulso/ (demo con mercado simulado)
+#   - match-point/ → https://agustincorreas.github.io/codex-playground/match-point/
 name: Publicar apps web en GitHub Pages
 
 on:
   push:
     branches: [main]
-    paths: ['armonia/**', 'ensayo/**', 'pulso/**', '.github/workflows/pages.yml']
+    paths: ['armonia/**', 'ensayo/**', 'pulso/**', 'match-point/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -39,10 +40,11 @@ jobs:
           npm run build:demo
       - name: Armar el sitio (Armonía en la raíz, Ensayo en /ensayo/, Pulso en /pulso/)
         run: |
-          mkdir -p _site/ensayo _site/pulso
+          mkdir -p _site/ensayo _site/pulso _site/match-point
           cp -r armonia/. _site/
           cp -r ensayo/. _site/ensayo/
           cp pulso/dist-demo/index.html _site/pulso/index.html
+          cp -r match-point/. _site/match-point/
       - uses: actions/configure-pages@v5
         with:
           enablement: true

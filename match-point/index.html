@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Match Point 3D</title>
+<meta name="claude:search" content="Recorrido 3D interactivo de Match Point Country Club, Luján">
+<meta name="description" content="Recorrido 3D georreferenciado de Match Point Country Club, Luján: a pie, en auto o en dron.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1d231a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/estilo.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<canvas id="vista" aria-label="Vista 3D de Match Point"></canvas>
+<div id="velo"></div>
+<div id="carga"><div><h1>Match Point</h1><p>Country Club · Luján, Buenos Aires</p><div id="barra"><i></i></div><p id="carga-t" role="status">Preparando</p></div></div>
+<header id="lugar" class="ui"><b>Match Point</b><span></span><small id="coord"></small></header>
+<nav id="modos" class="ui" aria-label="Forma de recorrer">
+<button data-modo="pie">A pie</button><button data-modo="auto">Auto</button><button data-modo="dron">Dron</button><button data-modo="aerea">Aérea</button></nav>
+<div id="acciones" class="ui"><button id="sonido" aria-pressed="false">Sonido</button><button data-panel="p-clima">Hora y clima</button><button data-panel="p-mapa">Destinos</button><button data-panel="p-info">Info</button><button id="pantalla">Pantalla completa</button><button id="ocultar">Ocultar</button></div>
+<label id="altura" class="ui">Altura <input type="range" min="0.92" max="5.99" step="0.01" value="3.8" aria-label="Altura del dron"><output>45 m</output></label>
+<canvas id="mini" class="ui" width="300" height="300" title="Abrir el mapa"></canvas>
+<div id="joy" class="ui" aria-hidden="true"><i></i></div>
+<p id="ayuda" class="ui"><span class="pc">Arrastrá para mirar. Hacé clic en el suelo para avanzar, o usá W A S D. Shift: más rápido.</span><span class="tac">Deslizá para mirar. Tocá el suelo para avanzar, o usá la palanca.</span></p>
+<p id="aviso" role="status"></p><button id="mostrar" aria-label="Mostrar controles"></button>
+<section id="p-clima" class="panel" hidden><button class="cerrar" aria-label="Cerrar">×</button><h2>Hora y clima</h2>
+<div class="seg"><button data-hora="amanecer">Amanecer</button><button data-hora="mediodia">Mediodía</button><button data-hora="atardecer">Atardecer</button><button data-hora="noche">Noche</button></div>
+<div class="seg"><button data-cielo="despejado">Despejado</button><button data-cielo="parcial">Con nubes</button><button data-cielo="nublado">Nublado</button><button data-cielo="lluvia">Lluvia</button></div><p id="sol"></p></section>
+<section id="p-mapa" class="panel ancho" hidden><button class="cerrar" aria-label="Cerrar">×</button><h2>Elegí un destino</h2><p>Tocá cualquier punto del mapa, o un lugar de la lista.</p><div class="dos"><canvas id="mapa" width="1100" height="1100"></canvas><div id="lugares"></div></div></section>
+<section id="p-info" class="panel ancho" hidden><button class="cerrar" aria-label="Cerrar">×</button><h2>Qué es real y qué es aproximado</h2><ul id="certeza"></ul>
+<h2>Calidad gráfica</h2><div class="seg"><button data-cal="baja">Celular</button><button data-cal="alta">Alta</button><button data-cal="ultra">Máxima</button></div><p>Máxima usa texturas 2K, más pasto y más árboles completos: necesita una placa de video dedicada. Cambiar la calidad vuelve a cargar la escena.</p>
+<h2>Teclado</h2><p>W A S D o flechas: moverse · Shift: rápido · Q / E: bajar y subir el dron · 1 a 4: modos · M: mapa · H: ocultar controles · L: bloquear el mouse</p>
+<div id="descargas"><h2>Descargas</h2><p><a href="descargas/match-point-edificios.glb" download>Edificios, canchas y relieve (GLB)</a> · <a href="descargas/match-point-arboles.glb" download>Árboles (GLB)</a> · <a href="https://github.com/agustincorreas/codex-playground/tree/main/match-point">Código fuente</a></p></div>
+<h2>Fuentes y licencias</h2><p>Calles y agua © colaboradores de OpenStreetMap (ODbL). Parcelas: ARBA, sólo geometría. Trazado manual sobre Esri World Imagery (la imagen no se redistribuye). Relieve: AWS Terrain Tiles. Texturas, cielos y muebles: Poly Haven (CC0). Motor: three.js (MIT) y N8AO (CC0). No se muestran titulares, partidas ni datos personales.</p></section>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

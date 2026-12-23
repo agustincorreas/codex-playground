@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf8><body style="margin:0"><script type="importmap">{"imports":{"three":"/npm/three/build/three.module.js","three/addons/":"/npm/three/examples/jsm/"}}</script><script type=module>
+import * as THREE from 'three';import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';import {MODELOS,ESPECIES,generar} from '/js/arboles.js';import * as M from '/js/materiales.js';import {dibujarAtlas} from '/tools/follaje.js';
+window.THREE=THREE;const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(innerWidth,innerHeight);document.body.append(R.domElement);R.toneMapping=THREE.AgXToneMapping;R.toneMappingExposure=1.0;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const cv=dibujarAtlas(1024);window.atlasCanvas=cv;const at=new THREE.CanvasTexture(cv);at.premultiplyAlpha=true;at.colorSpace=THREE.NoColorSpace;at.anisotropy=8;
+const TL=new THREE.TextureLoader(),t=async(n,c)=>{const x=await TL.loadAsync('/ph/tex/'+n);x.wrapS=x.wrapT=1000;if(c)x.colorSpace=THREE.SRGBColorSpace;return x};
+const CF={euca:'bark_bluegum',pino:'pine_bark',pardo:'bark_brown_02',platano:'bark_platanus',palma:'palm_tree_bark'};const C={};for(const k in CF)C[k]=M.matCorteza({d:await t(CF[k]+'_diff_1k.jpg',1),n:await t(CF[k]+'_nor_1k.jpg')});
+const F=M.matFollaje(at,false),FS=M.matSombraFollaje(at);
+window.info=[];const mods=MODELOS.map((m,i)=>{const g=generar(i);window.info.push([ESPECIES[m.esp].n,g.madera.index.count/3,g.follaje.index.count/3]);return g});window.mods=mods;
+window.lab=async(ids,sep,cam,look)=>{const s=new THREE.Scene(),h=await new RGBELoader().loadAsync('/ph/hdri/kloofendal_48d_partly_cloudy_puresky_1k.hdr');h.mapping=THREE.EquirectangularReflectionMapping;s.background=h;s.environment=h;s.environmentIntensity=.8;
+const L=new THREE.DirectionalLight(0xffefd8,4.2);L.position.set(-60,55,35);L.castShadow=true;L.shadow.mapSize.set(4096,4096);Object.assign(L.shadow.camera,{left:-60,right:60,top:60,bottom:-60,far:250});L.shadow.bias=-.0006;L.shadow.normalBias=.05;s.add(L);
+const gd=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({color:0x4b5a2a,roughness:1}));gd.rotation.x=-Math.PI/2;gd.receiveShadow=true;s.add(gd);
+ids.forEach((i,k)=>{const g=mods[i],x=(k-(ids.length-1)/2)*sep;for(const [geo,ma,sd] of [[g.madera,C[g.corteza]],[g.follaje,F,FS]]){const m=new THREE.InstancedMesh(geo,ma,1);m.setMatrixAt(0,new THREE.Matrix4().makeTranslation(x,0,0));m.castShadow=m.receiveShadow=true;m.frustumCulled=false;if(sd)m.customDepthMaterial=sd;s.add(m)}});
+const c=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,1000);c.position.set(...cam);c.lookAt(...look);R.render(s,c);R.getContext().finish()};window.R=R;window.M=M;window.C=C;window.F=F;window.at=at;
+window.hornear=async(modo)=>{R.setPixelRatio(1);R.setSize(4096,4096,false);R.setClearColor(0,0);R.autoClear=false;R.toneMapping=0;R.shadowMap.enabled=false;R.outputColorSpace=THREE.LinearSRGBColorSpace;R.setRenderTarget(null);R.setScissorTest(true);R.setViewport(0,0,4096,4096);R.setScissor(0,0,4096,4096);R.clear();
+ const vs='attribute vec3 viento;varying vec2 u;varying vec3 nn;varying float ao;void main(){u=uv;nn=normal;ao=AOV;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+ const col=modo==='alb'?'gl_FragColor=vec4(c,1.);':'gl_FragColor=vec4(normalize(nn)*.5+.5,1.);';
+ const mf=new THREE.ShaderMaterial({side:2,uniforms:{m:{value:at}},vertexShader:vs.replace('AOV','viento.z'),fragmentShader:'uniform sampler2D m;varying vec2 u;varying vec3 nn;varying float ao;void main(){vec4 h=texture2D(m,u,-.5);if(h.a<.45)discard;vec3 c=h.rgb/h.a*pow(mix(.55,1.12,ao),1./2.2);'+col+'}'});
+ const mb={};for(const k in C){C[k].map.colorSpace=THREE.NoColorSpace;C[k].map.needsUpdate=true;mb[k]=new THREE.ShaderMaterial({side:2,uniforms:{m:{value:C[k].map}},vertexShader:vs.replace('AOV','1.'),fragmentShader:'uniform sampler2D m;varying vec2 u;varying vec3 nn;void main(){vec3 c=texture2D(m,u).rgb*.85;'+col+'}'})}
+ const tam=[];mods.forEach((g,i)=>{const p=g.follaje.attributes.position,q=g.madera.attributes.position;let h=0,r=0;for(const a of [p,q])for(let k=0;k<a.count;k++){h=Math.max(h,a.getY(k));r=Math.max(r,Math.hypot(a.getX(k),a.getZ(k)))}const Z=Math.max(h/1.9,r)*1.01;tam.push(+Z.toFixed(3));
+  const s=new THREE.Scene();s.add(new THREE.Mesh(g.madera,mb[g.corteza]),new THREE.Mesh(g.follaje,mf));const c=new THREE.OrthographicCamera(-Z,Z,Z,-Z,.1,200);
+  for(let e=0;e<2;e++)for(let a=0;a<8;a++){const el=e?.8:.02,an=a*Math.PI/4;c.position.set(Math.cos(an)*Math.cos(el)*80,Z*.92+Math.sin(el)*80,Math.sin(an)*Math.cos(el)*80);c.lookAt(0,Z*.92,0);const x=(a+e*8)*256,y=(15-i)*256;R.setViewport(x+2,y+2,252,252);R.setScissor(x,y,256,256);R.render(s,c)}});
+ window.tam=tam;return R.domElement.toDataURL('image/png')};
+window.listo=1;
+</script>
