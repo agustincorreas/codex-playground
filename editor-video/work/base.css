@@ -35,6 +35,7 @@ body { width: 1080px; height: 1920px; overflow: hidden; -webkit-font-smoothing: 
 
 /* ---------- product lockup ---------- */
 .lockup { display: flex; flex-direction: column; align-items: center; }
+.lk-brand { position: relative; font: 900 168px/.92 var(--sans); letter-spacing: .12em; margin: 0 -.12em 12px 0; }
 .lk-main { position: relative; font: 900 128px/0.95 var(--sans); letter-spacing: -0.035em; color: var(--white); text-shadow: 0 0 7px rgba(0,0,0,.40), 0 3px 3px rgba(0,0,0,.58), 0 8px 26px rgba(0,0,0,.5); }
 .lk-script { position: relative; font: italic 400 170px/0.86 var(--serif); margin: -34px 0 0 230px; padding: 0 0.08em 0.1em; }
 .lk-kick { position: relative; margin-top: 18px; }

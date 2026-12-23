@@ -159,14 +159,16 @@ def big_title(t, t_out, big, label, unit="", cx=CX, top=1052, hit=(-25.5, -27.0)
     if riser is not None: snd(t - 0.85, "riser", riser)
     snd(t - 0.03, "sub_hit", hit[0], hp=38, max_peak_db=-12.0); snd(t - 0.01, "shimmer_short", hit[1])
 
-def lockup(t, t_script, t_pill, t_out, main, script, pill_html, cx=410, top=1056, scale=1.0):
-    """Product name: heavy sans line + gold italic serif line + pill (brand · launch)."""
+def lockup(t, t_script, t_pill, t_out, main, script, pill_html=None, cx=410, top=1056, scale=1.0, brand=None):
+    """Product name: brand in big letters on top (always big: owner's rule), heavy sans line, gold italic serif line,
+    optional pill for a small detail (never the brand)."""
     item(t - 0.05, t_out + 0.25, f"""
  <div class="center lockup" style="left:{cx / scale - 540:.0f}px;top:{top / scale:.0f}px;zoom:{scale}">
    <div class="glow" style="width:880px;margin-left:-440px" {d(in_=t - 0.03, anim="fade", dur=0.3, out=t_out, outanim="fade", outdur=0.18)}></div>
+   {f'<div class="lk-brand goldtext" {d(in_=t - 0.03, anim="up", dist=30, dur=0.34, out=t_out, outanim="down", outdur=0.18)}>{brand}</div>' if brand else ''}
    <div class="lk-main" style="word-spacing:0.16em" {d(in_=t - 0.03, anim="up", dist=44, dur=0.36, out=t_out, outanim="down", outdur=0.18)}>{main}</div>
    <div class="lk-script goldtext" {d(in_=t_script - 0.03, anim="up", dist=30, dur=0.36, out=t_out, outanim="down", outdur=0.18)}>{script}</div>
-   <div class="lk-kick pill" {d(in_=t_pill - 0.03, anim="up", dist=14, dur=0.30, out=t_out, outanim="fade", outdur=0.16)}>{pill_html}</div>
+   {f'<div class="lk-kick pill" {d(in_=t_pill - 0.03, anim="up", dist=14, dur=0.30, out=t_out, outanim="fade", outdur=0.16)}>{pill_html}</div>' if pill_html else ''}
  </div>""", cls="lk")
     snd(t - 0.05, "whoosh_soft", -24.0, pre=0.22)
 

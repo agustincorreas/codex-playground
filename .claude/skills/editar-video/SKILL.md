@@ -20,6 +20,10 @@ dueño que lo haga: resolverlo solo.
 
 ## Reglas del dueño (no negociables)
 - Cortar silencios **sin cortar palabras**. Sacar muletillas, repeticiones y frases redundantes o prescindibles.
+- **Repeticiones**: antes de armar, leer la transcripción final completa buscando palabras o frases dichas dos veces
+  seguidas o casi ("un perfume tremendo. Un perfume dulce…") y dejar una sola.
+- **Voz natural, sin procesar**: nada de compresor, ecualizador, compuerta ni reducción de ruido (suena robótica). Solo
+  un ajuste de volumen general. Reducción de ruido únicamente si hay un ruido de fondo que lo amerite, y avisando.
 - Duración: en general **hasta 1:30**; solo si el video lo amerita puede pasar, y **nunca más de 3:00**.
 - Estilo elegante, moderno y minimalista. No sobre-editar, pero con ritmo.
 - **Sin música.** Efectos de sonido solo los sintetizados por `work/sfx.py`, al menos 8 dB bajo la voz.
@@ -38,12 +42,17 @@ dueño que lo haga: resolverlo solo.
   producto sin hablar (el detector no los ve si hay ruido de frascos: revisar en `edl.json` todo hueco de más de
   0,5 s entre palabras y cortarlo con `manual`). Si el piso de ruido del crudo está cerca de −45 dB, subir `thr_db`
   a −41 en el `cfg.json`.
+- **Gestos de pausar la cámara**: nunca se tienen que ver, ni el brazo yendo a la cámara ni volviendo. Mirar cuadro por
+  cuadro los 0,8 s antes y 0,4 s después de **cada** corte. Si el gesto cae mientras todavía habla, la voz queda
+  entera y se rehace la imagen de esos cuadros con `work/retime.py`.
 - **Nombres de otros perfumes**: escribirlos como los dice (verificar que existan: sitio oficial o Fragrantica). Si
   dudo entre dos nombres, escuchar de nuevo antes de escribir; un nombre equivocado en el subtítulo es un error grave.
 - **Marca**: cuando dice la marca va su **logotipo oficial** (bajado del sitio oficial de la marca, en blanco sobre
   transparente: `logo_title` o `brand_badge(logo=…)`), anotando el origen en `assets.json`. Si el sitio oficial no
   tiene un logo utilizable, va el nombre en letras y se le avisa al dueño. Nunca recrear un logo ni tomarlo de un
   sitio que no sea el de la marca.
+  La marca va siempre **grande y protagonista**, al menos tan ancha como el nombre del perfume (`lockup(…, brand="RIIFFS")`);
+  nunca en una etiqueta chica (`pill`).
 - **Correcciones de un cliente** (historias con pauta): si el dato dicho quedó mal (precio, fecha, "antes de
   Navidad"), se corta la frase del audio (`drop` + `manual` en el `cfg.json`) y el dato correcto va escrito.
 - **Sin frase de cierre**: nada de placas tipo "Perfumazo." al final; queda publicitario. El video termina en su

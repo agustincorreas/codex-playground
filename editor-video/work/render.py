@@ -208,7 +208,12 @@ class Reader:
         return self.buf.get(f)
 rd = Reader(seek_frame)
 DEFECT = int(P.get("chroma_defect_period", 0))
+PATCH = P.get("patch_dir") or ""          # f_<source frame>.png (already graded): replaces a source frame, e.g. work/retime.py hiding a reach to the camera
 def fixed_frame(f):
+    pf = os.path.join(PATCH, f"f_{f:06d}.png")
+    if PATCH and os.path.exists(pf): rd.get(f); return cv2.imread(pf)
+    return source_frame(f)
+def source_frame(f):
     fr = rd.get(f)
     if fr is None: return None
     if DEFECT and f > 0 and f % DEFECT == 0:

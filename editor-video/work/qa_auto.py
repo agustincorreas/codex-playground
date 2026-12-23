@@ -22,7 +22,8 @@ res(vs["codec_name"] == "h264" and vs["pix_fmt"] == "yuv420p" and vs["r_frame_ra
     "contenedor", f"{vs['codec_name']} {vs['width']}x{vs['height']} {vs['r_frame_rate']} {vs['pix_fmt']}; video {dv:.2f}s audio {da:.2f}s; {int(pr['format']['size']) / 1e6:.0f} MB")
 lo = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", V, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
 lo = lo[lo.rfind("Summary:"):]; I = float(re.search(r"I:\s+(-?[\d.]+) LUFS", lo).group(1)); TP = float(re.search(r"Peak:\s+(-?[\d.]+) dBFS", lo).group(1))
-res(abs(I + 14) <= 0.6 and TP <= -0.9, "sonoridad", f"{I:.1f} LUFS, pico real {TP:.1f} dBTP (objetivo -14 / -1)")
+TGT = json.load(open(f"{sys.argv[1]}/project.json"))["audio_cfg"].get("target_lufs", -14.0)
+res(abs(I - TGT) <= 0.6 and TP <= -0.9, "sonoridad", f"{I:.1f} LUFS, pico real {TP:.1f} dBTP (objetivo {TGT:.0f} / -1)")
 res(dv <= 90.5 or None, "duración", f"{dv:.1f} s (regla general: hasta 90 s; tope 180 s)") if dv <= 180 else res(False, "duración", f"{dv:.1f} s supera el tope de 180 s")
 
 # ---- word integrity

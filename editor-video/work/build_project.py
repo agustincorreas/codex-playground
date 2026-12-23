@@ -10,10 +10,9 @@ ap = argparse.ArgumentParser(); ap.add_argument("edl"); ap.add_argument("outdir"
 ap.add_argument("--set", action="append", default=[], help="override a plan option, key=value")
 A = ap.parse_args()
 OPT = {"captions": "on"}
-# voice: mono, rumble filter, gentle expander so pauses do not rise with the make-up gain, light tone shaping, two-stage levelling
-VOICE = ("pan=mono|c0=c0,highpass=f=85:poles=2,agate=threshold=-52dB:ratio=2:range=-12dB:attack=5:release=150:knee=6dB:detection=rms,"
-         "equalizer=f=140:t=q:w=1.0:g=-2.5,equalizer=f=1300:t=q:w=0.8:g=1.5,"
-         "acompressor=threshold=-30dB:ratio=3:attack=5:release=160:knee=6dB:makeup=10dB,acompressor=threshold=-16dB:ratio=4:attack=2:release=70:knee=4dB")
+# voice: NATURAL, as recorded (owner's rule): one channel, no EQ, no compressor, no gate, no denoise; only one overall gain + a peak limiter.
+# If a video has real background noise, set AUDIO = {"voice_chain": "pan=mono|c0=c0,afftdn=..."} in its plan.py and tell the owner.
+VOICE = "pan=mono|c0=c0"
 # picture: light, natural finishing measured by the colour pass: gentle S-curve with protected whites, skin 4 deg less pink (no LUT, no saturation boost)
 GRADE = "curves=master='0/0 0.12/0.105 0.30/0.285 0.55/0.55 0.75/0.762 0.90/0.897 1/0.985',huesaturation=hue=4:colors=r:strength=1"
 for kv in A.set:
@@ -194,10 +193,10 @@ ZOOM.sort(key=lambda z: z["t"])
 proj = {"src": f"{S}/dl/src/raw.mov", "fps": FPS, "w": 1080, "h": 1920, "segments": E["segments"], "duration": round(DUR, 4), "hflip": HFLIP,
         "freeze": {"at": round(FREEZE_AT, 4), "dim": float(OPT.get("end_dim", END_DIM))},
         "zoom": ZOOM, "grade": OPT.get("grade", GRADE), "sharpen": float(OPT.get("sharpen", 0.25)), "chroma_defect_period": 120,
-        "matte_cache": f"{S}/build/matte_cache",
+        "matte_cache": f"{S}/build/matte_cache", "patch_dir": f"{S}/build/patch",
         "overlay_dir": f"{OUT}/ov_front", "overlay_back_dir": f"{OUT}/ov_back", "audio": f"{OUT}/audio/mix.wav",
-        "audio_cfg": {"voice_chain": OPT.get("voice_chain", VOICE), "target_lufs": -14.0, "true_peak": -1.0, "sfx_dir": f"{S}/build/sfx", "end_fade_ms": 130, "pause_duck_soft_db": 4.0,
-                      "pause_duck_db": float(OPT.get("pause_duck_db", 9.0)), "fade_out_ms": 70, "fade_in_ms": 12, **AUDIO},
+        "audio_cfg": {"voice_chain": OPT.get("voice_chain", VOICE), "target_lufs": -15.0, "true_peak": -1.0, "sfx_dir": f"{S}/build/sfx", "end_fade_ms": 130, "pause_duck_soft_db": 4.0,
+                      "pause_duck_db": float(OPT.get("pause_duck_db", 0.0)), "fade_out_ms": 70, "fade_in_ms": 12, **AUDIO},
         "words": [{"w": w["w"], "s": w["s"], "e": w["e"]} for w in WORDS],
         "sfx": sorted(SFX, key=lambda e: e["t"]), "captions": CAPS}
 json.dump(proj, open(f"{OUT}/project.json", "w"), ensure_ascii=False, indent=1)
