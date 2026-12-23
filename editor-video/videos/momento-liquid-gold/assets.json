@@ -1,0 +1,27 @@
+{
+ "_nota": "No se pudo obtener el logo oficial de Conecta (el sitio pide verificación) ni el de Riiffs (dominio estacionado): van en letras.",
+ "fragrantica/note_citrus.jpg": {
+  "origen": "Fragrantica, composición de las notas cítricas 77, 84 y 85",
+  "url": "https://fimgs.net/mdimg/sastojci/o.77.jpg"
+ },
+ "fragrantica/n198.jpg": {
+  "origen": "Fragrantica, foto de la nota praliné",
+  "url": "https://fimgs.net/mdimg/sastojci/o.198.jpg"
+ },
+ "fragrantica/n73.jpg": {
+  "origen": "Fragrantica, foto de la nota haba tonka",
+  "url": "https://fimgs.net/mdimg/sastojci/o.73.jpg"
+ },
+ "fragrantica/n105.jpg": {
+  "origen": "Fragrantica, foto de la nota rosa",
+  "url": "https://fimgs.net/mdimg/sastojci/o.105.jpg"
+ },
+ "extra/bottle_momento.png": {
+  "origen": "Fragrantica, Riiffs Momento (recortado con transparencia)",
+  "url": "https://fimgs.net/mdimg/perfume/375x500.103346.jpg"
+ },
+ "stock/flag_uy.png": {
+  "origen": "flagcdn.com (bandera de Uruguay)",
+  "licencia": "dominio público"
+ }
+}

@@ -50,6 +50,7 @@ END_HOLD, END_DIM = 0.45, 0.0     # no closing plate by default: the video ends 
 EMPH = set()      # words shown in the accent colour when captions are grouped automatically
 HIDE = {}         # {sentence: "phrase" or ["phrase", ...]}: spoken words covered by a title (no caption)
 CAP_DY = {}       # {sentence: px}: captions of that sentence move down (+) or up (-) so they never sit on the product, the box or a title
+CAP_DX = {}       # {sentence: px}: same, sideways (+ right, - left), when the product changes hands in the middle of the video
 exec(open(f"{VIDEO}/plan.py").read())
 # the picture holds on a clean frame under the end card, just after the last word has finished
 _last_e = te(*END_WORD) if END_WORD else WORDS[-1]["e"]
@@ -168,8 +169,8 @@ CAPS = build_captions()
 if OPT["captions"] == "on":
     for c in CAPS:
         spans = "".join(f'<span class="w{" em" if w["em"] else ""}" {d(in_=max(0.0, w["t"]), anim="none" if w.get("instant") else "word", dur=0.10)}>{esc(w["text"])}</span>' for w in c["words"])
-        dy = CAP_DY.get(c["sent"], 0)
-        item(c["t0"], c["t1"], f'<div class="cap"{f" style=\"margin-top:{dy}px\"" if dy else ""}>{spans}</div>', cls="capitem")
+        dy, dx = CAP_DY.get(c["sent"], 0), CAP_DX.get(c["sent"], 0)
+        item(c["t0"], c["t1"], f'<div class="cap" style="margin:{dy}px 0 0 {dx}px">{spans}</div>', cls="capitem")
 
 exec(open(f"{S}/work/blocks.py").read())          # reusable blocks (titles, cards, zoom gestures, sounds)
 plan()                                            # the video's own sequence of blocks

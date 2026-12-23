@@ -1,0 +1,30 @@
+{
+ "drop": [
+  [
+   54,
+   68,
+   "tomas cortadas: 'hasta que un día se cansó…'"
+  ],
+  [
+   85,
+   98,
+   "toma cortada: 'y por eso esa noche…'"
+  ],
+  [
+   119,
+   129,
+   "toma cortada: 'y por eso entendió…'"
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -50.0,
+ "lead_in": 0.1,
+ "lead_out": 0.45,
+ "manual": {}
+}

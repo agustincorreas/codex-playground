@@ -1,0 +1,15 @@
+{
+ "_nota": "No se pudo obtener el logo oficial de Conecta (el sitio pide verificación) ni el de Riiffs (dominio estacionado): van en letras.",
+ "fragrantica/n183.jpg": {
+  "origen": "Fragrantica, foto de la nota caramelo",
+  "url": "https://fimgs.net/mdimg/sastojci/o.183.jpg"
+ },
+ "fragrantica/n105.jpg": {
+  "origen": "Fragrantica, foto de la nota rosa",
+  "url": "https://fimgs.net/mdimg/sastojci/o.105.jpg"
+ },
+ "stock/flag_uy.png": {
+  "origen": "flagcdn.com (bandera de Uruguay)",
+  "licencia": "dominio público"
+ }
+}
