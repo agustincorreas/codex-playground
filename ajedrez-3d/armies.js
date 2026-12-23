@@ -1,5 +1,5 @@
 /* Ejércitos: cada pieza es una miniatura armada con primitivas de Three.js.
-   Las figuras se construyen mirando hacia +Z y de pie sobre y = 0.
+   Depende de detail.js. Las figuras se construyen mirando hacia +Z y de pie sobre y = 0.
    window.Armies = { list, byId, build(armyId, type, side, alt), spawn(proto), kit }
    Cada figura tiene esqueleto: los grupos creados con bone() son articulaciones y la malla se deforma con ellas. */
 (function (root) {
@@ -8,12 +8,15 @@
   var PI = Math.PI;
 
   // ---------- Materiales y primitivas ----------
-  var matCache = {};
+  var matCache = {}, aspero = 'tela', skinHex = -1; // aspero: qué es un material áspero si no se aclara (tela o sillar)
   function M(color, o) {
     o = o || {};
-    var r = o.r == null ? 0.62 : o.r, m = o.m || 0, k = color + '|' + r + '|' + m + '|' + (o.side ? 1 : 0);
+    var sk = color === skinHex, r = sk ? 0.52 : o.r == null ? 0.62 : o.r, m = o.m || 0;
+    var kd = o.k || (sk ? 'piel' : m ? 'metal' : color === WOOD ? 'madera' : r >= 0.95 && aspero === 'tela' ? 'pelo' : r >= 0.72 ? aspero : 'liso');
+    var k = color + '|' + r + '|' + m + '|' + kd;
     if (!matCache[k]) {
-      matCache[k] = new T.MeshStandardMaterial({ color: new T.Color(color).convertSRGBToLinear(), roughness: r, metalness: m, side: o.side ? T.DoubleSide : T.FrontSide });
+      matCache[k] = new T.MeshStandardMaterial({ color: new T.Color(color).convertSRGBToLinear(), roughness: r, metalness: m });
+      matCache[k].userData.k = Detail.KIND[kd];
     }
     return matCache[k];
   }
@@ -25,11 +28,11 @@
     return o;
   }
   // cyl y cone: "y" es la base. box y sph: "y" es el centro.
-  function cyl(g, rt, rb, h, m, x, y, z, seg) { return add(g, new T.CylinderGeometry(rt, rb, h, seg || 18), m, x, (y || 0) + h / 2, z); }
-  function cone(g, r, h, m, x, y, z, seg) { return add(g, new T.ConeGeometry(r, h, seg || 12), m, x, (y || 0) + h / 2, z); }
+  function cyl(g, rt, rb, h, m, x, y, z, seg) { if (seg >= 10 && seg < 20) seg = LOW ? 12 : 20; else if (LOW && !seg) seg = 10; return add(g, new T.CylinderGeometry(rt, rb, h, seg || 18), m, x, (y || 0) + h / 2, z); }
+  function cone(g, r, h, m, x, y, z, seg) { if (seg >= 10) seg = LOW ? 12 : 20; return add(g, new T.ConeGeometry(r, h, seg || 12), m, x, (y || 0) + h / 2, z); }
   function box(g, w, h, d, m, x, y, z) { return add(g, new T.BoxGeometry(w, h, d), m, x, y, z); }
   function sph(g, r, m, x, y, z, sx, sy, sz) {
-    var o = add(g, new T.SphereGeometry(r, r > 0.05 ? 18 : 10, r > 0.05 ? 12 : 7), m, x, y, z);
+    var o = add(g, new T.SphereGeometry(r, r > 0.05 ? (LOW ? 12 : 18) : LOW ? 6 : 9, r > 0.05 ? (LOW ? 8 : 12) : LOW ? 4 : 6), m, x, y, z);
     if (sx) o.scale.set(sx, sy, sz);
     return o;
   }
@@ -39,7 +42,7 @@
     o.rotation.x = PI / 2;
     return o;
   }
-  function torus(g, r, t, arc, m, x, y, z) { return add(g, new T.TorusGeometry(r, t, 6, 14, arc || PI * 2), m, x, y, z); }
+  function torus(g, r, t, arc, m, x, y, z) { return add(g, new T.TorusGeometry(r, t, t < 0.008 && r > 0.02 ? 4 : LOW ? 4 : 6, LOW ? (r > 0.05 ? 14 : 8) : r > 0.05 ? 22 : 11, arc || PI * 2), m, x, y, z); }
   function sub(g, x, y, z) { var s = new T.Group(); s.position.set(x || 0, y || 0, z || 0); g.add(s); return s; }
 
   // Tronco de cono entre dos puntos: brazos, patas, cuellos.
@@ -55,18 +58,119 @@
     if (sz) o.scale.z = sz;
     return o;
   }
+  var LOW = Detail.LOW;
+  function smooth(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
+  function gs(x, y, x0, y0, sx, sy) { var a = (x - x0) / sx, b = (y - y0) / sy; return Math.exp(-a * a - b * b); }
+  // Volumen orgánico: une secciones [x, y, z, ancho, fondo] con una curva suave. Músculos, botas, cuellos, caballos.
+  function loft(g, pts, m, seg, subs) {
+    seg = seg || 12; subs = subs || 3; if (LOW) { seg = Math.max(4, Math.round(seg * 0.62)); subs = Math.max(1, subs - 1); }
+    var rows = [], n = pts.length, i, j, k, q, A = new T.Vector3(), S = new T.Vector3(), F = new T.Vector3(), Tn = new T.Vector3(), pos = [], idx = [];
+    function cr(a, b, c, d, t) { return 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t); }
+    for (i = 0; i < n - 1; i++) for (j = 0; j < subs + (i === n - 2 ? 1 : 0); j++) {
+      var a = pts[Math.max(0, i - 1)], b = pts[i], c = pts[i + 1], d = pts[Math.min(n - 1, i + 2)], row = [];
+      for (k = 0; k < 5; k++) row.push(cr(a[k], b[k], c[k], d[k], j / subs)); rows.push(row);
+    }
+    var R = rows.length, flip = false;
+    rows.forEach(function (r, i) {
+      var p0 = rows[Math.max(0, i - 1)], p1 = rows[Math.min(R - 1, i + 1)];
+      Tn.set(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]).normalize();
+      S.set(1, 0, 0).addScaledVector(Tn, -Tn.x); if (S.lengthSq() < 0.05) S.set(0, 0, 1).addScaledVector(Tn, -Tn.z); S.normalize();
+      F.crossVectors(Tn, S); if (F.z + F.y * 0.5 < 0) F.negate();
+      if (!i) flip = A.crossVectors(S, F).dot(Tn) < 0;
+      for (j = 0; j < seg; j++) { q = j / seg * PI * 2; A.set(r[0], r[1], r[2]).addScaledVector(S, Math.cos(q) * r[3]).addScaledVector(F, Math.sin(q) * r[4]); pos.push(A.x, A.y, A.z); }
+      if (!i || i === R - 1) { r.cap = [r[0] + Tn.x * r[4] * (i ? 0.45 : -0.45), r[1] + Tn.y * r[4] * (i ? 0.45 : -0.45), r[2] + Tn.z * r[4] * (i ? 0.45 : -0.45)]; }
+    });
+    function tri(a, b, c) { if (flip) idx.push(a, c, b); else idx.push(a, b, c); }
+    for (i = 0; i < R - 1; i++) for (j = 0; j < seg; j++) { var v0 = i * seg + j, v1 = i * seg + (j + 1) % seg; tri(v0, v1, v0 + seg); tri(v1, v1 + seg, v0 + seg); }
+    var c0 = R * seg, L = (R - 1) * seg; pos.push.apply(pos, rows[0].cap); pos.push.apply(pos, rows[R - 1].cap);
+    for (j = 0; j < seg; j++) { tri(c0, (j + 1) % seg, j); tri(c0 + 1, L + j, L + (j + 1) % seg); }
+    var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+    return add(g, geo, m, 0, 0, 0);
+  }
+
+  // ---------- Cabeza esculpida (centrada en 0, alto ≈ 0.18) ----------
+  function face(a, e, fem) { // punto de la superficie para una dirección (azimut desde +z, latitud)
+    var ce = Math.cos(e), x = Math.sin(a) * ce * 0.073, y = Math.sin(e) * 0.094, z = Math.cos(a) * ce * 0.083, t = smooth(-0.004, -0.088, y), f = smooth(0, 0.04, z), ax = Math.abs(x);
+    x *= 1 - (fem ? 0.36 : 0.24) * t; z *= z > 0 ? 1 + 0.1 * t : 1 - 0.38 * t;
+    if (z < 0) z *= 1.06; ax = Math.abs(x);
+    var u = Math.min(1, Math.max(0, (0.02 - y) / 0.04)), k = fem ? 0.78 : 1, wn = 0.0065 + 0.0065 * u;
+    z += f * (Math.exp(-(x * x) / (wn * wn)) * (0.004 + 0.018 * u * k) * smooth(-0.031, -0.021, y) * smooth(0.034, 0.012, y)
+      + (fem ? 0.0015 : 0.005) * Math.exp(-Math.pow((y - 0.027) / 0.008, 2) - Math.pow(ax / 0.045, 4))
+      - 0.0115 * gs(ax, y, 0.029, 0.01, 0.0165, 0.0105) + 0.005 * gs(ax, y, 0.043, -0.013, 0.016, 0.013) - (fem ? 0.002 : 0.005) * gs(ax, y, 0.042, -0.045, 0.014, 0.018)
+      + 0.0035 * gs(ax, y, 0.0105, -0.0225, 0.005, 0.0055) + (fem ? 0.0062 : 0.0045) * gs(x, y, 0, -0.0425, 0.018, 0.0085)
+      - 0.0045 * Math.exp(-Math.pow((y + 0.0425) / 0.0026, 2) - Math.pow(x / 0.019, 2)) - 0.003 * gs(x, y, 0, -0.056, 0.016, 0.005) + 0.008 * gs(x, y, 0, -0.074, 0.017, 0.012));
+    return [x, y, z];
+  }
+  var COLS = [], ROWS = [];
+  (function () { var i; for (i = -9; i <= 9; i++) COLS.push(i * 0.075); [0.8, 0.98, 1.2, 1.5, 1.85, 2.2, 2.6].forEach(function (v) { COLS.push(v); COLS.unshift(-v); }); COLS.push(PI); COLS.unshift(-PI); if (LOW) COLS = COLS.filter(function (v, i) { return i % 2 === 0; });
+    [-PI / 2, -1.25, -1.05, -0.92, -0.82].forEach(function (v) { ROWS.push(v); }); for (i = 0; i <= 26; i++) ROWS.push(-0.74 + i * 0.046); [0.58, 0.75, 0.95, 1.15, 1.35, PI / 2].forEach(function (v) { ROWS.push(v); }); if (LOW) ROWS = ROWS.filter(function (v, i, r) { return i % 2 === 0 || i === r.length - 1; }); })();
+  // fn(x, y, z) → { off, tint, on }: desplaza hacia afuera, tiñe y decide si hay superficie (piel, pelo, barba)
+  function shell(g, m, fem, fn) {
+    var W = COLS.length, pos = [], tint = [], on = [], idx = [], i, j;
+    ROWS.forEach(function (e) { COLS.forEach(function (a) {
+      var p = face(a, e, fem), q = fn(p[0], p[1], p[2], a), l = Math.hypot(p[0], p[1], p[2]) || 1, k = 1 + q.off / l;
+      pos.push(p[0] * k, p[1] * k - (q.down || 0), p[2] * k); tint.push(q.tint[0], q.tint[1], q.tint[2]); on.push(q.on);
+    }); });
+    for (i = 0; i < ROWS.length - 1; i++) for (j = 0; j < W - 1; j++) { var a = i * W + j, b = a + 1, c = a + W, d = c + 1; if (!(on[a] || on[b] || on[c] || on[d])) continue; if (i) idx.push(a, b, c); if (i < ROWS.length - 2) idx.push(b, d, c); else idx.push(b, d, c); }
+    var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.setAttribute('tint', new T.Float32BufferAttribute(tint, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+    return add(g, geo, m, 0, 0, 0);
+  }
+  function hairCap(h, col, fem, vol) { // pelo pegado al cráneo, con volumen
+    vol = vol || 0.011;
+    shell(h, M(col, { r: 0.75, k: 'pelo' }), fem, function (x, y, z, a) {
+      var aa = Math.abs(a), k = Math.max(smooth(0.048, 0.064, y + 0.006 * Math.sin(x * 160)), smooth(1.25, 1.55, aa) * smooth(-0.075, -0.05, y)), w = 0.85 + 0.3 * Math.sin(x * 230 + y * 60);
+      return { off: -0.004 + (vol + 0.003 * Math.sin(a * 17 + y * 40)) * k, tint: [w, w, w], on: k > 0.02 };
+    });
+  }
+  function head(h, skin, fem, o, eyeC) {
+    shell(h, skin, fem, function (x, y, z) {
+      var f = z > 0 ? 1 : 0, ax = Math.abs(x), lip = f * gs(x, y, 0, -0.0425, 0.0165, 0.0065), ln = f * Math.exp(-Math.pow((y + 0.0425) / 0.002, 2) - Math.pow(x / 0.018, 2)), ch = f * gs(ax, y, 0.042, -0.014, 0.016, 0.014), sk = f * gs(ax, y, 0.029, 0.01, 0.015, 0.009), st = fem || o.beard != null ? 0 : f * smooth(-0.02, -0.045, y) * 0.16;
+      var d = (1 - 0.55 * ln) * (1 - 0.3 * sk) * (1 - st) * (1 - 0.18 * smooth(-0.07, -0.09, y));
+      return { off: 0, on: 1, tint: [d * (1 + ch * 0.06), d * (1 - lip * (fem ? 0.55 : 0.3) - ch * 0.1), d * (1 - lip * (fem ? 0.5 : 0.3) - ch * 0.1)] };
+    });
+    var brow = M(o.beard != null ? o.beard : o.hair || 0x2a1c14, { r: 0.95, k: 'pelo' });
+    [-1, 1].forEach(function (d) {
+      sph(h, 0.0118, M(0xe9e2d6, { r: 0.18 }), d * 0.029, 0.0095, 0.0615); sph(h, 0.0062, M(eyeC, { r: 0.12 }), d * 0.0285, 0.0092, 0.0685, 1, 1, 0.82); sph(h, 0.0032, M(0x070504, { r: 0.08 }), d * 0.0285, 0.0092, 0.0716, 1, 1, 0.8);
+      var lid = add(h, new T.SphereGeometry(0.0131, 12, 6, 0, PI * 2, 0, PI * 0.43), skin, d * 0.029, 0.0098, 0.0612); lid.rotation.x = 0.1;
+      if (fem) { lid = torus(h, 0.0131, 0.0009, PI * 0.8, M(0x120c0a), d * 0.029, 0.0098, 0.0612); lid.rotation.x = -PI / 2 + 0.38; lid.rotation.z = -PI * 0.9; }
+      loft(h, [[d * 0.013, 0.0265, 0.0805, 0.0028, 0.002], [d * 0.028, 0.031, 0.0785, 0.0036, 0.0026], [d * 0.046, 0.0265, 0.066, 0.002, 0.0015]], brow, 6, 2).scale.y = 1;
+      sph(h, 0.0165, skin, d * 0.0735, 0.0, -0.006, 0.42, 1.15, 0.8).rotation.z = -d * 0.15; sph(h, 0.0085, M(0x7a4634, { r: 0.6 }), d * 0.0785, 0.001, -0.003, 0.4, 1.1, 0.8);
+    });
+    if (/galea|jingasa|kabuto|vikingo|capacete|piel|chaman|galera|shako|bicornio/.test(o.hat)) hairCap(h, o.hair || (o.beard != null && o.beard) || 0x2a1c14, fem, 0.007);
+    if (o.beard != null) shell(h, M(o.beard, { r: 0.95, k: 'pelo' }), fem, function (x, y, z) {
+      var ax = Math.abs(x), k = Math.max(smooth(-0.02, -0.044, y + ax * 0.12) * (1 - 1.25 * gs(x, y, 0, -0.0425, 0.0155, 0.0075)), Math.exp(-Math.pow((y + 0.0315) / 0.0055, 2) - Math.pow(x / 0.023, 4))) * smooth(-0.03, 0.005, z), w = 0.8 + 0.35 * Math.sin(x * 260 + y * 90);
+      return { off: -0.004 + 0.0125 * Math.max(0, k) + 0.012 * smooth(-0.05, -0.085, y) * k, down: 0.02 * smooth(-0.045, -0.085, y) * Math.max(0, k), tint: [w, w, w], on: k > 0.05 };
+    });
+  }
+  // Puño cerrado alrededor de un asta vertical que pasa por el origen
+  function fist(g, d, skin) {
+    var h = sub(g, d * 0.213, 0.39, 0.108), i, m;
+    loft(h, [[0, 0.002, -0.034, 0.017, 0.02], [d * 0.007, 0.001, -0.016, 0.018, 0.024], [d * 0.011, 0, 0.004, 0.012, 0.024]], skin, 10, 2);
+    for (i = 0; i < 4; i++) { m = torus(h, 0.0158 - (i === 3 ? 0.0015 : 0), 0.0071 - i * 0.0004, 0, skin, d * 0.001, 0.0195 - i * 0.0128, 0.004); m.rotation.x = PI / 2; }
+    loft(h, [[-d * 0.006, 0.02, -0.024, 0.008, 0.008], [-d * 0.014, 0.026, -0.006, 0.0078, 0.0078], [-d * 0.008, 0.024, 0.014, 0.006, 0.006]], skin, 7, 2);
+  }
+  function pauldron(g, x, y, d, m, trim) { // hombrera de láminas superpuestas
+    for (var i = 0; i < 3; i++) {
+      var o = add(g, new T.SphereGeometry(0.056 + i * 0.0035, LOW ? 9 : 14, LOW ? 3 : 5, 0, PI * 2, 0, PI * 0.47), m, x + d * 0.003 * i, y - 0.004 - i * 0.02, 0); o.scale.set(1, 0.72, 1.05); o.rotation.z = -d * 0.28;
+      if (trim) { o = torus(g, 0.0565 + i * 0.0035, 0.0028, 0, trim, x + d * 0.003 * i, y - 0.002 - i * 0.02, 0); o.rotation.set(PI / 2, -d * 0.28, 0); }
+    }
+  }
+
   // Tela con pliegues que se marcan hacia abajo. band: color de la guarda inferior.
   function cloth(g, rt, rb, h, folds, depth, m, y, o) {
     o = o || {};
-    var len = o.len || PI * 2, seg = Math.max(24, Math.round(folds * 6 * len / (PI * 2)));
-    var geo = new T.CylinderGeometry(1, 1, h, seg, 8, true, o.start == null ? PI : o.start, len), ps = geo.attributes.position;
+    var len = o.len || PI * 2, seg = Math.max(LOW ? 18 : 28, Math.round(folds * (LOW ? 4 : 7) * len / (PI * 2))), hs = LOW ? 4 : 10;
+    var geo = new T.CylinderGeometry(1, 1, h, seg, hs, true, o.start == null ? PI : o.start, len), ps = geo.attributes.position, tint = new Float32Array(ps.count * 3);
     for (var i = 0; i < ps.count; i++) {
       var x = ps.getX(i), z = ps.getZ(i), t = Math.max(0, 0.5 - ps.getY(i) / h), an = Math.atan2(x, z);
-      var r = (rt + (rb - rt) * Math.pow(t, o.flare || 1.15)) * (1 + depth * t * Math.cos(an * folds));
+      // pliegues desparejos: uno principal, otro que lo quiebra, y sombra en los valles
+      var fo = Math.cos(an * folds + Math.sin(an * 2 + folds) * 0.7) * 0.75 + Math.cos(an * Math.round(folds * 1.6) + 1.3 + t * 1.5) * 0.35;
+      var r = (rt + (rb - rt) * Math.pow(t, o.flare || 1.15)) * (1 + depth * 1.25 * t * fo), sh = 1 - 0.34 * Math.min(1, t * 2.2) * (0.5 - 0.5 * fo);
+      tint[i * 3] = tint[i * 3 + 1] = tint[i * 3 + 2] = sh;
       ps.setXYZ(i, x * r, ps.getY(i), z * r * (o.sz || 1));
     }
-    geo.computeVertexNormals();
-    if (o.band != null) geo.userData.band = { y: -h / 2 + h / 8 + 0.001, c: o.band };
+    geo.setAttribute('tint', new T.BufferAttribute(tint, 3)); geo.computeVertexNormals();
+    if (o.band != null) geo.userData.band = { y: -h / 2 + h / hs + 0.001, c: o.band };
     return add(g, geo, m, 0, y + h / 2, o.z || 0);
   }
 
@@ -80,9 +184,33 @@
 
   // ---------- Tocados ----------
   // h está centrado en la cabeza (radio 0.085).
+  function malla(c) { return M(c == null ? 0x8a8f98 : c, { r: 0.42, m: 0.85, k: 'malla' }); }
+  // Pluma: cálamo claro, barbas anchas que se curvan hacia atrás y punta oscura
+  function plume(g, y0, len, w, col, i) {
+    var bend = -len * (0.16 + 0.05 * (i % 3)), tip = new T.Color(col).multiplyScalar(0.45).getHex();
+    loft(g, [[0, y0, 0, 0.004, 0.003], [0, y0 + len * 0.18, bend * 0.05, w * 0.7, 0.003], [0, y0 + len * 0.55, bend * 0.35, w, 0.003], [0, y0 + len * 0.84, bend * 0.75, w * 0.85, 0.003]], M(col, { r: 0.8, k: 'pelo' }), 6, 2);
+    loft(g, [[0, y0 + len * 0.8, bend * 0.7, w * 0.88, 0.0035], [0, y0 + len * 0.93, bend * 0.9, w * 0.62, 0.003], [0, y0 + len, bend, 0.004, 0.002]], M(tip, { r: 0.8, k: 'pelo' }), 6, 2);
+    loft(g, [[0, y0 - 0.02, 0.003, 0.002, 0.002], [0, y0 + len * 0.55, bend * 0.35 + 0.003, 0.002, 0.002], [0, y0 + len * 0.95, bend * 0.92 + 0.003, 0.001, 0.001]], M(0xf3ead2), 4, 2);
+  }
+  // Tela que envuelve la cabeza y deja libre la cara
+  function wrap(h, m, vol, low, fem) {
+    shell(h, m, fem, function (x, y, z, a) {
+      var k = Math.max(smooth(0.042, 0.055, y), smooth(0.85, 1.05, Math.abs(a)) * smooth(low - 0.01, low + 0.01, y)), w = 1 - 0.16 * (0.5 + 0.5 * Math.sin(a * 13 + y * 30));
+      return { off: -0.004 + (vol + 0.0035 * Math.sin(a * 13 + y * 30)) * k, tint: [w, w, w], on: k > 0.02 };
+    });
+  }
+  function lappets(h, m, edge) {
+    [-1, 1].forEach(function (d) {
+      loft(h, [[d * 0.074, 0.03, 0.0, 0.012, 0.03], [d * 0.092, -0.04, 0.004, 0.012, 0.036], [d * 0.082, -0.1, 0.045, 0.02, 0.014], [d * 0.066, -0.19, 0.082, 0.022, 0.006]], m, 10, 3);
+      for (var i = 0; i < 4; i++) box(h, 0.046 - i * 0.001, 0.007, 0.017, edge, d * (0.079 - i * 0.004), -0.108 - i * 0.022, 0.056 + i * 0.0085);
+    });
+    loft(h, [[0, 0.03, -0.06, 0.08, 0.03], [0, -0.06, -0.085, 0.092, 0.022], [0, -0.15, -0.095, 0.07, 0.016], [0, -0.21, -0.1, 0.035, 0.012]], m, 14, 3);
+  }
+
+  // Todos los sombreros se construyen con la cabeza en el origen.
   function hat(h, style, C, o) {
     var a = M(C.a), b = M(C.b), gold = metal(GOLD), steel = metal(STEEL), dark = M(DARK), i, m;
-    function hair(col) { sph(h, 0.092, M(col), 0, 0.012, -0.022); }
+    function hair(col) { hairCap(h, col, o.lower === 'dress'); if (o.lower === 'dress') loft(h, [[0, 0.02, -0.075, 0.055, 0.03], [0, -0.06, -0.09, 0.062, 0.026], [0, -0.17, -0.1, 0.05, 0.02], [0, -0.26, -0.105, 0.02, 0.01]], M(col, { r: 0.75, k: 'pelo' }), 14, 3); }
     function crown(y, r) {
       cyl(h, r, r * 0.9, 0.05, gold, 0, y, 0, 10);
       for (i = 0; i < 6; i++) cone(h, 0.016, 0.05, gold, Math.sin(i * PI / 3) * r * 0.9, y + 0.05, Math.cos(i * PI / 3) * r * 0.9, 5);
@@ -90,19 +218,18 @@
     function feathers(n, len, col, spread, back) {
       for (i = 0; i < n; i++) {
         var ang = (i - (n - 1) / 2) * spread;
-        m = box(h, 0.034, len, 0.012, M(col), Math.sin(ang) * (0.07 + len / 2), 0.03 + Math.cos(ang) * (0.07 + len / 2), back);
-        m.rotation.z = -ang;
+        var fg = sub(h, 0, 0.03, back); fg.rotation.z = -ang; plume(fg, 0.065, len * 1.12, 0.021, col, i);
       }
     }
     switch (style) {
       case 'galea':
         dome(h, 0.096, steel, 0, 0.005, 0);
-        box(h, 0.03, 0.035, 0.012, steel, 0, 0.0, 0.092);
+        m = torus(h, 0.094, 0.006, PI, metal(GOLD), 0, 0.008, 0); m.rotation.x = PI / 2;
         for (i = 0; i < 11; i++) { // cresta de crines en abanico
-          var ca = (i - 5) * 0.27; m = box(h, o.crestT ? 0.03 : 0.026, 0.075, o.crestT ? 0.026 : 0.03, M(i % 2 ? C.a : (o.crest || 0xc03a2c)), o.crestT ? Math.sin(ca) * 0.13 : 0, 0.005 + Math.cos(ca) * 0.13, o.crestT ? 0 : -Math.sin(ca) * 0.13);
-          if (o.crestT) m.rotation.z = -ca; else m.rotation.x = -ca;
+          var ca = (i - 5) * 0.27, cg = sub(h, 0, 0.005, 0); if (o.crestT) cg.rotation.z = -ca; else cg.rotation.x = -ca;
+          loft(cg, [[0, 0.09, 0, o.crestT ? 0.017 : 0.009, 0.014], [0, 0.13, 0, o.crestT ? 0.02 : 0.013, 0.017], [0, 0.17, 0, o.crestT ? 0.021 : 0.014, 0.019]], M(i % 2 ? C.a : (o.crest || 0xc03a2c), { r: 0.95 }), 8, 2);
         }
-        box(h, 0.012, 0.075, 0.045, steel, -0.08, -0.045, 0.04); box(h, 0.012, 0.075, 0.045, steel, 0.08, -0.045, 0.04);
+        [-1, 1].forEach(function (d) { loft(h, [[d * 0.084, 0.012, 0.022, 0.004, 0.026], [d * 0.077, -0.03, 0.028, 0.004, 0.028], [d * 0.062, -0.062, 0.046, 0.004, 0.02], [d * 0.05, -0.078, 0.056, 0.003, 0.01]], steel, 8, 2); });
         cyl(h, 0.095, 0.125, 0.03, steel, 0, -0.055, -0.03, 14).scale.z = 0.7;
         break;
       case 'jingasa':
@@ -117,9 +244,8 @@
         sph(h, 0.02, gold, 0, 0.075, 0.09);
         break;
       case 'capucha':
-        m = dome(h, 0.105, M(o.hatC || 0xe9e2d0), 0, -0.01, -0.012);
-        m.rotation.x = -0.45;
-        cyl(h, 0.1, 0.13, 0.07, M(o.hatC || 0xe9e2d0), 0, -0.12, -0.02, 10);
+        m = M(o.hatC || 0xe9e2d0, { r: 0.85 }); wrap(h, m, 0.016, -0.1);
+        loft(h, [[0, -0.045, -0.03, 0.075, 0.062], [0, -0.085, -0.02, 0.088, 0.08], [0, -0.13, -0.012, 0.13, 0.1], [0, -0.165, -0.008, 0.16, 0.112]], m, 22, 2);
         break;
       case 'mono':
         hair(0x1b1716); sph(h, 0.045, M(0x1b1716), 0, 0.1, -0.03);
@@ -135,16 +261,14 @@
         sph(h, 0.016, b, 0, 0.085, 0.065);
         break;
       case 'nemes':
-        dome(h, 0.094, M(o.hatC || GOLD), 0, 0.005, 0);
-        box(h, 0.17, 0.17, 0.035, M(o.hatC || GOLD), 0, -0.06, -0.075);
-        box(h, 0.045, 0.15, 0.03, b, -0.082, -0.09, 0.03); box(h, 0.045, 0.15, 0.03, b, 0.082, -0.09, 0.03);
+        m = M(o.hatC || GOLD, { r: 0.75 }); wrap(h, m, 0.013, -0.06); lappets(h, m, b);
+        m = torus(h, 0.083, 0.0065, PI, b, 0, 0.046, -0.002); m.rotation.x = PI / 2 - 0.12;
         sph(h, 0.014, gold, 0, 0.06, 0.085);
         break;
       case 'pschent':
         cyl(h, 0.105, 0.088, 0.1, M(0xb3261e), 0, 0.03, 0, 12);
         sph(h, 0.058, M(0xf3efe2), 0, 0.17, -0.01, 1, 1.9, 1);
-        box(h, 0.17, 0.17, 0.03, M(GOLD), 0, -0.06, -0.08);
-        box(h, 0.04, 0.14, 0.03, b, -0.082, -0.09, 0.03); box(h, 0.04, 0.14, 0.03, b, 0.082, -0.09, 0.03);
+        m = M(GOLD, { r: 0.75 }); wrap(h, m, 0.011, -0.06); lappets(h, m, b);
         sph(h, 0.016, gold, 0, 0.07, 0.095);
         break;
       case 'nefertiti':
@@ -161,7 +285,7 @@
         break;
       case 'trenzas':
         hair(0xd9b45a);
-        cyl(h, 0.024, 0.018, 0.2, M(0xd9b45a), -0.085, -0.22, 0.02, 6); cyl(h, 0.024, 0.018, 0.2, M(0xd9b45a), 0.085, -0.22, 0.02, 6);
+        [-1, 1].forEach(function (d) { for (i = 0; i < 9; i++) sph(h, 0.019 - i * 0.0009, M(0xd9b45a, { r: 0.95 }), d * (0.078 + (i % 2) * 0.007), -0.035 - i * 0.021, 0.012 + i * 0.006, 1, 1.1, 0.85); });
         m = torus(h, 0.086, 0.011, 0, gold, 0, 0.035, 0); m.rotation.x = PI / 2;
         break;
       case 'capacete':
@@ -396,14 +520,16 @@
     } else if (kind === 'lamel') {
       for (row = 0; row < 4; row++) {
         var rr = [0.112, 0.124, 0.137, 0.145][row], c = row % 2 ? C.b : (o.armor == null ? C.a : o.armor);
-        around(b, 14, rr, 0.375 + row * 0.05, 0.84, function (x, y, z) { return box(b, 0.046, 0.04, 0.012, M(c, { r: 0.45 }), x, y, z); });
+        around(b, 18, rr, 0.375 + row * 0.05, 0.84, function (x, y, z) { var pl = box(b, rr * 0.335, 0.05, 0.009, M(c, { r: 0.38 }), x, y, z); box(b, 0.006, 0.006, 0.012, M(row % 2 ? DARK : 0xd9c9a0), x * 1.02, y + 0.012, z * 1.02); return pl; });
       }
       if (o.lower !== 'none') around(b, 8, 0.15, 0.27, 0.95, function (x, y, z) { return box(b, 0.085, 0.13, 0.014, M(o.armor == null ? C.a : o.armor, { r: 0.45 }), x, y, z); });
       [-1, 1].forEach(function (sd) { // hombreras cuadradas
         for (i = 0; i < 3; i++) box(b, 0.03, 0.04, 0.12, M(i % 2 ? C.b : C.a, { r: 0.45 }), sd * (0.185 + i * 0.006), 0.545 - i * 0.042, 0).rotation.z = sd * 0.25;
       });
     } else if (kind === 'malla') {
-      for (row = 0; row < 5; row++) around(b, 18, [0.108, 0.118, 0.13, 0.14, 0.144][row], 0.36 + row * 0.04, 0.84, function (x, y, z) { return box(b, 0.02, 0.014, 0.01, metal(row % 2 ? 0x6b7078 : 0x9a9fa8), x, y, z); });
+      // la malla de anillos la dibuja el material; acá va el faldón y el cuello
+      if (o.lower !== 'none') cloth(b, 0.112, 0.158, 0.13, 9, 0.05, malla(o.armor), 0.245, { sz: 0.9 });
+      torus(b, 0.062, 0.012, 0, malla(o.armor), 0, 0.592, 0).rotation.x = PI / 2;
     } else if (kind === 'botones') {
       box(b, 0.1, 0.17, 0.012, M(o.plastron == null ? C.b : o.plastron), 0, 0.47, 0.115).rotation.x = 0.1;
       for (i = 0; i < 4; i++) { sph(b, 0.01, gold, -0.036, 0.41 + i * 0.042, 0.118 + i * 0.004); sph(b, 0.01, gold, 0.036, 0.41 + i * 0.042, 0.118 + i * 0.004); }
@@ -428,44 +554,59 @@
       var leg = M(o.legs == null ? (gown ? tunicC : DARK) : o.legs, { r: 0.7 }), boot = M(o.boots == null ? 0x3a261a : o.boots, { r: 0.55 });
       [['L', -0.062], ['R', 0.062]].forEach(function (q) {
         var x = q[1], th = bone(hips, 'pierna' + q[0], x, 0.36, 0), sh = bone(th, 'pantorrilla' + q[0], x, 0.19, 0);
-        limb(th, x * 0.9, 0.39, 0, x, 0.19, 0.004, 0.06, 0.045, leg, 12); sph(th, 0.045, leg, x, 0.19, 0.004);
-        limb(sh, x, 0.195, 0.004, x, 0.05, -0.006, 0.045, 0.032, leg, 12);
-        cyl(sh, 0.044, 0.037, 0.1, boot, x, 0.018, -0.004, 12); sph(sh, 0.04, boot, x, 0.02, 0.032, 0.95, 0.55, 1.75);
+        loft(th, [[x * 0.88, 0.405, -0.002, 0.058, 0.064], [x * 0.95, 0.33, 0.004, 0.057, 0.062], [x, 0.25, 0.006, 0.048, 0.052], [x, 0.185, 0.004, 0.041, 0.043]], leg, 12, 2);
+        sph(th, 0.03, leg, x, 0.192, 0.02, 1, 1.15, 0.8);
+        loft(sh, [[x, 0.205, 0.002, 0.04, 0.041], [x, 0.155, -0.008, 0.041, 0.047], [x, 0.105, -0.007, 0.034, 0.037], [x, 0.05, -0.005, 0.027, 0.03]], leg, 12, 2);
+        // bota: caña, pie con empeine y suela
+        loft(sh, [[x, 0.135, -0.007, 0.041, 0.045], [x, 0.09, -0.006, 0.036, 0.04], [x, 0.045, -0.006, 0.033, 0.037], [x, 0.03, -0.004, 0.031, 0.036]], boot, 12, 2);
+        loft(sh, [[x, 0.028, -0.036, 0.023, 0.022], [x, 0.034, -0.008, 0.029, 0.031], [x * 1.04, 0.027, 0.03, 0.031, 0.024], [x * 1.08, 0.019, 0.062, 0.029, 0.017], [x * 1.08, 0.015, 0.085, 0.018, 0.012]], boot, 12, 2);
+        loft(sh, [[x, 0.006, -0.05, 0.02, 0.006], [x, 0.006, -0.01, 0.029, 0.006], [x * 1.05, 0.006, 0.04, 0.032, 0.006], [x * 1.08, 0.006, 0.088, 0.018, 0.006]], M(0x17110d, { r: 0.7 }), 10, 1);
       });
       if (gown) cloth(hips, 0.1, dr ? 0.25 : 0.19, 0.44, dr ? 11 : 9, 0.07, tunic, 0.03, { band: trimC, flare: dr ? 1.35 : 1 }).geometry.userData.skin = 'falda';
       else cloth(hips, 0.108, 0.16, 0.18, 10, 0.08, tunic, 0.28, { band: o.trim == null ? null : trimC, sz: 0.92 }).geometry.userData.skin = 'falda';
     }
-    m = lathe(b, TORSO, armor, 0.82); if (o.lower === 'dress') m.scale.x = 0.93;
+    // Torso con pecho, cintura y espalda
+    var fem = o.lower === 'dress', prof = new T.SplineCurve(TORSO.map(function (q) { return new T.Vector2(q[0], q[1]); })).getPoints(LOW ? 10 : 20);
+    m = add(b, new T.LatheGeometry(prof, LOW ? 18 : 32), o.det === 'malla' ? malla(o.armor) : armor, 0, 0, 0);
+    (function () {
+      var ps = m.geometry.attributes.position, tn = new Float32Array(ps.count * 3), bare = (o.armor === C.skin || (o.armor === GOLD && !o.det)) && !fem;
+      for (var i = 0; i < ps.count; i++) {
+        var x = ps.getX(i), y = ps.getY(i), z = ps.getZ(i) * 0.8, ax = Math.abs(x), f = z > 0 ? 1 : 0, gr = 0;
+        if (fem) { x *= 0.9 - 0.1 * Math.exp(-Math.pow((y - 0.395) / 0.04, 2)); z += f * 0.024 * gs(ax, y, 0.047, 0.478, 0.034, 0.032); }
+        else {
+          x *= 1 + 0.07 * smooth(0.44, 0.54, y); z += f * 0.011 * gs(ax, y, 0.055, 0.508, 0.042, 0.03) - (1 - f) * 0.006 * Math.exp(-ax * ax / 0.0004);
+          if (bare) { gr = f * Math.max(Math.exp(-Math.pow(x / 0.006, 2)) * smooth(0.54, 0.5, y), Math.exp(-Math.pow((y - 0.476 - ax * 0.12) / 0.006, 2)) * smooth(0.1, 0.07, ax), 0.7 * Math.max(Math.exp(-Math.pow((y - 0.44) / 0.005, 2)), Math.exp(-Math.pow((y - 0.405) / 0.005, 2))) * smooth(0.06, 0.03, ax)); z -= gr * 0.004; }
+        }
+        ps.setXYZ(i, x, y, z); tn[i * 3] = tn[i * 3 + 1] = tn[i * 3 + 2] = 1 - gr * 0.22;
+      }
+      m.geometry.setAttribute('tint', new T.BufferAttribute(tn, 3)); m.geometry.computeVertexNormals();
+    })();
     if (o.det) detail(b, o.det, C, o);
     if (o.belt != null) { cyl(b, 0.116, 0.114, 0.034, M(o.belt, { r: 0.5 }), 0, 0.34, 0).scale.z = 0.88; box(b, 0.036, 0.03, 0.014, metal(GOLD), 0, 0.357, 0.104); }
     if (o.sash != null) { m = torus(b, 0.152, 0.017, 0, M(o.sash), 0, 0.465, 0); m.rotation.set(PI / 2, 0.82, 0); m.scale.set(0.98, 0.84, 1); }
     if (o.collar != null) { cyl(b, 0.085, 0.158, 0.05, metal(o.collar), 0, 0.553, 0, 20).scale.z = 0.86; cyl(b, 0.159, 0.159, 0.012, M(C.b), 0, 0.547, 0, 20).scale.z = 0.86; }
     if (o.poncho != null) {
-      cloth(b, 0.07, 0.262, 0.34, 7, 0.08, M(o.poncho, { r: 0.95 }), 0.27, { band: o.ponchoTrim || DARK, sz: 0.85 });
+      cloth(b, 0.07, 0.262, 0.34, 7, 0.08, M(o.poncho, { r: 0.95, k: 'tela' }), 0.27, { band: o.ponchoTrim || DARK, sz: 0.85 });
       cloth(b, 0.123, 0.2, 0.03, 7, 0.05, M(o.ponchoTrim || DARK), 0.43, { sz: 0.86 });
     }
     // Brazos: hombro, codo y muñeca
     var sleeve = M(o.sleeve == null ? tunicC : o.sleeve, { r: 0.8 }), fore = o.bare ? skin : sleeve, hand = {};
     [['R', 1], ['L', -1]].forEach(function (q) {
       var d = q[1], ar = bone(b, 'brazo' + q[0], d * 0.158, 0.545, 0), fo = bone(ar, 'ante' + q[0], d * 0.212, 0.415, 0);
-      limb(ar, d * 0.158, 0.545, 0, d * 0.212, 0.415, 0.0, 0.043, 0.035, sleeve); sph(ar, 0.036, sleeve, d * 0.212, 0.415, 0);
-      limb(fo, d * 0.212, 0.415, 0, d * 0.213, 0.39, 0.1, 0.034, 0.025, fore); sph(fo, 0.03, skin, d * 0.213, 0.39, 0.108, 1, 1.05, 1);
-      if (o.epaul) { sph(ar, 0.058, metal(GOLD), d * 0.165, 0.565, 0, 1.15, 0.45, 1); around(ar, 9, 0.052, 0.538, 1, function (x, y, z) { return cyl(ar, 0.008, 0.008, 0.035, metal(GOLD), x + d * 0.17, y - 0.012, z, 4); }); }
-      else sph(ar, o.lower === 'dress' ? 0.049 : 0.056, o.shoulder != null ? metal(o.shoulder) : armor, d * 0.158, 0.545, 0, 1, 0.95, 1);
+      loft(ar, [[d * 0.152, 0.552, 0, 0.042, 0.046], [d * 0.172, 0.51, 0.002, 0.043, 0.046], [d * 0.194, 0.46, 0.003, 0.037, 0.041], [d * 0.212, 0.41, 0, 0.032, 0.034]], sleeve, 12, 2);
+      loft(fo, [[d * 0.212, 0.419, -0.012, 0.032, 0.032], [d * 0.214, 0.411, 0.022, 0.036, 0.035], [d * 0.214, 0.401, 0.058, 0.029, 0.028], [d * 0.213, 0.393, 0.086, 0.021, 0.0205]], fore, 12, 2);
+      fist(fo, d, skin);
+      if (!o.bare && o.sleeve !== C.skin) { m = torus(fo, 0.023, 0.006, 0, o.epaul ? M(C.b) : sleeve, d * 0.213, 0.394, 0.08); m.scale.set(1.05, 1, 1); }
+      else { m = cyl(fo, 0.027, 0.032, 0.034, M(0x5a3a24, { r: 0.5 }), 0, 0, 0, 12); m.position.set(d * 0.214, 0.399, 0.062); m.rotation.x = PI / 2 + 0.2; } // muñequera
+      if (o.epaul) { sph(ar, 0.053, metal(GOLD), d * 0.165, 0.566, 0, 1.15, 0.38, 1); around(ar, 14, 0.052, 0.536, 1, function (x, y, z) { return cyl(ar, 0.006, 0.0065, 0.036, metal(GOLD), x + d * 0.17, y - 0.012, z, 5); }); }
+      else if (o.shoulder != null || !o.armorCloth) pauldron(ar, d * 0.16, 0.55, d, o.shoulder != null ? metal(o.shoulder) : armor, metal(o.trim === GOLD || o.armor === GOLD ? 0x8a6418 : 0x6c727c));
+      else loft(ar, [[d * 0.146, 0.586, 0, 0.016, 0.02], [d * 0.153, 0.571, 0, 0.036, 0.042], [d * 0.167, 0.535, 0.001, 0.048, 0.052], [d * 0.184, 0.488, 0.003, 0.0465, 0.05]], armor, 14, 2);
       hand[q[0]] = fo;
     });
     // Cabeza
-    cyl(b, 0.036, 0.045, 0.06, skin, 0, 0.58, 0, 12);
-    var hb = bone(b, 'cabeza', 0, 0.605, 0), hs = sub(hb, 0, 0.605, 0); hs.scale.setScalar(0.84); var h = sub(hs, 0, -0.605, 0);
-    sph(h, 0.085, skin, 0, 0.68, 0, 0.94, 1.06, 0.98); sph(h, 0.045, skin, 0, 0.632, 0.035, 1.05, 0.8, 1);
-    sph(h, o.lower === 'dress' ? 0.011 : 0.016, skin, 0, 0.675, 0.088, 0.8, 1.2, 1);
-    [-1, 1].forEach(function (d) {
-      sph(h, 0.0145, M(0xf4f0e6, { r: 0.3 }), d * 0.031, 0.695, 0.0745, 1.15, 0.85, 0.7); sph(h, 0.0085, M(0x1d1410, { r: 0.2 }), d * 0.031, 0.694, 0.0835);
-      m = box(h, 0.032, 0.008, 0.012, M(o.beard == null ? 0x2a1c14 : o.beard), d * 0.032, 0.7155, 0.079); m.rotation.z = d * (o.lower === 'dress' ? 0.05 : 0.2); if (o.lower === 'dress') m.scale.set(0.9, 0.55, 1);
-      sph(h, 0.018, skin, d * 0.082, 0.68, 0, 0.5, 1.1, 0.9);
-    });
-    box(h, 0.03, 0.006, 0.01, M(o.lower === 'dress' ? 0xa8323a : 0x8a4a3a), 0, 0.643, 0.0785);
-    if (o.beard != null) { sph(h, 0.06, M(o.beard, { r: 0.95 }), 0, 0.622, 0.04, 1.12, 1.15, 0.75); box(h, 0.056, 0.014, 0.016, M(o.beard), 0, 0.657, 0.086); }
+    loft(b, [[0, 0.56, -0.01, 0.075, 0.05], [0, 0.585, -0.006, 0.043, 0.041], [0, 0.61, -0.002, 0.033, 0.036], [0, 0.645, 0.002, 0.034, 0.037]], skin, 14, 3);
+    var hb = bone(b, 'cabeza', 0, 0.605, 0), hs = sub(hb, 0, 0.612, 0); hs.scale.setScalar(0.79); var h = sub(hs, 0, -0.605, 0);
+    head(sub(h, 0, 0.68, 0), skin, fem, o, C.skin === 0xe8bc9a || C.skin === 0xe9c0a0 ? 0x3f6a86 : 0x3a2212);
     hat(sub(h, 0, 0.68, 0), o.hat, C, o);
     if (o.cape != null) {
       var cp = bone(b, 'capa', 0, 0.56, -0.07), len = afoot ? 0.6 : 0.42;
@@ -487,25 +628,29 @@
   // ---------- Monturas ----------
   function horseBody(g0, coat, maneC, clothC, trimC) {
     var c = M(coat, { r: 0.6 }), mane = M(maneC, { r: 0.95 }), hoof = M(DARK), leather = M(0x5a3420, { r: 0.5 }), gold = metal(GOLD), i, g = bone(g0, 'cuerpo', 0, 0.43, 0), nk = bone(g, 'cuello', 0, 0.48, 0.18), tl = bone(g, 'cola', 0, 0.5, -0.28);
-    sph(g, 0.14, c, 0, 0.435, 0, 1, 0.98, 1.75);
-    sph(g, 0.132, c, 0, 0.45, -0.17, 1.04, 1.05, 1); sph(g, 0.12, c, 0, 0.45, 0.17, 1, 1.1, 1);
+    loft(g, [[0, 0.475, -0.305, 0.05, 0.055], [0, 0.465, -0.26, 0.108, 0.118], [0, 0.452, -0.17, 0.134, 0.145], [0, 0.43, -0.04, 0.127, 0.134], [0, 0.427, 0.07, 0.13, 0.142], [0, 0.45, 0.17, 0.114, 0.15], [0, 0.47, 0.245, 0.065, 0.095]], c, 20, 3);
     // Patas: muslo y caña articulados por separado
     [[-0.075, 0.19], [0.075, 0.19], [-0.08, -0.2], [0.08, -0.2]].forEach(function (p, n) {
-      var x = p[0], z = p[1], kz = z + (z < 0 ? -0.05 : 0.01), th = bone(g, 'pata' + n, x, 0.4, z), sh = bone(th, 'cana' + n, x, 0.2, kz);
-      limb(th, x, 0.41, z, x, 0.2, kz, 0.064, 0.034, c); sph(th, 0.034, c, x, 0.2, kz);
-      limb(sh, x, 0.2, kz, x, 0.05, z, 0.031, 0.025, c); cyl(sh, 0.03, 0.038, 0.05, hoof, x, 0, z, 10);
+      var x = p[0], z = p[1], hd = z < 0, kz = z + (hd ? -0.05 : 0.01), th = bone(g, 'pata' + n, x, 0.4, z), sh = bone(th, 'cana' + n, x, 0.2, kz);
+      loft(th, hd ? [[x * 0.95, 0.46, z + 0.01, 0.05, 0.1], [x * 1.02, 0.37, z + 0.015, 0.05, 0.088], [x, 0.27, z - 0.02, 0.034, 0.052], [x, 0.195, kz, 0.026, 0.034]] : [[x * 0.95, 0.45, z, 0.045, 0.08], [x * 1.05, 0.36, z + 0.004, 0.045, 0.062], [x, 0.27, z + 0.006, 0.033, 0.04], [x, 0.195, kz, 0.028, 0.031]], c, 12, 2);
+      loft(sh, [[x, 0.21, kz, 0.027, 0.031], [x, 0.165, kz + (hd ? 0.012 : -0.002), 0.019, 0.023], [x, 0.1, z - 0.003, 0.018, 0.022], [x, 0.072, z - 0.004, 0.024, 0.027], [x, 0.045, z + 0.008, 0.021, 0.024]], c, 10, 2);
+      loft(sh, [[x, 0.05, z + 0.008, 0.026, 0.028], [x, 0.025, z + 0.014, 0.031, 0.035], [x, 0.003, z + 0.019, 0.034, 0.04]], hoof, 12, 1);
     });
-    limb(nk, 0, 0.46, 0.17, 0, 0.72, 0.31, 0.112, 0.062, c, 14); sph(nk, 0.066, c, 0, 0.735, 0.32, 0.9, 1, 1);
-    limb(nk, 0, 0.745, 0.32, 0, 0.62, 0.47, 0.06, 0.038, c, 12); sph(nk, 0.041, c, 0, 0.615, 0.475, 0.95, 0.9, 1);
+    loft(nk, [[0, 0.455, 0.15, 0.078, 0.13], [0, 0.55, 0.205, 0.064, 0.108], [0, 0.65, 0.262, 0.049, 0.078], [0, 0.73, 0.302, 0.042, 0.06], [0, 0.765, 0.33, 0.032, 0.04]], c, 14, 3);
+    loft(nk, [[0, 0.76, 0.312, 0.036, 0.04], [0, 0.742, 0.352, 0.046, 0.056], [0, 0.705, 0.4, 0.04, 0.047], [0, 0.66, 0.445, 0.031, 0.034], [0, 0.625, 0.48, 0.033, 0.033], [0, 0.605, 0.502, 0.024, 0.022]], c, 14, 3);
+    [-1, 1].forEach(function (d) { sph(nk, 0.03, c, d * 0.022, 0.7, 0.355, 0.8, 1.1, 1.1); });
     [-1, 1].forEach(function (d) {
       cone(nk, 0.02, 0.065, c, d * 0.034, 0.785, 0.3, 6).rotation.z = -d * 0.15;
       sph(nk, 0.012, M(0x120c0a, { r: 0.15 }), d * 0.05, 0.725, 0.365); sph(nk, 0.008, hoof, d * 0.02, 0.622, 0.512);
       limb(nk, d * 0.042, 0.645, 0.445, d * 0.09, 0.6, 0.12, 0.007, 0.007, leather, 5); // riendas
       sph(nk, 0.012, gold, d * 0.044, 0.645, 0.445);
     });
-    for (i = 0; i < 7; i++) sph(nk, 0.034, mane, 0, 0.8 - i * 0.048, 0.285 - i * 0.028, 0.55, 1.1, 1.05);
-    sph(nk, 0.028, mane, 0, 0.79, 0.35, 0.8, 0.9, 1.2);
-    limb(tl, 0, 0.5, -0.29, 0, 0.42, -0.375, 0.03, 0.042, mane); limb(tl, 0, 0.42, -0.375, 0, 0.17, -0.39, 0.042, 0.012, mane);
+    for (i = 0; i < 15; i++) { // crines en mechones que caen de un lado
+      var my = 0.815 - i * 0.024, mz = 0.288 - i * 0.0135, w = 0.013 + (i % 3) * 0.003;
+      loft(nk, [[0, my, mz, 0.01, 0.018], [0.03 + (i % 2) * 0.006, my - 0.012, mz - 0.006, w, 0.014], [0.062, my - 0.07 - (i % 4) * 0.008, mz + 0.004, 0.01, 0.014], [0.07, my - 0.125 - (i % 3) * 0.012, mz + 0.012, 0.003, 0.005]], mane, 6, 2);
+    }
+    for (i = -1; i <= 1; i++) loft(nk, [[0, 0.81, 0.305, 0.012, 0.012], [i * 0.012, 0.795, 0.35, 0.012, 0.009], [i * 0.017, 0.745, 0.388, 0.003, 0.003]], mane, 6, 2);
+    for (i = -2; i <= 2; i++) loft(tl, [[0, 0.51, -0.285, 0.014, 0.014], [i * 0.01, 0.47, -0.36, 0.017, 0.02], [i * 0.017, 0.33, -0.395 - (i % 2) * 0.01, 0.018, 0.02], [i * 0.012, 0.15 + Math.abs(i) * 0.03, -0.385, 0.004, 0.005]], mane, 7, 3);
     var band = torus(nk, 0.048, 0.007, 0, leather, 0, 0.655, 0.43); band.rotation.x = -0.75;
     if (clothC != null) {
       var bl = cloth(g, 0.146, 0.2, 0.2, 8, 0.05, M(clothC, { r: 0.9, side: 1 }), 0.37, { band: trimC, sz: 1.05, z: -0.03 });
@@ -536,24 +681,27 @@
     } else {
       horseBody(k, o.coat, o.mane, o.cloth == null ? C.a : o.cloth, o.trim == null ? C.b : o.trim);
       var k2 = k.children[0].children[0], legC = M(o.rider.legs == null ? DARK : o.rider.legs);
-      [-1, 1].forEach(function (d) { limb(k2, d * 0.08, 0.59, 0, d * 0.175, 0.5, 0.09, 0.05, 0.04, legC); limb(k2, d * 0.175, 0.5, 0.09, d * 0.18, 0.34, 0.05, 0.038, 0.03, legC); sph(k2, 0.034, M(0x2a1a12), d * 0.18, 0.325, 0.075, 0.9, 0.7, 1.7); });
+      [-1, 1].forEach(function (d) { var bt = M(0x2a1a12, { r: 0.5 });
+        loft(k2, [[d * 0.05, 0.6, -0.02, 0.05, 0.055], [d * 0.12, 0.575, 0.035, 0.05, 0.052], [d * 0.168, 0.525, 0.085, 0.041, 0.042], [d * 0.18, 0.485, 0.09, 0.036, 0.037], [d * 0.182, 0.43, 0.066, 0.034, 0.037], [d * 0.182, 0.36, 0.046, 0.026, 0.028]], legC, 12, 3);
+        loft(k2, [[d * 0.182, 0.44, 0.069, 0.039, 0.042], [d * 0.182, 0.39, 0.053, 0.035, 0.037], [d * 0.182, 0.335, 0.045, 0.028, 0.031]], bt, 12, 2);
+        loft(k2, [[d * 0.182, 0.325, 0.022, 0.02, 0.02], [d * 0.184, 0.328, 0.055, 0.027, 0.025], [d * 0.188, 0.318, 0.095, 0.026, 0.018], [d * 0.19, 0.314, 0.125, 0.015, 0.011]], bt, 10, 2);
+        torus(k2, 0.034, 0.004, 0, metal(0x8a8f98), d * 0.186, 0.335, 0.08); limb(k2, d * 0.184, 0.37, 0.078, d * 0.15, 0.55, 0.02, 0.005, 0.005, M(0x4a2f1c, { r: 0.6 }), 5); });
       soldier(k2, Object.assign({ s: 0.74, y: 0.56 - 0.34 * 0.74, lower: 'none' }, o.rider), C);
       k.scale.setScalar(0.9);
     }
   }
 
   function jaguar(g, C) {
-    var kk = sub(g, 0, 0, 0), k = bone(kk, 'cuerpo', 0, 0.3, 0), hd = bone(k, 'cuello', 0, 0.36, 0.2), tl = bone(k, 'cola', 0, 0.32, -0.3), c = M(0xd79a34, { r: 0.7 }), spot = M(0x2a1a0e, { r: 0.8 }), pale = M(0xf4e3b8, { r: 0.7 }), gold = metal(GOLD), m, i, q = 7;
+    var kk = sub(g, 0, 0, 0), k = bone(kk, 'cuerpo', 0, 0.3, 0), hd = bone(k, 'cuello', 0, 0.36, 0.2), tl = bone(k, 'cola', 0, 0.32, -0.3), c = M(0xd08f30, { r: 0.7, k: 'jaguar' }), spot = M(0x2a1a0e, { r: 0.8 }), pale = M(0xeedcb0, { r: 0.8, k: 'pelo' }), gold = metal(GOLD), m, i, q = 7;
     function rnd() { q = (q * 16807) % 2147483647; return q / 2147483647; }
     // Agazapado, a punto de saltar.
-    sph(k, 0.12, c, 0, 0.3, -0.02, 0.95, 0.92, 2); sph(k, 0.125, c, 0, 0.32, 0.16, 1, 1.05, 1); sph(k, 0.12, c, 0, 0.29, -0.2, 1.08, 1.1, 1.05);
+    loft(k, [[0, 0.3, -0.31, 0.06, 0.06], [0, 0.3, -0.25, 0.112, 0.112], [0, 0.297, -0.15, 0.122, 0.126], [0, 0.3, -0.02, 0.112, 0.112], [0, 0.315, 0.1, 0.12, 0.125], [0, 0.33, 0.2, 0.11, 0.115], [0, 0.345, 0.27, 0.06, 0.07]], c, 18, 3);
     sph(k, 0.1, pale, 0, 0.25, 0.02, 0.8, 0.75, 2);
     [-1, 1].forEach(function (d) {
       var fz = d > 0 ? 0.3 : 0.25, x = d * 0.085, n = d < 0 ? 0 : 1, f1 = bone(k, 'pata' + n, x, 0.31, 0.17), f2 = bone(f1, 'cana' + n, x, 0.17, fz - 0.06), b1 = bone(k, 'pata' + (n + 2), d * 0.1, 0.25, -0.2), b2 = bone(b1, 'cana' + (n + 2), d * 0.1, 0.1, -0.3);
-      limb(f1, x, 0.31, 0.17, x, 0.17, fz - 0.06, 0.062, 0.042, c, 12); limb(f2, x, 0.17, fz - 0.06, x, 0.035, fz, 0.042, 0.034, c, 12);
+      loft(f1, [[x * 0.9, 0.35, 0.16, 0.05, 0.075], [x, 0.29, 0.175, 0.056, 0.066], [x, 0.22, fz - 0.085, 0.045, 0.05], [x, 0.155, fz - 0.052, 0.038, 0.041]], c, 12, 3); loft(f2, [[x, 0.185, fz - 0.064, 0.038, 0.041], [x, 0.11, fz - 0.028, 0.036, 0.039], [x, 0.045, fz - 0.002, 0.034, 0.036]], c, 12, 2);
       sph(f2, 0.044, pale, x, 0.026, fz + 0.025, 1, 0.6, 1.35);
-      sph(b1, 0.085, c, d * 0.09, 0.24, -0.2, 0.75, 1.15, 1.05);
-      limb(b1, d * 0.1, 0.18, -0.17, d * 0.1, 0.1, -0.3, 0.052, 0.034, c, 12); limb(b2, d * 0.1, 0.1, -0.3, d * 0.1, 0.03, -0.22, 0.034, 0.034, c, 12);
+      loft(b1, [[d * 0.075, 0.33, -0.2, 0.045, 0.085], [d * 0.095, 0.25, -0.19, 0.056, 0.09], [d * 0.1, 0.17, -0.225, 0.043, 0.06], [d * 0.1, 0.09, -0.298, 0.03, 0.034]], c, 12, 3); loft(b2, [[d * 0.1, 0.115, -0.305, 0.028, 0.032], [d * 0.1, 0.07, -0.268, 0.028, 0.032], [d * 0.1, 0.03, -0.222, 0.032, 0.034]], c, 12, 2);
       sph(b2, 0.044, pale, d * 0.1, 0.026, -0.185, 1, 0.6, 1.35);
       for (i = -1; i <= 1; i++) { cone(f2, 0.007, 0.026, spot, x + i * 0.02, 0.012, fz + 0.076, 5).rotation.x = PI / 2; }
       // cara
@@ -567,16 +715,10 @@
     sph(hd, 0.017, M(0x6a2a24), 0, 0.43, 0.418, 1.2, 0.8, 0.8);
     var tail = [[0, 0.32, -0.31], [0, 0.27, -0.42], [0.04, 0.33, -0.5], [0.07, 0.45, -0.5], [0.05, 0.54, -0.45]];
     for (i = 0; i < 4; i++) { limb(tl, tail[i][0], tail[i][1], tail[i][2], tail[i + 1][0], tail[i + 1][1], tail[i + 1][2], 0.026 - i * 0.002, 0.024 - i * 0.002, i === 3 ? spot : c, 8); sph(tl, 0.024 - i * 0.002, i > 1 ? spot : c, tail[i + 1][0], tail[i + 1][1], tail[i + 1][2]); }
-    // Rosetas sobre el lomo y las ancas
-    for (i = 0; i < 46; i++) {
-      var an = (rnd() - 0.5) * 3.6, z = -0.3 + rnd() * 0.54, rr = 0.114 + 0.012 * Math.cos((z + 0.02) * 9), yy = z > 0.08 ? 0.32 : 0.3;
-      if (z < -0.24) rr *= 0.86;
-      sph(k, 0.017, spot, Math.sin(an) * rr, yy + Math.cos(an) * rr, z, 1.15, 0.6, 1.15);
-    }
-    for (i = 0; i < 9; i++) { var fa = (i - 4) * 0.33; sph(hd, 0.009, spot, Math.sin(fa) * 0.088, 0.45 + Math.cos(fa) * 0.083, 0.3, 1, 0.8, 1); }
+    // las rosetas las pinta el material
     m = torus(k, 0.104, 0.018, 0, gold, 0, 0.385, 0.215); m.rotation.x = -0.75;
     disc(k, 0.032, 0.014, M(C.b), 0, 0.31, 0.3).rotation.x = PI / 2 - 0.3;
-    for (i = -3; i <= 3; i++) { m = box(hd, 0.032, 0.2 - Math.abs(i) * 0.012, 0.01, M(i % 2 ? C.b : C.a), i * 0.042, 0.6 - Math.abs(i) * 0.024, 0.21); m.rotation.z = -i * 0.24; m.rotation.x = -0.3; }
+    for (i = -3; i <= 3; i++) { var fg = sub(hd, 0, 0.47, 0.215); fg.rotation.set(-0.25, 0, -i * 0.27); plume(fg, 0.075, 0.23 - Math.abs(i) * 0.014, 0.021, i % 2 ? C.b : C.a, i + 3); }
     kk.scale.setScalar(1.22); kk.position.z = 0.02;
   }
 
@@ -638,7 +780,7 @@
       cyl(g, 0.012, 0.012, 0.1, metal(GOLD), 0, 0.88, 0, 5); sph(g, 0.028, metal(GOLD), 0, 0.99, 0);
     },
     obelisco: function (g, C) {
-      var sand = M(0xdcc48e, { r: 0.85 }), m;
+      var sand = M(0xdcc48e, { r: 0.85, k: 'piedra' }), m;
       box(g, 0.54, 0.1, 0.54, sand, 0, 0.05, 0); box(g, 0.38, 0.08, 0.38, sand, 0, 0.14, 0);
       m = add(g, new T.CylinderGeometry(0.078, 0.15, 0.68, 4), sand, 0, 0.52, 0); m.rotation.y = PI / 4;
       m = cone(g, 0.078, 0.11, metal(GOLD), 0, 0.86, 0, 4); m.rotation.y = PI / 4;
@@ -649,7 +791,7 @@
       box(g, 0.39, 0.02, 0.39, metal(GOLD), 0, 0.185, 0);
     },
     drakkar: function (g, C) {
-      var k = sub(g, 0, 0, 0), wood = M(0x6b4423), m, i;
+      var k = sub(g, 0, 0, 0), wood = M(0x6b4423, { r: 0.8, k: 'madera' }), m, i;
       sph(k, 1, wood, 0, 0.19, 0, 0.19, 0.13, 0.44);
       box(k, 0.3, 0.02, 0.6, M(0x8a6238), 0, 0.24, 0);
       m = cyl(k, 0.028, 0.045, 0.3, wood, 0, 0.18, 0.4, 8); m.rotation.x = 0.5;
@@ -666,7 +808,7 @@
       k.scale.setScalar(0.86);
     },
     yurta: function (g, C) {
-      var felt = M(0xece5d3, { r: 0.9 });
+      var felt = M(0xece5d3, { r: 0.9, k: 'tela' });
       cyl(g, 0.3, 0.3, 0.3, felt, 0, 0, 0, 16); cyl(g, 0.305, 0.305, 0.045, M(C.a), 0, 0.2, 0, 16);
       cone(g, 0.345, 0.2, felt, 0, 0.3, 0, 16); cyl(g, 0.07, 0.085, 0.045, M(C.b), 0, 0.47, 0, 10);
       box(g, 0.13, 0.21, 0.03, M(C.b), 0, 0.105, 0.295); box(g, 0.09, 0.17, 0.034, M(C.a), 0, 0.1, 0.295);
@@ -686,7 +828,7 @@
       box(g, 0.15, 0.07, 0.03, M(C.a), 0, 0.745, 0);
     },
     mangrullo: function (g, C) {
-      var k = sub(g, 0, 0, 0), wood = M(0x7a5a3a, { r: 0.9 }), i, m;
+      var k = sub(g, 0, 0, 0), wood = M(0x7a5a3a, { r: 0.8, k: 'madera' }), i, m;
       [[-0.17, -0.17], [0.17, -0.17], [-0.17, 0.17], [0.17, 0.17]].forEach(function (p) { cyl(k, 0.022, 0.026, 0.86, wood, p[0], 0, p[1], 6); });
       [0.18, 0.36].forEach(function (y) {
         box(k, 0.36, 0.02, 0.02, wood, 0, y, 0.17); box(k, 0.36, 0.02, 0.02, wood, 0, y, -0.17);
@@ -788,19 +930,14 @@
   var SCALE = [0, 0.84, 1, 0.98, 1, 1.05, 1.14];
   var KEYS = ['', 'p', 'n', 'b', 'r', 'q', 'k'];
 
-  // Une las mallas en unas pocas, según el acabado (tela, metal...); el color queda en los vértices.
+  // Une todas las mallas en una sola: el color y el acabado (tela, metal, piel...) quedan en los vértices.
   // Si la figura tiene articulaciones, cada vértice anota a qué hueso sigue.
   var finish = {};
-  function finishMat(m, skinned) {
-    var k = Math.round(m.roughness * 4) + '|' + m.metalness + '|' + m.side + '|' + !!skinned;
-    if (!finish[k]) finish[k] = new T.MeshStandardMaterial({ vertexColors: true, roughness: m.roughness, metalness: m.metalness, side: m.side, envMapIntensity: m.metalness ? 1 : 0.75, skinning: !!skinned });
-    return { k: k, m: finish[k] };
-  }
-  var bandC = new T.Color(), NAMES = [['position', 3], ['normal', 3], ['color', 3], ['skinIndex', 4], ['skinWeight', 4]];
-  function smooth(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
+  function finishMat(skinned) { var k = !!skinned; return finish[k] || (finish[k] = Detail.uber(k)); }
+  var bandC = new T.Color(), NAMES = [['position', 3], ['normal', 3], ['color', 3], ['fin', 3], ['skinIndex', 4], ['skinWeight', 4]];
   function bake(root, bones, ao) { // bones: null o lista que se completa con { name, parent, p }
     root.updateMatrixWorld(true);
-    var buckets = {}, index = {};
+    var bk = { a: [[], [], [], [], [], []] }, index = {};
     if (bones) { bones.push({ name: 'raiz', parent: -1, p: new T.Vector3() });
       (function find(o, par) {
         if (o.userData.bone) { if (index[o.userData.bone] == null) index[o.userData.bone] = bones.length; o.userData.idx = bones.length; bones.push({ name: o.userData.bone, parent: par, p: new T.Vector3().setFromMatrixPosition(o.matrixWorld) }); par = bones.length - 1; }
@@ -812,11 +949,13 @@
       if (!o.isMesh) return;
       var ud = o.geometry.userData, geo = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(), band = ud.band;
       if (ud.flat) geo.computeVertexNormals();
-      var ps = geo.attributes.position, n = ps.count, col = new Float32Array(n * 3), c = o.material.color, i, j;
+      var ps = geo.attributes.position, n = ps.count, col = new Float32Array(n * 3), fin = new Float32Array(n * 3), tint = geo.attributes.tint && geo.attributes.tint.array, c = o.material.color, i, j;
+      for (i = 0; i < n; i++) { fin[i * 3] = o.material.userData.k; fin[i * 3 + 1] = o.material.roughness; fin[i * 3 + 2] = o.material.metalness; }
       for (i = 0; i < n; i += 3) {
         var use = band && ps.getY(i) + ps.getY(i + 1) + ps.getY(i + 2) < band.y * 3 ? bandC.set(band.c).convertSRGBToLinear() : c;
         for (j = i; j < i + 3; j++) { col[j * 3] = use.r; col[j * 3 + 1] = use.g; col[j * 3 + 2] = use.b; }
       }
+      if (tint) for (i = 0; i < n * 3; i++) col[i] *= tint[i];
       var si, sw;
       if (bones) {
         si = new Float32Array(n * 4); sw = new Float32Array(n * 4);
@@ -834,19 +973,16 @@
         var k0 = 0.62 + 0.38 * Math.min(1, Math.max(0, (geo.attributes.position.getY(i) - 0.0) / 0.32));
         col[i * 3] *= k0; col[i * 3 + 1] *= k0; col[i * 3 + 2] *= k0;
       }
-      var f = finishMat(o.material, bones), bk = buckets[f.k] = buckets[f.k] || { mat: f.m, a: [[], [], [], [], []] };
-      [geo.attributes.position.array, geo.attributes.normal.array, col, si, sw].forEach(function (a, q) { if (a) bk.a[q].push(a); });
+      [geo.attributes.position.array, geo.attributes.normal.array, col, fin, si, sw].forEach(function (a, q) { if (a) bk.a[q].push(a); });
     })(root, 0);
-    return Object.keys(buckets).map(function (k) {
-      var bk = buckets[k], g = new T.BufferGeometry();
-      NAMES.forEach(function (nm, q) {
-        if (!bk.a[q].length) return;
-        var len = 0, off = 0; bk.a[q].forEach(function (a) { len += a.length; });
-        var A = q === 3 ? new Uint16Array(len) : new Float32Array(len); bk.a[q].forEach(function (a) { A.set(a, off); off += a.length; });
-        g.setAttribute(nm[0], new T.BufferAttribute(A, nm[1]));
-      });
-      return { geo: g, mat: bk.mat };
+    var g = new T.BufferGeometry();
+    NAMES.forEach(function (nm, q) {
+      if (!bk.a[q].length) return;
+      var len = 0, off = 0; bk.a[q].forEach(function (a) { len += a.length; });
+      var A = q === 4 ? new Uint16Array(len) : new Float32Array(len); bk.a[q].forEach(function (a) { A.set(a, off); off += a.length; });
+      g.setAttribute(nm[0], new T.BufferAttribute(A, nm[1]));
     });
+    return [{ geo: g, mat: finishMat(bones) }];
   }
   function merge(group, ao) {
     var out = new T.Group();
@@ -858,6 +994,7 @@
   // Devuelve un prototipo; cada pieza del tablero sale de spawn().
   function build(armyId, type, side, alt) {
     var A = byId[armyId] || list[0], pal = alt ? A.alt : A.pal;
+    skinHex = A.skin; aspero = 'tela';
     var C = { a: pal.a, b: pal.b, skin: A.skin }, g = new T.Group(), i, q = type * 97 + 13, m;
     function rnd() { q = (q * 16807) % 2147483647; return q / 2147483647; }
     // Peana baja: marca el bando y acompaña a la figura, que camina sobre ella.
@@ -871,8 +1008,8 @@
     }
     var base = merge(g), fig = new T.Group(), o = A.fig(C)[KEYS[type]] || {}, kind = 'pie', w = o.weapon || (o.rider && o.rider.weapon);
     if (type === 4) { // las torres avanzan sobre un carro de asedio
-      kind = 'torre'; var wood = M(0x5a3d26, { r: 0.9 }), tw = sub(fig, 0, 0.13, 0); tw.scale.setScalar(0.86);
-      towers[A.tower](tw, C); box(fig, 0.52, 0.05, 0.56, wood, 0, 0.105, 0);
+      kind = 'torre'; var wood = M(0x5a3d26, { r: 0.8, k: 'madera' }), tw = sub(fig, 0, 0.13, 0); tw.scale.setScalar(0.86);
+      aspero = 'sillar'; towers[A.tower](tw, C); aspero = 'tela'; box(fig, 0.52, 0.05, 0.56, wood, 0, 0.105, 0);
       for (i = -2; i <= 2; i++) box(fig, 0.008, 0.054, 0.565, M(0x3a2616), i * 0.1, 0.105, 0);
       [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(function (c, n) {
         var x = c[0] * 0.275, z = c[1] * 0.19, wh = bone(fig, 'rueda' + n, x, 0.085, z);
@@ -887,7 +1024,7 @@
     bones.forEach(function (b) { b.p.x = -b.p.x; });
     parts.forEach(function (p) {
       ['position', 'normal'].forEach(function (nm) { var a = p.geo.attributes[nm].array; for (var e = 0; e < a.length; e += 3) a[e] = -a[e]; });
-      ['position', 'normal', 'color', 'skinIndex', 'skinWeight'].forEach(function (nm) {
+      ['position', 'normal', 'color', 'fin', 'skinIndex', 'skinWeight'].forEach(function (nm) {
         var at = p.geo.attributes[nm], a = at.array, z = at.itemSize, e, f, t;
         for (e = 0; e < a.length; e += z * 3) for (f = 0; f < z; f++) { t = a[e + z + f]; a[e + z + f] = a[e + 2 * z + f]; a[e + 2 * z + f] = t; }
       });
@@ -912,11 +1049,11 @@
 
   // Edificio suelto, para el paisaje.
   function structure(armyId) {
-    var A = byId[armyId], g = new T.Group();
+    var A = byId[armyId], g = new T.Group(), was = aspero; aspero = 'sillar';
     towers[A.tower](g, { a: A.pal.a, b: A.pal.b, skin: A.skin });
-    return merge(g);
+    aspero = was; return merge(g);
   }
 
   root.Armies = { list: list, byId: byId, build: build, spawn: spawn, discard: discard, structure: structure,
-    kit: { M: M, metal: metal, add: add, cyl: cyl, cone: cone, box: box, sph: sph, limb: limb, sub: sub, merge: merge } };
+    kit: { M: M, loft: loft, cloth: cloth, disc: disc, torus: torus, metal: metal, add: add, cyl: cyl, cone: cone, box: box, sph: sph, limb: limb, sub: sub, merge: merge } };
 })(window);

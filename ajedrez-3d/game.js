@@ -146,7 +146,8 @@
     if (li > 0) { var l = hist[li - 1].m; mark(sqGeo, mLast, l.from, 0.004); mark(sqGeo, mLast, l.to, 0.004); }
     if (Chess.inCheck(vs, vs.turn)) mark(sqGeo, mCheck, Chess.kingSq(vs.b, vs.turn), 0.006);
     if (hintMove) { mark(sqGeo, mHint, hintMove.from, 0.007); mark(sqGeo, mHint, hintMove.to, 0.007); }
-    if (hoverSq >= 0 && !menuOpen) mark(sqGeo, mHov, hoverSq, 0.009);
+    if (drag && drag.on && drag.to !== drag.sq) mark(sqGeo, mHint, drag.to, 0.01);
+    else if (hoverSq >= 0 && !menuOpen) mark(sqGeo, mHov, hoverSq, 0.009);
     if (cursor >= 0) mark(curGeo, mCur, cursor, 0.014);
     if (!busy) for (var k in pieceAt) pieceAt[k].position.y = 0;
     if (selected >= 0) {
@@ -180,6 +181,7 @@
   function angTo(a, b) { return Math.atan2(Math.sin(b - a), Math.cos(b - a)); }
   function camStep(dt) {
     var mode = camMode();
+    if (drag && drag.on) return; // quieta mientras el dedo empuja
     if (mode === 'tablero' && !blend) return;
     var f = null, tall = camera.aspect < 0.9, fov = 38, near = 0.3, kp = 6, kl = 7, i;
     camUp.set(0, 1, 0);
@@ -275,6 +277,7 @@
     ndc.set(((e.clientX - rc.left) / rc.width) * 2 - 1, -((e.clientY - rc.top) / rc.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
     var hits = ray.intersectObjects(hitList.filter(function (h) { return h.parent.visible && !(view === 'ojos' && h.parent === avatar()); }), false);
+    hitY = hits.length ? hits[0].point.y : 0;
     if (hits.length) return hits[0].object.parent.userData.sq;
     if (ray.ray.intersectPlane(plane, pt)) {
       var f = Math.floor(pt.x + 4), r = Math.floor(4 - pt.z);
@@ -282,14 +285,59 @@
     }
     return -1;
   }
+  // Empujar una pieza: camina detrás del dedo y, al soltar cerca de una casilla posible, hace la jugada.
+  // El dedo se proyecta a la altura del punto agarrado, para que la figura no se adelante en las vistas bajas.
+  var drag = null, hitY = 0, grip = new T.Plane(new T.Vector3(0, 1, 0), 0);
+  function ground(e) { var rc = canvas.getBoundingClientRect(); ndc.set(((e.clientX - rc.left) / rc.width) * 2 - 1, -((e.clientY - rc.top) / rc.height) * 2 + 1); ray.setFromCamera(ndc, camera); return ray.ray.intersectPlane(grip, pt) ? { x: clamp(pt.x, -9, 9), z: clamp(pt.z, -9, 9) } : null; }
+  function dragStart(e) {
+    var sq = playable() && $('promo').hidden ? pick(e) : -1; grip.constant = -clamp(hitY, 0, camera.position.y * 0.5);
+    var g = sq >= 0 && st.b[sq] * st.turn > 0 && ground(e);
+    drag = g ? { sq: sq, o: pieceAt[sq], g0: g, gx: X(sq), gz: Z(sq), to: sq, on: false, trav: 0, amt: 0 } : null;
+  }
+  function dragMove(e) {
+    if (!playable() || pieceAt[drag.sq] !== drag.o) { drag = null; return; }
+    if (!drag.on) { drag.on = drag.o.userData.acting = true; selected = drag.sq; hintMove = null; hoverSq = cursor = -1; blend = false; Sound.sfx('pick'); canvas.classList.add('drag'); refreshHUD(); updateMarks(); }
+    var g = ground(e); if (!g) return;
+    var x = clamp(X(drag.sq) + g.x - drag.g0.x, -4.4, 4.4), z = clamp(Z(drag.sq) + g.z - drag.g0.z, -4.4, 4.4), to = drag.sq, best = Math.hypot(x - X(drag.sq), z - Z(drag.sq)), hit = null;
+    legalNow.forEach(function (m) { if (m.from !== drag.sq) return; var d = Math.hypot(x - X(m.to), z - Z(m.to)); if (d < 0.85 && d < best) { best = d; to = m.to; hit = m.cap && m.flag !== 1; } });
+    if (hit) { // frena a un paso del enemigo: el combate empieza al soltar
+      var ex = X(to), ez = Z(to), dx = X(drag.sq) - ex, dz = Z(drag.sq) - ez, L = Math.hypot(dx, dz), q = Math.min(0.95, L) / L; x = ex + dx * q; z = ez + dz * q;
+    }
+    drag.gx = x; drag.gz = z; if (to !== drag.to) { drag.to = to; updateMarks(); } touch();
+  }
+  function dragStep(dt) {
+    if (!drag || !drag.on) return;
+    var o = drag.o, u = o.userData, dx = drag.gx - o.position.x, dz = drag.gz - o.position.z, d = Math.hypot(dx, dz), k = reduce ? 1 : 1 - Math.exp(-dt * 13), h = d * k, sp = h / Math.max(dt, 0.001);
+    o.position.x += dx * k; o.position.z += dz * k; drag.trav += h;
+    if (d > 0.04 && u.kind !== 'torre') o.rotation.y = lerpAng(o.rotation.y, Math.atan2(dx, dz), Math.min(1, dt * 12));
+    drag.amt += (clamp(sp / 0.9, 0, 1) - drag.amt) * Math.min(1, dt * 10); u.base.visible = false; u.body.position.y = 0;
+    Actors.pose(o, Actors.gait(o, drag.trav * 0.8, sp > 3 ? 1 : 0, drag.amt)); touch();
+  }
+  function dragEnd(drop) {
+    var d = drag, o = d && d.o, g = gen; drag = null; if (!d || !d.on) return false;
+    var live = playable() && pieceAt[d.sq] === o, ms = drop && live ? legalNow.filter(function (m) { return m.from === d.sq && m.to === d.to; }) : [];
+    if (ms.length && !ms[0].promo) {
+      var v = ms[0].cap && ms[0].flag !== 1 ? pieceAt[d.to] : null;
+      if (v) { o.position.x = d.gx; o.position.z = d.gz; } // a distancia de combate, aunque el dedo haya ido más rápido
+      playMove(ms[0]); return true;
+    }
+    if (pieceAt[d.sq] !== o) return true;
+    if (busy || !live || reduce || ms.length) { // vuelve de inmediato (al coronar espera la elección)
+      o.position.set(X(d.sq), 0, Z(d.sq)); o.rotation.y = o.userData.side === 1 ? PI : 0; o.userData.acting = false; foot(o, true); Actors.pose(o, {}); updateMarks(); if (ms.length) askPromo(ms); return true;
+    }
+    if (d.to !== d.sq || Math.hypot(o.position.x - X(d.sq), o.position.z - Z(d.sq)) > 0.6) selected = -1;
+    busy = true; rush = 1.6; updateMarks(); refreshHUD();
+    walk(o, X(d.sq), Z(d.sq)).then(function () { return arrive(o, o.userData.side === 1 ? PI : 0); }).then(function () { if (g !== gen) return; o.userData.acting = false; busy = false; rush = 1; updateMarks(); refreshHUD(); });
+    return true;
+  }
   function zoomBox() { return menuOpen || view === 'tablero' ? cam : view === 'campo' ? low : eye; }
   canvas.addEventListener('pointerdown', function (e) {
     Sound.unlock();
     try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* sin captura */ }
     ptrs[e.pointerId] = { x: e.clientX, y: e.clientY }; nPtr = Object.keys(ptrs).length;
     slop = e.pointerType === 'touch' ? 12 : 6;
-    if (nPtr === 1) dragDist = 0;
-    if (nPtr === 2) { pinch0 = pinchDist(); zoom0 = zoomBox().zoom; dragDist = 99; }
+    if (nPtr === 1) { dragDist = 0; dragStart(e); }
+    if (nPtr === 2) { dragEnd(false); pinch0 = pinchDist(); zoom0 = zoomBox().zoom; dragDist = 99; }
     $('tip').hidden = true;
   });
   canvas.addEventListener('pointermove', function (e) {
@@ -298,7 +346,8 @@
     var dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
     if (nPtr === 1) {
       dragDist += Math.abs(dx) + Math.abs(dy);
-      if (dragDist > slop) {
+      if (dragDist > slop && drag) dragMove(e);
+      else if (dragDist > slop) {
         if (!menuOpen && view === 'ojos') { eye.free = true; eye.yaw += dx * 0.005; eye.pitch = clamp(eye.pitch + dy * 0.004, -1.2, 0.9); }
         else { cam.az -= dx * 0.006; cam.azT = null; if (!menuOpen && view === 'campo') low.pol = clamp(low.pol - dy * 0.004, 0.9, 1.52); else { cam.pol = clamp(cam.pol - dy * 0.005, 0.12, 1.42); cam.polT = null; } }
         spin = false;
@@ -311,6 +360,7 @@
     var wasClick = nPtr === 1 && dragDist <= slop && e.type === 'pointerup';
     delete ptrs[e.pointerId]; nPtr = Object.keys(ptrs).length;
     canvas.classList.remove('drag');
+    if (dragEnd(e.type === 'pointerup')) return;
     if (wasClick) { if (busy) { rush = 3.5; return; } cursor = -1; onSquare(pick(e)); }
   }
   canvas.addEventListener('pointerup', pointerEnd);
@@ -732,7 +782,7 @@
       else if (cursor >= 0) { var cp = st.b[cursor]; sub = sqName(cursor) + (cp ? ' · ' + unitName(cp > 0 ? 1 : -1, Math.abs(cp)) + ' (' + TYPE[Math.abs(cp)] + ')' : ' · libre'); }
       else if (selected >= 0 && st.b[selected]) { var p = st.b[selected]; sub = unitName(p > 0 ? 1 : -1, Math.abs(p)) + ' · se mueve como ' + TYPE[Math.abs(p)]; }
       else if (hist.length) sub = 'Última jugada: ' + hist[hist.length - 1].san;
-      else sub = 'Tocá una pieza para ver adónde puede ir';
+      else sub = 'Tocá una pieza o empujala hasta su casilla';
     }
     if ($('status-main').textContent !== main) $('status-main').textContent = main;
     if ($('status-sub').textContent !== sub) $('status-sub').textContent = sub;
@@ -954,7 +1004,7 @@
       if (clock[ci] <= 0) { clock[ci] = 0; finish({ how: 'tiempo', winner: -st.turn }); }
     }
     if (spin && menuOpen && !started && !reduce) { cam.az += dt * 0.07; applyCam(); }
-    if (cam.azT != null || cam.polT != null) {
+    if ((cam.azT != null || cam.polT != null) && !(drag && drag.on)) {
       if (cam.azT != null) { var d = Math.atan2(Math.sin(cam.azT - cam.az), Math.cos(cam.azT - cam.az)); if (Math.abs(d) < 0.003) { cam.az = cam.azT; cam.azT = null; } else cam.az += d * Math.min(1, dt * 4.5); }
       if (cam.polT != null) { var e = cam.polT - cam.pol; if (Math.abs(e) < 0.003 || reduce) { cam.pol = cam.polT; cam.polT = null; } else cam.pol += e * Math.min(1, dt * 4.5); }
       applyCam();
@@ -965,7 +1015,7 @@
       touch();
     }
     if (cam.shake > 0) { cam.shake = Math.max(0, cam.shake - dt * 0.4); applyCam(); }
-    camStep(dt);
+    dragStep(dt); camStep(dt);
     // El clima y la respiración de las tropas andan a unos 30 cuadros por segundo para no gastar batería.
     tAir += dt;
     if (!reduce && tAir > 0.032) {

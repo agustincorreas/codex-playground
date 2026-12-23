@@ -20,8 +20,9 @@ pieza de ajedrez que reemplazan.
 - **Campaña**: elegís un ejército y enfrentás a los otros siete, cada uno en su tierra y cada vez más
   difícil, alternando blancas y negras. El progreso queda guardado.
 - **Dos jugadores**: en el mismo dispositivo; la cámara gira hacia quien mueve (se puede desactivar).
-- Tocá una pieza para ver sus jugadas y tocá el destino. Arrastrá para girar el tablero; rueda o
-  pellizco para acercar. Con teclado: flechas y Enter; `,` y `.` repasan la partida.
+- Tocá una pieza para ver sus jugadas y tocá el destino, o empujala con el dedo (o el mouse): camina
+  detrás del dedo y, al soltarla cerca de una casilla posible, hace la jugada. Arrastrá fuera de tus
+  piezas para girar el tablero; rueda o pellizco para acercar. Con teclado: flechas y Enter; `,` y `.` repasan la partida.
 - Tres vistas (botón Vista o tecla `V`): tablero, campo (a la altura de las tropas) y primera persona,
   con los ojos de la pieza elegida; arrastrá para mirar alrededor.
 - Las piezas caminan, corren, galopan y saltan. Las capturas se pelean: guardia, bloqueo, respuesta y
@@ -45,8 +46,12 @@ cd ajedrez-3d && python3 -m http.server 8000   # y abrí http://localhost:8000
 - `index.html`: interfaz y estilos.
 - `engine.js`: reglas y búsqueda (variante principal, tabla de transposición, poda nula, libro de
   aperturas); también corre como Web Worker.
-- `armies.js`: las miniaturas de cada ejército, armadas con primitivas de Three.js y con esqueleto articulado.
+- `detail.js`: material único de las figuras, con tela, piel, metal, malla, pelo, piedra y madera calculados
+  en el sombreador. En pantallas chicas pide figuras con menos triángulos.
+- `armies.js`: las miniaturas de cada ejército: caras, manos, músculos y ropa esculpidos por código, con
+  esqueleto articulado.
 - `actors.js`: poses y movimientos del esqueleto: marcha, guardias, golpes, defensas y caídas.
-- `world.js`: tablero, cielo, terreno, vegetación y clima de cada tierra.
+- `nature.js`: relieve, suelo, pasto con viento, árboles, rocas, restos de batalla, fuego y humo.
+- `world.js`: tablero, cielo, monumentos y clima de cada tierra.
 - `audio.js`: efectos y música sintetizados con Web Audio, sin archivos.
 - `game.js`: cámara, interacción, animaciones y flujo de la partida.
