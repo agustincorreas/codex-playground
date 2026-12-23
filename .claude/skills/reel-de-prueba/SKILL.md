@@ -56,7 +56,8 @@ no funcionó: 3–5 mil reproducciones por video. No usarlo más, ni ponerle mar
   (configuración del puente como en `editar-video`, paso 9).
 - Igual que en `editar-video`: **el dueño aprueba la variante antes de programarla** y **él elige fecha y hora**.
   Si pide programarlo sin dar hora, dejarlo como borrador y preguntar. Preferencia que dio (15/12/2026): uno por
-  día, a la tarde; dentro de la tarde, la hora con más valor en `getBestTimeToPostByNetwork`.
+  día, a la tarde; dentro de la tarde, la hora con más valor en `getBestTimeToPostByNetwork`, al menos 1 h separada de
+  otro reel (los normales salen a las 18:00).
 - Metricool: solo Instagram, `instagramData.type = "TRIAL_REEL"`; el archivo va por Git LFS (`entregas-video`),
   como en `editar-video`, paso 10. Texto nuevo (otro planteo del mismo tema, sin hashtags, sin adelantar el
   veredicto); mantener las etiquetas o colaboradores del original solo si el dueño lo indica.
@@ -73,4 +74,4 @@ abajo qué receta funcionó mejor.
 | 15/12/2026 | Un perfume seductor (Proud of You), 3/12 (138 k) | 0,95 · 1,05× · warm | publicado 16/12 18:00 · 3,9 k reprod. a los 5 días |
 | 15/12/2026 | Perfume de Paredes, 11/12 (122 k) | 0,94 · 1,03× · neutral | publicado 17/12 18:00 · 3,3 k reprod. a los 4 días |
 | 21/12/2026 | L'Oval, 3 nacionales para regalar en Navidad, 16/12 (191 k) | 0,92 · 1,06× · neutral | publicado 22/12 18:00 |
-| 23/12/2026 | Spider-Man, 11/12 (1,22 M), segunda versión | título rojo y subtítulos blancos con fondo, sobre los viejos · 1,04× | en Drive, espera aprobación |
+| 23/12/2026 | Spider-Man, 11/12 (1,22 M), segunda versión | título rojo y subtítulos blancos con fondo, sobre los viejos · 1,04× | programado 29/12 17:00 (post 482460389) |
