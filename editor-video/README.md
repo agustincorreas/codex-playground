@@ -18,7 +18,7 @@ modelos ni las imágenes de terceros (Fragrantica, stock): eso vive en la carpet
 | Lista de cortes | `work/edl.py` + `build/edl/cfg_*.json` | `build/edl/edl_*.json`: segmentos, cortes y palabras en tiempo de edición |
 | Silueta del orador | `work/silhouette.py` | `analysis/silhouette_*.json`: dónde hay lugar libre para tarjetas |
 | Plan de la edición | `work/build_project.py` + `work/blocks.py` + `videos/<video>/plan.py` | `project.json` + `overlay/index.html` (subtítulos, gráficos, zooms, sonidos) |
-| Sonido | `work/sfx.py`, `work/audio_build.py` | voz natural (solo volumen general, −15 LUFS), efectos sintetizados |
+| Sonido | `work/sfx.py`, `work/audio_build.py` | voz natural (solo volumen general, −16,5 LUFS), efectos sintetizados |
 | Gráficos | `work/overlay_render.js` + `build/overlay/runtime.js` | PNG transparentes cuadro a cuadro (Chromium / Playwright) |
 | Composición | `work/render.py` | video final H.264 + AAC (espejado corregido, color, zoom, tarjetas detrás del orador con matte) |
 | Entrega a Drive | `work/drive_upload.py` + `drive/Code.gs` (puente de Apps Script) | `editado.mov` en la carpeta del crudo, sin el tope de 10 MB del conector |

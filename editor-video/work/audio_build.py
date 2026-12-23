@@ -120,7 +120,7 @@ def k100(sig):
 voice_k = k100(v)
 # natural voice has quiet passages: every effect stays at least SFX_UNDER dB below the voice around it
 _kp = (kweight(v) ** 2).sum(1); _n = int(0.1 * SR); kv_t = -0.691 + 10 * np.log10(np.convolve(_kp, np.ones(_n) / _n, mode="same") + 1e-12)
-SFX_UNDER = A.get("sfx_under_db", 16.0)
+SFX_UNDER = A.get("sfx_under_db", 18.0)
 for e in proj.get("sfx", []):
     if "k100" in e:
         near = kv_t[max(0, int((e["t"] - 0.25) * SR)):int((e["t"] + 0.35) * SR)]

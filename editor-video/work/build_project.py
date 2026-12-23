@@ -195,7 +195,7 @@ proj = {"src": f"{S}/dl/src/raw.mov", "fps": FPS, "w": 1080, "h": 1920, "segment
         "zoom": ZOOM, "grade": OPT.get("grade", GRADE), "sharpen": float(OPT.get("sharpen", 0.25)), "chroma_defect_period": 120,
         "matte_cache": f"{S}/build/matte_cache", "patch_dir": f"{S}/build/patch",
         "overlay_dir": f"{OUT}/ov_front", "overlay_back_dir": f"{OUT}/ov_back", "audio": f"{OUT}/audio/mix.wav",
-        "audio_cfg": {"voice_chain": OPT.get("voice_chain", VOICE), "target_lufs": -15.0, "true_peak": -1.3, "sfx_dir": f"{S}/build/sfx", "end_fade_ms": 130, "pause_duck_soft_db": 4.0,
+        "audio_cfg": {"voice_chain": OPT.get("voice_chain", VOICE), "target_lufs": -16.5, "true_peak": -1.3, "sfx_dir": f"{S}/build/sfx", "end_fade_ms": 130, "pause_duck_soft_db": 4.0,
                       "pause_duck_db": float(OPT.get("pause_duck_db", 0.0)), "fade_out_ms": 70, "fade_in_ms": 12, **AUDIO},
         "words": [{"w": w["w"], "s": w["s"], "e": w["e"]} for w in WORDS],
         "sfx": sorted(SFX, key=lambda e: e["t"]), "captions": CAPS}
