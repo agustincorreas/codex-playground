@@ -1,0 +1,872 @@
+{
+"speed": 1.04,
+"font": "fonts/Poppins-Bold.ttf",
+"size": 58,
+"bg": "#FFE14D",
+"fg": "#111111",
+"key": "#B3121D",
+"cx": 490,
+"grade": "eq=contrast=1.03:saturation=1.05",
+"cuts": [
+[
+6.2,
+6.9333333
+]
+],
+"ignore": "kevin|giesso|ciess|gless|cies|^gi|clessd|burgu|nomad|nevin|^men$|eaude",
+"zones": [
+[
+0,
+999,
+1373
+]
+],
+"blocks": [
+{
+"t": [
+0,
+4.54
+],
+"lines": [
+"3 perfumes",
+"nacionales por",
+"menos de 60 lucas"
+],
+"cover": [
+165,
+790,
+915,
+1145
+],
+"size": 84,
+"bg": "#14532D",
+"fg": "#FFFFFF",
+"key": "#FFFFFF"
+},
+{
+"t": [
+7.22,
+8.8
+],
+"lines": [
+"Menos de",
+"60 lucas"
+],
+"cover": [
+115,
+1055,
+875,
+1415
+],
+"size": 120,
+"bg": "#14532D",
+"fg": "#FFFFFF",
+"key": "#FFFFFF"
+},
+{
+"t": [
+10.58,
+12.92
+],
+"lines": [
+"Nómade Ocean",
+"Kevingston"
+],
+"cover": [
+450,
+985,
+1030,
+1305
+],
+"size": 66,
+"bg": "#14532D",
+"fg": "#FFFFFF",
+"key": "#FFFFFF"
+},
+{
+"t": [
+37.02,
+38.2
+],
+"lines": [
+"El más barato",
+"de los tres"
+],
+"cover": [
+570,
+1030,
+1034,
+1418
+],
+"size": 60,
+"bg": "#14532D",
+"fg": "#FFFFFF",
+"key": "#FFFFFF"
+},
+{
+"t": [
+44.1,
+46.3
+],
+"lines": [
+"Giesso Nº 01",
+"Men"
+],
+"cover": [
+535,
+985,
+975,
+1300
+],
+"size": 62,
+"bg": "#14532D",
+"fg": "#FFFFFF",
+"key": "#FFFFFF"
+},
+{
+"t": [
+48.75,
+50.85
+],
+"lines": [
+"Mi top 3",
+"low cost"
+],
+"cover": [
+498,
+1115,
+1074,
+1418
+],
+"size": 100,
+"bg": "#14532D",
+"fg": "#FFFFFF",
+"key": "#FFFFFF"
+},
+{
+"t": [
+50.85,
+51.5
+],
+"lines": [
+"Mi top 3"
+],
+"cover": [
+498,
+1115,
+1074,
+1318
+],
+"size": 100,
+"bg": "#14532D",
+"fg": "#FFFFFF",
+"key": "#FFFFFF"
+},
+{
+"t": [
+79.3,
+82.25
+],
+"lines": [
+"Balzac 8",
+"Burgues"
+],
+"cover": [
+470,
+985,
+955,
+1300
+],
+"size": 84,
+"bg": "#14532D",
+"fg": "#FFFFFF",
+"key": "#FFFFFF"
+}
+],
+"caps": [
+[
+4.38,
+4.95,
+"que te podés"
+],
+[
+4.95,
+6.88,
+"comprar o *regalar*"
+],
+[
+6.88,
+7.34,
+"que salen"
+],
+[
+8.78,
+9.15,
+"El primero"
+],
+[
+9.15,
+9.75,
+"es el más *fresco*"
+],
+[
+9.75,
+10.15,
+"de todos"
+],
+[
+10.15,
+10.64,
+"se llama"
+],
+[
+12.83,
+14.45,
+"Y esto sería como"
+],
+[
+14.45,
+15.65,
+"ir a la *oficina*"
+],
+[
+15.65,
+16.65,
+"frente al *mar*"
+],
+[
+16.65,
+17.15,
+"porque es"
+],
+[
+17.15,
+17.95,
+"*elegante*"
+],
+[
+17.95,
+18.35,
+"serio"
+],
+[
+18.35,
+18.75,
+"pero a la vez"
+],
+[
+18.75,
+19.85,
+"tiene una parte"
+],
+[
+19.85,
+20.95,
+"*cítrica* y marina"
+],
+[
+20.95,
+21.35,
+"que lo hacen"
+],
+[
+21.35,
+22.35,
+"increíblemente"
+],
+[
+22.35,
+23.35,
+"rico y *atractivo*"
+],
+[
+23.35,
+23.85,
+"Y ojo"
+],
+[
+23.85,
+24.45,
+"con este dato"
+],
+[
+24.45,
+25.25,
+"que le gusta mucho"
+],
+[
+25.25,
+25.85,
+"a las *mujeres*"
+],
+[
+25.85,
+26.65,
+"Es un perfume"
+],
+[
+26.65,
+27.75,
+"masculino"
+],
+[
+27.75,
+28.65,
+"pero le encanta"
+],
+[
+28.65,
+29.55,
+"a las *mujeres*"
+],
+[
+29.55,
+29.85,
+"Para todos"
+],
+[
+29.85,
+30.25,
+"los hombres"
+],
+[
+30.25,
+31.05,
+"que sean fanáticos"
+],
+[
+31.05,
+31.55,
+"del famoso"
+],
+[
+31.55,
+32.05,
+"*Acqua di Giò*"
+],
+[
+32.05,
+32.55,
+"Profondo"
+],
+[
+32.55,
+33.44,
+"el azul"
+],
+[
+33.58,
+34.65,
+"vayan por este"
+],
+[
+34.65,
+35.55,
+"sin dudarlo"
+],
+[
+35.55,
+35.95,
+"a ciegas"
+],
+[
+35.95,
+36.45,
+"total"
+],
+[
+36.45,
+37.04,
+"y aparte es"
+],
+[
+38.18,
+38.65,
+"El *segundo*"
+],
+[
+38.65,
+39.35,
+"que te recomiendo"
+],
+[
+39.35,
+39.75,
+"pero este ya"
+],
+[
+39.75,
+40.35,
+"tiene un poco más"
+],
+[
+40.35,
+41.75,
+"de *personalidad*"
+],
+[
+41.75,
+42.15,
+"es un poco"
+],
+[
+42.15,
+42.85,
+"más *oscuro*"
+],
+[
+42.85,
+43.45,
+"amaderado"
+],
+[
+43.45,
+44.04,
+"e intenso"
+],
+[
+45.28,
+45.85,
+"un perfume"
+],
+[
+45.85,
+46.85,
+"más *maduro*"
+],
+[
+46.85,
+47.15,
+"que a mí"
+],
+[
+47.15,
+47.65,
+"personalmente"
+],
+[
+47.65,
+48.15,
+"me *encanta*"
+],
+[
+48.15,
+48.55,
+"Este está"
+],
+[
+48.55,
+48.79,
+"en mi"
+],
+[
+50.83,
+51.65,
+"que se consiguen",
+[
+130,
+962
+]
+],
+[
+51.65,
+52.35,
+"en Argentina"
+],
+[
+52.35,
+53.65,
+"Es una *locura*"
+],
+[
+53.65,
+54.35,
+"cuero"
+],
+[
+54.35,
+55.35,
+"whisky"
+],
+[
+55.35,
+56.65,
+"cardamomo"
+],
+[
+56.65,
+57.55,
+"especias"
+],
+[
+57.55,
+58.55,
+"maderas"
+],
+[
+58.55,
+59.65,
+"puntos dulces"
+],
+[
+59.65,
+60.15,
+"es una cosa"
+],
+[
+60.15,
+60.75,
+"*espectacular*"
+],
+[
+60.75,
+61.35,
+"Este es un perfume"
+],
+[
+61.35,
+61.85,
+"para ponerte"
+],
+[
+61.85,
+62.45,
+"con *traje*"
+],
+[
+62.45,
+63.15,
+"bien vestido"
+],
+[
+63.15,
+63.65,
+"para una ocasión"
+],
+[
+63.65,
+64.55,
+"*especial*"
+],
+[
+64.55,
+65.05,
+"una reunión"
+],
+[
+65.05,
+66.35,
+"importante"
+],
+[
+66.35,
+67.55,
+"una *cita*"
+],
+[
+67.55,
+67.95,
+"Nada"
+],
+[
+67.95,
+68.65,
+"una *locura*"
+],
+[
+68.65,
+68.85,
+"lo que es"
+],
+[
+68.85,
+70.15,
+"el Giesso 01"
+],
+[
+70.15,
+70.75,
+"Este por ahí"
+],
+[
+70.75,
+71.25,
+"no es tan"
+],
+[
+71.25,
+72.05,
+"compra a ciegas"
+],
+[
+72.05,
+72.35,
+"vayan"
+],
+[
+72.35,
+72.85,
+"y *pruébenlo*"
+],
+[
+72.85,
+73.15,
+"porque está"
+],
+[
+73.15,
+73.45,
+"en todas"
+],
+[
+73.45,
+74.05,
+"las perfumerías"
+],
+[
+74.05,
+74.45,
+"y farmacias"
+],
+[
+74.45,
+75.05,
+"del país"
+],
+[
+75.05,
+75.55,
+"Y por último"
+],
+[
+75.55,
+76.25,
+"uno de los perfumes"
+],
+[
+76.25,
+76.75,
+"que para mí"
+],
+[
+76.75,
+77.25,
+"fue una"
+],
+[
+77.25,
+77.85,
+"*revelación*"
+],
+[
+77.85,
+78.95,
+"de este año"
+],
+[
+78.95,
+79.44,
+"es el"
+],
+[
+81.93,
+83.25,
+"Este es un perfume"
+],
+[
+83.25,
+83.55,
+"*raro*"
+],
+[
+83.55,
+84.35,
+"distinto"
+],
+[
+84.35,
+85.15,
+"*único*"
+],
+[
+85.15,
+86.75,
+"también es *atractivo*"
+],
+[
+86.75,
+87.45,
+"Es un perfume"
+],
+[
+87.45,
+87.85,
+"por sobre"
+],
+[
+87.85,
+88.55,
+"todas las cosas"
+],
+[
+88.55,
+88.95,
+"*cálido*"
+],
+[
+88.95,
+89.55,
+"*envolvente*"
+],
+[
+89.55,
+90.45,
+"tiene tonka"
+],
+[
+90.45,
+90.85,
+"ámbar"
+],
+[
+90.85,
+91.85,
+"*vainilla*"
+],
+[
+91.85,
+92.35,
+"una parte"
+],
+[
+92.35,
+92.85,
+"alicorada"
+],
+[
+92.85,
+93.55,
+"que lo hacen"
+],
+[
+93.55,
+94.45,
+"muy *único*"
+],
+[
+94.45,
+95.15,
+"muy particular"
+],
+[
+95.15,
+96.35,
+"y muy *original*"
+],
+[
+96.35,
+96.75,
+"Lo bueno es que"
+],
+[
+96.75,
+96.95,
+"los tres"
+],
+[
+96.95,
+97.65,
+"son de *L’Oval*"
+],
+[
+97.65,
+97.95,
+"los tres"
+],
+[
+97.95,
+99.05,
+"se consiguen *fácil*"
+],
+[
+99.05,
+100.45,
+"son *accesibles*"
+],
+[
+100.45,
+100.95,
+"y como dije"
+],
+[
+100.95,
+101.55,
+"en cualquier"
+],
+[
+101.55,
+102.25,
+"perfumería"
+],
+[
+102.25,
+103.05,
+"o farmacia"
+],
+[
+103.05,
+103.85,
+"del país"
+],
+[
+103.85,
+105.15,
+"los podés encontrar"
+],
+[
+105.15,
+105.55,
+"Me gustaría"
+],
+[
+105.55,
+105.95,
+"que me dejen"
+],
+[
+105.95,
+106.95,
+"en los *comentarios*"
+],
+[
+106.95,
+107.45,
+"cuál de los tres"
+],
+[
+107.45,
+108.05,
+"que les mostré"
+],
+[
+108.05,
+108.85,
+"es su *favorito*"
+],
+[
+108.85,
+109.65,
+"o el que más"
+],
+[
+109.65,
+110.45,
+"les llama la atención"
+],
+[
+110.45,
+111.24,
+"probar"
+]
+]
+}

@@ -40,14 +40,19 @@ no funcionó: 3–5 mil reproducciones por video. No usarlo más, ni ponerle mar
 1. `pip install rapidocr-onnxruntime faster-whisper opencv-python-headless pillow`; letra Poppins Bold (Google Fonts).
 2. `work/trial_ocr.py <video> ocr.json 10`: dónde y cuándo está cada texto quemado (unos 2 min por minuto de video).
    `work/trial_asr.py <wav 16 k mono> asr.json [modelo]`: lo que dice, con tiempos y acentos.
-3. Escribir el plan (ejemplo: `videos/spiderman-prueba/plan.json`): frases de 2 a 5 palabras que cambian **en el mismo
+   `work/trial_autoplan.py asr.json ocr.json <altura de los subtítulos> [regex de textos de envases]` propone las frases
+   y lista los títulos grandes viejos con su zona y sus tiempos.
+3. Escribir el plan (ejemplos: `videos/*-prueba/plan.json`; `videos/paredes-prueba/mk_plan.py` los arma desde texto): frases de 2 a 5 palabras que cambian **en el mismo
    instante** en que cambiaban las viejas, a la misma altura (`zones`); título con otro planteo del tema, sin adelantar
    el veredicto (`blocks`, con `cover` = zona del título viejo). Las etiquetas quemadas también se tapan.
 4. `work/trial_restyle.py <video> ocr.json plan.json salida.png --still 0,1.2,…` para mirar cuadros sueltos; después
    sin `--still` para el video entero. El ancho de cada fondo sale solo, para cubrir lo de abajo.
-5. Verificar: OCR sobre el resultado (ningún texto viejo) y tiras cuadro por cuadro en cada pausa y cambio de escena
+5. Verificar con `work/trial_check.py <video> plan.json 4` (lista textos ajenos al plan; tiene que terminar con «CUADROS
+   REVISADOS») y `work/trial_edges.py <video> plan.json tiras.png`: tiras cuadro por cuadro en cada pausa y título
    (ahí es donde se escapa un cuadro). Ortografía y acentos rioplatenses.
 - **No espejar** (las tarjetas y las cajas quedan al revés).
+- Si dice algo que ya venció ("para esta Navidad"), sacarlo con `cuts` en el plan, cortando en los cierres entre
+  palabras, y comprobar con una transcripción que se entienda.
 - Variar el estilo entre videos (colores del fondo, letra) y anotar cuál se usó, para comparar.
 
 ## 4. Entregar y programar
@@ -75,3 +80,6 @@ abajo qué receta funcionó mejor.
 | 15/12/2026 | Perfume de Paredes, 11/12 (122 k) | 0,94 · 1,03× · neutral | publicado 17/12 18:00 · 3,3 k reprod. a los 4 días |
 | 21/12/2026 | L'Oval, 3 nacionales para regalar en Navidad, 16/12 (191 k) | 0,92 · 1,06× · neutral | publicado 22/12 18:00 |
 | 23/12/2026 | Spider-Man, 11/12 (1,22 M), segunda versión | título rojo y subtítulos blancos con fondo, sobre los viejos · 1,04× | programado 29/12 17:00 (post 482460389) |
+| 23/12/2026 | Perfume de Paredes, 11/12, segunda versión | título amarillo, subtítulos azules (clave amarilla) · 1,04× | en Drive, espera el visto bueno (propuesto 30/12 17:00) |
+| 23/12/2026 | Un perfume seductor, 3/12, segunda versión | título bordó, subtítulos negros (clave naranja) · 1,04× | en Drive, espera el visto bueno (propuesto 2/1 17:00) |
+| 23/12/2026 | L'Oval, 16/12, segunda versión | título verde, subtítulos amarillos (clave roja) · 1,04× · sin "para esta Navidad" | en Drive, espera el visto bueno (propuesto 3/1 17:00) |

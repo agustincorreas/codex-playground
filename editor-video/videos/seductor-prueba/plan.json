@@ -1,0 +1,612 @@
+{
+"speed": 1.04,
+"font": "fonts/Poppins-Bold.ttf",
+"size": 58,
+"bg": "#141414",
+"fg": "#FFFFFF",
+"key": "#FFB454",
+"cx": 490,
+"grade": "eq=contrast=1.03:saturation=1.05",
+"ignore": "of ?you|proud|absolu|^of|^you|assol|absoate|188",
+"zones": [
+[
+0,
+999,
+1433
+]
+],
+"blocks": [
+{
+"t": [
+0,
+4.75
+],
+"lines": [
+"¿Un perfume seductor",
+"por solo 40 lucas?"
+],
+"cover": [
+28,
+272,
+1020,
+452
+],
+"size": 64,
+"bg": "#7A0F22",
+"fg": "#FFFFFF",
+"key": "#FFFFFF"
+},
+{
+"t": [
+4.88,
+7.02
+],
+"lines": [
+"40 lucas",
+"en Argentina"
+],
+"cover": [
+350,
+1385,
+950,
+1660
+],
+"size": 80,
+"bg": "#7A0F22",
+"fg": "#FFFFFF",
+"key": "#FFFFFF"
+},
+{
+"t": [
+7.84,
+9.92
+],
+"lines": [
+"Proud of You",
+"Absolute"
+],
+"cover": [
+165,
+1240,
+1000,
+1575
+],
+"size": 100,
+"bg": "#7A0F22",
+"fg": "#FFFFFF",
+"key": "#FFFFFF"
+},
+{
+"t": [
+81.0,
+82.62
+],
+"lines": [
+"3 a 4",
+"horitas"
+],
+"cover": [
+395,
+1235,
+1050,
+1590
+],
+"size": 110,
+"bg": "#7A0F22",
+"fg": "#FFFFFF",
+"key": "#FFFFFF"
+}
+],
+"caps": [
+[
+0,
+0.85,
+"Este es uno de los"
+],
+[
+0.85,
+1.65,
+"perfumes más"
+],
+[
+1.65,
+2.45,
+"más *atractivos*"
+],
+[
+2.45,
+3.45,
+"y *seductores*"
+],
+[
+3.45,
+3.95,
+"que existen"
+],
+[
+3.95,
+4.55,
+"para hombre"
+],
+[
+4.55,
+4.94,
+"y vale"
+],
+[
+6.98,
+7.96,
+"Y estoy hablando de"
+],
+[
+9.88,
+10.95,
+"Trata de ser un *dupe*"
+],
+[
+10.95,
+11.75,
+"uno a uno"
+],
+[
+11.75,
+13.25,
+"del perfume"
+],
+[
+13.25,
+14.45,
+"que tengo para acá atrás"
+],
+[
+14.45,
+15.25,
+"El original está"
+],
+[
+15.25,
+15.85,
+"*carísimo*"
+],
+[
+15.85,
+16.35,
+"está cerca"
+],
+[
+16.35,
+17.65,
+"de las *300 lucas*"
+],
+[
+17.65,
+18.25,
+"a veces cerca"
+],
+[
+18.25,
+18.95,
+"de las *200*"
+],
+[
+18.95,
+19.45,
+"cuando están"
+],
+[
+19.45,
+20.15,
+"con *descuento*"
+],
+[
+20.15,
+21.25,
+"200 y pico"
+],
+[
+21.25,
+21.95,
+"¿Y cómo huele esto?"
+],
+[
+21.95,
+23.05,
+"Es una *belleza*"
+],
+[
+23.05,
+24.55,
+"una *locura* total"
+],
+[
+24.55,
+25.75,
+"aromático"
+],
+[
+25.75,
+26.95,
+"con esa *lavanda*"
+],
+[
+26.95,
+27.55,
+"que le da el toque"
+],
+[
+27.55,
+28.55,
+"*masculino*"
+],
+[
+28.55,
+29.55,
+"Tiene algo fresquito"
+],
+[
+29.55,
+30.25,
+"en la salida"
+],
+[
+30.25,
+31.05,
+"medio *cítrico*"
+],
+[
+31.05,
+31.85,
+"pero que después"
+],
+[
+31.85,
+32.75,
+"se va transformando"
+],
+[
+32.75,
+33.55,
+"y evolucionando"
+],
+[
+33.55,
+35.25,
+"en un perfume *oscuro*"
+],
+[
+35.25,
+36.15,
+"*amaderado*"
+],
+[
+36.15,
+37.45,
+"*avainillado*"
+],
+[
+37.45,
+38.15,
+"Se siente como"
+],
+[
+38.15,
+39.55,
+"esa *vainilla* tostadita"
+],
+[
+39.55,
+40.95,
+"o madera tostadita"
+],
+[
+40.95,
+42.05,
+"mezclada con un punto"
+],
+[
+42.05,
+42.75,
+"de *ron*"
+],
+[
+42.75,
+43.75,
+"como medio alcohólico"
+],
+[
+43.75,
+44.95,
+"que es la diferencia"
+],
+[
+44.95,
+45.55,
+"que tiene este"
+],
+[
+45.55,
+45.95,
+"*Absolute*"
+],
+[
+45.95,
+46.65,
+"con los otros"
+],
+[
+46.65,
+47.45,
+"de la línea"
+],
+[
+47.45,
+47.85,
+"Entonces"
+],
+[
+47.85,
+48.85,
+"es bien *seductor*"
+],
+[
+48.85,
+49.55,
+"bien *masculino*"
+],
+[
+49.55,
+50.75,
+"atractivo"
+],
+[
+50.75,
+51.95,
+"ideal para *citas*"
+],
+[
+51.95,
+52.35,
+"ideal para"
+],
+[
+52.35,
+54.05,
+"una salida de *cercanía*"
+],
+[
+54.05,
+54.65,
+"Bueno, porque"
+],
+[
+54.65,
+55.75,
+"esta versión"
+],
+[
+55.75,
+56.85,
+"no es de lo más"
+],
+[
+56.85,
+57.75,
+"*duradero*"
+],
+[
+57.75,
+58.35,
+"ni de lo que más"
+],
+[
+58.35,
+59.25,
+"*proyecta*"
+],
+[
+59.25,
+60.25,
+"ni se caracteriza"
+],
+[
+60.25,
+60.85,
+"por dejar"
+],
+[
+60.85,
+61.75,
+"mucha *estela*"
+],
+[
+61.75,
+62.55,
+"o mucha *proyección*"
+],
+[
+62.55,
+63.45,
+"Entonces tengan"
+],
+[
+63.45,
+64.35,
+"eso en cuenta"
+],
+[
+64.35,
+65.25,
+"Obviamente vale"
+],
+[
+65.25,
+66.15,
+"una *fracción*"
+],
+[
+66.15,
+66.65,
+"de lo que vale"
+],
+[
+66.65,
+67.15,
+"el original"
+],
+[
+67.15,
+67.85,
+"entonces tampoco"
+],
+[
+67.85,
+68.85,
+"le vamos a poder pedir"
+],
+[
+68.85,
+69.95,
+"que dure *14 horas*"
+],
+[
+69.95,
+70.15,
+"y sea"
+],
+[
+70.15,
+71.15,
+"un *modo bestia*"
+],
+[
+71.15,
+72.35,
+"por 43 mil pesos"
+],
+[
+72.35,
+72.65,
+"que creo que es"
+],
+[
+72.65,
+73.15,
+"lo que está"
+],
+[
+73.15,
+73.85,
+"en la tienda oficial"
+],
+[
+73.85,
+74.65,
+"de Fragrance World"
+],
+[
+74.65,
+75.65,
+"en Mercado Libre"
+],
+[
+75.65,
+76.95,
+"Bueno, y la duración..."
+],
+[
+76.95,
+77.55,
+"no pasa nada"
+],
+[
+77.55,
+78.65,
+"Te llevás un perfumero"
+],
+[
+78.65,
+79.65,
+"te llevás el perfume"
+],
+[
+79.65,
+80.25,
+"encima"
+],
+[
+80.25,
+81.09,
+"te aplicás"
+],
+[
+82.53,
+83.15,
+"te va a tirar"
+],
+[
+83.15,
+83.95,
+"Ok, déjenme"
+],
+[
+83.95,
+84.75,
+"en los *comentarios*"
+],
+[
+84.75,
+85.75,
+"quienes ya lo probaron"
+],
+[
+85.75,
+86.85,
+"lo tienen, a este"
+],
+[
+86.85,
+87.75,
+"o al *original*"
+],
+[
+87.75,
+88.45,
+"Y les dejo"
+],
+[
+88.45,
+89.55,
+"en mis *historias*"
+],
+[
+89.55,
+90.45,
+"el link a la tienda"
+],
+[
+90.45,
+91.35,
+"oficial donde lo pueden"
+],
+[
+91.35,
+91.85,
+"conseguir"
+],
+[
+91.85,
+92.45,
+"y también queda"
+],
+[
+92.45,
+92.95,
+"fijado"
+],
+[
+92.95,
+94.04,
+"en mi *perfil*"
+]
+]
+}

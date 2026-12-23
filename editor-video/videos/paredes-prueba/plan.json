@@ -1,0 +1,697 @@
+{
+"speed": 1.04,
+"font": "fonts/Poppins-Bold.ttf",
+"size": 58,
+"bg": "#0A2463",
+"fg": "#FFFFFF",
+"key": "#FFD21F",
+"cx": 490,
+"grade": "eq=contrast=1.03:saturation=1.05",
+"ignore": "gola|fears|wild|wld|ldp|ml|3.?4|oz|mango.?m|^mang$|^manga$|^mango$|ngo|eaudep|monhal|extrait|ristretto|intense ?c|pears|arine|tale|fler|flar|fia",
+"zones": [
+[
+0,
+49.0,
+1255
+],
+[
+49.0,
+53.33,
+1547
+],
+[
+53.33,
+999,
+1255
+]
+],
+"blocks": [
+{
+"t": [
+0,
+3.55
+],
+"lines": [
+"¿Qué pasó con el perfume",
+"de Leandro Paredes?"
+],
+"cover": [
+90,
+285,
+990,
+480
+],
+"size": 64,
+"bg": "#FFD21F",
+"fg": "#0A2463",
+"key": "#0A2463"
+},
+{
+"t": [
+3.55,
+6.95
+],
+"lines": [
+"Lo fui a buscar",
+"en Argentina"
+],
+"cover": [
+235,
+790,
+845,
+1100
+],
+"size": 76,
+"bg": "#FFD21F",
+"fg": "#0A2463",
+"key": "#0A2463"
+},
+{
+"t": [
+23.8,
+26.32
+],
+"lines": [
+"Édition Privée",
+"distribuidor oficial"
+],
+"cover": [
+120,
+1035,
+615,
+1295
+],
+"size": 48,
+"bg": "#FFD21F",
+"fg": "#0A2463",
+"key": "#0A2463"
+},
+{
+"t": [
+42.0,
+46.33
+],
+"lines": [
+"Agotado",
+"y discontinuado"
+],
+"cover": [
+32,
+1045,
+1060,
+1345
+],
+"size": 96,
+"bg": "#FFD21F",
+"fg": "#0A2463",
+"key": "#0A2463"
+},
+{
+"t": [
+54.12,
+55.12
+],
+"lines": [
+"Cedrat",
+"Lova"
+],
+"cover": [
+110,
+1040,
+595,
+1300
+],
+"size": 84,
+"bg": "#FFD21F",
+"fg": "#0A2463",
+"key": "#0A2463"
+},
+{
+"t": [
+57.72,
+59.55
+],
+"lines": [
+"Wild",
+"Pears"
+],
+"cover": [
+175,
+1040,
+585,
+1300
+],
+"size": 84,
+"bg": "#FFD21F",
+"fg": "#0A2463",
+"key": "#0A2463"
+},
+{
+"t": [
+63.15,
+65.1
+],
+"lines": [
+"Mango",
+"Manga"
+],
+"cover": [
+120,
+1040,
+614,
+1300
+],
+"size": 84,
+"bg": "#FFD21F",
+"fg": "#0A2463",
+"key": "#0A2463"
+},
+{
+"t": [
+70.7,
+73.1
+],
+"lines": [
+"Fougères",
+"Marine"
+],
+"cover": [
+48,
+1040,
+625,
+1300
+],
+"size": 84,
+"bg": "#FFD21F",
+"fg": "#0A2463",
+"key": "#0A2463"
+},
+{
+"t": [
+77.4,
+78.97
+],
+"lines": [
+"Modo bestia",
+"los más potentes"
+],
+"cover": [
+34,
+1035,
+1048,
+1290
+],
+"size": 84,
+"bg": "#FFD21F",
+"fg": "#0A2463",
+"key": "#0A2463"
+},
+{
+"t": [
+79.3,
+83.6
+],
+"lines": [
+"Arabians Tonka",
+"el más vendido"
+],
+"cover": [
+44,
+1040,
+560,
+1275
+],
+"size": 54,
+"bg": "#FFD21F",
+"fg": "#0A2463",
+"key": "#0A2463"
+},
+{
+"t": [
+85.88,
+88.0
+],
+"lines": [
+"Ristretto",
+"Intense Café"
+],
+"cover": [
+46,
+1040,
+602,
+1300
+],
+"size": 72,
+"bg": "#FFD21F",
+"fg": "#0A2463",
+"key": "#0A2463"
+},
+{
+"t": [
+88.95,
+91.72
+],
+"lines": [
+"Starry",
+"Nights"
+],
+"cover": [
+80,
+1040,
+500,
+1270
+],
+"size": 84,
+"bg": "#FFD21F",
+"fg": "#0A2463",
+"key": "#0A2463"
+}
+],
+"caps": [
+[
+0,
+0.45,
+"“Yo compré acá"
+],
+[
+0.45,
+1.55,
+"ese perfume"
+],
+[
+1.55,
+2.25,
+"si está rebajado"
+],
+[
+2.25,
+2.55,
+"con *agua*..."
+],
+[
+2.55,
+2.95,
+"yo lo consigo"
+],
+[
+2.95,
+3.55,
+"en *París* nomás”"
+],
+[
+3.55,
+4.25,
+"Tanto que se habla"
+],
+[
+4.25,
+4.95,
+"de si a *Paredes*"
+],
+[
+4.95,
+5.75,
+"le vendieron un perfume"
+],
+[
+5.75,
+6.15,
+"*trucho*"
+],
+[
+6.15,
+6.85,
+"de Montale"
+],
+[
+6.85,
+7.45,
+"me vine a la única"
+],
+[
+7.45,
+8.35,
+"perfumería que lo tiene"
+],
+[
+8.35,
+9.05,
+"en la *Argentina*"
+],
+[
+9.05,
+10.35,
+"para ver si está"
+],
+[
+10.35,
+11.94,
+"y si son *originales*"
+],
+[
+13.88,
+14.35,
+"Miren"
+],
+[
+14.35,
+15.04,
+"acá está"
+],
+[
+15.15,
+15.96,
+"*Montale*"
+],
+[
+15.98,
+17.05,
+"Miren todos"
+],
+[
+17.05,
+17.55,
+"los que tienen"
+],
+[
+17.55,
+18.45,
+"de la marca"
+],
+[
+18.45,
+19.45,
+"Por más que la marca"
+],
+[
+19.45,
+21.05,
+"se llama Montale *París*"
+],
+[
+21.05,
+21.95,
+"no quiere decir"
+],
+[
+21.95,
+22.95,
+"que solo se consigan"
+],
+[
+22.95,
+23.54,
+"en *París*"
+],
+[
+26.23,
+27.15,
+"Se lo podemos preguntar"
+],
+[
+27.15,
+27.45,
+"a alguien"
+],
+[
+27.45,
+28.25,
+"que trabaje acá"
+],
+[
+28.25,
+28.75,
+"Escuchame:"
+],
+[
+28.75,
+29.85,
+"¿son *originales* estos?"
+],
+[
+29.85,
+30.45,
+"Claro que sí"
+],
+[
+30.45,
+31.65,
+"Nosotros somos los"
+],
+[
+31.65,
+32.55,
+"únicos distribuidores"
+],
+[
+32.55,
+33.15,
+"en la Argentina"
+],
+[
+33.15,
+34.05,
+"*oficiales*"
+],
+[
+34.05,
+34.95,
+"Tratamos directamente"
+],
+[
+34.95,
+35.75,
+"con la marca"
+],
+[
+35.75,
+36.15,
+"Así que sí"
+],
+[
+36.15,
+36.75,
+"obvio que sí que son"
+],
+[
+36.75,
+38.15,
+"*originales*"
+],
+[
+38.15,
+39.05,
+"Ahora, me puse"
+],
+[
+39.05,
+39.75,
+"a buscar"
+],
+[
+39.75,
+40.75,
+"el de *Paredes*"
+],
+[
+40.75,
+41.99,
+"Ese *no está*"
+],
+[
+46.33,
+47.35,
+"Pero sí que lo tenían"
+],
+[
+47.35,
+47.65,
+"acá"
+],
+[
+47.65,
+48.25,
+"Y él lo podría haber"
+],
+[
+48.25,
+49.05,
+"comprado *acá*"
+],
+[
+49.05,
+49.85,
+"Pero acabo de ver *cuatro*"
+],
+[
+49.85,
+50.45,
+"que son *nuevos*"
+],
+[
+50.45,
+51.05,
+"lanzamientos"
+],
+[
+51.05,
+52.55,
+"y les acaban de llegar"
+],
+[
+52.55,
+53.35,
+"y los voy a probar"
+],
+[
+53.35,
+54.24,
+"El primero es este"
+],
+[
+55.08,
+56.05,
+"que huele súper *cítrico*"
+],
+[
+56.05,
+56.75,
+"amaderado"
+],
+[
+56.75,
+57.35,
+"Rico"
+],
+[
+57.35,
+57.84,
+"Este se llama"
+],
+[
+59.58,
+60.45,
+"que obviamente huele"
+],
+[
+60.45,
+61.85,
+"a *pera* dulce, intensa"
+],
+[
+61.85,
+62.05,
+"No es"
+],
+[
+62.05,
+62.45,
+"de lo que más"
+],
+[
+62.45,
+63.24,
+"me gusta a mí"
+],
+[
+65.08,
+66.85,
+"súper *frutal*, tropical"
+],
+[
+66.85,
+67.95,
+"Pero si te gustan"
+],
+[
+67.95,
+69.05,
+"el mango y las frutas"
+],
+[
+69.05,
+69.85,
+"este va"
+],
+[
+69.85,
+70.84,
+"Y este *me encantó*"
+],
+[
+73.08,
+73.85,
+"estilo de perfume"
+],
+[
+73.85,
+74.65,
+"*fresco* y bien"
+],
+[
+74.65,
+75.35,
+"*masculino*"
+],
+[
+75.35,
+75.75,
+"Después te voy"
+],
+[
+75.75,
+76.35,
+"a mostrar cuáles"
+],
+[
+76.35,
+77.44,
+"son para mí"
+],
+[
+78.93,
+79.44,
+"*empezando* por"
+],
+[
+83.58,
+84.15,
+"Si te gustan"
+],
+[
+84.15,
+84.65,
+"los perfumes"
+],
+[
+84.65,
+86.04,
+"de *rosas* y *café*"
+],
+[
+88.28,
+88.94,
+"Después"
+],
+[
+91.68,
+92.55,
+"súper *intenso*"
+],
+[
+92.55,
+93.55,
+"y amaderado"
+],
+[
+93.55,
+94.25,
+"oscuro"
+],
+[
+94.25,
+95.64,
+"*especiado*"
+]
+]
+}
