@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { U } from './materiales.js';
 import { Terreno, SU, matTerreno, pastos, cargarSuelo, suavizar, dentro, B } from './terreno.js';
 import { Acum, Marco, casa, club, portal, vecinas, rollos, alambrado } from './edificios.js';
-import { superficies, cargadorTex, matAgua, mallaAgua } from './superficies.js';
+import { superficies, cargadorTex, matAgua, mallaAgua, volumenLuz } from './superficies.js';
 import { Bosque, Cercanos } from './vegetacion.js';
 import { Clima } from './clima.js';
 import { Controles } from './controles.js';
@@ -37,7 +37,7 @@ async function iniciar() {
   scene.add(obra); const hilos = obra.children.find(o => o.name === 'alambre'); const agua = new THREE.Mesh(mallaAgua(A.agua), matAgua()); agua.receiveShadow = true; agua.name = 'agua'; scene.add(agua); lejanias(scene, S, T);
   const clima = new Clima(scene, renderer, cal, mats.vidrio), bosque = new Bosque(cal);
   const pC = clima.poner(Q.get('hora') || 'mediodia', Q.get('cielo') || 'parcial'); av(.45, 'Plantando 5.900 árboles'); await bosque.crear([...arb, ...lej], T, imp.tam, p => av(.45 + p * .35, 'Plantando 5.900 árboles')); scene.add(bosque.g);
-  const pasto = pastos(cal); scene.add(pasto); await Promise.all([suelo, pC]); av(.88, 'Encendiendo el sol');
+  const pasto = pastos(cal); scene.add(pasto); await Promise.all([suelo, pC, Q.get('vol') === '0' ? 0 : volumenLuz('assets/luz/torre').catch(e => console.warn('sin luz precalculada', e))]); av(.88, 'Encendiendo el sol');
   const C = new Controles(cam, lienzo, T, A.col, bosque.A), au = new Audio3D(); C.pisos = pisos(S, T); C.pisoZ = pisosTorre(T); let dentroK = 0;
   const L = lugares(S), cerca = new Cercanos({ baja: 38, alta: 75, ultra: 120 }[cal]); scene.add(cerca.g);
   const ir = (l, vuelo) => { if (C.modo === 'aerea') { ui.modo('pie'); C.ponerModo('pie'); } const h = Math.atan2(l.ve - l.e, l.vk - l.k); C.ir(l.e, l.k, h, 0, l.z || 0); if (l.g === 'Calles' && C.modo !== 'dron') C.aCalle(); clima.solF.shadow.needsUpdate = true; if (C.modo === 'dron') C.pit = -.35; };
@@ -59,7 +59,7 @@ async function iniciar() {
   let ant = performance.now(), lento = 0, rapido = 0, luzE = 1; const D = new THREE.Vector3(), est = {};
   const cuadro = (dt) => {
     U.t.value += dt; C.actualizar(dt); cam.updateMatrixWorld(); U.cam.value.copy(cam.position); cam.getWorldDirection(D); const alto = C.modo === 'aerea' ? 1e3 : C.modo === 'dron' ? C.altS : 0; cam.near = alto > 60 ? 1.5 : alto > 8 ? .4 : .09; cam.updateProjectionMatrix(); pasto.children.forEach((m, i) => { m.visible = alto < (i ? 45 : 9); }); hilos.visible = alto < 40;
-    clima.seguir(cam.position, D, A.luces); bosque.actualizar(cam.position); cerca.actualizar(cam.position); { const ad = C.modo === 'pie' && C.pisoZ.adentro(cam.position.x, -cam.position.z) ? 1 : 0; dentroK += (ad - dentroK) * (1 - Math.exp(-dt * 2.5)); renderer.toneMappingExposure = clima.expo * (1 + dentroK * (clima.k === 'noche' ? .25 : 1.35)); mats.pantalla.emissiveIntensity = clima.k === 'noche' ? .55 : 1.3; mats.bombita.emissiveIntensity = clima.k === 'noche' ? 1.2 : 6; } mats.foco.emissiveIntensity = clima.nocheL * (clima.k === 'noche' ? 2.2 : 5); if (marca.material.opacity > 0) marca.material.opacity -= dt * (C.meta ? .25 : 1.4);
+    if (window.MP?.reflejos) MP.reflejos(); clima.seguir(cam.position, D, A.luces); bosque.actualizar(cam.position); cerca.actualizar(cam.position); { const ad = C.modo === 'pie' && C.pisoZ.adentro(cam.position.x, -cam.position.z) ? 1 : 0; dentroK += (ad - dentroK) * (1 - Math.exp(-dt * 2.5)); renderer.toneMappingExposure = clima.expo * (1 + dentroK * (clima.k === 'noche' ? .25 : 1.35)); mats.pantalla.emissiveIntensity = clima.k === 'noche' ? .55 : 1.3; mats.bombita.emissiveIntensity = clima.k === 'noche' ? 1.2 : 6; } mats.foco.emissiveIntensity = clima.nocheL * (clima.k === 'noche' ? 2.2 : 5); if (marca.material.opacity > 0) marca.material.opacity -= dt * (C.meta ? .25 : 1.4);
     renderer.info.reset(); if (comp) { comp.bl.strength = clima.k === 'noche' ? .28 : .07; comp.bl.threshold = 0; comp.render(dt); } else renderer.render(scene, cam);
     est.viento = U.viento.value; est.lluvia = U.mojado.value; est.noche = clima.k === 'noche' ? 1 : 0; est.dia = clima.h === 'mediodia' ? 1 : 0; est.alba = clima.h === 'amanecer'; au.actualizar(dt, cam, C, est, bosque.A); ui.cuadro(dt);
   };
@@ -68,6 +68,10 @@ async function iniciar() {
   const bucle = () => { requestAnimationFrame(bucle); const a = performance.now(), dt = (a - ant) / 1000; ant = a; if (document.hidden) return; cuadro(Math.min(dt, .1));
     if (dt < .25) { if (dt > 1 / 27) { lento++; rapido = 0; } else if (dt < 1 / 52) { rapido++; lento = Math.max(0, lento - 1); } if (lento > 45 && pr > pr0 * .5) { pr = Math.max(pr0 * .5, pr * .85); lento = 0; medir(); } else if (rapido > 600 && pr < pr0) { pr = Math.min(pr0, pr * 1.1); rapido = 0; medir(); } } };
   if (Q.get('quieto') !== '1') bucle();
+  // espejos y acero reflejan el living de verdad (captura del ambiente, se repite al cambiar la hora)
+  const ref = new THREE.WebGLCubeRenderTarget(cal === 'baja' ? 128 : 512, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), rc = new THREE.CubeCamera(.1, 400, ref); rc.position.set(317.1, T.nivel.c11 + 1.6, 48.85); scene.add(rc);
+  let refK = ''; const reflejos = () => { const k = clima.h + clima.k; if (k === refK || !C.pisoZ.adentro(cam.position.x, -cam.position.z)) return; refK = k; mats.espejo.visible = false; rc.update(renderer, scene); mats.espejo.visible = true; for (const m of ['espejo', 'acero']) { mats[m].envMap = ref.texture; ref.texture.needsPMREMUpdate = true; mats[m].needsUpdate = true; } };
+  MP.reflejos = reflejos;
   // ---- segunda etapa: objetos cercanos, después del primer cuadro
   const mu = {}; for (const [t, ...r] of A.muebles) (mu[t] ??= []).push(r); const caps = { juego: 14, silla: 16, banco: 14, maceta: 26 }; for (const k in mu) await cerca.tipo(k, mu[k], caps[k] || 12);
   { const P = pajonal(T), g = new THREE.BufferGeometry(), p = [], c = [], n = [], I = [], r = azar(4); for (let i = 0; i < 120; i++) { const a = r() * 6.28, o = r() * .12, inc = .15 + r() * .55, h = .55 + r() * .55, w = .006 + r() * .004, b = p.length / 3, x0 = Math.cos(a) * o, z0 = Math.sin(a) * o; for (let j = 0; j <= 4; j++) { const t = j / 4, x = x0 + Math.cos(a) * inc * t * t * .9, z = z0 + Math.sin(a) * inc * t * t * .9, y = h * (t - .25 * t * t * inc); for (const s of [-1, 1]) { const k = w * (1 - t * .8) * s; p.push(x - Math.sin(a) * k, y, z + Math.cos(a) * k); n.push(Math.cos(a) * .3, 1, Math.sin(a) * .3); const q = [.16, .15, .05].map((v, m) => v + ([.62, .40, .16][m] - v) * Math.min(1, t * 1.3)); c.push(...q.map(v => v * (.8 + r() * .1))); } if (j) { const e = b + j * 2; I.push(e - 2, e - 1, e, e - 1, e + 1, e); } } } g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setIndex(I); const m = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: .8 }), P.length), X = new THREE.Matrix4(), q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0); P.forEach(([e, k, h, s], i) => m.setMatrixAt(i, X.compose(new THREE.Vector3(e, h, -k), q.setFromAxisAngle(Y, i * 2.4), new THREE.Vector3(s, s, s)))); m.receiveShadow = true; m.castShadow = cal !== 'baja'; m.computeBoundingSphere(); scene.add(m); }

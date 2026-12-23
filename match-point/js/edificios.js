@@ -4,6 +4,7 @@ import { azar } from './arboles.js';
 import { dentro } from './terreno.js';
 
 // Acumulador: junta la geometría de todo el predio por material (pocas llamadas de dibujo)
+const VETA = new Set(['viga', 'int_mesa', 'int_rustica', 'int_silla', 'puerta_int', 'marco_madera', 'puerta', 'int_mesada']);
 export class Acum {
   constructor() { this.m = {}; this.col = []; this.muebles = []; this.luces = []; this.agua = []; this.plantas = []; }
   de(n) { return this.m[n] ??= { p: [], n: [], u: [], s: [], i: [] }; }
@@ -23,14 +24,22 @@ export class Marco {
     [a, b, c, d].forEach((v, i) => { g.p.push(...P[i]); g.n.push(nx, ny, nz); g.u.push(...u[i]); g.s.push(v[2], sem ?? this.semilla); }); g.i.push(o, o + 1, o + 2, o, o + 2, o + 3);
   }
   caja(mat, x0, x1, y0, y1, z0, z1, sin = '') {
-    const u = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]];
+    let u = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]];
+    if (VETA.has(mat)) { // la veta corre a lo largo de la pieza, y cada pieza toma otra parte de la tabla
+      const L = [x1 - x0, y1 - y0, z1 - z0], m = L[0] >= L[1] && L[0] >= L[2] ? 0 : L[1] >= L[2] ? 1 : 2, h = Math.abs(Math.sin(x0 * 12.9 + y1 * 78.2 + z0 * 37.7 + this.e * 3.1 + this.n * 5.3) * 437.5), ou = h % 1, ov = h * 7 % 1;
+      let c = 0; const giro = [m === 2, m === 2, m === 2, m === 2, m === 1, m === 1], cara = ['s', 'n', 'e', 'o', 't', 'b'].filter(k => !sin.includes(k)).map(k => giro['sneotb'.indexOf(k)]);
+      u = (a, b, d, e) => { const g = cara[c++]; return [[a, d], [b, d], [b, e], [a, e]].map(([p, q]) => g ? [q + ou, p + ov] : [p + ou, q + ov]); };
+    }
     if (!sin.includes('s')) this.q(mat, [x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], u(x0, x1, z0, z1)); if (!sin.includes('n')) this.q(mat, [x1, y1, z0], [x0, y1, z0], [x0, y1, z1], [x1, y1, z1], u(-x1, -x0, z0, z1));
     if (!sin.includes('e')) this.q(mat, [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1], u(y0, y1, z0, z1)); if (!sin.includes('o')) this.q(mat, [x0, y1, z0], [x0, y0, z0], [x0, y0, z1], [x0, y1, z1], u(-y1, -y0, z0, z1));
     if (!sin.includes('t')) this.q(mat, [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], u(x0, x1, y0, y1)); if (!sin.includes('b')) this.q(mat, [x0, y1, z0], [x1, y1, z0], [x1, y0, z0], [x0, y0, z0], u(x0, x1, -y1, -y0));
   }
   cil(mat, a, b, r0, r1 = r0, k = 8, tapa = false) { // tubo entre dos puntos locales
+    const veta = VETA.has(mat); if (k === 4 && veta) { // tirante escuadrado, caras planas
+      const A = new THREE.Vector3(...this.P(...a)), B = new THREE.Vector3(...this.P(...b)), d = B.clone().sub(A), L = d.length(); d.normalize(); const x = (Math.abs(d.y) > .9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0)).cross(d).normalize(), y = d.clone().cross(x), g = this.A.de(mat), r = Math.max(r0, r1) * .85, h = Math.abs(Math.sin(A.x * 12.9 + A.z * 78.2 + A.y * 37.7) * 437.5), ou = h % 1, ov = h * 7 % 1;
+      for (let i = 0; i < 4; i++) { const n = [x, y, x.clone().negate(), y.clone().negate()], N = n[i], t = n[(i + 1) % 4], o = g.p.length / 3; for (const [C, s, l] of [[A, -1, 0], [A, 1, 0], [B, 1, L], [B, -1, L]]) { g.p.push(C.x + (N.x + t.x * s) * r, C.y + (N.y + t.y * s) * r, C.z + (N.z + t.z * s) * r); g.n.push(N.x, N.y, N.z); g.u.push(l + ou, s * r + ov + i * .13); g.s.push(2, this.semilla); } g.i.push(o, o + 1, o + 2, o, o + 2, o + 3); } return; }
     const g = this.A.de(mat), A = new THREE.Vector3(...this.P(...a)), B = new THREE.Vector3(...this.P(...b)), d = B.clone().sub(A), L = d.length(); d.normalize(); const x = (Math.abs(d.y) > .9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0)).cross(d).normalize(), y = d.clone().cross(x), o = g.p.length / 3;
-    for (let i = 0; i <= k; i++) { const t = i / k * 6.28319, v = x.clone().multiplyScalar(Math.cos(t)).addScaledVector(y, Math.sin(t)); [[A, r0, a[2], 0], [B, r1, b[2], L]].forEach(([C, r, z, l]) => { g.p.push(C.x + v.x * r, C.y + v.y * r, C.z + v.z * r); g.n.push(v.x, v.y, v.z); g.u.push(i / k * 6.283 * Math.max(r0, .05), l); g.s.push(z, this.semilla); }); }
+    for (let i = 0; i <= k; i++) { const t = i / k * 6.28319, v = x.clone().multiplyScalar(Math.cos(t)).addScaledVector(y, Math.sin(t)); [[A, r0, a[2], 0], [B, r1, b[2], L]].forEach(([C, r, z, l]) => { g.p.push(C.x + v.x * r, C.y + v.y * r, C.z + v.z * r); g.n.push(v.x, v.y, v.z); { const c = i / k * 6.283 * Math.max(r0, .05); veta ? g.u.push(l, c) : g.u.push(c, l); } g.s.push(z, this.semilla); }); }
     for (let i = 0; i < k; i++) { const q = o + i * 2; g.i.push(q, q + 2, q + 1, q + 2, q + 3, q + 1); }
     if (tapa) { const q = g.p.length / 3; g.p.push(B.x, B.y, B.z); g.n.push(d.x, d.y, d.z); g.u.push(0, 0); g.s.push(b[2], this.semilla); for (let i = 0; i <= k; i++) { const t = i / k * 6.28319, v = x.clone().multiplyScalar(Math.cos(t)).addScaledVector(y, Math.sin(t)); g.p.push(B.x + v.x * r1, B.y + v.y * r1, B.z + v.z * r1); g.n.push(d.x, d.y, d.z); g.u.push(Math.cos(t) * r1, Math.sin(t) * r1); g.s.push(b[2], this.semilla); } for (let i = 1; i <= k; i++) g.i.push(q, q + i, q + i + 1); }
   }

@@ -44,12 +44,14 @@ No se encontró en fuentes públicas el plano 64-48-2023, así que no se usó. E
 - `js/terreno.js`, `js/vegetacion.js`, `js/arboles.js`: suelo, pasto y arboleda.
 - `js/clima.js`: sol, cielos, lluvia y luces.
 - `js/controles.js`: movimiento y colisiones.
+- `assets/t1`, `assets/t2` (`c_*`): materiales de la casa de la torre, armados con `tools/texturas_casa.py`. El canal azul de `*_n` guarda la rugosidad.
+- `assets/luz/`: luz de ambiente de la casa, calculada con `tools/luz_casa.py` (trazado de rayos). Si cambian sus muros o aberturas, hay que recalcularla.
 - `data/`: geometría georreferenciada. `tools/`: trazado y generación de datos.
 
 ## Licencias
 
 - Calles: © colaboradores de OpenStreetMap, ODbL.
-- Texturas, cielos y muebles: Poly Haven, CC0.
+- Texturas, cielos y muebles: Poly Haven, CC0. El azulejo, los pliegues de tela y la lámina de la garza se generaron para este proyecto.
 - three.js: MIT. N8AO: ver `vendor/`.
 - Los sonidos se sintetizan en el navegador.
 - Las imágenes satelitales, fotos y video se usaron sólo como referencia visual; no se redistribuyen.
