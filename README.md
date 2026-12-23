@@ -14,7 +14,8 @@ Son útiles para jugar, mejorar código y experimentar.
 
 - [`ajedrez-3d/`](ajedrez-3d/README.md): ajedrez en 3D donde cada bando es un ejército clásico de un
   país (Roma, Japón, Egipto, vikingos, Inglaterra, Mongolia, aztecas y Argentina). Para un jugador
-  contra la máquina (tres niveles) o dos jugadores en el mismo dispositivo, con reglas completas.
+  contra la máquina (cuatro niveles), una campaña de siete batallas o dos jugadores en el mismo
+  dispositivo, con combates animados, paisajes, música, reloj y reglas completas.
   Sin build: abrí `ajedrez-3d/index.html` desde un servidor local.
 
 ## Proyecto: Armonía — generador de armonías semi-modular
