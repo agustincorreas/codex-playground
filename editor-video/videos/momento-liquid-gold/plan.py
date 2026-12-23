@@ -7,6 +7,8 @@ EMPH = {"perfumazo", "potente", "intenso", "extractos", "original", "adn", "frut
 HIDE = {0: "Este es uno de los perfumes más intensos que probé en todo el 2026.", 1: "Momento Liquid Gold de Riiffs", 7: "30 40% de la vibra del Momento original",
         21: "Conecta Fragrance Club", 22: "Les dejo todos los detalles de cómo conseguirlo en la descripción de este video"}
 CX_ = 715
+CAPTIONS = {16: "tiene~ una | parte *floral* | de *rosas* | que~ a~ mí~ me | parece | increíblemente | *atractiva*"}
+CAP_DX = {(6, "aromáticamente"): 27, (6, "totalmente"): 60, (6, "totalmente para"): 27, (16, "increíblemente"): 25}
 
 def plan():
     B = 380                                       # ancla de los zooms entre el frasco y la cara: no recorta el frasco
@@ -34,5 +36,6 @@ def plan():
     country_badge(t - 0.05, te(22, "conseguirlo"), "Uruguay", "stock/flag_uy.png", kicker="Dónde")
     t = ts(21, "Conecta")
     lockup(t, ts(21, "Fragrance"), ts(22, "detalles"), te(22, "video") - 0.05, "CONECTA", '<span style="font-size:.74em;white-space:nowrap">Fragrance Club</span>', "Detalles en la descripción", cx=755, top=1215, scale=0.74)
+    SFX[-1]["k100"] -= 3.5                        # ahí habla más bajo
     cta_card(ts(23, "Comenten") + 0.05, 3.4, "Comenten", "¿Ya lo<br><i>conocés</i>?")
     zkey(ts(23, "Comenten"), 1.0, "cut", ax=B); zkey(DUR, 1.04, "inout", ax=B)

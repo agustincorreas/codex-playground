@@ -4,11 +4,14 @@ HFLIP = True
 END_WORD = (16, "pareció")
 EMPH = {"encantaba", "correcto", "seguro", "nadie", "nunca", "distinto", "huella", "elegir", "ocasion", "tremendo", "dulce", "acaramelado", "floral",
         "intenso", "espectacular", "elegante", "llamativo", "locura", "comentarios", "desapercibido", "finalmente"}
-HIDE = {0: "Había una vez una persona común y corriente como vos y como yo", 8: "dos personas distintas", 12: "este Momento Liquid Gold de Riiffs",
+HIDE = {0: "Había una vez una persona común y corriente como vos y como yo", 8: "dos personas distintas",
         15: "Conecta Fragrance Club en todo Uruguay"}
 R_ = 390
 CAP_DY = {16: 60}
-CAP_DX = {11: R_, 12: R_, 13: R_, 14: R_, 15: R_, 16: R_}
+CAPTIONS = {12: "hasta~ que | *finalmente* | esa persona | dejó de | repetir | siempre | las mismas | fragancias | y~ se~ quedó con | [este Momento Liquid Gold de Riiffs,] | un perfume | *tremendo*"}
+L_ = -20                                          # en la frase 12 y en "dulce" el frasco pasea por el medio: cada subtítulo va al lado libre
+CAP_DX = {11: R_, 12: L_, 13: R_, 14: R_, 15: R_, 16: R_, (12, "esa persona"): 440, (12, "dejó de"): 510, (12, "repetir"): 510, (12, "siempre"): 510,
+          (12, "las mismas"): 500, (12, "fragancias"): 500, (13, "dulce"): L_, (10, "una fortuna"): -80, (10, "falta gastar"): -85, (10, "con el perfume"): 470}
 
 def plan():
     C = 540
@@ -29,6 +32,7 @@ def plan():
     gesture(ts(13, "espectacular") - 0.05, 1.07, hold=0.8, release=1.6, ax=380)
     t = ts(15, "Conecta")
     lockup(t, ts(15, "Fragrance"), ts(15, "todo"), te(15, "Uruguay") + 0.18, "CONECTA", '<span style="font-size:.74em">Fragrance Club</span>', "En todo Uruguay", cx=745, top=1215, scale=0.74)
-    country_badge(t - 0.05, ts(16, "escribas") - 0.1, "Uruguay", "stock/flag_uy.png", kicker="Dónde")
+    SFX[-1]["k100"] -= 2.5                        # ahí habla más bajo
+    country_badge(ts(15, "Uruguay") - 0.05, ts(16, "escribas") - 0.1, "Uruguay", "stock/flag_uy.png", kicker="Dónde")
     cta_card(ts(16, "comentarios"), 1.9, "Comenten", "¿Ya lo<br><i>probaste</i>?")
     zkey(ts(16, "Y"), 1.0, "cut", ax=380); zkey(DUR, 1.04, "inout", ax=380)
