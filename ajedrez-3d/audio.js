@@ -37,6 +37,9 @@
     jaque: function (t) { [[0, 294], [0.17, 440]].forEach(function (n) { ['sawtooth', 'square'].forEach(function (w, i) { tone(sfxBus, t + n[0], n[1] * (1 + i * 0.004), 0.38, 0.1, w, 0, 0.03); }); }); },
     victoria: function (t) { [[0, 392], [0.16, 392], [0.32, 392], [0.48, 523], [0.8, 466], [0.96, 523], [1.12, 659]].forEach(function (n, i) { [1, 1.5, 2].forEach(function (m) { tone(sfxBus, t + n[0], n[1] * m, i === 6 ? 1.3 : 0.24, 0.09, 'sawtooth', 0, 0.02); }); }); [0, 0.48, 1.12].forEach(function (d) { tone(sfxBus, t + d, 110, 0.4, 0.7, 'sine', 45); }); },
     derrota: function (t) { [[0, 220], [0.4, 196], [0.8, 175], [1.25, 147]].forEach(function (n) { tone(sfxBus, t + n[0], n[1], 0.6, 0.2, 'triangle', 0, 0.04); tone(sfxBus, t + n[0], n[1] / 2, 0.6, 0.2, 'sine', 0, 0.04); }); },
+    tajo: function (t) { hiss(sfxBus, t, 0.16, 0.45, 'bandpass', 900, 2600, 1.4); },
+    herida: function (t) { hiss(sfxBus, t, 0.12, 0.8, 'lowpass', 1500, 200); tone(sfxBus, t, 140, 0.12, 0.6, 'sine', 50); var f = 150 + Math.random() * 60; [1, 2.7, 4.1].forEach(function (m, i) { tone(sfxBus, t + 0.05, f * m, 0.3, 0.13 / (i + 1), 'sawtooth', f * m * 0.55, 0.03); }); },
+    escudo: function (t) { hiss(sfxBus, t, 0.09, 0.8, 'bandpass', 700, 300, 1); tone(sfxBus, t, 230, 0.14, 0.6, 'triangle', 110); },
     tictac: function (t) { tone(sfxBus, t, 1300, 0.03, 0.2, 'square'); }
   };
 

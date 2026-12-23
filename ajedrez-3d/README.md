@@ -22,7 +22,11 @@ pieza de ajedrez que reemplazan.
 - **Dos jugadores**: en el mismo dispositivo; la cámara gira hacia quien mueve (se puede desactivar).
 - Tocá una pieza para ver sus jugadas y tocá el destino. Arrastrá para girar el tablero; rueda o
   pellizco para acercar. Con teclado: flechas y Enter; `,` y `.` repasan la partida.
-- Las capturas se pelean: flechas, mosquetes, catapultas, magia o cuerpo a cuerpo según la unidad.
+- Tres vistas (botón Vista o tecla `V`): tablero, campo (a la altura de las tropas) y primera persona,
+  con los ojos de la pieza elegida; arrastrá para mirar alrededor.
+- Las piezas caminan, corren, galopan y saltan. Las capturas se pelean: guardia, bloqueo, respuesta y
+  golpe final, con caídas distintas según el arma. Un toque durante la animación la acelera; en
+  Opciones se apagan los combates, el acercamiento de cámara o la sangre.
 - Reloj opcional, pista, deshacer, repaso jugada por jugada, abandono, tablas y copia en PGN.
 - Reglas completas: enroque, captura al paso, coronación a elección, jaque mate, ahogado, triple
   repetición, cincuenta jugadas y material insuficiente.
@@ -41,7 +45,8 @@ cd ajedrez-3d && python3 -m http.server 8000   # y abrí http://localhost:8000
 - `index.html`: interfaz y estilos.
 - `engine.js`: reglas y búsqueda (variante principal, tabla de transposición, poda nula, libro de
   aperturas); también corre como Web Worker.
-- `armies.js`: las miniaturas de cada ejército, armadas con primitivas de Three.js.
+- `armies.js`: las miniaturas de cada ejército, armadas con primitivas de Three.js y con esqueleto articulado.
+- `actors.js`: poses y movimientos del esqueleto: marcha, guardias, golpes, defensas y caídas.
 - `world.js`: tablero, cielo, terreno, vegetación y clima de cada tierra.
 - `audio.js`: efectos y música sintetizados con Web Audio, sin archivos.
 - `game.js`: cámara, interacción, animaciones y flujo de la partida.
