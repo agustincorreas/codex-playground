@@ -14,6 +14,8 @@ Es un sitio estático, sin paso de compilación. Desde esta carpeta: `python3 -m
 | `hora` | `amanecer`, `mediodia`, `atardecer`, `noche` |
 | `cielo` | `despejado`, `parcial`, `nublado`, `lluvia` |
 
+Sin `ir` ni `modo`, la app abre en la vista aérea del barrio; dos toques en cualquier lado bajan a caminar.
+
 ## Qué está verificado y qué es aproximado
 
 **Verificado con fuentes públicas**
