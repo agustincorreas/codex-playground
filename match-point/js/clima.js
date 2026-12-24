@@ -51,7 +51,7 @@ export class Clima {
     this.solF.position.set(30, 0, 60).addScaledVector(D, 1300); this.solF.target.position.set(30, 0, 60); this.solF.target.updateMatrixWorld(); this.solF.updateMatrixWorld(); this.solF.shadow.needsUpdate = true; this.h = h; this.c = c; this.k = k; this.focos.forEach(f => { f.visible = this.nocheL > 0; });
     const min = s.min ?? 1290; this.texto = `Sol calculado para Luján, 10 de abril · ${String(Math.floor(min / 60)).padStart(2, '0')}:${String(Math.round(min % 60)).padStart(2, '0')} · azimut ${Math.round(s.az)}° · altura ${Math.round(s.el)}°`; if (P.noche) this.texto = 'Noche con luna · iluminación artificial encendida';
   }
-  seguir(cam, dir, luces) { // cascada cercana centrada adelante de la cámara y alineada a téxeles
+  seguir(cam, dir, luces, quieta) { if (quieta) return; // cascada cercana centrada adelante de la cámara y alineada a téxeles
     const s = this.solL, r = this.rS, c = cam.clone().addScaledVector(new THREE.Vector3(dir.x, 0, dir.z).normalize(), r * .62), D = this.dir, X = new THREE.Vector3(0, 1, 0).cross(D).normalize(), Y = D.clone().cross(X), q = 2 * r / s.shadow.mapSize.x * 2; const a = Math.round(c.dot(X) / q) * q, b = Math.round(c.dot(Y) / q) * q, z = c.dot(D); s.target.position.set(0, 0, 0).addScaledVector(X, a).addScaledVector(Y, b).addScaledVector(D, z); s.position.copy(s.target.position).addScaledVector(D, 230); s.target.updateMatrixWorld();
     if (this.nocheL > 0 && (this._n = (this._n || 0) + 1) % 15 === 1) { const L = luces.map(l => [Math.hypot(l[0] - c.x, l[1] + c.z), l]).sort((a, b) => a[0] - b[0]); this.focos.forEach((f, i) => { const l = L[i]?.[1]; if (l) { f.position.set(l[0], l[2], -l[1]); f.intensity = (l[3] ? 1.5 : 1.0) * this.nocheL * (this.k === 'noche' ? 1.4 : 6); } }); }
   }

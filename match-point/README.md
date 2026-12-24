@@ -15,6 +15,7 @@ Es un sitio estático, sin paso de compilación. Desde esta carpeta: `python3 -m
 | `cielo` | `despejado`, `parcial`, `nublado`, `lluvia` |
 
 Sin `ir` ni `modo`, la app abre en la vista aérea del barrio; dos toques en cualquier lado bajan a caminar.
+Desde ahí también se eligen los recorridos guiados (`js/recorrido.js`): casa y parque, Club House y vuelta por el barrio. Los tramos a pie se calculan con `tools/caminos.js`.
 
 ## Qué está verificado y qué es aproximado
 

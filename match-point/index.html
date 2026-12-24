@@ -17,13 +17,15 @@
 <header id="lugar" class="ui"><b>Match Point</b><span></span><small id="coord"></small></header>
 <nav id="modos" class="ui" aria-label="Forma de recorrer">
 <button data-modo="pie">A pie</button><button data-modo="auto">Auto</button><button data-modo="dron">Dron</button><button data-modo="aerea">Aérea</button></nav>
-<div id="acciones" class="ui"><button id="sonido" aria-pressed="false">Sonido</button><button data-panel="p-clima">Hora y clima</button><button data-panel="p-mapa">Destinos</button><button data-panel="p-info">Info</button><button id="pantalla">Pantalla completa</button><button id="ocultar">Ocultar</button></div>
+<div id="acciones" class="ui"><button data-panel="p-tours">Recorridos</button><button id="sonido" aria-pressed="false">Sonido</button><button data-panel="p-clima">Hora y clima</button><button data-panel="p-mapa">Destinos</button><button data-panel="p-info">Info</button><button id="pantalla">Pantalla completa</button><button id="ocultar">Ocultar</button></div>
 <label id="altura" class="ui">Altura <input type="range" min="0.92" max="5.99" step="0.01" value="3.8" aria-label="Altura del dron"><output>45 m</output></label>
 <canvas id="mini" class="ui" width="300" height="300" title="Abrir el mapa"></canvas>
 <div id="joy" class="ui" aria-hidden="true"><i></i></div>
 <p id="ayuda" class="ui"><span class="pc">Arrastrá para mirar. Hacé clic en el suelo para avanzar, o usá W A S D. Shift: más rápido.</span><span class="tac">Deslizá para mirar. Tocá el suelo para avanzar, o usá la palanca.</span></p>
-<div id="cartel" class="ui" role="status"><b><span class="tac">Tocá 2 veces en la pantalla</span><span class="pc">Hacé doble clic en la pantalla</span></b><span>En cualquier lado, para acercarte y empezar a caminar</span></div>
+<div id="cartel" class="ui"><b>Elegí un recorrido guiado</b><div class="tours"></div><p><span class="tac">O tocá 2 veces en cualquier lado para bajar a caminar</span><span class="pc">O hacé doble clic en cualquier lado para bajar a caminar</span></p></div>
+<section id="guia" class="ui" aria-label="Recorrido guiado"><small id="g-i"></small><div role="status"><b id="g-n"></b><p id="g-x"></p></div><div class="fila"><button id="g-ant">Anterior</button><button id="g-pau">Pausa</button><button id="g-sig">Siguiente</button><button id="g-sal">Salir</button></div></section>
 <p id="aviso" role="status"></p><button id="mostrar" aria-label="Mostrar controles"></button>
+<section id="p-tours" class="panel" hidden><button class="cerrar" aria-label="Cerrar">×</button><h2>Recorridos guiados</h2><div class="tours"></div></section>
 <section id="p-clima" class="panel" hidden><button class="cerrar" aria-label="Cerrar">×</button><h2>Hora y clima</h2>
 <div class="seg"><button data-hora="amanecer">Amanecer</button><button data-hora="mediodia">Mediodía</button><button data-hora="atardecer">Atardecer</button><button data-hora="noche">Noche</button></div>
 <div class="seg"><button data-cielo="despejado">Despejado</button><button data-cielo="parcial">Con nubes</button><button data-cielo="nublado">Nublado</button><button data-cielo="lluvia">Lluvia</button></div><p id="sol"></p></section>
