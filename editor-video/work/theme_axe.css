@@ -23,3 +23,5 @@
 }
 
 .li span { font-size: 33px; } .pk { font-size: 28px; } .li { margin-top: 14px; } .cta-q { font-size: 46px !important; }
+
+.globo { background: #fff; color: #10151f; font: 800 46px/1.12 var(--sans); letter-spacing: -.01em; padding: 22px 34px 24px; border-radius: 34px 34px 34px 8px; box-shadow: 0 10px 30px rgba(0,0,0,.38); white-space: nowrap; }

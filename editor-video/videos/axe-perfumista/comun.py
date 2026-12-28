@@ -29,16 +29,28 @@ def medalla_der(img, kick, name, t, t_out, x=812, y=300):
     snd(t - 0.05, "pop_soft", POP_SND, pan=0.3)
 def kit(fin):
     brand_badge(ts(5, "Axe") - 0.05, ts(5, "kit") - 0.1, "AXE", "axe/axe_logo.png", kicker="Kit de")
-    check_list(ts(5, "kit") + 0.12, fin, "Kit perfumista", [("Fragancias", ts(5, "fragancias")), ("Antifaz", ts(6, "antifaz")), ("Tiras olfativas", ts(7, "tiras")), ("Café", ts(8, "café"))])
-def cafe():
-    """El café del kit y para qué es, mientras lo levanta."""
-    titulo(te(7, "olfativas") + 0.30, te(8, "café") + 0.02, "Café", "Pausa sensorial", top=1030, size=120)
+    check_list(ts(5, "kit") + 0.12, fin, "Kit perfumista", [("Fragancias", ts(5, "fragancias")), ("Antifaz", ts(6, "antifaz")), ("Tiras olfativas", ts(7, "tiras")), ("Café", ts(9, "café"))])
+def ellas(sent, texto, x=None, dur=0.75):
+    """Lo que dicen las asistentes (fuera de cámara): globo blanco arriba, distinto de los subtítulos de Agus."""
+    ws = [w for w in E["words"] if w["sent"] == sent] if sent != 55 else [w for w in E["words"] if w["sent"] == 55][-1:]
+    t, t_out = ws[0]["s"], max(ws[-1]["e"] + 0.25, ws[0]["s"] + dur)
+    if sent == 62: t, t_out = t - 0.22, next_cut(ws[0]["s"]) - 0.12          # el "sí" final es muy corto: no pasa al plano siguiente
+    pos = f"left:{x}px" if x else "left:0;right:0;margin:0 auto"
+    item(t - 0.08, t_out + 0.12, f'<div class="abs globo" style="{pos};top:290px;width:max-content" {d(in_=t - 0.06, anim="pop", dur=0.24, out=t_out, outanim="fade", outdur=0.1)}>{texto}</div>', cls="lk")
+def respuestas():
+    ellas(34, "¡Ahí va<br>el primero!", 72); ellas(38, "¡Sí!", 830); ellas(41, "Ahí va<br>el segundo", 72); ellas(46, "¡No!", 830); ellas(55, "¡Sí!", 830); ellas(57, "Y el<br>tercero…", 72); ellas(62, "¡Sí!", 830)
+def hay(s_, p_): return any(w["sent"] == s_ and w["w"].lower().strip(".,") == p_ for w in E["words"])
+def notas(s_, ps): return [(p.capitalize(), ts(s_, p)) for p in ps if hay(s_, p)]
 WV, BL, CS = "Lavanda · Cardamomo · Cedro", "Lavanda · Manzana · Vainilla", "Cereza · Vainilla · Praliné"
 def cata1():
-    check_list(ts(36, "huele"), te(37, "Vetiver") - 0.1, "Primera", [("Fresco", ts(36, "fresco")), ("Aromático", ts(36, "aromático")), ("Amaderado", ts(36, "amaderado")), ("Elegante", ts(36, "elegante"))])
+    check_list(ts(36, "huele"), te(37, "Vetiver") - 0.1, "Primera", notas(36, ["fresco", "aromático", "amaderado", "elegante"]))
+def error2(): check_list(ts(44, "Esto"), te(45, "Spritz") + 0.1, "Segunda", notas(44, ["frutal", "fresco", "dulce"]))
 def cata2():
-    check_list(ts(54, "siente"), te(55, "Lavender") - 0.1, "Segunda", [("Aromático", ts(54, "aromático")), ("Fresco", ts(54, "fresco")), ("Frutal", ts(54, "frutal"))])
-def antifaz(): snd(E["mask_at"], "whoosh_soft", -24.0, pre=0.1)
+    check_list(ts(54, "siente"), te(55, "Lavender") - 0.1, "Segunda", notas(54, ["aromático", "fresco", "frutal"]))
+def antifaz():
+    if E["mask_at"]: snd(E["mask_at"], "whoosh_soft", -24.0, pre=0.1)
 CAPTIONS = {1: "los~ perfumes | muchas veces | nos entran | por~ los~ *ojos* | en~ vez~ de | por~ la~ *nariz*",
- 5: "por~ eso~ *Axe* | me mandó | este kit | con~ su~ colección | de~ *fragancias~ finas*", 7: "*tiras olfativas*", 8: "[y café]",
+ 5: "por~ eso~ *Axe* | me mandó | este kit | con~ su~ colección | de~ *fragancias~ finas*", 7: "*tiras olfativas*", 9: "y *café* | que~ en~ este~ caso | no~ lo | vamos~ a~ usar | porque | no~ es~ necesario",
+ 14: "bueno~ y~ acá | tengo | mi *asistente* | que~ me | pasa | el *antifaz*", 58: "a~ ver | el~ tercero",
  42: "a~ ver | vamos~ con | el~ segundo", 59: "bueno~ el~ tercero | sí | es *inconfundible*", 73: "pero~ el | [puesto número 1] | es | sin~ lugar~ a~ dudas | [Blue Lavender]"}
+VOCES = {24: "Este es White Vetiver", 34: "Ahí va el primero", 38: "Sí", 41: "Ahí va el segundo", 46: "No", 57: "Y el tercero", 62: "Sí"}

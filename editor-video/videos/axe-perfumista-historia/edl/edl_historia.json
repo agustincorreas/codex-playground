@@ -19,22 +19,13 @@
    "silence": 1.595
   },
   {
-   "wi": 125,
-   "after": "olfativas",
-   "before": "y",
+   "wi": 229,
+   "after": "acá",
+   "before": "tengo",
    "kind": "inner",
-   "q0": 71.578,
-   "q1": 72.473,
-   "silence": 0.895
-  },
-  {
-   "wi": 241,
-   "after": "nada.",
-   "before": "Vamos",
-   "kind": "sentence",
-   "q0": 139.732,
-   "q1": 140.132,
-   "silence": 0.4
+   "q0": 126.518,
+   "q1": 126.618,
+   "silence": 0.1
   },
   {
    "wi": 379,
@@ -55,24 +46,6 @@
    "silence": 1.495
   },
   {
-   "wi": 384,
-   "after": "amaderado,",
-   "before": "bastante",
-   "kind": "clause",
-   "q0": 231.047,
-   "q1": 231.498,
-   "silence": 0.45
-  },
-  {
-   "wi": 386,
-   "after": "elegante.",
-   "before": "Me",
-   "kind": "sentence",
-   "q0": 232.438,
-   "q1": 232.892,
-   "silence": 0.455
-  },
-  {
    "wi": 390,
    "after": "es",
    "before": "White",
@@ -82,31 +55,67 @@
    "silence": 0.445
   },
   {
-   "wi": 456,
-   "after": "encanta.",
-   "before": "Este",
-   "kind": "sentence",
-   "q0": 279.848,
-   "q1": 280.788,
-   "silence": 0.94
-  },
-  {
-   "wi": 462,
-   "after": "fresco,",
-   "before": "un",
-   "kind": "clause",
-   "q0": 283.312,
-   "q1": 283.942,
-   "silence": 0.63
-  },
-  {
-   "wi": 466,
-   "after": "Este",
-   "before": "me",
+   "wi": 399,
+   "after": "va",
+   "before": "el",
    "kind": "inner",
-   "q0": 285.238,
-   "q1": 285.733,
-   "silence": 0.495
+   "q0": 244.357,
+   "q1": 244.472,
+   "silence": 0.115
+  },
+  {
+   "wi": 401,
+   "after": "segundo.",
+   "before": "A",
+   "kind": "sentence",
+   "q0": 245.093,
+   "q1": 245.697,
+   "silence": 0.605
+  },
+  {
+   "wi": 414,
+   "after": "más",
+   "before": "frutal,",
+   "kind": "inner",
+   "q0": 253.093,
+   "q1": 254.162,
+   "silence": 1.07
+  },
+  {
+   "wi": 416,
+   "after": "fresco,",
+   "before": "dulce.",
+   "kind": "clause",
+   "q0": 255.373,
+   "q1": 256.582,
+   "silence": 1.21
+  },
+  {
+   "wi": 420,
+   "after": "Cherry",
+   "before": "Spritz?",
+   "kind": "inner",
+   "q0": 257.762,
+   "q1": 257.822,
+   "silence": 0.06
+  },
+  {
+   "wi": 422,
+   "after": "No.",
+   "before": "No,",
+   "kind": "sentence",
+   "q0": 258.957,
+   "q1": 259.252,
+   "silence": 0.295
+  },
+  {
+   "wi": 472,
+   "after": "Lavender.",
+   "before": "Sí.",
+   "kind": "sentence",
+   "q0": 286.863,
+   "q1": 287.022,
+   "silence": 0.16
   },
   {
    "wi": 487,
@@ -132,8 +141,8 @@
    "before": "Spritz.",
    "kind": "inner",
    "q0": 308.163,
-   "q1": 308.238,
-   "silence": 0.075
+   "q1": 308.243,
+   "silence": 0.08
   },
   {
    "wi": 591,
@@ -187,18 +196,30 @@
   },
   {
    "in": 70.4667,
-   "out": 72.9667
+   "out": 71.6
   },
   {
-   "in": 131.3667,
-   "out": 132.5667
+   "in": 81.4667,
+   "out": 84.8667
+  },
+  {
+   "in": 125.7667,
+   "out": 128.8333
   },
   {
    "in": 138.4333,
-   "out": 141.0333
+   "out": 139.6667
   },
   {
-   "in": 226.0333,
+   "in": 217.4333,
+   "out": 217.8
+  },
+  {
+   "in": 218.1,
+   "out": 219.4
+  },
+  {
+   "in": 226.0667,
    "out": 226.8
   },
   {
@@ -207,11 +228,7 @@
   },
   {
    "in": 229.7667,
-   "out": 231.1333
-  },
-  {
-   "in": 231.4333,
-   "out": 232.5667
+   "out": 231.0
   },
   {
    "in": 232.8,
@@ -222,28 +239,60 @@
    "out": 235.8333
   },
   {
+   "in": 236.5333,
+   "out": 236.9667
+  },
+  {
    "in": 237.9333,
    "out": 239.0
   },
   {
-   "in": 245.6333,
+   "in": 243.1333,
+   "out": 243.6
+  },
+  {
+   "in": 244.2333,
+   "out": 245.2333
+  },
+  {
+   "in": 245.6,
    "out": 246.9667
   },
   {
-   "in": 278.3333,
-   "out": 280.0
+   "in": 251.9,
+   "out": 253.1667
   },
   {
-   "in": 280.7,
-   "out": 283.4
+   "in": 254.1,
+   "out": 255.4667
   },
   {
-   "in": 283.8667,
-   "out": 285.3
+   "in": 256.5,
+   "out": 258.2
+  },
+  {
+   "in": 258.6333,
+   "out": 260.2
+  },
+  {
+   "in": 261.3,
+   "out": 262.0667
+  },
+  {
+   "in": 280.7333,
+   "out": 283.3
   },
   {
    "in": 285.6667,
-   "out": 287.0
+   "out": 287.3333
+  },
+  {
+   "in": 293.3,
+   "out": 293.8667
+  },
+  {
+   "in": 294.3333,
+   "out": 296.1
   },
   {
    "in": 298.4667,
@@ -255,7 +304,7 @@
   },
   {
    "in": 304.0333,
-   "out": 308.6333
+   "out": 308.6667
   },
   {
    "in": 384.2667,
@@ -270,7 +319,7 @@
    "out": 399.5333
   }
  ],
- "duration": 48.533,
+ "duration": 59.5,
  "cuts": [
   {
    "type": "content",
@@ -320,31 +369,90 @@
    "kind": "inner",
    "kept": 0.0,
    "manual": true,
-   "after": "café",
-   "before": "Perfecto,",
-   "dropped": "que la verdad en este caso no sirve para nada. Y café, que en este caso no lo vamos a usar porque no es necesario. Bueno, ahora corto. Las tres fragancias que voy a testear y catar a ciegas son White Vetiver, Cherry Spritz y Blue Lavender, que obviamente ya las conozco bastante bien, así que vamos a ver si mi olfato Las tres fragancias que vamos a probar son White Vetiver, Cherry Spritz y Blue Lavender, que ya las conozco bastante bien, así que vamos a ver si mi olfato está bien entrenado. Vos, vos pasame el antifaz. Bueno, y acá tengo mi asistente que me pasa el antifaz.",
-   "wi": 127,
-   "wj": 238,
-   "cut_out": 72.967,
-   "cut_in": 138.433,
-   "removed": 65.467,
-   "out_time": 11.967
+   "after": "olfativas",
+   "before": "Y",
+   "dropped": "y café que la verdad en este caso no sirve para nada.",
+   "wi": 125,
+   "wj": 138,
+   "cut_out": 71.6,
+   "cut_in": 81.467,
+   "removed": 9.867,
+   "out_time": 10.6
   },
   {
    "type": "content",
    "kind": "sentence",
+   "kept": 0.0,
+   "manual": true,
+   "after": "necesario.",
+   "before": "Bueno,",
+   "dropped": "Bueno, ahora corto. Las tres fragancias que voy a testear y catar a ciegas son White Vetiver, Cherry Spritz y Blue Lavender, que obviamente ya las conozco bastante bien, así que vamos a ver si mi olfato Las tres fragancias que vamos a probar son White Vetiver, Cherry Spritz y Blue Lavender, que ya las conozco bastante bien, así que vamos a ver si mi olfato está bien entrenado. Vos, vos pasame el antifaz.",
+   "wi": 152,
+   "wj": 227,
+   "cut_out": 84.867,
+   "cut_in": 125.767,
+   "removed": 40.9,
+   "out_time": 14.0
+  },
+  {
+   "type": "pause",
+   "kind": "sentence",
+   "silence": 9.74,
    "kept": 0.24,
-   "sil_a": 14.845,
-   "sil_b": 6.48,
-   "after": "primera.",
+   "manual": true,
+   "after": "antifaz.",
+   "before": "Perfecto,",
+   "wi": 237,
+   "wj": 238,
+   "cut_out": 128.833,
+   "cut_in": 138.433,
+   "removed": 9.6,
+   "out_time": 17.066
+  },
+  {
+   "type": "content",
+   "kind": "sentence",
+   "kept": 0.0,
+   "manual": true,
+   "after": "nada.",
+   "before": "Ahí",
+   "dropped": "Vamos con la primera. ¿No la abriste? ¿Por qué no la abriste? No, está cerrado. No le sale. Pero yo recién lo hice. Pero lo moviste, no tenías que moverlo. Ahí lo tenías que mover, yo ya los había abierto a los tres de este lado pero que se vea la parte que dice Axe. Dale. Este es White Vetiver. No, mi amor, yo tengo que adivinar. No me tenías que decir. Vos me tenés que dar, yo huelo y yo tengo que adivinar. Vos no me tenés que decir cuáles, ¿entendés? Vos lo único que tenés que hacer es alcanzarme el papelito. Eso fue lo que les expliqué al principio. Dale, vamos de vuelta. Dale. Con otra, con otra, con otro papel. Tenés que decir ahí va el primero.",
+   "wi": 241,
+   "wj": 372,
+   "cut_out": 139.667,
+   "cut_in": 217.433,
+   "removed": 77.767,
+   "out_time": 18.3
+  },
+  {
+   "type": "pause",
+   "kind": "inner",
+   "silence": 0.425,
+   "kept": 0.12,
+   "manual": true,
+   "after": "Ahí",
+   "before": "va",
+   "wi": 372,
+   "wj": 373,
+   "cut_out": 217.8,
+   "cut_in": 218.1,
+   "removed": 0.3,
+   "out_time": 18.667
+  },
+  {
+   "type": "content",
+   "kind": "sentence",
+   "kept": 0.0,
+   "manual": true,
+   "after": "primero.",
    "before": "Este",
-   "dropped": "¿No la abriste? ¿Por qué no la abriste? No, está cerrado. No le sale. Pero yo recién lo hice. Pero lo moviste, no tenías que moverlo. Ahí lo tenías que mover, yo ya los había abierto a los tres de este lado pero que se vea la parte que dice Axe. Dale. Dale. Este huele, huele. No, mi amor, yo tengo que adivinar. No me tenías que decir. Vos me tenés que dar, yo huelo y yo tengo que adivinar. Vos no me tenés que decir cuáles, ¿entendés? Vos lo único que tenés que hacer es alcanzarme el papelito. Eso fue lo que les expliqué al principio. Dale, vamos de vuelta. Dale. Con otra, con otra, con otro papel. Tenés que decir ahí va el primero. Ahí va el primero. A ver.",
-   "wi": 245,
+   "dropped": "A ver.",
+   "wi": 375,
    "wj": 378,
-   "cut_out": 141.033,
-   "cut_in": 226.033,
-   "removed": 85.0,
-   "out_time": 15.767
+   "cut_out": 219.4,
+   "cut_in": 226.067,
+   "removed": 6.667,
+   "out_time": 19.967
   },
   {
    "type": "pause",
@@ -358,7 +466,7 @@
    "cut_out": 226.8,
    "cut_in": 227.333,
    "removed": 0.533,
-   "out_time": 16.533
+   "out_time": 20.7
   },
   {
    "type": "pause",
@@ -372,35 +480,22 @@
    "cut_out": 228.433,
    "cut_in": 229.767,
    "removed": 1.333,
-   "out_time": 17.633
+   "out_time": 21.8
   },
   {
-   "type": "pause",
+   "type": "content",
    "kind": "clause",
-   "silence": 0.45,
-   "kept": 0.17,
+   "kept": 0.0,
+   "manual": true,
    "after": "amaderado,",
-   "before": "bastante",
-   "wi": 384,
-   "wj": 385,
-   "cut_out": 231.133,
-   "cut_in": 231.433,
-   "removed": 0.3,
-   "out_time": 19.0
-  },
-  {
-   "type": "pause",
-   "kind": "sentence",
-   "silence": 0.455,
-   "kept": 0.24,
-   "after": "elegante.",
    "before": "Me",
-   "wi": 386,
+   "dropped": "bastante elegante.",
+   "wi": 384,
    "wj": 387,
-   "cut_out": 232.567,
+   "cut_out": 231.0,
    "cut_in": 232.8,
-   "removed": 0.233,
-   "out_time": 20.133
+   "removed": 1.8,
+   "out_time": 23.033
   },
   {
    "type": "pause",
@@ -414,22 +509,37 @@
    "cut_out": 234.7,
    "cut_in": 235.033,
    "removed": 0.333,
-   "out_time": 22.033
+   "out_time": 24.933
   },
   {
-   "type": "content",
+   "type": "pause",
    "kind": "sentence",
-   "kept": 0.0,
+   "silence": 0.935,
+   "kept": 0.24,
    "manual": true,
    "after": "Vetiver.",
-   "before": "¡Vamos!",
-   "dropped": "Sí.",
+   "before": "Sí.",
    "wi": 392,
-   "wj": 394,
+   "wj": 393,
    "cut_out": 235.833,
+   "cut_in": 236.533,
+   "removed": 0.7,
+   "out_time": 25.733
+  },
+  {
+   "type": "pause",
+   "kind": "sentence",
+   "silence": 1.02,
+   "kept": 0.24,
+   "manual": true,
+   "after": "Sí.",
+   "before": "¡Vamos!",
+   "wi": 393,
+   "wj": 394,
+   "cut_out": 236.967,
    "cut_in": 237.933,
-   "removed": 2.1,
-   "out_time": 22.833
+   "removed": 0.967,
+   "out_time": 26.167
   },
   {
    "type": "content",
@@ -437,14 +547,43 @@
    "kept": 0.0,
    "manual": true,
    "after": "¡Vamos!",
-   "before": "A",
-   "dropped": "Uno de uno. Ahí va el segundo.",
+   "before": "Ahí",
+   "dropped": "Uno de uno.",
    "wi": 394,
-   "wj": 402,
+   "wj": 398,
    "cut_out": 239.0,
-   "cut_in": 245.633,
-   "removed": 6.633,
-   "out_time": 23.9
+   "cut_in": 243.133,
+   "removed": 4.133,
+   "out_time": 27.233
+  },
+  {
+   "type": "pause",
+   "kind": "inner",
+   "silence": 0.855,
+   "kept": 0.12,
+   "manual": true,
+   "after": "Ahí",
+   "before": "va",
+   "wi": 398,
+   "wj": 399,
+   "cut_out": 243.6,
+   "cut_in": 244.233,
+   "removed": 0.633,
+   "out_time": 27.7
+  },
+  {
+   "type": "pause",
+   "kind": "sentence",
+   "silence": 0.605,
+   "kept": 0.24,
+   "after": "segundo.",
+   "before": "A",
+   "wi": 401,
+   "wj": 402,
+   "cut_out": 245.233,
+   "cut_in": 245.6,
+   "removed": 0.367,
+   "out_time": 28.7
   },
   {
    "type": "content",
@@ -452,72 +591,147 @@
    "kept": 0.0,
    "manual": true,
    "after": "segundo.",
-   "before": "Qué",
-   "dropped": "¡Uh! Esto es ¡Ah! Esto es más frutal, fresco, dulce. ¿Esto es Cherry Spritz? No. No, vamos de vuelta. Esto se siente más fresco. No, vamos de vuelta. Pasámelo otra vez. Pasámelo otra vez. A ver el segundo. A ver el segundo.",
+   "before": "¡Ah!",
+   "dropped": "¡Uh! Esto es",
    "wi": 407,
-   "wj": 450,
+   "wj": 411,
    "cut_out": 246.967,
-   "cut_in": 278.333,
-   "removed": 31.367,
-   "out_time": 25.233
-  },
-  {
-   "type": "pause",
-   "kind": "sentence",
-   "silence": 0.94,
-   "kept": 0.24,
-   "after": "encanta.",
-   "before": "Este",
-   "wi": 456,
-   "wj": 457,
-   "cut_out": 280.0,
-   "cut_in": 280.7,
-   "removed": 0.7,
-   "out_time": 26.9
-  },
-  {
-   "type": "pause",
-   "kind": "clause",
-   "silence": 0.63,
-   "kept": 0.17,
-   "after": "fresco,",
-   "before": "un",
-   "wi": 462,
-   "wj": 463,
-   "cut_out": 283.4,
-   "cut_in": 283.867,
-   "removed": 0.467,
-   "out_time": 29.6
+   "cut_in": 251.9,
+   "removed": 4.933,
+   "out_time": 30.067
   },
   {
    "type": "pause",
    "kind": "inner",
-   "silence": 0.495,
+   "silence": 1.07,
    "kept": 0.12,
-   "after": "Este",
-   "before": "me",
-   "wi": 466,
-   "wj": 467,
-   "cut_out": 285.3,
-   "cut_in": 285.667,
-   "removed": 0.367,
-   "out_time": 31.033
+   "after": "más",
+   "before": "frutal,",
+   "wi": 414,
+   "wj": 415,
+   "cut_out": 253.167,
+   "cut_in": 254.1,
+   "removed": 0.933,
+   "out_time": 31.333
+  },
+  {
+   "type": "pause",
+   "kind": "clause",
+   "silence": 1.21,
+   "kept": 0.17,
+   "after": "fresco,",
+   "before": "dulce.",
+   "wi": 416,
+   "wj": 417,
+   "cut_out": 255.467,
+   "cut_in": 256.5,
+   "removed": 1.033,
+   "out_time": 32.7
+  },
+  {
+   "type": "pause",
+   "kind": "sentence",
+   "silence": 0.61,
+   "kept": 0.24,
+   "manual": true,
+   "after": "Spritz?",
+   "before": "No.",
+   "wi": 421,
+   "wj": 422,
+   "cut_out": 258.2,
+   "cut_in": 258.633,
+   "removed": 0.433,
+   "out_time": 34.4
+  },
+  {
+   "type": "pause",
+   "kind": "clause",
+   "silence": 1.16,
+   "kept": 0.17,
+   "manual": true,
+   "after": "No,",
+   "before": "vamos",
+   "wi": 423,
+   "wj": 424,
+   "cut_out": 260.2,
+   "cut_in": 261.3,
+   "removed": 1.1,
+   "out_time": 35.967
   },
   {
    "type": "content",
    "kind": "sentence",
+   "kept": 0.0,
+   "manual": true,
+   "after": "vuelta.",
+   "before": "Este",
+   "dropped": "Esto se siente más fresco. No, vamos de vuelta. Pasámelo otra vez. Pasámelo otra vez. A ver el segundo. A ver el segundo. Qué rico que es este. Me encanta.",
+   "wi": 426,
+   "wj": 457,
+   "cut_out": 262.067,
+   "cut_in": 280.733,
+   "removed": 18.667,
+   "out_time": 36.733
+  },
+  {
+   "type": "content",
+   "kind": "clause",
+   "kept": 0.0,
+   "manual": true,
+   "after": "fresco,",
+   "before": "me",
+   "dropped": "un puntito frutal. Este",
+   "wi": 462,
+   "wj": 467,
+   "cut_out": 283.3,
+   "cut_in": 285.667,
+   "removed": 2.367,
+   "out_time": 39.3
+  },
+  {
+   "type": "content",
+   "kind": "sentence",
+   "kept": 0.0,
+   "manual": true,
+   "after": "Sí.",
+   "before": "Y",
+   "dropped": "Es riquísimo. encanta.",
+   "wi": 473,
+   "wj": 477,
+   "cut_out": 287.333,
+   "cut_in": 293.3,
+   "removed": 5.967,
+   "out_time": 40.967
+  },
+  {
+   "type": "pause",
+   "kind": "inner",
+   "silence": 0.59,
+   "kept": 0.12,
+   "manual": true,
+   "after": "el",
+   "before": "tercero.",
+   "wi": 478,
+   "wj": 479,
+   "cut_out": 293.867,
+   "cut_in": 294.333,
+   "removed": 0.467,
+   "out_time": 41.533
+  },
+  {
+   "type": "pause",
+   "kind": "sentence",
+   "silence": 2.445,
    "kept": 0.24,
-   "sil_a": 1.735,
-   "sil_b": 2.445,
-   "after": "Lavender.",
+   "manual": true,
+   "after": "tercero.",
    "before": "Bueno,",
-   "dropped": "Es riquísimo. Me encanta. Y el tercero. A ver el tercero.",
-   "wi": 472,
+   "wi": 483,
    "wj": 484,
-   "cut_out": 287.0,
+   "cut_out": 296.1,
    "cut_in": 298.467,
-   "removed": 11.467,
-   "out_time": 32.367
+   "removed": 2.367,
+   "out_time": 43.3
   },
   {
    "type": "pause",
@@ -531,7 +745,7 @@
    "cut_out": 299.533,
    "cut_in": 300.2,
    "removed": 0.667,
-   "out_time": 33.433
+   "out_time": 44.367
   },
   {
    "type": "content",
@@ -547,22 +761,22 @@
    "cut_out": 301.633,
    "cut_in": 304.033,
    "removed": 2.4,
-   "out_time": 34.867
+   "out_time": 45.8
   },
   {
    "type": "content",
    "kind": "sentence",
    "kept": 0.0,
    "manual": true,
-   "after": "Spritz.",
+   "after": "Sí.",
    "before": "Pero",
-   "dropped": "Sí. Miren, yo les voy a decir mi top ahí. Miren, ahora que los olí a los tres y los tengo bien diferenciados, les voy a decir mi top Miren, ahora que los olí a los tres y los tengo bien diferenciados en aroma, les voy a decir mi top 3. En el puesto número 3 vamos con Cherry Spritz. Es un poco demasiado dulce para mi gusto. Es estilo Baccarat Rouge que a mucha gente le encanta. Puesto número 2: White Vetiver. Me encanta, es un aroma bastante clásico y elegante.",
-   "wi": 498,
+   "dropped": "Miren, yo les voy a decir mi top ahí. Miren, ahora que los olí a los tres y los tengo bien diferenciados, les voy a decir mi top Miren, ahora que los olí a los tres y los tengo bien diferenciados en aroma, les voy a decir mi top 3. En el puesto número 3 vamos con Cherry Spritz. Es un poco demasiado dulce para mi gusto. Es estilo Baccarat Rouge que a mucha gente le encanta. Puesto número 2: White Vetiver. Me encanta, es un aroma bastante clásico y elegante.",
+   "wi": 499,
    "wj": 591,
-   "cut_out": 308.633,
+   "cut_out": 308.667,
    "cut_in": 384.267,
-   "removed": 75.633,
-   "out_time": 39.467
+   "removed": 75.6,
+   "out_time": 50.433
   },
   {
    "type": "content",
@@ -578,7 +792,7 @@
    "cut_out": 387.8,
    "cut_in": 393.767,
    "removed": 5.967,
-   "out_time": 43.0
+   "out_time": 53.967
   },
   {
    "type": "pause",
@@ -592,7 +806,7 @@
    "cut_out": 397.333,
    "cut_in": 397.567,
    "removed": 0.233,
-   "out_time": 46.567
+   "out_time": 57.533
   }
  ],
  "words": [
@@ -939,22 +1153,238 @@
    "e": 10.47
   },
   {
-   "i": 126,
-   "w": "y",
-   "sent": 8,
-   "src_s": 72.571,
-   "src_e": 72.591,
-   "s": 11.571,
-   "e": 11.591
+   "i": 138,
+   "w": "Y",
+   "sent": 9,
+   "src_s": 81.577,
+   "src_e": 81.597,
+   "s": 10.71,
+   "e": 10.73
   },
   {
-   "i": 127,
-   "w": "café",
-   "sent": 8,
-   "src_s": 72.651,
-   "src_e": 72.911,
-   "s": 11.651,
-   "e": 11.911
+   "i": 139,
+   "w": "café,",
+   "sent": 9,
+   "src_s": 81.657,
+   "src_e": 81.937,
+   "s": 10.79,
+   "e": 11.07
+  },
+  {
+   "i": 140,
+   "w": "que",
+   "sent": 9,
+   "src_s": 81.997,
+   "src_e": 82.078,
+   "s": 11.13,
+   "e": 11.211
+  },
+  {
+   "i": 141,
+   "w": "en",
+   "sent": 9,
+   "src_s": 82.118,
+   "src_e": 82.158,
+   "s": 11.251,
+   "e": 11.291
+  },
+  {
+   "i": 142,
+   "w": "este",
+   "sent": 9,
+   "src_s": 82.178,
+   "src_e": 82.338,
+   "s": 11.311,
+   "e": 11.471
+  },
+  {
+   "i": 143,
+   "w": "caso",
+   "sent": 9,
+   "src_s": 82.378,
+   "src_e": 82.678,
+   "s": 11.511,
+   "e": 11.811
+  },
+  {
+   "i": 144,
+   "w": "no",
+   "sent": 9,
+   "src_s": 82.918,
+   "src_e": 82.978,
+   "s": 12.051,
+   "e": 12.111
+  },
+  {
+   "i": 145,
+   "w": "lo",
+   "sent": 9,
+   "src_s": 83.038,
+   "src_e": 83.098,
+   "s": 12.171,
+   "e": 12.231
+  },
+  {
+   "i": 146,
+   "w": "vamos",
+   "sent": 9,
+   "src_s": 83.138,
+   "src_e": 83.338,
+   "s": 12.271,
+   "e": 12.471
+  },
+  {
+   "i": 147,
+   "w": "a",
+   "sent": 9,
+   "src_s": 83.378,
+   "src_e": 83.398,
+   "s": 12.511,
+   "e": 12.531
+  },
+  {
+   "i": 148,
+   "w": "usar",
+   "sent": 9,
+   "src_s": 83.438,
+   "src_e": 83.659,
+   "s": 12.571,
+   "e": 12.792
+  },
+  {
+   "i": 149,
+   "w": "porque",
+   "sent": 9,
+   "src_s": 83.719,
+   "src_e": 83.959,
+   "s": 12.852,
+   "e": 13.092
+  },
+  {
+   "i": 150,
+   "w": "no",
+   "sent": 9,
+   "src_s": 84.099,
+   "src_e": 84.159,
+   "s": 13.232,
+   "e": 13.292
+  },
+  {
+   "i": 151,
+   "w": "es",
+   "sent": 9,
+   "src_s": 84.199,
+   "src_e": 84.239,
+   "s": 13.332,
+   "e": 13.372
+  },
+  {
+   "i": 152,
+   "w": "necesario.",
+   "sent": 9,
+   "src_s": 84.279,
+   "src_e": 84.779,
+   "s": 13.412,
+   "e": 13.912
+  },
+  {
+   "i": 227,
+   "w": "Bueno,",
+   "sent": 14,
+   "src_s": 125.868,
+   "src_e": 126.048,
+   "s": 14.101,
+   "e": 14.281
+  },
+  {
+   "i": 228,
+   "w": "y",
+   "sent": 14,
+   "src_s": 126.108,
+   "src_e": 126.128,
+   "s": 14.341,
+   "e": 14.361
+  },
+  {
+   "i": 229,
+   "w": "acá",
+   "sent": 14,
+   "src_s": 126.148,
+   "src_e": 126.308,
+   "s": 14.381,
+   "e": 14.541
+  },
+  {
+   "i": 230,
+   "w": "tengo",
+   "sent": 14,
+   "src_s": 126.609,
+   "src_e": 126.829,
+   "s": 14.842,
+   "e": 15.062
+  },
+  {
+   "i": 231,
+   "w": "mi",
+   "sent": 14,
+   "src_s": 126.889,
+   "src_e": 126.949,
+   "s": 15.122,
+   "e": 15.182
+  },
+  {
+   "i": 232,
+   "w": "asistente",
+   "sent": 14,
+   "src_s": 126.989,
+   "src_e": 127.449,
+   "s": 15.222,
+   "e": 15.682
+  },
+  {
+   "i": 233,
+   "w": "que",
+   "sent": 14,
+   "src_s": 127.489,
+   "src_e": 127.549,
+   "s": 15.722,
+   "e": 15.782
+  },
+  {
+   "i": 234,
+   "w": "me",
+   "sent": 14,
+   "src_s": 127.589,
+   "src_e": 127.649,
+   "s": 15.822,
+   "e": 15.882
+  },
+  {
+   "i": 235,
+   "w": "pasa",
+   "sent": 14,
+   "src_s": 127.709,
+   "src_e": 127.95,
+   "s": 15.942,
+   "e": 16.183
+  },
+  {
+   "i": 236,
+   "w": "el",
+   "sent": 14,
+   "src_s": 128.15,
+   "src_e": 128.23,
+   "s": 16.383,
+   "e": 16.463
+  },
+  {
+   "i": 237,
+   "w": "antifaz.",
+   "sent": 14,
+   "src_s": 128.25,
+   "src_e": 128.71,
+   "s": 16.483,
+   "e": 16.943
   },
   {
    "i": 238,
@@ -962,8 +1392,8 @@
    "sent": 15,
    "src_s": 138.497,
    "src_e": 138.997,
-   "s": 13.23,
-   "e": 13.73
+   "s": 17.13,
+   "e": 17.63
   },
   {
    "i": 239,
@@ -971,8 +1401,8 @@
    "sent": 15,
    "src_s": 139.077,
    "src_e": 139.137,
-   "s": 13.81,
-   "e": 13.87
+   "s": 17.71,
+   "e": 17.77
   },
   {
    "i": 240,
@@ -980,8 +1410,8 @@
    "sent": 15,
    "src_s": 139.178,
    "src_e": 139.318,
-   "s": 13.911,
-   "e": 14.051
+   "s": 17.811,
+   "e": 17.951
   },
   {
    "i": 241,
@@ -989,44 +1419,44 @@
    "sent": 15,
    "src_s": 139.358,
    "src_e": 139.598,
-   "s": 14.091,
-   "e": 14.331
+   "s": 17.991,
+   "e": 18.231
   },
   {
-   "i": 242,
-   "w": "Vamos",
-   "sent": 16,
-   "src_s": 140.158,
-   "src_e": 140.378,
-   "s": 14.891,
-   "e": 15.111
+   "i": 372,
+   "w": "Ahí",
+   "sent": 34,
+   "src_s": 217.52,
+   "src_e": 217.72,
+   "s": 18.387,
+   "e": 18.587
   },
   {
-   "i": 243,
-   "w": "con",
-   "sent": 16,
-   "src_s": 140.378,
-   "src_e": 140.458,
-   "s": 15.111,
-   "e": 15.191
+   "i": 373,
+   "w": "va",
+   "sent": 34,
+   "src_s": 218.17,
+   "src_e": 218.3,
+   "s": 18.737,
+   "e": 18.867
   },
   {
-   "i": 244,
-   "w": "la",
-   "sent": 16,
-   "src_s": 140.478,
-   "src_e": 140.538,
-   "s": 15.211,
-   "e": 15.271
+   "i": 374,
+   "w": "el",
+   "sent": 34,
+   "src_s": 218.32,
+   "src_e": 218.42,
+   "s": 18.887,
+   "e": 18.987
   },
   {
-   "i": 245,
-   "w": "primera.",
-   "sent": 16,
-   "src_s": 140.578,
-   "src_e": 140.899,
-   "s": 15.311,
-   "e": 15.632
+   "i": 375,
+   "w": "primero.",
+   "sent": 34,
+   "src_s": 218.45,
+   "src_e": 218.98,
+   "s": 19.017,
+   "e": 19.547
   },
   {
    "i": 378,
@@ -1034,8 +1464,8 @@
    "sent": 36,
    "src_s": 226.178,
    "src_e": 226.359,
-   "s": 15.911,
-   "e": 16.092
+   "s": 20.078,
+   "e": 20.259
   },
   {
    "i": 379,
@@ -1043,8 +1473,8 @@
    "sent": 36,
    "src_s": 226.379,
    "src_e": 226.599,
-   "s": 16.112,
-   "e": 16.332
+   "s": 20.279,
+   "e": 20.499
   },
   {
    "i": 380,
@@ -1052,8 +1482,8 @@
    "sent": 36,
    "src_s": 227.399,
    "src_e": 227.68,
-   "s": 16.599,
-   "e": 16.88
+   "s": 20.766,
+   "e": 21.047
   },
   {
    "i": 381,
@@ -1061,8 +1491,8 @@
    "sent": 36,
    "src_s": 227.72,
    "src_e": 228.2,
-   "s": 16.92,
-   "e": 17.4
+   "s": 21.087,
+   "e": 21.567
   },
   {
    "i": 382,
@@ -1070,8 +1500,8 @@
    "sent": 36,
    "src_s": 229.901,
    "src_e": 229.961,
-   "s": 17.768,
-   "e": 17.828
+   "s": 21.934,
+   "e": 21.994
   },
   {
    "i": 383,
@@ -1079,8 +1509,8 @@
    "sent": 36,
    "src_s": 230.001,
    "src_e": 230.341,
-   "s": 17.868,
-   "e": 18.208
+   "s": 22.034,
+   "e": 22.374
   },
   {
    "i": 384,
@@ -1088,26 +1518,8 @@
    "sent": 36,
    "src_s": 230.381,
    "src_e": 230.942,
-   "s": 18.248,
-   "e": 18.809
-  },
-  {
-   "i": 385,
-   "w": "bastante",
-   "sent": 36,
-   "src_s": 231.502,
-   "src_e": 231.862,
-   "s": 19.069,
-   "e": 19.429
-  },
-  {
-   "i": 386,
-   "w": "elegante.",
-   "sent": 36,
-   "src_s": 231.902,
-   "src_e": 232.343,
-   "s": 19.469,
-   "e": 19.91
+   "s": 22.414,
+   "e": 22.975
   },
   {
    "i": 387,
@@ -1115,8 +1527,8 @@
    "sent": 37,
    "src_s": 232.983,
    "src_e": 233.063,
-   "s": 20.316,
-   "e": 20.396
+   "s": 23.216,
+   "e": 23.296
   },
   {
    "i": 388,
@@ -1124,8 +1536,8 @@
    "sent": 37,
    "src_s": 233.143,
    "src_e": 233.323,
-   "s": 20.476,
-   "e": 20.656
+   "s": 23.376,
+   "e": 23.556
   },
   {
    "i": 389,
@@ -1133,8 +1545,8 @@
    "sent": 37,
    "src_s": 233.384,
    "src_e": 233.484,
-   "s": 20.717,
-   "e": 20.817
+   "s": 23.617,
+   "e": 23.717
   },
   {
    "i": 390,
@@ -1142,8 +1554,8 @@
    "sent": 37,
    "src_s": 233.524,
    "src_e": 233.644,
-   "s": 20.857,
-   "e": 20.977
+   "s": 23.757,
+   "e": 23.877
   },
   {
    "i": 391,
@@ -1151,8 +1563,8 @@
    "sent": 37,
    "src_s": 235.165,
    "src_e": 235.365,
-   "s": 22.165,
-   "e": 22.365
+   "s": 25.065,
+   "e": 25.265
   },
   {
    "i": 392,
@@ -1160,8 +1572,17 @@
    "sent": 37,
    "src_s": 235.385,
    "src_e": 235.745,
-   "s": 22.385,
-   "e": 22.745
+   "s": 25.285,
+   "e": 25.645
+  },
+  {
+   "i": 393,
+   "w": "Sí.",
+   "sent": 38,
+   "src_s": 236.62,
+   "src_e": 236.85,
+   "s": 25.82,
+   "e": 26.05
   },
   {
    "i": 394,
@@ -1169,8 +1590,44 @@
    "sent": 39,
    "src_s": 238.02,
    "src_e": 238.9,
-   "s": 22.92,
-   "e": 23.8
+   "s": 26.253,
+   "e": 27.133
+  },
+  {
+   "i": 398,
+   "w": "Ahí",
+   "sent": 41,
+   "src_s": 243.22,
+   "src_e": 243.52,
+   "s": 27.32,
+   "e": 27.62
+  },
+  {
+   "i": 399,
+   "w": "va",
+   "sent": 41,
+   "src_s": 244.33,
+   "src_e": 244.42,
+   "s": 27.797,
+   "e": 27.887
+  },
+  {
+   "i": 400,
+   "w": "el",
+   "sent": 41,
+   "src_s": 244.44,
+   "src_e": 244.55,
+   "s": 27.907,
+   "e": 28.017
+  },
+  {
+   "i": 401,
+   "w": "segundo.",
+   "sent": 41,
+   "src_s": 244.57,
+   "src_e": 245.1,
+   "s": 28.037,
+   "e": 28.567
   },
   {
    "i": 402,
@@ -1178,8 +1635,8 @@
    "sent": 42,
    "src_s": 245.69,
    "src_e": 245.72,
-   "s": 23.957,
-   "e": 23.987
+   "s": 28.79,
+   "e": 28.82
   },
   {
    "i": 403,
@@ -1187,8 +1644,8 @@
    "sent": 42,
    "src_s": 245.74,
    "src_e": 245.85,
-   "s": 24.007,
-   "e": 24.117
+   "s": 28.84,
+   "e": 28.95
   },
   {
    "i": 404,
@@ -1196,8 +1653,8 @@
    "sent": 42,
    "src_s": 245.9,
    "src_e": 246.06,
-   "s": 24.167,
-   "e": 24.327
+   "s": 29.0,
+   "e": 29.16
   },
   {
    "i": 405,
@@ -1205,8 +1662,8 @@
    "sent": 42,
    "src_s": 246.08,
    "src_e": 246.2,
-   "s": 24.347,
-   "e": 24.467
+   "s": 29.18,
+   "e": 29.3
   },
   {
    "i": 406,
@@ -1214,8 +1671,8 @@
    "sent": 42,
    "src_s": 246.22,
    "src_e": 246.3,
-   "s": 24.487,
-   "e": 24.567
+   "s": 29.32,
+   "e": 29.4
   },
   {
    "i": 407,
@@ -1223,71 +1680,152 @@
    "sent": 42,
    "src_s": 246.33,
    "src_e": 246.86,
-   "s": 24.597,
-   "e": 25.127
+   "s": 29.43,
+   "e": 29.96
   },
   {
-   "i": 450,
-   "w": "Qué",
-   "sent": 53,
-   "src_s": 278.4,
-   "src_e": 278.62,
-   "s": 25.3,
-   "e": 25.52
+   "i": 411,
+   "w": "¡Ah!",
+   "sent": 44,
+   "src_s": 252.037,
+   "src_e": 252.237,
+   "s": 30.204,
+   "e": 30.404
   },
   {
-   "i": 451,
-   "w": "rico",
-   "sent": 53,
-   "src_s": 278.755,
-   "src_e": 278.915,
-   "s": 25.655,
-   "e": 25.815
+   "i": 412,
+   "w": "Esto",
+   "sent": 44,
+   "src_s": 252.477,
+   "src_e": 252.657,
+   "s": 30.644,
+   "e": 30.824
   },
   {
-   "i": 452,
-   "w": "que",
-   "sent": 53,
-   "src_s": 278.955,
-   "src_e": 279.015,
-   "s": 25.855,
-   "e": 25.915
-  },
-  {
-   "i": 453,
+   "i": 413,
    "w": "es",
-   "sent": 53,
-   "src_s": 279.056,
-   "src_e": 279.096,
-   "s": 25.956,
-   "e": 25.996
+   "sent": 44,
+   "src_s": 252.697,
+   "src_e": 252.737,
+   "s": 30.864,
+   "e": 30.904
   },
   {
-   "i": 454,
-   "w": "este.",
-   "sent": 53,
-   "src_s": 279.176,
-   "src_e": 279.336,
-   "s": 26.076,
-   "e": 26.236
+   "i": 414,
+   "w": "más",
+   "sent": 44,
+   "src_s": 252.777,
+   "src_e": 253.037,
+   "s": 30.944,
+   "e": 31.204
   },
   {
-   "i": 455,
-   "w": "Me",
-   "sent": 53,
-   "src_s": 279.356,
-   "src_e": 279.396,
-   "s": 26.256,
-   "e": 26.296
+   "i": 415,
+   "w": "frutal,",
+   "sent": 44,
+   "src_s": 254.138,
+   "src_e": 254.658,
+   "s": 31.371,
+   "e": 31.891
   },
   {
-   "i": 456,
-   "w": "encanta.",
-   "sent": 53,
-   "src_s": 279.456,
-   "src_e": 279.836,
-   "s": 26.356,
-   "e": 26.736
+   "i": 416,
+   "w": "fresco,",
+   "sent": 44,
+   "src_s": 254.778,
+   "src_e": 255.219,
+   "s": 32.011,
+   "e": 32.452
+  },
+  {
+   "i": 417,
+   "w": "dulce.",
+   "sent": 44,
+   "src_s": 256.64,
+   "src_e": 257.16,
+   "s": 32.84,
+   "e": 33.36
+  },
+  {
+   "i": 418,
+   "w": "¿Esto",
+   "sent": 45,
+   "src_s": 257.26,
+   "src_e": 257.4,
+   "s": 33.46,
+   "e": 33.6
+  },
+  {
+   "i": 419,
+   "w": "es",
+   "sent": 45,
+   "src_s": 257.44,
+   "src_e": 257.48,
+   "s": 33.64,
+   "e": 33.68
+  },
+  {
+   "i": 420,
+   "w": "Cherry",
+   "sent": 45,
+   "src_s": 257.5,
+   "src_e": 257.721,
+   "s": 33.7,
+   "e": 33.921
+  },
+  {
+   "i": 421,
+   "w": "Spritz?",
+   "sent": 45,
+   "src_s": 257.76,
+   "src_e": 258.05,
+   "s": 33.96,
+   "e": 34.25
+  },
+  {
+   "i": 422,
+   "w": "No.",
+   "sent": 46,
+   "src_s": 258.72,
+   "src_e": 259.02,
+   "s": 34.487,
+   "e": 34.787
+  },
+  {
+   "i": 423,
+   "w": "No,",
+   "sent": 47,
+   "src_s": 259.28,
+   "src_e": 260.15,
+   "s": 35.047,
+   "e": 35.917
+  },
+  {
+   "i": 424,
+   "w": "vamos",
+   "sent": 47,
+   "src_s": 261.543,
+   "src_e": 261.723,
+   "s": 36.21,
+   "e": 36.39
+  },
+  {
+   "i": 425,
+   "w": "de",
+   "sent": 47,
+   "src_s": 261.723,
+   "src_e": 261.763,
+   "s": 36.39,
+   "e": 36.43
+  },
+  {
+   "i": 426,
+   "w": "vuelta.",
+   "sent": 47,
+   "src_s": 261.783,
+   "src_e": 262.004,
+   "s": 36.45,
+   "e": 36.671
   },
   {
    "i": 457,
@@ -1295,8 +1833,8 @@
    "sent": 54,
    "src_s": 280.837,
    "src_e": 280.997,
-   "s": 27.037,
-   "e": 27.197
+   "s": 36.837,
+   "e": 36.997
   },
   {
    "i": 458,
@@ -1304,8 +1842,8 @@
    "sent": 54,
    "src_s": 281.057,
    "src_e": 281.137,
-   "s": 27.257,
-   "e": 27.337
+   "s": 37.057,
+   "e": 37.137
   },
   {
    "i": 459,
@@ -1313,8 +1851,8 @@
    "sent": 54,
    "src_s": 281.177,
    "src_e": 281.397,
-   "s": 27.377,
-   "e": 27.597
+   "s": 37.177,
+   "e": 37.397
   },
   {
    "i": 460,
@@ -1322,8 +1860,8 @@
    "sent": 54,
    "src_s": 281.457,
    "src_e": 281.657,
-   "s": 27.657,
-   "e": 27.857
+   "s": 37.457,
+   "e": 37.657
   },
   {
    "i": 461,
@@ -1331,8 +1869,8 @@
    "sent": 54,
    "src_s": 281.978,
    "src_e": 282.578,
-   "s": 28.178,
-   "e": 28.778
+   "s": 37.978,
+   "e": 38.578
   },
   {
    "i": 462,
@@ -1340,44 +1878,8 @@
    "sent": 54,
    "src_s": 282.678,
    "src_e": 283.138,
-   "s": 28.878,
-   "e": 29.338
-  },
-  {
-   "i": 463,
-   "w": "un",
-   "sent": 54,
-   "src_s": 283.979,
-   "src_e": 284.039,
-   "s": 29.712,
-   "e": 29.772
-  },
-  {
-   "i": 464,
-   "w": "puntito",
-   "sent": 54,
-   "src_s": 284.079,
-   "src_e": 284.459,
-   "s": 29.812,
-   "e": 30.192
-  },
-  {
-   "i": 465,
-   "w": "frutal.",
-   "sent": 54,
-   "src_s": 284.499,
-   "src_e": 284.86,
-   "s": 30.232,
-   "e": 30.593
-  },
-  {
-   "i": 466,
-   "w": "Este",
-   "sent": 55,
-   "src_s": 284.92,
-   "src_e": 285.12,
-   "s": 30.653,
-   "e": 30.853
+   "s": 38.678,
+   "e": 39.138
   },
   {
    "i": 467,
@@ -1385,8 +1887,8 @@
    "sent": 55,
    "src_s": 285.78,
    "src_e": 285.84,
-   "s": 31.147,
-   "e": 31.207
+   "s": 39.413,
+   "e": 39.473
   },
   {
    "i": 468,
@@ -1394,8 +1896,8 @@
    "sent": 55,
    "src_s": 285.9,
    "src_e": 286.06,
-   "s": 31.267,
-   "e": 31.427
+   "s": 39.533,
+   "e": 39.693
   },
   {
    "i": 469,
@@ -1403,8 +1905,8 @@
    "sent": 55,
    "src_s": 286.12,
    "src_e": 286.181,
-   "s": 31.487,
-   "e": 31.548
+   "s": 39.753,
+   "e": 39.814
   },
   {
    "i": 470,
@@ -1412,8 +1914,8 @@
    "sent": 55,
    "src_s": 286.221,
    "src_e": 286.261,
-   "s": 31.588,
-   "e": 31.628
+   "s": 39.854,
+   "e": 39.894
   },
   {
    "i": 471,
@@ -1421,8 +1923,8 @@
    "sent": 55,
    "src_s": 286.281,
    "src_e": 286.401,
-   "s": 31.648,
-   "e": 31.768
+   "s": 39.914,
+   "e": 40.034
   },
   {
    "i": 472,
@@ -1430,8 +1932,80 @@
    "sent": 55,
    "src_s": 286.461,
    "src_e": 286.861,
-   "s": 31.828,
-   "e": 32.228
+   "s": 40.094,
+   "e": 40.494
+  },
+  {
+   "i": 473,
+   "w": "Sí.",
+   "sent": 55,
+   "src_s": 287.05,
+   "src_e": 287.27,
+   "s": 40.683,
+   "e": 40.903
+  },
+  {
+   "i": 477,
+   "w": "Y",
+   "sent": 57,
+   "src_s": 293.38,
+   "src_e": 293.5,
+   "s": 41.047,
+   "e": 41.167
+  },
+  {
+   "i": 478,
+   "w": "el",
+   "sent": 57,
+   "src_s": 293.6,
+   "src_e": 293.8,
+   "s": 41.267,
+   "e": 41.467
+  },
+  {
+   "i": 479,
+   "w": "tercero.",
+   "sent": 57,
+   "src_s": 294.42,
+   "src_e": 295.2,
+   "s": 41.62,
+   "e": 42.4
+  },
+  {
+   "i": 480,
+   "w": "A",
+   "sent": 58,
+   "src_s": 295.307,
+   "src_e": 295.327,
+   "s": 42.507,
+   "e": 42.527
+  },
+  {
+   "i": 481,
+   "w": "ver",
+   "sent": 58,
+   "src_s": 295.387,
+   "src_e": 295.467,
+   "s": 42.587,
+   "e": 42.667
+  },
+  {
+   "i": 482,
+   "w": "el",
+   "sent": 58,
+   "src_s": 295.527,
+   "src_e": 295.587,
+   "s": 42.727,
+   "e": 42.787
+  },
+  {
+   "i": 483,
+   "w": "tercero.",
+   "sent": 58,
+   "src_s": 295.627,
+   "src_e": 296.027,
+   "s": 42.827,
+   "e": 43.227
   },
   {
    "i": 484,
@@ -1439,8 +2013,8 @@
    "sent": 59,
    "src_s": 298.609,
    "src_e": 298.749,
-   "s": 32.509,
-   "e": 32.649
+   "s": 43.442,
+   "e": 43.582
   },
   {
    "i": 485,
@@ -1448,8 +2022,8 @@
    "sent": 59,
    "src_s": 298.789,
    "src_e": 298.849,
-   "s": 32.689,
-   "e": 32.749
+   "s": 43.622,
+   "e": 43.682
   },
   {
    "i": 486,
@@ -1457,8 +2031,8 @@
    "sent": 59,
    "src_s": 298.869,
    "src_e": 299.21,
-   "s": 32.769,
-   "e": 33.11
+   "s": 43.702,
+   "e": 44.043
   },
   {
    "i": 487,
@@ -1466,8 +2040,8 @@
    "sent": 59,
    "src_s": 299.29,
    "src_e": 299.39,
-   "s": 33.19,
-   "e": 33.29
+   "s": 44.123,
+   "e": 44.223
   },
   {
    "i": 488,
@@ -1475,8 +2049,8 @@
    "sent": 59,
    "src_s": 300.29,
    "src_e": 300.43,
-   "s": 33.523,
-   "e": 33.663
+   "s": 44.457,
+   "e": 44.597
   },
   {
    "i": 489,
@@ -1484,8 +2058,8 @@
    "sent": 59,
    "src_s": 300.571,
    "src_e": 301.371,
-   "s": 33.804,
-   "e": 34.604
+   "s": 44.738,
+   "e": 45.538
   },
   {
    "i": 491,
@@ -1493,8 +2067,8 @@
    "sent": 61,
    "src_s": 304.173,
    "src_e": 304.373,
-   "s": 35.006,
-   "e": 35.206
+   "s": 45.94,
+   "e": 46.14
   },
   {
    "i": 492,
@@ -1502,8 +2076,8 @@
    "sent": 61,
    "src_s": 304.433,
    "src_e": 304.894,
-   "s": 35.266,
-   "e": 35.727
+   "s": 46.2,
+   "e": 46.661
   },
   {
    "i": 493,
@@ -1511,8 +2085,8 @@
    "sent": 61,
    "src_s": 305.194,
    "src_e": 305.514,
-   "s": 36.027,
-   "e": 36.347
+   "s": 46.961,
+   "e": 47.281
   },
   {
    "i": 494,
@@ -1520,8 +2094,8 @@
    "sent": 61,
    "src_s": 305.914,
    "src_e": 306.415,
-   "s": 36.747,
-   "e": 37.248
+   "s": 47.681,
+   "e": 48.182
   },
   {
    "i": 495,
@@ -1529,8 +2103,8 @@
    "sent": 61,
    "src_s": 306.595,
    "src_e": 307.235,
-   "s": 37.428,
-   "e": 38.068
+   "s": 48.362,
+   "e": 49.002
   },
   {
    "i": 496,
@@ -1538,8 +2112,8 @@
    "sent": 61,
    "src_s": 307.676,
    "src_e": 307.756,
-   "s": 38.509,
-   "e": 38.589
+   "s": 49.443,
+   "e": 49.523
   },
   {
    "i": 497,
@@ -1547,17 +2121,26 @@
    "sent": 61,
    "src_s": 307.916,
    "src_e": 308.156,
-   "s": 38.749,
-   "e": 38.989
+   "s": 49.683,
+   "e": 49.923
   },
   {
    "i": 498,
    "w": "Spritz.",
    "sent": 61,
-   "src_s": 308.176,
-   "src_e": 308.496,
-   "s": 39.009,
-   "e": 39.329
+   "src_s": 308.18,
+   "src_e": 308.34,
+   "s": 49.947,
+   "e": 50.107
+  },
+  {
+   "i": 499,
+   "w": "Sí.",
+   "sent": 62,
+   "src_s": 308.4,
+   "src_e": 308.6,
+   "s": 50.167,
+   "e": 50.367
   },
   {
    "i": 591,
@@ -1565,8 +2148,8 @@
    "sent": 73,
    "src_s": 384.309,
    "src_e": 384.409,
-   "s": 39.509,
-   "e": 39.609
+   "s": 50.476,
+   "e": 50.576
   },
   {
    "i": 592,
@@ -1574,8 +2157,8 @@
    "sent": 73,
    "src_s": 384.449,
    "src_e": 384.489,
-   "s": 39.649,
-   "e": 39.689
+   "s": 50.616,
+   "e": 50.656
   },
   {
    "i": 593,
@@ -1583,8 +2166,8 @@
    "sent": 73,
    "src_s": 384.529,
    "src_e": 384.79,
-   "s": 39.729,
-   "e": 39.99
+   "s": 50.696,
+   "e": 50.957
   },
   {
    "i": 594,
@@ -1592,8 +2175,8 @@
    "sent": 73,
    "src_s": 384.85,
    "src_e": 385.11,
-   "s": 40.05,
-   "e": 40.31
+   "s": 51.017,
+   "e": 51.277
   },
   {
    "i": 595,
@@ -1601,8 +2184,8 @@
    "sent": 73,
    "src_s": 385.19,
    "src_e": 385.37,
-   "s": 40.39,
-   "e": 40.57
+   "s": 51.357,
+   "e": 51.537
   },
   {
    "i": 596,
@@ -1610,8 +2193,8 @@
    "sent": 73,
    "src_s": 385.63,
    "src_e": 385.77,
-   "s": 40.83,
-   "e": 40.97
+   "s": 51.797,
+   "e": 51.937
   },
   {
    "i": 597,
@@ -1619,8 +2202,8 @@
    "sent": 73,
    "src_s": 385.99,
    "src_e": 386.151,
-   "s": 41.19,
-   "e": 41.351
+   "s": 52.157,
+   "e": 52.318
   },
   {
    "i": 598,
@@ -1628,8 +2211,8 @@
    "sent": 73,
    "src_s": 386.171,
    "src_e": 386.411,
-   "s": 41.371,
-   "e": 41.611
+   "s": 52.338,
+   "e": 52.578
   },
   {
    "i": 599,
@@ -1637,8 +2220,8 @@
    "sent": 73,
    "src_s": 386.451,
    "src_e": 386.471,
-   "s": 41.651,
-   "e": 41.671
+   "s": 52.618,
+   "e": 52.638
   },
   {
    "i": 600,
@@ -1646,8 +2229,8 @@
    "sent": 73,
    "src_s": 386.511,
    "src_e": 386.771,
-   "s": 41.711,
-   "e": 41.971
+   "s": 52.678,
+   "e": 52.938
   },
   {
    "i": 601,
@@ -1655,8 +2238,8 @@
    "sent": 73,
    "src_s": 386.831,
    "src_e": 386.971,
-   "s": 42.031,
-   "e": 42.171
+   "s": 52.998,
+   "e": 53.138
   },
   {
    "i": 602,
@@ -1664,8 +2247,8 @@
    "sent": 73,
    "src_s": 387.031,
    "src_e": 387.491,
-   "s": 42.231,
-   "e": 42.691
+   "s": 53.198,
+   "e": 53.658
   },
   {
    "i": 611,
@@ -1673,8 +2256,8 @@
    "sent": 75,
    "src_s": 393.916,
    "src_e": 394.076,
-   "s": 43.149,
-   "e": 43.309
+   "s": 54.116,
+   "e": 54.276
   },
   {
    "i": 612,
@@ -1682,8 +2265,8 @@
    "sent": 75,
    "src_s": 394.136,
    "src_e": 394.636,
-   "s": 43.369,
-   "e": 43.869
+   "s": 54.336,
+   "e": 54.836
   },
   {
    "i": 613,
@@ -1691,8 +2274,8 @@
    "sent": 75,
    "src_s": 394.677,
    "src_e": 394.717,
-   "s": 43.91,
-   "e": 43.95
+   "s": 54.877,
+   "e": 54.917
   },
   {
    "i": 614,
@@ -1700,8 +2283,8 @@
    "sent": 75,
    "src_s": 394.757,
    "src_e": 395.117,
-   "s": 43.99,
-   "e": 44.35
+   "s": 54.957,
+   "e": 55.317
   },
   {
    "i": 615,
@@ -1709,8 +2292,8 @@
    "sent": 75,
    "src_s": 395.157,
    "src_e": 395.817,
-   "s": 44.39,
-   "e": 45.05
+   "s": 55.357,
+   "e": 56.017
   },
   {
    "i": 616,
@@ -1718,8 +2301,8 @@
    "sent": 75,
    "src_s": 395.897,
    "src_e": 396.057,
-   "s": 45.13,
-   "e": 45.29
+   "s": 56.097,
+   "e": 56.257
   },
   {
    "i": 617,
@@ -1727,8 +2310,8 @@
    "sent": 75,
    "src_s": 396.158,
    "src_e": 396.378,
-   "s": 45.391,
-   "e": 45.611
+   "s": 56.358,
+   "e": 56.578
   },
   {
    "i": 618,
@@ -1736,8 +2319,8 @@
    "sent": 75,
    "src_s": 396.458,
    "src_e": 396.658,
-   "s": 45.691,
-   "e": 45.891
+   "s": 56.658,
+   "e": 56.858
   },
   {
    "i": 619,
@@ -1745,8 +2328,8 @@
    "sent": 75,
    "src_s": 396.718,
    "src_e": 396.798,
-   "s": 45.951,
-   "e": 46.031
+   "s": 56.918,
+   "e": 56.998
   },
   {
    "i": 620,
@@ -1754,8 +2337,8 @@
    "sent": 75,
    "src_s": 396.898,
    "src_e": 397.138,
-   "s": 46.131,
-   "e": 46.371
+   "s": 57.098,
+   "e": 57.338
   },
   {
    "i": 621,
@@ -1763,8 +2346,8 @@
    "sent": 75,
    "src_s": 397.619,
    "src_e": 397.699,
-   "s": 46.619,
-   "e": 46.699
+   "s": 57.586,
+   "e": 57.666
   },
   {
    "i": 622,
@@ -1772,8 +2355,8 @@
    "sent": 75,
    "src_s": 397.759,
    "src_e": 398.119,
-   "s": 46.759,
-   "e": 47.119
+   "s": 57.726,
+   "e": 58.086
   },
   {
    "i": 623,
@@ -1781,8 +2364,8 @@
    "sent": 75,
    "src_s": 398.299,
    "src_e": 398.439,
-   "s": 47.299,
-   "e": 47.439
+   "s": 58.266,
+   "e": 58.406
   },
   {
    "i": 624,
@@ -1790,8 +2373,8 @@
    "sent": 75,
    "src_s": 398.499,
    "src_e": 398.899,
-   "s": 47.499,
-   "e": 47.899
+   "s": 58.466,
+   "e": 58.866
   }
  ],
  "config": {
@@ -1807,28 +2390,53 @@
     ""
    ],
    [
-    128,
-    237,
+    126,
+    137,
     ""
    ],
    [
-    246,
+    153,
+    226,
+    ""
+   ],
+   [
+    242,
+    371,
+    ""
+   ],
+   [
+    376,
     377,
     ""
    ],
    [
-    393,
-    393,
+    385,
+    386,
     ""
    ],
    [
     395,
-    401,
+    397,
     ""
    ],
    [
-    473,
-    483,
+    408,
+    410,
+    ""
+   ],
+   [
+    427,
+    456,
+    ""
+   ],
+   [
+    463,
+    466,
+    ""
+   ],
+   [
+    474,
+    476,
     ""
    ],
    [
@@ -1837,7 +2445,7 @@
     ""
    ],
    [
-    499,
+    500,
     590,
     ""
    ],
@@ -1849,11 +2457,6 @@
    [
     625,
     661,
-    ""
-   ],
-   [
-    408,
-    449,
     ""
    ]
   ],
@@ -1868,34 +2471,96 @@
   "lead_in": 0.08,
   "lead_out": 0.5,
   "manual": {
-   "38": {
-    "out": 11.98,
-    "in": 57.28
+   "125": {
+    "out": 71.6,
+    "in": 81.47
    },
-   "127": {
-    "out": 72.98,
+   "152": {
+    "out": 84.88,
+    "in": 125.78
+   },
+   "237": {
+    "out": 128.82,
     "in": 138.42
+   },
+   "241": {
+    "out": 139.68,
+    "in": 217.44
+   },
+   "372": {
+    "out": 217.8,
+    "in": 218.1
    },
    "392": {
     "out": 235.84,
+    "in": 236.52
+   },
+   "393": {
+    "out": 236.97,
     "in": 237.95
    },
    "394": {
     "out": 239.0,
-    "in": 245.62
+    "in": 243.15
+   },
+   "398": {
+    "out": 243.6,
+    "in": 244.24
    },
    "407": {
     "out": 246.98,
-    "in": 278.34
+    "in": 251.9
    },
-   "498": {
-    "out": 308.64,
+   "421": {
+    "out": 258.2,
+    "in": 258.62
+   },
+   "423": {
+    "out": 260.2,
+    "in": 261.29
+   },
+   "426": {
+    "out": 262.05,
+    "in": 280.72
+   },
+   "473": {
+    "out": 287.35,
+    "in": 293.3
+   },
+   "478": {
+    "out": 293.88,
+    "in": 294.35
+   },
+   "483": {
+    "out": 296.1,
+    "in": 298.45
+   },
+   "499": {
+    "out": 308.67,
     "in": 384.27
+   },
+   "624": {
+    "out": 399.1,
+    "in": 409.27
+   },
+   "38": {
+    "out": 11.98,
+    "in": 57.28
+   },
+   "375": {
+    "out": 219.4,
+    "in": 226.08
+   },
+   "384": {
+    "out": 231.0,
+    "in": 232.8
+   },
+   "462": {
+    "out": 283.3,
+    "in": 285.68
    }
   },
-  "pause_override": {
-   "125": 1.2
-  }
+  "pause_override": {}
  },
- "mask_at": 11.967
+ "mask_at": null
 }
