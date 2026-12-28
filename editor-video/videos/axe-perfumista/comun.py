@@ -38,18 +38,18 @@ def ellas(sent, texto, x=None, dur=0.75, top=290):
     pos = f"left:{x}px" if x else "left:0;right:0;margin:0 auto"
     item(t - 0.08, t_out + 0.12, f'<div class="abs globo" style="{pos};top:{top}px;width:max-content" {d(in_=t - 0.06, anim="pop", dur=0.24, out=t_out, outanim="fade", outdur=0.1)}>{texto}</div>', cls="lk")
 def respuestas(si=830, y3=290):
-    ellas(34, "¡Ahí va<br>el primero!", 72); ellas(38, "¡Sí!", si); ellas(41, "Ahí va<br>el segundo", 72); ellas(55, "¡Sí!", si); ellas(57, "Y el<br>tercero…", 72, top=y3); ellas(62, "¡Sí!", si)
-def frasco(img, t, t_out, right=34, top=290, h=800):
-    """Frasco oficial recortado, sin nada alrededor, grande en la columna libre a la derecha de la cabeza."""
-    item(t - 0.08, t_out + 0.25, f'<div class="abs" style="right:{right}px;top:{top}px" {d(in_=t - 0.05, anim="up", dist=70, dur=0.32, out=t_out, outanim="fade", outdur=0.14)}><img src="{asset(img)}" style="display:block;height:{h}px;width:auto;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5))"></div>', cls="lk")
+    ellas(34, "¡Ahí va<br>el primero!", 72); ellas(38, "¡Sí!", si); ellas(41, "Ahí va<br>el segundo", 72); ellas(55, "¡Sí!", si); ellas(57, "Y el<br>tercero…", 770, top=y3); ellas(62, "¡Sí!", si)
+def frasco(img, t, t_out, left=34, top=290, h=800):
+    """Frasco oficial recortado, sin nada alrededor, grande en la columna libre a la izquierda de la cabeza (a la derecha van los botones de Instagram)."""
+    item(t - 0.08, t_out + 0.25, f'<div class="abs" style="left:{left}px;top:{top}px" {d(in_=t - 0.05, anim="up", dist=70, dur=0.32, out=t_out, outanim="fade", outdur=0.14)}><img src="{asset(img)}" style="display:block;height:{h}px;width:auto;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5))"></div>', cls="lk")
 def hay(s_, p_): return any(w["sent"] == s_ and w["w"].lower().strip(".,") == p_ for w in E["words"])
 def notas(s_, ps): return [(p.capitalize(), ts(s_, p)) for p in ps if hay(s_, p)]
-WV, BL, CS = "Lavanda · Cardamomo · Cedro", "Lavanda · Manzana · Vainilla", "Cereza · Vainilla · Praliné"
+WV, BL, CS = "Cedro · Pachulí", "Lavanda · Manzana · Vainilla", "Manzana · Ámbar"
 def cata1():
-    check_list(ts(36, "huele"), te(37, "Vetiver") - 0.1, "Primera", notas(36, ["fresco", "aromático", "amaderado", "elegante"]))
+    check_list(ts(36, "huele"), ts(37, "White") - 0.2, "Primera", notas(36, ["fresco", "aromático", "amaderado", "elegante"]))
 def error2(): check_list(ts(44, "Esto"), te(45, "Spritz") + 0.1, "Segunda", notas(44, ["frutal", "fresco", "dulce"]))
 def cata2():
-    check_list(ts(54, "siente"), te(55, "Lavender") - 0.1, "Segunda", notas(54, ["aromático", "fresco", "frutal"]))
+    check_list(ts(54, "siente"), ts(55, "Blue") - 0.2, "Segunda", notas(54, ["aromático", "fresco", "frutal"]))
 def antifaz():
     if E["mask_at"]: snd(E["mask_at"], "whoosh_soft", -24.0, pre=0.1)
 CAPTIONS = {1: "los~ perfumes | muchas veces | nos entran | por~ los~ *ojos* | en~ vez~ de | por~ la~ *nariz*",
