@@ -18,10 +18,11 @@ for i,s in enumerate(S):
     if s["kind"]=="talk":
         x=cut(sp,a-.03,b+.10);g=-15-lufs(cut(sp,a,b) if b-a>1.2 else cut(sp,S[i+1]['a'],S[i+1]['b']))[0]   # el gesto mudo del hook usa la ganancia de la frase que sigue
         if v=="A" and i==0: tt=a-.03+np.arange(len(x))/SR;x=x*db(np.interp(tt,[2.1,2.2,2.6,2.75],[0,ZIP,ZIP,0]))[:,None]
+        if v=="A" and a==224.55: tt=a-.03+np.arange(len(x))/SR;x=x*db(np.interp(tt,[228.85,229.0,229.9],[0,4,4]))[:,None]   # «setenta y dos» lo dice bajando la voz
         put(x*db(g),at-.03,.03,.10)
     elif s["kind"]=="needle": put(cut(raw,a-.03,b+.05)*db(-7),at-.03,.03,.08)
     elif s["kind"]=="song":
-        tail=1.3 if nx=="talk" else .8 if nx=="needle" else .04
+        tail=(.6 if v=="A" and s["song"]==2 else 1.3) if nx=="talk" else .8 if nx=="needle" else .04
         x=cut(raw,a-.03,b+tail).copy();d=s["drop"];g=-14.5-lufs(cut(raw,d,b))[0]
         t=a-.03+np.arange(len(x))/SR;q=20*np.log10(np.sqrt((cut(raw,d-3,d-.4)**2).mean())+1e-9)-20*np.log10(np.sqrt((cut(raw,d,b)**2).mean())+1e-9)
         # la intro de guitarra sola llega mucho más baja que la banda: se acerca hasta quedar 6 dB abajo

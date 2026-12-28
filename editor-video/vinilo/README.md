@@ -20,6 +20,8 @@ Los scripts esperan estar en `<trabajo>/vin/`, con `dlA/` y `dlB/` (crudo y wav)
   enseguida la frase que dice de qué va el video. Sin «Hoy te traigo», «ahora te los voy a mostrar» ni frases así.
 - **Mientras suena un tema:** manda el disco (bandeja y tapa en primer plano). Se intercala como mucho un plano de su cara por
   tema, del pecho para arriba, mejor en el marco doble (cara arriba, disco abajo); no hace falta en todos. Nunca la panza.
+- **El año se dice una sola vez, en el primer tema.** En los demás alcanza con verlo en pantalla (si lo dice dentro de la
+  misma frase de presentación, queda). Al cortar, que la última palabra termine entera: suele bajar la voz al final.
 - **Nombre del tema en pantalla desde la primera nota y durante todo el tramo.** Por eso se cortan las aclaraciones
   posteriores («Ese era…»). Las presentaciones en las que muestra la tapa a cámara se dejan.
 - **Pocos cortes durante la música:** 2 a 4 planos por tema, de unos 3 a 8 s, sobre un golpe. Muchos cortes marean.
