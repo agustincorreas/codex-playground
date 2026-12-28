@@ -1,4 +1,4 @@
-# Versión reel (1:58): la cata completa, con el asistente que cuenta la respuesta, el error de la segunda y el top 3.
+# Versión reel (1:54): la cata completa, con el asistente que cuenta la respuesta, el error de la segunda y el top 3.
 exec(open(f"{S}/videos/axe-perfumista/comun.py").read())
 END_WORD = (77, "tres")
 EMPH = {"ojos", "nariz", "olfato", "ciegas", "axe", "antifaz", "white", "vetiver", "cherry", "spritz", "blue", "lavender", "asistente", "nada", "adivinar", "fresco", "aromatico", "amaderado", "elegante",
