@@ -7,9 +7,8 @@ K0,K1=(0,N) if st else (int(sys.argv[3]),int(sys.argv[4]))
 OV=f"{O}/ov" if st else f"{O}/ov";man=json.load(open(f"{OV}/manifest.json"))
 hexc=lambda h:tuple(int(h[i:i+2],16) for i in (5,3,1))
 # planos sobre el 4K: centro x, centro y, ancho inicial, ancho final (multiplicadores de empuje)
-FULL={"W":(1080,1920,2160,2080),"W1":(960,1500,1800,1730),"TT":(1600,2060,1120,1030),"WM":(1000,1300,1420,1340),"MD":(930,1330,1500,1450)}
-TOP=(1150,900,1640,1520);BOT=(1690,2020,940,900);SQ=(1290,1330,1740,1580)
-if v=="B": BOT=(1690,2090,940,900)
+FULL={"ZP":(1130,1480,1500,1340),"RP":(1800,1980,720,610),"TL":(1760,1990,740,800),"RT":(1790,1800,680,600),"ZZ":(1400,1750,1260,1120),"CV":(1390,1900,1240,1120),"GF":(1560,1700,800,740),"W":(1080,1920,2160,2080),"W1":(960,1500,1800,1730),"TT":(1600,2060,1120,1030),"WM":(1000,1300,1420,1340),"MD":(930,1330,1500,1450)}
+TOP=(1785,1965,700,610);SQ=(1780,2030,760,660);BY={("A",1):2190,("A",2):2270,("A",3):2310}
 def crop(fr,c,u,w,h):
     cx,cy,a,b=c;cw=a+(b-a)*u;ch=cw*h/w;cx=min(max(cx,cw/2),2160-cw/2);cy=min(max(cy,ch/2),3840-ch/2);s=w/cw
     if s<.75:
@@ -19,7 +18,7 @@ def crop(fr,c,u,w,h):
 x=np.linspace(0,1,256);LUT=np.stack([np.interp(x,[0,.12,.3,.6,.85,1],q) for q in ([.012,.108,.275,.575,.825,.965],[.004,.108,.288,.605,.86,.99],[0,.112,.302,.622,.878,1])],1)
 LUT=(LUT*255+.5).astype(np.uint8)[None]
 CR=(208,231,243)
-wipes=[(s["k0"],P["songs"][S[i-1]["song"]-1]["pal"]) for i,s in enumerate(S) if i and s["kind"]=="talk" and S[i-1]["kind"]=="song"]
+wipes=[(s["k0"],P["songs"][S[i-1]["song"]-1]["pal"]) for i,s in enumerate(S) if i and s["kind"] in("talk","needle") and S[i-1]["kind"]=="song"]
 def drawbars(f,x,y,w,h,k,col,n):
     b=bars[k];b=np.interp(np.linspace(0,len(b)-1,n),range(len(b)),b);st_=w/n
     for i in range(n):
@@ -37,13 +36,13 @@ def frame(fr,s,h,k):
     if L in FULL: f=crop(fr,FULL[L],u if L!="W" else u*.6,1080,1920)
     else:
         f=np.zeros((1920,1080,3),np.uint8)
-        if L=="SL": f[560:1080,72:1008]=crop(fr,TOP,u,936,520);f[1104:1564,72:1008]=crop(fr,BOT,u,936,460)
+        if L=="SL": f[560:1080,72:1008]=crop(fr,TOP,u,936,520);f[1104:1564,72:1008]=crop(fr,(1640,2390,1010,960) if v=="A" and s["song"]==3 and s["a"]+(k-s["k0"])/FPS>247.6 else (1730,BY.get((v,s["song"]),2290),850,890),u,936,460)
         else: f[290:1226,72:1008]=crop(fr,SQ,u,936,936)
     f=cv2.LUT(f,LUT);over(f,k)
     if s["song"]:
         p=P["songs"][s["song"]-1]["pal"]
         if L in("SL","S2"): drawbars(f,728,1596,280,80,k,hexc(p["a"]),14)
-        elif s["kind"]=="song" and k>=s["k0"]+(s["drop"]-s["a"])*FPS-.5: 
+        elif s["kind"]=="song": 
             w=chipw.get((s["song"]))
             if w: drawbars(f,72+w-190,1466,160,70,k,hexc(p["a"]),9)
     for c,p in wipes:   # barrido de franjas que tapa el corte

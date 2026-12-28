@@ -12,14 +12,16 @@ mix=np.zeros((T+SR*3,2));db=lambda d:10**(d/20)
 def put(x,at,fi,fo):
     n=len(x);a=int(fi*SR);b=int(fo*SR);x=x.copy();x[:a]*=np.sin(np.linspace(0,np.pi/2,a))[:,None]**2;x[n-b:]*=np.cos(np.linspace(0,np.pi/2,b))[:,None]**2;p=int(at*SR);q=max(0,-p);x=x[q:];p=max(p,0);mix[p:p+len(x)]+=x[:len(mix)-p]
 def cut(x,a,b,off=0): return x[int((a-off)*SR):int((b-off)*SR)]
-rep=[]
+rep=[];ZIP=2
 for i,s in enumerate(S):
     at=s["k0"]/FPS;a,b=s["a"],s["b"];nx=S[i+1]["kind"] if i+1<len(S) else None
     if s["kind"]=="talk":
-        x=cut(sp,a-.03,b+.10);g=-15-lufs(cut(sp,a,b))[0];put(x*db(g),at-.03,.03,.10)
+        x=cut(sp,a-.03,b+.10);g=-15-lufs(cut(sp,a,b))[0]
+        if v=="A" and i==0: tt=a-.03+np.arange(len(x))/SR;x=x*db(np.interp(tt,[2.1,2.2,2.6,2.75],[0,ZIP,ZIP,0]))[:,None]
+        put(x*db(g),at-.03,.03,.10)
     elif s["kind"]=="needle": put(cut(raw,a-.03,b+.05)*db(-7),at-.03,.03,.08)
     elif s["kind"]=="song":
-        tail=1.3 if nx=="talk" else .04
+        tail=1.3 if nx=="talk" else .8 if nx=="needle" else .04
         x=cut(raw,a-.03,b+tail).copy();d=s["drop"];g=-14.5-lufs(cut(raw,d,b))[0]
         t=a-.03+np.arange(len(x))/SR;q=20*np.log10(np.sqrt((cut(raw,d-3,d-.4)**2).mean())+1e-9)-20*np.log10(np.sqrt((cut(raw,d,b)**2).mean())+1e-9)
         # la intro de guitarra sola llega mucho más baja que la banda: se acerca hasta quedar 6 dB abajo
@@ -30,7 +32,7 @@ for i,s in enumerate(S):
         k=int(.02*SR);e=fftconvolve(np.pad(e,k,"edge"),np.ones(k)/k,"same")[k:-k]
         rep.append((s["song"],round(q,1),round(lift,1),round(g,1)))
         env=np.ones(len(x));f=int(tail*SR)
-        put(x*db(g+e)[:,None]*env[:,None],at-.03,.03,tail+.02 if nx=="talk" else .06);gsong=g
+        put(x*db(g+e)[:,None]*env[:,None],at-.03,.03,tail+.02 if nx in("talk","needle") else .06);gsong=g
     else:   # habla sobre la música: voz separada adelante, tema 11 dB abajo mientras habla
         end=(N/FPS-at);m=cut(mus,a-.03,b,D);w=cut(voc,a-.03,b,D).copy()
         ws=[]

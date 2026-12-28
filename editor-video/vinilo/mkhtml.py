@@ -21,13 +21,13 @@ for s in S:
             if h["lay"]=="SL": body=f'<div class="kick" style="top:296px">{k}</div><div class="ttl fit" style="top:336px" {an}>{g["title"]}</div><div class="art" style="top:1588px">{g["art"]}</div><div class="dis" style="top:1642px">{g["disc"]} · {g["yr"]}</div>'
             else: body=f'<div class="kick" style="top:1256px">{k}</div><div class="ttl fit" style="top:1294px" {an}>{g["title"]}</div><div class="art" style="top:1588px">{g["art"]}</div><div class="dis" style="top:1642px">{g["disc"]} · {g["yr"]}</div>'
             item(a,b,f'<div style="{vars_(p)}"><b data-in="0" data-anim="none"></b>{paper(p,HOL[h["lay"]],0)}{body}</div>')
-        elif s["kind"]=="song" and s["drop"] and h["k0"]/FPS>=o(S,s["drop"])-.01:
+        elif s["kind"]=="song":
             item(a,b,f'<div class="chip" style="{vars_(p)}"><b>{g["title"]}</b><span>{g["art"]}</span></div>')
 stk=[];DY={('A','0',3):60,('A','2',151):170,('A','y',193):90,('A','3',226):150,('A','1',25):50}
 for q in plans.STK[v]:
     a,b=o(S,q[1]),o(S,q[2]);stk.append((a,b));p=q[6]
     if q[0] in "123" and v=="B": b=b+(.0)
-    an='' if q[0]=="0" else f'data-in="{a:.3f}" data-anim="pop" data-dur="0.28"'
+    an='' if a<.05 else f'data-in="{a:.3f}" data-anim="pop" data-dur="0.28"'
     item(a,b,f'<div class="stk{" yr" if q[0]=="y" else ""}" style="{vars_(p)};margin-top:{DY.get((v,q[0],round(q[1])),0)}px{";transform:translateX(-250px)" if (v,q[0],round(q[1]))==("A","y",193) else ""}"><div class="in" {an}>'+(f'<div class="sk">{q[3]}</div>' if q[3] else "")+f'<div class="st fit">{q[4]}</div>'+(f'<div class="ss">{q[5]}</div>' if q[5] else "")+'<i></i></div></div>')
 # subtítulos
 W=[]
@@ -62,10 +62,10 @@ for i,c in enumerate(cards):
     b=min(c[-1]["e"]+.35,lim,(seg["k0"]+seg["n"])/FPS); a=max(a,seg["k0"]/FPS)
     if 0<nx-b<.15: b=min(nx,(seg["k0"]+seg["n"])/FPS)
     sp=" ".join(f'<span class="w{" em" if norm(w["w"]) in em else ""}" data-in="{max(a,w["s"]-.05):.3f}" data-anim="word" data-dur="0.1">{html.escape(re.sub(r"[.,:;]","",w["w"]))}</span>' for w in c)
-    out.append((round(a,2),round(b,2)," ".join(w["w"] for w in c)));dy=130 if v=="B" and (a<4.9 and a>3.9 or a>102.5) else 0;item(a,b,f'<div class="cap" style="margin-top:{dy}px">{sp}</div>')
+    out.append((round(a,2),round(b,2)," ".join(w["w"] for w in c)));dy=130 if v=="B" and (a<4.9 and a>3.9 or a>o(S,206.4)) else 0;item(a,b,f'<div class="cap" style="margin-top:{dy}px">{sp}</div>')
 for x in out: print(*x)
 if v=="A":
-    a,b=o(S,155.9),o(S,160.3);item(a,b,f'<div class="cap"><span class="w" data-in="{a:.3f}" data-anim="word" data-dur=".1"><i>(cof, cof…)</i></span></div>')
+    a,b=o(S,155.9),o(S,160.3);item(a,b,f'<div class="cap" style="margin-top:230px"><span class="w" data-in="{a:.3f}" data-anim="word" data-dur=".1"><i>(cof, cof…)</i></span></div>')
 css=open(f"{R}/vin/fonts.css").read()+open(f"{R}/vin/style.css").read()
 rt=open(f"{R}/ve/build/overlay/runtime.js").read()
 fit="""const _p=window.prepare;window.prepare=async()=>{await _p();document.querySelectorAll('.item').forEach(e=>e.style.display='');document.querySelectorAll('.fit').forEach(e=>{let n=0;while(e.scrollWidth>e.clientWidth+1&&n++<60)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*.96+'px'});document.querySelectorAll('.item').forEach(e=>e.style.display='none')};"""
