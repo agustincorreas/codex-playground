@@ -37,7 +37,7 @@ def ellas(sent, texto, x=None, dur=0.75):
     pos = f"left:{x}px" if x else "left:0;right:0;margin:0 auto"
     item(t - 0.08, t_out + 0.12, f'<div class="abs globo" style="{pos};top:290px;width:max-content" {d(in_=t - 0.06, anim="pop", dur=0.24, out=t_out, outanim="fade", outdur=0.1)}>{texto}</div>', cls="lk")
 def respuestas():
-    ellas(34, "¡Ahí va<br>el primero!", 72); ellas(38, "¡Sí!", 830); ellas(41, "Ahí va<br>el segundo", 72); ellas(46, "¡No!", 830); ellas(55, "¡Sí!", 830); ellas(57, "Y el<br>tercero…", 72)
+    ellas(34, "¡Ahí va<br>el primero!", 72); ellas(38, "¡Sí!", 830); ellas(41, "Ahí va<br>el segundo", 72); ellas(55, "¡Sí!", 830); ellas(57, "Y el<br>tercero…", 72)
 def hay(s_, p_): return any(w["sent"] == s_ and w["w"].lower().strip(".,") == p_ for w in E["words"])
 def notas(s_, ps): return [(p.capitalize(), ts(s_, p)) for p in ps if hay(s_, p)]
 WV, BL, CS = "Lavanda · Cardamomo · Cedro", "Lavanda · Manzana · Vainilla", "Cereza · Vainilla · Praliné"
@@ -49,7 +49,7 @@ def cata2():
 def antifaz():
     if E["mask_at"]: snd(E["mask_at"], "whoosh_soft", -24.0, pre=0.1)
 CAPTIONS = {1: "los~ perfumes | muchas veces | nos entran | por~ los~ *ojos* | en~ vez~ de | por~ la~ *nariz*",
- 5: "por~ eso~ *Axe* | me mandó | este kit | con~ su~ colección | de~ *fragancias~ finas*", 7: "*tiras olfativas*", 9: "y *café* | que~ en~ este~ caso | no~ lo | vamos~ a~ usar | porque | no~ es~ necesario",
+ 5: "por~ eso~ *Axe* | me mandó | este kit | con~ su~ colección | de~ *fragancias~ finas*", 7: "*tiras olfativas*", 9: "y *café* | que~ en~ este~ caso | no~ lo | vamos~ a~ *usar*",
  14: "bueno~ y~ acá | tengo | mi *asistente* | que~ me | pasa | el *antifaz*", 58: "a~ ver | el~ tercero",
  42: "a~ ver | vamos~ con | el~ segundo", 59: "bueno~ el~ tercero | sí | es *inconfundible*", 73: "pero~ el | [puesto número 1] | es | sin~ lugar~ a~ dudas | [Blue Lavender]"}
-VOCES = {24: "Este es White Vetiver", 34: "Ahí va el primero", 38: "Sí", 41: "Ahí va el segundo", 46: "No", 57: "Y el tercero"}
+VOCES = {34: "Ahí va el primero", 38: "Sí", 41: "Ahí va el segundo", 46: "No", 57: "Y el tercero"}

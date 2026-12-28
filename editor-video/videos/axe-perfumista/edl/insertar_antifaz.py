@@ -1,7 +1,7 @@
 # agrega la toma de ponerse el antifaz (sin voz) justo antes de "Perfecto, no veo nada"
 import json,sys
 p=sys.argv[1];E=json.load(open(p));a,b=131.3667,132.5667
-if "historia" in p: E["mask_at"]=None;json.dump(E,open(p,"w"),ensure_ascii=False,indent=1);print("historia",E["duration"]);sys.exit();L=round(b-a,4)
+
 L=round(b-a,4)
 k=next(i for i,s in enumerate(E["segments"]) if abs(s["in"]-138.4333)<.05);t=sum(s["out"]-s["in"] for s in E["segments"][:k])
 E["segments"].insert(k,{"in":a,"out":b});E["duration"]=round(E["duration"]+L,3)
