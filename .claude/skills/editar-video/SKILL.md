@@ -26,6 +26,8 @@ está en su `README.md`. Ahí el tema que suena en el crudo se conserva; la regl
 - Cortar silencios **sin cortar palabras**. Sacar muletillas, repeticiones y frases redundantes o prescindibles.
 - Duración: en general **hasta 1:30**; solo si el video lo amerita puede pasar, y **nunca más de 3:00**.
 - Estilo elegante, moderno y minimalista. No sobre-editar, pero con ritmo.
+- **Preguntas solo con el signo de cierre** ("Cuál es tu favorito?", nunca "¿Cuál…?"): en pantalla, subtítulos, textos y
+  títulos de todas las redes, para todos los videos (indicación del dueño, 28/12/2026).
 - **Sin música.** Efectos de sonido solo los sintetizados por `work/sfx.py`, al menos 8 dB bajo la voz.
 - Imágenes: Fragrantica (botellas, notas, puntaje) y stock con licencia libre. No saltear bloqueos anti-bots.
 - Entender de qué perfume o tema se habla antes de editar; verificar cada dato que aparezca en pantalla.
