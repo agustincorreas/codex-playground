@@ -30,15 +30,18 @@ def medalla_der(img, kick, name, t, t_out, x=812, y=300):
 def kit(fin):
     brand_badge(ts(5, "Axe") - 0.05, ts(5, "kit") - 0.1, "AXE", "axe/axe_logo.png", kicker="Kit de")
     check_list(ts(5, "kit") + 0.12, fin, "Kit perfumista", [("Fragancias", ts(5, "fragancias")), ("Antifaz", ts(6, "antifaz")), ("Tiras olfativas", ts(7, "tiras")), ("Café", ts(9, "café"))])
-def ellas(sent, texto, x=None, dur=0.75):
+def ellas(sent, texto, x=None, dur=0.75, top=290):
     """Lo que dicen las asistentes (fuera de cámara): globo blanco arriba, distinto de los subtítulos de Agus."""
     ws = [w for w in E["words"] if w["sent"] == sent] if sent != 55 else [w for w in E["words"] if w["sent"] == 55][-1:]
     t, t_out = ws[0]["s"], max(ws[-1]["e"] + 0.25, ws[0]["s"] + dur)
     if sent == 62: t, t_out = t - 0.06, next_cut(t) - 0.11       # se va antes del corte al plano del top
     pos = f"left:{x}px" if x else "left:0;right:0;margin:0 auto"
-    item(t - 0.08, t_out + 0.12, f'<div class="abs globo" style="{pos};top:290px;width:max-content" {d(in_=t - 0.06, anim="pop", dur=0.24, out=t_out, outanim="fade", outdur=0.1)}>{texto}</div>', cls="lk")
-def respuestas():
-    ellas(34, "¡Ahí va<br>el primero!", 72); ellas(38, "¡Sí!", 830); ellas(41, "Ahí va<br>el segundo", 72); ellas(55, "¡Sí!", 830); ellas(57, "Y el<br>tercero…", 72); ellas(62, "¡Sí!", 830)
+    item(t - 0.08, t_out + 0.12, f'<div class="abs globo" style="{pos};top:{top}px;width:max-content" {d(in_=t - 0.06, anim="pop", dur=0.24, out=t_out, outanim="fade", outdur=0.1)}>{texto}</div>', cls="lk")
+def respuestas(si=830, y3=290):
+    ellas(34, "¡Ahí va<br>el primero!", 72); ellas(38, "¡Sí!", si); ellas(41, "Ahí va<br>el segundo", 72); ellas(55, "¡Sí!", si); ellas(57, "Y el<br>tercero…", 72, top=y3); ellas(62, "¡Sí!", si)
+def frasco(img, t, t_out, right=34, top=290, h=800):
+    """Frasco oficial recortado, sin nada alrededor, grande en la columna libre a la derecha de la cabeza."""
+    item(t - 0.08, t_out + 0.25, f'<div class="abs" style="right:{right}px;top:{top}px" {d(in_=t - 0.05, anim="up", dist=70, dur=0.32, out=t_out, outanim="fade", outdur=0.14)}><img src="{asset(img)}" style="display:block;height:{h}px;width:auto;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5))"></div>', cls="lk")
 def hay(s_, p_): return any(w["sent"] == s_ and w["w"].lower().strip(".,") == p_ for w in E["words"])
 def notas(s_, ps): return [(p.capitalize(), ts(s_, p)) for p in ps if hay(s_, p)]
 WV, BL, CS = "Lavanda · Cardamomo · Cedro", "Lavanda · Manzana · Vainilla", "Cereza · Vainilla · Praliné"

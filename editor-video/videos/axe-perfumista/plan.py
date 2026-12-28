@@ -1,4 +1,4 @@
-# Versión reel (1:38): la cata completa, con las entregas y aciertos de las asistentes y el top 3.
+# Versión reel (1:40): la cata completa, con las entregas y aciertos de las asistentes y el top 3.
 exec(open(f"{S}/videos/axe-perfumista/comun.py").read())
 END_WORD = (77, "tres")
 EMPH = {"ojos", "nariz", "olfato", "ciegas", "axe", "antifaz", "white", "vetiver", "cherry", "spritz", "blue", "lavender", "asistente", "nada", "adivinar", "fresco", "aromatico", "amaderado", "elegante",
@@ -17,15 +17,18 @@ def plan():
     gesture(ts(1, "ciegas") - 0.05, 1.07, hold=0.8, release=1.4, ax=C)
     kit(te(9, "usar"))
     gesture(ts(12, "olfato") - 0.05, 1.07, hold=0.5, release=0.6, ax=C)
-    antifaz(); respuestas()
+    antifaz(); respuestas(si=72, y3=425)
     cata1()
     titulo(ts(37, "White"), ts(40, "Uno") - 0.25, "White Vetiver", WV)
     gesture(ts(39, "¡Vamos!") - 0.02, 1.07, hold=0.4, release=0.4, ax=C)
+    frasco("axe/frasco_wv.png", ts(37, "White"), ts(40, "Uno") - 0.25)
     cata2()
     titulo(ts(55, "Blue"), ts(56, "Es") - 0.2, "Blue Lavender", BL)
+    frasco("axe/frasco_bl.png", ts(55, "Blue"), ts(57, "Y") - 0.1)
     gesture(ts(59, "inconfundible") - 0.05, 1.07, hold=0.5, release=0.6, ax=C)
     medal("fragrantica/n183.jpg", "Nota", "Caramelo", ts(61, "caramelo"), te(61, "Spritz"), 0)
     titulo(ts(61, "Cherry"), ts(67, "Miren") - 0.25, "Cherry Spritz", CS)
+    frasco("axe/frasco_cs.png", ts(61, "de"), next_cut(ts(62, "Sí.")) - 0.11)
     gesture(ts(67, "top") - 0.05, 1.06, hold=0.4, release=0.4, ax=C)
     titulo(ts(68, "puesto"), ts(69, "Es") - 0.2, "Cherry Spritz", num="3")
     titulo(ts(71, "Puesto"), ts(72, "Me") - 0.12, "White Vetiver", num="2")
