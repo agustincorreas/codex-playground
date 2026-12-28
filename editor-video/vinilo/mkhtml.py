@@ -23,7 +23,7 @@ for s in S:
             item(a,b,f'<div style="{vars_(p)}"><b data-in="0" data-anim="none"></b>{paper(p,HOL[h["lay"]],0)}{body}</div>')
         elif s["kind"]=="song":
             item(a,b,f'<div class="chip" style="{vars_(p)}"><b>{g["title"]}</b><span>{g["art"]}</span></div>')
-stk=[];DY={('A','0',3):60,('A','2',151):170,('A','y',193):90,('A','3',226):150,('A','1',25):50}
+stk=[];DY={('A','0',4):60,('A','2',151):170,('A','y',193):90,('A','3',226):150,('A','1',25):50}
 for q in plans.STK[v]:
     a,b=o(S,q[1]),o(S,q[2]);stk.append((a,b));p=q[6]
     if q[0] in "123" and v=="B": b=b+(.0)

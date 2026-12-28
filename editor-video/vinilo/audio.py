@@ -16,7 +16,7 @@ rep=[];ZIP=2
 for i,s in enumerate(S):
     at=s["k0"]/FPS;a,b=s["a"],s["b"];nx=S[i+1]["kind"] if i+1<len(S) else None
     if s["kind"]=="talk":
-        x=cut(sp,a-.03,b+.10);g=-15-lufs(cut(sp,a,b))[0]
+        x=cut(sp,a-.03,b+.10);g=-15-lufs(cut(sp,a,b) if b-a>1.2 else cut(sp,S[i+1]['a'],S[i+1]['b']))[0]   # el gesto mudo del hook usa la ganancia de la frase que sigue
         if v=="A" and i==0: tt=a-.03+np.arange(len(x))/SR;x=x*db(np.interp(tt,[2.1,2.2,2.6,2.75],[0,ZIP,ZIP,0]))[:,None]
         put(x*db(g),at-.03,.03,.10)
     elif s["kind"]=="needle": put(cut(raw,a-.03,b+.05)*db(-7),at-.03,.03,.08)

@@ -7,10 +7,10 @@ K0,K1=(0,N) if st else (int(sys.argv[3]),int(sys.argv[4]))
 OV=f"{O}/ov" if st else f"{O}/ov";man=json.load(open(f"{OV}/manifest.json"))
 hexc=lambda h:tuple(int(h[i:i+2],16) for i in (5,3,1))
 # planos sobre el 4K: centro x, centro y, ancho inicial, ancho final (multiplicadores de empuje)
-FULL={"ZP":(1130,1480,1500,1340),"RP":(1800,1980,720,610),"TL":(1760,1990,740,800),"RT":(1790,1800,680,600),"ZZ":(1400,1750,1260,1120),"CV":(1390,1900,1240,1120),"GF":(1560,1700,800,740),"W":(1080,1920,2160,2080),"W1":(960,1500,1800,1730),"TT":(1600,2060,1120,1030),"WM":(1000,1300,1420,1340),"MD":(930,1330,1500,1450)}
+FULL={"ZP":(1130,1480,1500,1340),"RP":(1800,1980,720,610),"TL":(1760,1990,790,770),"RT":(1790,1800,680,600),"ZZ":(1400,1750,1260,1120),"CV":(1390,1900,1240,1120),"GF":(1560,1700,800,740),"W":(1080,1920,2160,2080),"W1":(960,1500,1800,1730),"TT":(1600,2060,1120,1030),"WM":(1000,1300,1420,1340),"MD":(930,1330,1500,1450)}
 TOP=(1785,1965,700,610);SQ=(1780,2030,760,660);BY={("A",1):2190,("A",2):2270,("A",3):2310}
 def crop(fr,c,u,w,h):
-    cx,cy,a,b=c;cw=a+(b-a)*u;ch=cw*h/w;cx=min(max(cx,cw/2),2160-cw/2);cy=min(max(cy,ch/2),3840-ch/2);s=w/cw
+    cx,cy,a,b=c;b=a*.97;cw=a+(b-a)*u;ch=cw*h/w;cx=min(max(cx,cw/2),2160-cw/2);cy=min(max(cy,ch/2),3840-ch/2);s=w/cw
     if s<.75:
         fr2=cv2.resize(fr,(1080,1920),interpolation=cv2.INTER_AREA);s*=2;cx/=2;cy/=2
         return cv2.warpAffine(fr2,np.float64([[s,0,w/2-s*cx],[0,s,h/2-s*cy]]),(w,h),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
@@ -32,12 +32,13 @@ def over(f,k):
     if not len(ys): return
     a,b=ys[0],ys[-1]+1;al=im[a:b,:,3:].astype(np.uint16);f[a:b]=((f[a:b]*(255-al)+im[a:b,:,:3]*al+127)//255).astype(np.uint8)
 def frame(fr,s,h,k):
-    u=(k-h["k0"])/max(1,h["k1"]-h["k0"]);L=h["lay"]
-    if L in FULL: f=crop(fr,FULL[L],u if L!="W" else u*.6,1080,1920)
+    u=(k-h["k0"])/max(1,h["k1"]-h["k0"]);L=h["lay"];Q=h["pos"] and (*h["pos"],h["pos"][2]*.97)
+    if L=="F": f=crop(fr,Q,u,1080,1920)
+    elif L in FULL: f=crop(fr,FULL[L],u if L!="W" else u*.6,1080,1920)
     else:
         f=np.zeros((1920,1080,3),np.uint8)
-        if L=="SL": f[560:1080,72:1008]=crop(fr,TOP,u,936,520);f[1104:1564,72:1008]=crop(fr,(1640,2390,1010,960) if v=="A" and s["song"]==3 and s["a"]+(k-s["k0"])/FPS>247.6 else (1730,BY.get((v,s["song"]),2290),850,890),u,936,460)
-        else: f[290:1226,72:1008]=crop(fr,SQ,u,936,936)
+        if L=="SL": f[560:1080,72:1008]=crop(fr,Q or TOP,u,936,520);f[1104:1564,72:1008]=crop(fr,(1785,1985,720,640) if Q else (1640,2390,1010,960) if v=="A" and s["song"]==3 and s["a"]+(k-s["k0"])/FPS>247.6 else (1730,BY.get((v,s["song"]),2290),850,890),u,936,460)
+        else: f[290:1226,72:1008]=crop(fr,Q or SQ,u,936,936)
     f=cv2.LUT(f,LUT);over(f,k)
     if s["song"]:
         p=P["songs"][s["song"]-1]["pal"]

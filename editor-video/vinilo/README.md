@@ -1,7 +1,7 @@
 # Estilo «vinilo»: videos de discos y canciones
 
 Estilo aparte del de perfumes: papel crema, tipografía Caprasimo, franjas de los 70 y colores tomados de cada disco.
-Mientras suena el tema, la imagen va enmarcada como una tapa y se cambia de plano sobre los golpes de la música.
+Mientras suena el tema, los planos alternan entre cuadro entero y marco de tapa, y cambian sobre los golpes de la música.
 Los planos (general, bandeja, medio) salen de recortar el mismo crudo 4K. No se agregan efectos de sonido.
 
 - `plans.py`: tramos, planos, rótulos y paletas de cada video (tiempos en segundos del crudo). Es lo único propio de cada video.
@@ -15,4 +15,16 @@ Los planos (general, bandeja, medio) salen de recortar el mismo crudo 4K. No se 
 Los scripts esperan estar en `<trabajo>/vin/`, con `dlA/` y `dlB/` (crudo y wav), `al/`, `dem/`, `code/` y `ve/` (la carpeta de `setup.sh`) al lado.
 `prep.py` y `sep.py` van en `<trabajo>/code/`. Los recortes, largos y tramos de estos scripts son los de los dos primeros videos.
 
-Criterio: se conservan la púa y unos 20 s de cada intro; no se corta una palabra ni se tapa un disco. Máximo 3:00, ideal 1:30 a 2:00.
+## Criterio del dueño (aprobado el 28/12/2026)
+- **Hook:** un gesto visual de 1 s al principio, sin texto (en 3 temas, bajar el cierre de la tapa de Sticky Fingers), y
+  enseguida la frase que dice de qué va el video. Sin «Hoy te traigo», «ahora te los voy a mostrar» ni frases así.
+- **Mientras suena un tema:** manda el disco (bandeja y tapa en primer plano). Se intercala un plano de su cara, del pecho
+  para arriba, por tema. Nunca la panza.
+- **Nombre del tema en pantalla desde la primera nota y durante todo el tramo.** Por eso se cortan las aclaraciones
+  posteriores («Ese era…»). Las presentaciones en las que muestra la tapa a cámara se dejan.
+- **Pocos cortes durante la música:** 2 a 4 planos por tema, de unos 3 a 8 s, sobre un golpe. Muchos cortes marean.
+- **Acercamientos suaves:** 3 % por plano, como mucho.
+- **Largo de cada tema:** unos 15 s con la púa incluida; menos si después sigue sonando bajo la voz.
+- No se corta una palabra ni se tapa un disco. Máximo 3:00; estos dos quedaron en 1:15 a 1:20.
+
+`join.py` busca el salto menos notorio cuando el tema sigue debajo de la voz.

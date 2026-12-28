@@ -18,6 +18,10 @@ abierta sobre ese repositorio, usar `~/Documents/codex-playground` (clonarlo de 
 si no existe, y hacer `git pull` si existe) y trabajar con `~/Documents/codex-playground/editor-video`. No pedirle al
 dueño que lo haga: resolverlo solo.
 
+## Videos de música (discos, vinilos, canciones)
+No llevan el estilo de los perfumes: usar el **estilo vinilo** de `editor-video/vinilo/` y seguir el criterio del dueño que
+está en su `README.md`. Ahí el tema que suena en el crudo se conserva; la regla «sin música» es para no agregarla.
+
 ## Reglas del dueño (no negociables)
 - Cortar silencios **sin cortar palabras**. Sacar muletillas, repeticiones y frases redundantes o prescindibles.
 - Duración: en general **hasta 1:30**; solo si el video lo amerita puede pasar, y **nunca más de 3:00**.
