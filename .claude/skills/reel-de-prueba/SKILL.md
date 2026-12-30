@@ -87,7 +87,7 @@ abajo qué receta funcionó mejor.
 | 15/12/2026 | Perfume de Paredes, 11/12 (122 k) | 0,94 · 1,03× · neutral | publicado 17/12 18:00 · 3,3 k reprod. a los 4 días |
 | 21/12/2026 | L'Oval, 3 nacionales para regalar en Navidad, 16/12 (191 k) | 0,92 · 1,06× · neutral | publicado 22/12 18:00 |
 | 23/12/2026 | Spider-Man, 11/12 (1,22 M), segunda versión | título rojo y subtítulos blancos con fondo, sobre los viejos · 1,04× | publicado 29/12 20:00 en Instagram (https://www.instagram.com/reel/DhjNf-VRwZG/) y TikTok · 15,4 k reprod. en Instagram a las 15 h |
-| 23/12/2026 | Perfume de Paredes, 11/12, segunda versión | título amarillo, subtítulos azules (clave amarilla) · 1,04× | programado 30/12 20:00 (post 482837448) · Instagram y TikTok · movido a las 20:00 el 23/12, no por esta rutina |
+| 23/12/2026 | Perfume de Paredes, 11/12, segunda versión | título amarillo, subtítulos azules (clave amarilla) · 1,04× | publicado 30/12 20:00 en Instagram (https://www.instagram.com/reel/DhlykmFMHyc/) y TikTok (en confirmación a las 20:10) |
 | 23/12/2026 | Un perfume seductor, 3/12, segunda versión | título bordó, subtítulos negros (clave naranja) · 1,04× | programado 2/1 20:00 (post 482837466) · Instagram y TikTok · movido a las 20:00 el 23/12, no por esta rutina |
 | 23/12/2026 | L'Oval, 16/12, segunda versión | título verde, subtítulos amarillos (clave roja) · 1,04× · sin "para esta Navidad" | programado 3/1 20:00 (post 482839290) · Instagram y TikTok · movido a las 20:00 el 23/12, no por esta rutina |
 | 28/12/2026 | Aurum Summer (el de los caracoles), 21/12 (95 k) | título petróleo, subtítulos naranja rojizo (clave crema) · 1,04× | en Drive (aurum-summer-prueba-v2.mp4), aprobado · programado 4/1 20:00 (post 492474854) · Instagram y TikTok |
