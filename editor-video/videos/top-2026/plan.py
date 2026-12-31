@@ -64,7 +64,7 @@ def plan():
     # ---- 10 al 3
     perfume(18, "Prüne", "Blanc", "Puesto 10", "PRÜNE BLANC", None, hold=0.35)
     perfume(19, "Bross", "Hawaii", "Puesto 9", "HAWAII", "Bross London")
-    perfume(23, "Miss", "Dior", "Puesto 8", "MISS DIOR", "Eau de Parfum", hold=0.7)
+    perfume(23, "Miss", "Dior", "Puesto 8", "MISS DIOR", "Eau de Parfum 2026", hold=0.7)
     note("105", "Corazón", "Rosa", ts(24, "rosa"))
     perfume(29, "Bharara", "Phantom", "Puesto 7", "GREEN PHANTOM", "Bharara", hold=0.7)
     note("313", "Nota", "Cítricos", ts(30, "cítricos"), 99); note("2", "Nota", "Vetiver", ts(30, "vetiver"), ts(30, "rosas") - 0.1, right=True)
