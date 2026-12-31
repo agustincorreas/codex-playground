@@ -10,6 +10,8 @@ project.json:
         ease on a keyframe describes how we ARRIVE at it from the previous one: 'cut' (hold previous, jump at t), 'linear', 'inout', 'out'.
   overlay_dir: directory with manifest.json + RGBA PNGs (optional)
   audio: wav to mux (optional)
+  cutaways: [{file, src_in, t0, t1, push}] full-frame inserts (close-ups filmed apart): from t0 to t1 of the edit they replace the picture, the voice goes on;
+        captions and front titles stay on top, back graphics are not drawn (there is no speaker to sit behind).
 """
 import sys, json, subprocess, os, math, argparse
 import numpy as np, cv2
@@ -127,8 +129,39 @@ def matte_src(frame, k):
     cv2.imwrite(fn, m)
     return m
 
+CUTW = [dict(c, k0=int(round(c["t0"] * FPS)), k1=int(round(c["t1"] * FPS))) for c in P.get("cutaways") or []]
+_cw = {"i": None, "p": None, "j": -1, "im": None}
+def cutaway_for(k):
+    """Frame of the insert shown at output frame k (scaled and cropped to fill, same grade), or None."""
+    i = next((i for i, c in enumerate(CUTW) if c["k0"] <= k < c["k1"]), None)
+    if i is None: return None
+    c = CUTW[i]; j = k - c["k0"]
+    if _cw["i"] != i or j <= _cw["j"] - 1 or j > _cw["j"] + 1:
+        if _cw["p"]: _cw["p"].kill(); _cw["p"].wait()
+        _cw.update(i=i, j=j - 1, p=subprocess.Popen(["ffmpeg", "-v", "fatal", "-ss", f"{c['src_in'] + j / FPS:.4f}", "-i", c["file"], "-an", "-vf",
+            f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:in_color_matrix=bt709:out_range=pc:flags=lanczos,crop={W}:{H},format=gbrp,{P.get('grade') or 'null'},format=bgr24",
+            "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE, bufsize=W * H * 6))
+    if j != _cw["j"]:
+        b = _cw["p"].stdout.read(W * H * 3)
+        if len(b) < W * H * 3: raise SystemExit(f"insert {c['file']} ends before {c['t1']:.2f}s of the edit")
+        _cw.update(j=j, im=np.frombuffer(b, np.uint8).reshape(H, W, 3))
+    z = 1.0 + c.get("push", 0.04) * j / max(1, c["k1"] - c["k0"])
+    im = cv2.warpAffine(_cw["im"], affine(z, W / 2, H / 2), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    amt = P.get("sharpen", 0.0)
+    return cv2.addWeighted(im, 1 + amt, cv2.GaussianBlur(im, (5, 5), 1.0), -amt, 0) if amt > 0 else im
+def draw_front(frame, k):
+    ov = overlay_for(k)
+    if ov is None: return frame
+    y0, y1, x0, x1, rgb, al = ov
+    reg = frame[y0:y1, x0:x1].astype(np.uint16)
+    frame = frame.copy() if not frame.flags.writeable else frame
+    frame[y0:y1, x0:x1] = ((reg * (255 - al) + rgb * al + 127) // 255).astype(np.uint8)
+    return frame
+
 OCC = {}     # output frame -> share of the back-layer card pixels hidden by the speaker (for the automatic QA)
 def compose(frame, k):
+    cw = cutaway_for(k)
+    if cw is not None: return draw_front(cw, k)
     s, cx, cy = zoom_at(k / FPS)
     zoomed = abs(s - 1.0) > 1e-4 or abs(cx - W / 2) > 0.01 or abs(cy - H / 2) > 0.01
     need_m = bool(manifest_b) and (has_back(k) or any(has_back(k + j) for j in range(1, 9)))
@@ -161,13 +194,7 @@ def compose(frame, k):
     if FRZ and k / FPS > FRZ["at"]:
         u = min(1.0, (k / FPS - FRZ["at"]) / 0.5)
         frame = cv2.convertScaleAbs(frame, alpha=1.0 - FRZ.get("dim", 0.15) * u * u * (3 - 2 * u), beta=0)   # reads as a deliberate end plate
-    ov = overlay_for(k)
-    if ov is not None:
-        y0, y1, x0, x1, rgb, al = ov
-        reg = frame[y0:y1, x0:x1].astype(np.uint16)
-        frame = frame.copy() if not frame.flags.writeable else frame
-        frame[y0:y1, x0:x1] = ((reg * (255 - al) + rgb * al + 127) // 255).astype(np.uint8)
-    return frame
+    return draw_front(frame, k)
 
 def glitch(img, j):
     """Digital glitch over a cut; j = frames from the cut (-3..1): colour blocks first, then torn horizontal bands and split channels."""

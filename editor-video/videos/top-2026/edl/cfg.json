@@ -1,0 +1,175 @@
+{
+ "drop": [
+  [
+   0,
+   5,
+   "Estos son los 10 mejores perfumes."
+  ],
+  [
+   31,
+   35,
+   "Hay de todo, árabe, diseñador."
+  ],
+  [
+   62,
+   66,
+   "Arranco con las menciones especiales,"
+  ],
+  [
+   69,
+   106,
+   "Imperatore salió más a principio de año. Hada es un lanzamiento de ahora, de diciembre. El perfume femenino y el perfume masculino. Estoy súper contento y orgulloso de estos dos perfumes que llevan mi firma, porque los saqué."
+  ],
+  [
+   153,
+   225,
+   "Son dos perfumones con un nivel de calidad de materias primas. Una locura, de verdad les digo, y el precio no tiene ningún sentido. Aprovechen. Son dos perfumones, de verdad lo digo, no es porque sean míos, en cuanto a calidad de materias primas, precio, calidad. Son dos tremendos perfumes, de verdad se los digo, no porque sean míos, en cuanto a calidad, materias primas, precio, no pueden dejar de probarlos y conocerlos."
+  ],
+  [
+   263,
+   267,
+   "y de verdad muy rico."
+  ],
+  [
+   279,
+   283,
+   "No esperaba tanto este perfume."
+  ],
+  [
+   306,
+   342,
+   "más intenso y más distinto a todo. Ninguno de estos dos tiene un parecido claro, los dos son muy ricos perfumes y la relación precio-calidad que tiene, de verdad que no tiene ningún sentido, sobre todo este."
+  ],
+  [
+   370,
+   402,
+   "increíble, limpia, fresca, juvenil. Es un perfume. Ay, es espectacular este perfume, soy hombre y me gusta usarlo y olerlo en los demás. Puesto número 7 para Bharara. Puesto número 7 para Bharara."
+  ],
+  [
+   413,
+   434,
+   "que es de los árabes un poquito más caros, más exclusivos. Se siente una calidad este perfume, gente, les digo, esto tiene"
+  ],
+  [
+   438,
+   456,
+   "Es una locura, es una locura Green Phantom. De verdad se los digo, no tiene ningún sentido este perfume,"
+  ],
+  [
+   491,
+   512,
+   "no le siento ni el olor a huevo ni nada de todas las cosas que dicen de este perfume. Me parece espectacular,"
+  ],
+  [
+   522,
+   529,
+   "tinta de iris, materias primas naturales, de locos,"
+  ],
+  [
+   556,
+   568,
+   "con lavanda intensa, aromática, masculino, nochero, salidor, llama la atención y proyecta muchísimo,"
+  ],
+  [
+   574,
+   574,
+   "Espectacular."
+  ],
+  [
+   596,
+   633,
+   "Es una locura, esta es la versión 2.0 de Libra. De vuelta, toda esta lista de perfumes son perfumes que sí o sí tienen que tener o tienen que probar porque son 10 de 10. Puesto número 4"
+  ],
+  [
+   649,
+   657,
+   "y no por ser más accesible tiene menos calidad."
+  ],
+  [
+   666,
+   691,
+   "es dulce, te tiene que gustar. Las notas intensas, dulces, especiado. Es una cosa espectacular, no se parece a nada, no es clon, no es imitación,"
+  ],
+  [
+   696,
+   719,
+   "Si te gustan los perfumes del estilo. Si te gustan los perfumes del estilo Most Wanted, esto lo tenés que tener sí o sí."
+  ],
+  [
+   755,
+   761,
+   "Esto es el perfume dulce, bolichero, juvenil."
+  ],
+  [
+   802,
+   803,
+   "Puesto número."
+  ],
+  [
+   811,
+   824,
+   "Este es un perfume elegante, del tipo de perfumes que me gustan a mí."
+  ],
+  [
+   831,
+   844,
+   "tiene una parte, bueno, ellos declaran narciso, yo lo huelo como iris, atalcado, elegante."
+  ],
+  [
+   855,
+   876,
+   "Y después se va poniendo más amaderado, más terroso, más seco, con el iris, más polvoso. Es una cosa espectacular este perfume."
+  ],
+  [
+   902,
+   916,
+   "para un evento, para estar en tu casa, para relajarte y para lo que quieras."
+  ],
+  [
+   928,
+   948,
+   "Si bien Andrés habló muy bien de este perfume, no está todo el mundo hypeándolo lo que para mí se merece."
+  ],
+  [
+   968,
+   980,
+   "Ya saben, si les gustó el video, denle like y síganme para que."
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -46.0,
+ "lead_in": 0.08,
+ "lead_out": 0.25,
+ "manual": {
+  "61": {
+   "out": 31.9,
+   "in": 38.133
+  },
+  "68": {
+   "out": 39.2,
+   "in": 52.9
+  },
+  "555": {
+   "out": 273.967,
+   "in": 280.1
+  },
+  "595": {
+   "out": 303.133,
+   "in": 332.167
+  },
+  "927": {
+   "out": 488.933,
+   "in": 495.0
+  },
+  "412": {
+   "out": 190.933,
+   "in": 199.7
+  }
+ }
+}

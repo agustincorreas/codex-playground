@@ -54,6 +54,10 @@ está en su `README.md`. Ahí el tema que suena en el crudo se conserva; la regl
   Navidad"), se corta la frase del audio (`drop` + `manual` en el `cfg.json`) y el dato correcto va escrito.
 - **Sin frase de cierre**: nada de placas tipo "Perfumazo." al final; queda publicitario. El video termina en su
   última palabra (no usar `end_plate`).
+- **Inserts filmados aparte** (close-up del frasco que él manda para meter mientras habla): `cutaway("ins1.mov", segundo_del_insert, t, t_out)`,
+  a pantalla completa, sin tarjetas ni medallones en ese tramo; el nombre va encima sin pisar el frasco. El archivo va en `dl/src/`.
+- **Tops con puestos**: `rank_title(t, t_out, "Puesto 7", "GREEN PHANTOM", "Bharara")`; se lee sobre camisas estampadas, donde el dorado de
+  `lockup` se pierde (`dark=True` sobre pared clara). Medallón a la derecha con `medal(..., right=True)` si él se inclina a la izquierda.
 - **Otros perfumes que nombra**: el frasco recortado sin fondo pasa por detrás de él (`flyby`, ~1,2 s para que se
   llegue a ver), **todos** los que nombra (inspiraciones, comparaciones), nunca fijo en pantalla. Imagen del sitio
   oficial de la marca o de Fragrantica (`fimgs.net/mdimg/perfume/375x500.<id>.jpg`), recortada con `work/cutout.py`.

@@ -170,6 +170,18 @@ def lockup(t, t_script, t_pill, t_out, main, script, pill_html, cx=410, top=1056
  </div>""", cls="lk")
     snd(t - 0.05, "whoosh_soft", -24.0, pre=0.22)
 
+def rank_title(t, t_out, pill, main, sub=None, cx=540, top=1365, w=900, size=122, dark=False):
+    """Name plate for tops, readable over a busy shirt: solid gold pill (Puesto N) + the name in ONE white heavy line (fitted to w) + optional
+    second line in white italic serif, over a soft dark halo. ~260 px tall. dark=True: black letters and no halo, for a light wall."""
+    ink, sh = ("var(--ink)", "none") if dark else ("#fff", "0 3px 4px rgba(0,0,0,.6),0 0 26px rgba(0,0,0,.55)")
+    t_out = out_on_cut(t_out, 0.18); o = dict(out=t_out, outanim="down", outdur=0.16)
+    s2 = f'<div {d(in_=t + 0.10, anim="up", dist=22, dur=0.28, **o)}><span style="display:inline-block;margin-top:2px;font:italic 400 70px/1.05 var(--serif);color:{ink};text-shadow:{sh}">{sub}</span></div>' if sub else ""
+    item(t - 0.04, t_out + 0.25, f"""<div class="abs" style="left:{_dx(cx)}px;top:{top}px;width:1080px;text-align:center;white-space:nowrap">
+      <div class="glow" style="{"display:none;" if dark else ""}width:1240px;height:560px;margin:-280px 0 0 -620px;background:radial-gradient(closest-side,rgba(0,0,0,.66),rgba(0,0,0,.44) 50%,rgba(0,0,0,0))" {d(in_=t - 0.02, anim="fade", dur=0.2, out=t_out, outanim="fade", outdur=0.16)}></div>
+      <div style="position:relative"><div {d(in_=t + 0.04, anim="pop", dur=0.30, **o)}><span style="display:inline-block;padding:9px 26px 10px;border-radius:999px;background:var(--gold);color:var(--ink);font:800 36px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase">{pill}</span></div>
+      <div {d(in_=t - 0.02, anim="up", dist=36, dur=0.30, **o)}><span data-fitw="{w}" data-fitmax="{size}" style="display:inline-block;margin-top:10px;font:900 {size}px/1 var(--sans);letter-spacing:-.03em;word-spacing:.12em;color:{ink};text-shadow:{sh}">{main}</span></div>{s2}</div></div>""", cls="kw")
+    LAYOUT.append(("rank title", round(t, 2), round(t_out, 2), main)); snd(t - 0.05, "whoosh_soft", -24.0, pre=0.22)
+
 def bottle_card(t, t_out, img, name, sub, snd_db=None):
     """A bottle cut-out with its name (e.g. the original of the line)."""
     card(t, t_out, f"""<div class="saga1"><img src="{asset(img)}" {d(in_=t + 0.08, anim="none", drift="0,-2,0.010")}>
@@ -187,12 +199,14 @@ def rating_card(t, t_out, value, votes, source="Fragrantica", snd_db=None):
     snd(t, "whoosh_short", CARD_SND - 1.5 if snd_db is None else snd_db, pre=0.16)
 
 MED = 190; TOP_M = 240; PITCH = 306      # medallions start a little higher than the cards (pictures, not text) so two fit above his shoulder
-def medal(img, kick, name, t, t_out, slot, pan=-0.3, sound="pop_soft"):
-    """Round note picture with a glass label (kicker: Salida / Corazón / Fondo). slot 0 = top, 1 = under it."""
+def medal(img, kick, name, t, t_out, slot, pan=-0.3, sound="pop_soft", right=False):
+    """Round note picture with a glass label (kicker: Salida / Corazón / Fondo). slot 0 = top, 1 = under it.
+    right=True: top-right instead, when he leans to the left and would hide it."""
     src = asset(img)
     if not src: return
     w = column(t, t_out, TOP_M + slot * PITCH, TOP_M + slot * PITCH + 290, w_max=300)
-    x = LEFT + 44 + max(0, (min(w, 270) - MED - 88) // 2); y = TOP_M   # the label under the medallion is 44 px wider on each side: it too stays inside the margin + slot * PITCH
+    x = LEFT + 44 + max(0, (min(w, 270) - MED - 88) // 2); y = TOP_M + slot * PITCH      # the label under the medallion is 44 px wider on each side: it too stays inside the margin
+    if right: x = W_ - LEFT - 44 - MED
     item(t - 0.08, t_out + 0.3, f"""<div class="abs medal" style="left:{x}px;top:{y}px" {d(in_=t - 0.05, anim="pop", dur=0.36, out=t_out, outanim="shrink", outdur=0.18)}>
         <img src="{src}" style="transform:scale(1.06)" {d(in_=t - 0.05, anim="none", drift="0,0,0.014")}></div>""", layer="back")
     item(t - 0.08, t_out + 0.3, f"""<div class="abs note-lab" style="left:{x - 44}px;top:{y + MED + 10}px;width:{MED + 88}px" {d(in_=t + 0.06, anim="up", dist=16, dur=0.3, out=t_out, outanim="fade", outdur=0.14)}>
@@ -378,6 +392,14 @@ def store_card(t, t_out, kicker, price, lines, t_price=None):
     snd(t, "whoosh_short", CARD_SND, pre=0.16)
     for _, ti in lines: snd(ti - 0.04, "tick", TICK_SND, pan=-0.3)
 
+def cutaway(file, src_in, t, t_out, push=0.04, snd_db=None):
+    """A close-up the owner filmed apart, FULL FRAME over the speech from t to t_out (the voice goes on). file: name inside dl/src; src_in: second of the
+    insert where it starts. Titles and captions stay on top; do not put cards or medals (back layer) in the same stretch. Hard cut in and out."""
+    CUTAWAYS.append({"file": f"{S}/dl/src/{file}", "src_in": src_in, "t0": round(t, 4), "t1": round(t_out, 4), "push": push})
+    CUTS[:] = [c for c in CUTS if not t + 0.02 < c < t_out - 0.02]        # the speech cuts under it are not visible: titles may stay across them
+    LAYOUT.append(("cutaway " + file, round(t, 2), round(t_out, 2), W_))
+    snd(t, "whoosh_soft", CARD_SND - 1.0 if snd_db is None else snd_db, pre=0.18)
+
 def behind(img, t, t_out, x=72, y=330, h=560, opacity=0.96):
     """A bottle cut-out that shows up BEHIND the speaker where he points ('this one, back here'): brief, no name on it."""
     src = asset(img)
@@ -480,15 +502,16 @@ def jump_cuts(t0, t1, frames, min_gap=1.2, max_gap=3.4):
 
 # ===================================================================================================================== TITLE PAIRINGS (version A)
 # Three pairings the owner chose from a reel (31/12/2026). Magari, Bootzy Condensed and Hopeless Romantic are paid fonts: free look-alikes stand in for them.
-def font_title(t, t_out, style, main, sub, y=430, color=None, t_sub=None, w=900):
+def font_title(t, t_out, style, main, sub, y=430, color=None, t_sub=None, w=900, h=380, glow=False):
     """Short title over the head, main word(s) + second line. style: "editorial" (tall high-contrast serif + spaced Raleway), "firma" (extra wide Syne with a
-    signature written over it), "gotica" (arched blackletter + heavy condensed line, small echoes at the sides). One style per video; color matches the perfume."""
+    signature written over it), "gotica" (arched blackletter + heavy condensed line, small echoes at the sides). One style per video; color matches the perfume.
+    h: tallest letter size (editorial). glow: soft dark halo behind it, for titles that sit on a light shirt instead of over the head."""
     t_sub = t + 0.18 if t_sub is None else t_sub; t_out = out_on_cut(t_out, 0.15); n = len(main)
     sh = "text-shadow:0 3px 5px rgba(0,0,0,.35),0 0 30px rgba(0,0,0,.35)"
     a = d(in_=t, anim="fade", dur=0.08, out=t_out, outanim="fade", outdur=0.12); b = d(in_=t_sub, anim="fade", dur=0.12, out=t_out, outanim="fade", outdur=0.12)
     if style == "editorial":
         c = color or "#CDFBDD"
-        html = f"""<div {a}><div style="display:inline-block;transform:scaleX(.62);margin:0 -40%"><span data-fitw="{w}" data-fitmax="380" style="display:inline-block;font:900 200px/.98 'Playfair Display',serif;text-transform:uppercase;letter-spacing:-.01em;color:{c};{sh}">{main}</span></div></div>
+        html = f"""<div {a}><div style="display:inline-block;transform:scaleX(.62);margin:0 -40%"><span data-fitw="{w}" data-fitmax="{h}" style="display:inline-block;font:900 200px/.98 'Playfair Display',serif;text-transform:uppercase;letter-spacing:-.01em;color:{c};{sh}">{main}</span></div></div>
           <div {b}><span style="display:inline-block;margin-top:14px;font:600 44px/1.2 Raleway,sans-serif;letter-spacing:.17em;padding-left:.17em;text-transform:uppercase;color:#fff;{sh}">{sub}</span></div>"""
     elif style == "firma":
         c = color or "#FF1A12"
@@ -500,5 +523,7 @@ def font_title(t, t_out, style, main, sub, y=430, color=None, t_sub=None, w=900)
         html = f"""<div {a}><svg width="1080" height="330" viewBox="0 0 1080 330" style="display:block;overflow:visible;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))"><path id="{k}" d="M 70 318 Q 540 170 1010 318" fill="none"/>
           <text data-fitw="{w}" data-fitmax="290" style="font:400 200px 'Pirata One',serif;fill:{c}" text-anchor="middle"><textPath href="#{k}" startOffset="50%">{main.upper()}</textPath></text></svg></div>
           <div style="display:flex;align-items:center;justify-content:center;gap:28px;margin-top:-34px" {b}>{echo}<span data-fitw="{int(w * .54)}" data-fitmax="110" style="display:inline-block;{cond};font-size:90px;line-height:1;{sh}">{sub}</span>{echo}</div>"""
-    item(t - 0.02, t_out + 0.2, f'<div class="abs" style="left:0;top:{y}px;width:1080px;text-align:center;white-space:nowrap">{html}</div>')
+    halo = f'<div class="glow" style="width:1300px;height:640px;margin:-320px 0 0 -650px;background:radial-gradient(closest-side,rgba(0,0,0,.62),rgba(0,0,0,.40) 50%,rgba(0,0,0,0))" {a}></div>' if glow else ""
+    html = f'<div style="position:relative">{html}</div>'
+    item(t - 0.02, t_out + 0.2, f'<div class="abs" style="left:0;top:{y}px;width:1080px;text-align:center;white-space:nowrap">{halo}{html}</div>')
     LAYOUT.append(("font title " + style, round(t, 2), round(t_out, 2), main)); snd(t, "pop_soft", CARD_SND - 1.0)

@@ -1,0 +1,9 @@
+{
+  "materia_prima": "https://fimgs.net/mdimg/sastojci/o.<id>.jpg (Fragrantica): vetiver 2, cedro 41, limon 77, rosa 105, anana 170, cereza 297, citricos 313, castana 578 -> assets/fragrantica/<id>.jpg",
+  "extra/feerie.png": "https://fimgs.net/mdimg/perfume/375x500.4077.jpg, recortada con cutout.py (Feerie EDP 2008)",
+  "extra/tsar.png": "https://fimgs.net/mdimg/perfume/375x500.1098.jpg, recortada con cutout.py (Tsar 1989)",
+  "stock/ya_mark.png": "logo oficial del sitio yasminaste.com.ar, pasado a blanco y sin la linea del nombre",
+  "flags/ar.png": "https://flagcdn.com/w320/ar.png (dominio publico)",
+  "inserts": {"ins1.mov": "IMG_8331.MOV del dueno (25,7 s)", "ins2.mov": "IMG_8332.MOV del dueno (6,8 s)"},
+  "crudos": "IMG_8327.MOV + IMG_8328.MOV, unidos en ese orden a 30 fps y 1620x2880 (src_scale 1.5)"
+}
