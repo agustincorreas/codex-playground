@@ -8,6 +8,7 @@ specs = [
  "Instrument+Serif:ital@0;1", "Playfair+Display:ital,wght@0,400..900;1,400..900", "Cormorant+Garamond:ital,wght@0,300..700;1,300..700",
  "Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900", "Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900",
  "DM+Serif+Display:ital@0;1", "Italiana", "Cormorant:ital,wght@0,300..700;1,300..700", "Syne:wght@400..800", "Unbounded:wght@300..900", "Bebas+Neue",
+ "Raleway:wght@400;600", "Pirata+One", "Whisper", "Archivo:wdth,wght@62..125,700..900",      # title pairings of version A (font_title)
 ]
 css_all = []
 for sp in specs:

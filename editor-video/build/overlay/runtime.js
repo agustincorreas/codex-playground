@@ -49,6 +49,13 @@
       let n = 0; while (el.getBoundingClientRect().width > 1000 && n++ < 40) shrink(el, 0.95);
       if (n) report.push('title shrunk: ' + el.textContent.trim().slice(0, 40));
     }
+    for (const el of document.querySelectorAll('[data-fitw]')) {   // titles set to an exact width, whatever the text (font_title)
+      const w = parseFloat(el.dataset.fitw), svg = el.namespaceURI.includes('svg');
+      for (let n = 0; n < 4; n++) {
+        const now = svg ? el.getComputedTextLength() : el.getBoundingClientRect().width;
+        const fs = Math.min(parseFloat(el.dataset.fitmax || 400), parseFloat(getComputedStyle(el).fontSize) * w / Math.max(1, now)); el.style.fontSize = fs.toFixed(2) + 'px';
+      }
+    }
     window.fitReport = report; return report;
   }
 

@@ -66,6 +66,12 @@ está en su `README.md`. Ahí el tema que suena en el crudo se conserva; la regl
 - **Siempre dos versiones, A y B, y nada más**: la A es para el feed y va primero (se edita, se verifica y se entrega antes de empezar
   la B, así el dueño la aprueba y la sube); la B es para reel de prueba. Nombres distintos en Drive
   ("editado A.mov", "editado B.mov") para que `--replace` no pise una con otra. (La C de Pazzaglia fue una excepción: solo si él la pide.)
+- **Títulos de la A con las tipografías que eligió el dueño** (31/12/2026, reel de @trainwithcharan): `font_title(t, t_out, estilo, principal, segunda)`,
+  arriba de la cabeza. Un estilo por video, alternando entre videos: `"editorial"` (serif alta con mucho contraste + Raleway espaciada), `"firma"`
+  (Syne ancha con una firma manuscrita encima), `"gotica"` (Pirata One en arco + condensada pesada). Se usan en el título del arranque y en los
+  nombres de perfumes, con textos cortos (hasta unos 14 caracteres el principal) y un color que combine con el perfume. Los subtítulos no cambian.
+  Magari, Bootzy Condensed y Hopeless Romantic son pagas: van Playfair Display angostada, Archivo condensada y Whisper, que son libres.
+  Si el dueño compra las originales, reemplazarlas en `font_title`. No van en la B.
 - **La B copia el estilo de edición de Senda Olfativa** (@sendaolfativa; pedido del dueño, 31/12/2026, para los videos que mande desde esa
   fecha; Pazzaglia queda como está). Leer `editor-video/videos/senda/ESTILO.md` y partir de `videos/senda/plan.py`: `--theme senda`,
   `SENDA_GRADE`, `CAP_CARD = True`, `jump_cuts`, `senda_tag` por cada perfume que nombra, `comment_card` solo con un comentario real,
