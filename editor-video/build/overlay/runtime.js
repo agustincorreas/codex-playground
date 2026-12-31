@@ -90,6 +90,7 @@
         case 'pop': { const e = E[k.ease || 'outBack'](u); op = clamp01(u * 3); sc = 0.82 + 0.18 * e; break; }
         case 'scale': { const e = E[k.ease || 'outQuart'](u); op = clamp01(u * 2.5); sc = 1.12 - 0.12 * e; blur = (1 - e) * 5; break; }
         case 'word': { const e = E[k.ease || 'outCubic'](u); op = clamp01(u * 1.6); ty = (1 - e) * 10; sc = 0.94 + 0.06 * e; break; }
+        case 'rise': { const e = E[k.ease || 'outBack'](clamp01(u)); ty = (1 - e) * k.dist; sc = 0.55 + 0.45 * Math.min(1.04, e); op = clamp01(u * 8); break; }   // comes out from behind a head (back layer)
         case 'grow': { sx = E[k.ease || 'inOut'](u); break; }
         case 'wipe': { const e = E[k.ease || 'outQuart'](u); clip = `inset(0 ${((1 - e) * 100).toFixed(2)}% 0 0)`; break; }
         case 'dash': { const e = E[k.ease || 'inOut'](u); if (k.dash) extra = 'd' + (k.dash[0] * (1 - k.dash[1] * e)).toFixed(2); break; }
@@ -105,6 +106,7 @@
         case 'cut': op = 0; break;
         case 'down': { const e = E.inCubic(v); op *= 1 - v; ty += e * 26; break; }
         case 'up': { const e = E.inCubic(v); op *= 1 - v; ty -= e * 26; break; }
+        case 'sink': { const e = E.inCubic(v); ty += e * k.dist; sc *= 1 - 0.45 * e; op *= v > 0.96 ? 0 : 1; break; }            // goes back behind the head
         case 'shrink': { const e = E.inCubic(v); op *= 1 - e; sc *= 1 - 0.14 * e; break; }
         case 'fade': default: op *= 1 - E.outCubic(v); break;
       }

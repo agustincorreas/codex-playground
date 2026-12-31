@@ -63,6 +63,19 @@ está en su `README.md`. Ahí el tema que suena en el crudo se conserva; la regl
   el nombre encima (`place_panel`; foto de Wikimedia Commons u otro stock libre, anotada en `assets.json`). No va
   como foto chica a un costado. Verificar que el país sea el correcto.
 - **Listas con checks**: un clic por cada ítem que se enciende (ya lo hacen `check_list` y `pros_cons`).
+- **Siempre dos versiones, A y B**: la A es para el feed y va primero (se edita, se verifica y se entrega antes de empezar
+  la B, así el dueño la aprueba y la sube); la B es para reel de prueba, con otro arranque. Nombres distintos en Drive
+  ("editado A.mov", "editado B.mov") para que `--replace` no pise una con otra.
+- **Hook con un blooper**: si en el crudo hay una risa o una equivocación graciosa que se entienda sola, puede abrir la versión de
+  **reel de prueba**: 3 a 4 segundos en **blanco y negro** (`BW = [0, corte]` en plan.py), corto y rematado con una risa
+  (`work/insert_seg.py` agrega un tramo sin palabras al EDL). La versión A del feed **arranca normal**, sin el error (en Pazzaglia el dueño
+  lo hizo sacar). En el cuerpo, las risas, equivocaciones y charla se sacan siempre.
+- **Colaboraciones (varias personas)**: cuando cada uno (también el dueño) empieza a hablar, sale de **atrás de su cabeza** una
+  tarjeta chica con foto de perfil, usuario, tilde de verificado y seguidores (`ig_card`; datos mirados en el perfil ese día,
+  tilde solo si la cuenta lo tiene). **Zoom a quien habla** (`frame_on`; con crudo 4K, decodificar a 1620x2880 y pasar
+  `--set src_scale=1.5` para que el acercamiento quede nítido) y plano entero cuando se habla de todos. Ejemplo completo:
+  `videos/pazzaglia/` (`common.py` tiene el cuerpo; `plan.py` es la A; `../pazzaglia-b` es la B que sube Jere, abre con él; `../pazzaglia-c` es la C, reel de
+  prueba de Agus). En una colaboración puede haber una versión de prueba por persona.
 
 ## Pasos
 1. **Bajar el crudo** (`https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t`) a `dl/src/raw.mov`.

@@ -411,3 +411,29 @@ def insert(imgs, t, t_out, cx=660, cy=1290, w=250, gap=24, sound="pop_soft", snd
           <img src="{src}" style="max-width:100%;max-height:100%;opacity:1 !important;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45)) drop-shadow(0 0 2px rgba(0,0,0,.35))" {d(in_=tk - 0.04, anim="none", drift="0,-6,0.05")}></div>""", cls="kw")
         if sound: snd(tk - 0.04, sound if k == 0 else "pop_high", POP_SND if snd_db is None else snd_db, pan=pan)
     LAYOUT.append(("insert", round(t, 2), round(t_out, 2), total))
+
+# ===================================================================================================================== COLLABS (several people on camera)
+VERIFIED = '<svg viewBox="0 0 40 40" width="{s}" height="{s}" style="flex:none"><path fill="#0095f6" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Z"/><path fill="#fff" d="m17.6 27.6-7.2-7.1 2.5-2.5 4.7 4.6 9.6-9.6 2.5 2.5z"/></svg>'
+def ig_card(t, t_out, photo, user, followers, cx, y, verified=True, dist=210, scale=1.0):
+    """Who is talking: a small account card (picture, user name, tick, followers) that comes out from BEHIND the speaker's head and goes back.
+    cx: centre of his head on screen; y: top of the card, so that its bottom edge sits just above the head. Data must be checked on the profile;
+    verified only if the account really carries the tick."""
+    src = asset(photo)
+    if not src: return
+    t_out = out_on_cut(t_out, 0.24); tick = VERIFIED.replace("{s}", "30") if verified else ""
+    item(t - 0.02, t_out + 0.3, f"""<div class="abs" style="left:{cx - 400:.0f}px;top:{y}px;width:800px;text-align:center"><div style="display:inline-block;transform-origin:50% 100%" {d(in_=t, anim="rise", dur=0.46, dist=float(dist), out=t_out, outanim="sink", outdur=0.24)}>
+      <div style="zoom:{scale};display:inline-flex;align-items:center;gap:18px;padding:14px 30px 14px 15px;border-radius:30px;background:rgba(11,14,19,.95);box-shadow:0 14px 34px rgba(0,0,0,.34),0 0 0 1.5px rgba(255,255,255,.14);text-align:left">
+        <div style="flex:none;width:92px;height:92px;border-radius:50%;padding:4px;box-sizing:border-box;background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#d62976,#fa7e1e,#feda75)"><img src="{src}" style="display:block;width:100%;height:100%;box-sizing:border-box;border-radius:50%;border:4px solid #0b0e13;object-fit:cover;opacity:1 !important"></div>
+        <div><div style="display:flex;align-items:center;gap:9px;font:800 35px/1.15 var(--sans);letter-spacing:-.01em;color:#fff;white-space:nowrap"><span>{user}</span>{tick}</div>
+          <div style="margin-top:4px;font:500 28px/1.15 var(--sans);color:rgba(255,255,255,.80);white-space:nowrap"><b style="font-weight:800;color:#fff">{followers}</b> seguidores</div></div></div></div></div>""", layer="back")
+    LAYOUT.append(("ig", round(t, 2), round(t_out, 2), user))
+    snd(t, "whoosh_short", CARD_SND - 1.0, pre=0.12); snd(t + 0.20, "pop_soft", POP_SND)
+
+def frame_on(t, x0, y0, s, push=0.0, t_end=None, ease="cut", dur=0.0):
+    """Reframe on one person: (x0, y0) = top-left corner of the crop in source pixels, s = zoom. push: slow extra zoom until t_end.
+    A hard cut by default; with dur, an eased move. Use with src_scale > 1 (4K footage) so the punch-in stays sharp."""
+    k = 1 - 1 / s if s > 1.0001 else 1.0
+    ax, ay = (x0 / k, y0 / k) if s > 1.0001 else (540.0, 960.0)
+    if dur: ZOOM.append({"t": round(t + dur, 4), "s": s, "ax": ax, "ay": ay, "ease": ease})
+    else: ZOOM.append({"t": round(t, 4), "s": s, "ax": ax, "ay": ay, "ease": "cut"})
+    if push and t_end: ZOOM.append({"t": round(t_end - 0.0005, 4), "s": s * (1 + push), "ax": ax, "ay": ay, "ease": "linear"})

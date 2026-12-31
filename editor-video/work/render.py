@@ -25,6 +25,8 @@ a = ap.parse_args()
 
 P = json.load(open(a.project))
 W, H, FPS = P["w"], P["h"], P["fps"]
+SK = float(P.get("src_scale", 1.0)); SW, SH = int(round(W * SK)), int(round(H * SK))     # source decoded above the output size (4K footage), so punch-ins keep real detail
+BW = P.get("bw")                             # [t0, t1] of the edit in black and white (blooper hook); graphics keep their colour
 segs = P["segments"]
 acc = [0.0]
 for s in segs: acc.append(acc[-1] + (s["out"] - s["in"]))
@@ -129,8 +131,15 @@ def compose(frame, k):
     zoomed = abs(s - 1.0) > 1e-4 or abs(cx - W / 2) > 0.01 or abs(cy - H / 2) > 0.01
     need_m = bool(manifest_b) and (has_back(k) or any(has_back(k + j) for j in range(1, 9)))
     msmall = matte_src(frame, k) if need_m else None                 # on the un-zoomed frame (also a few frames ahead, to warm the temporal state)
-    if zoomed:
-        frame = cv2.warpAffine(frame, affine(s, cx, cy), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    if SK != 1.0 and s >= 1.2:                                       # crop straight from the larger source
+        frame = cv2.warpAffine(frame, affine(s, cx, cy) @ np.diag([1 / SK, 1 / SK, 1.0]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    else:
+        if SK != 1.0: frame = cv2.resize(frame, (W, H), interpolation=cv2.INTER_AREA)
+        if zoomed: frame = cv2.warpAffine(frame, affine(s, cx, cy), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    if BW and BW[0] <= k / FPS < BW[1] - 1e-4:
+        g = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255.0
+        g = np.clip((g - 0.5) * 1.18 + 0.47, 0, 1)                  # a little more contrast: it must read as a deliberate look
+        frame = cv2.cvtColor((g * 255 + 0.5).astype(np.uint8), cv2.COLOR_GRAY2BGR)
     amt = P.get("sharpen", 0.0) * (1.5 if s > 1.04 else 1.0)       # a little more on punch-ins (the picture is scaled up there)
     if amt > 0:
         blur = cv2.GaussianBlur(frame, (5, 5), 1.0)
@@ -169,9 +178,9 @@ first_src = src_idx[k0]
 grade = P.get("grade") or "null"
 seek_frame = max(0, first_src - FPS)
 dec = ["ffmpeg", "-v", "fatal"] + (["-ss", f"{(seek_frame - 0.5) / FPS:.6f}"] if seek_frame > 0 else []) + ["-i", P["src"], "-an",
-       "-vf", f"scale={W}:{H}:in_color_matrix=bt709:in_range=tv:out_range=pc:flags=lanczos,format=gbrp,{'hflip,' if P.get('hflip') else ''}{grade},format=bgr24",
+       "-vf", f"scale={SW}:{SH}:in_color_matrix=bt709:in_range=tv:out_range=pc:flags=lanczos,format=gbrp,{'hflip,' if P.get('hflip') else ''}{grade},format=bgr24",
        "-f", "rawvideo", "-pix_fmt", "bgr24", "-vsync", "0", "-"]
-pd = subprocess.Popen(dec, stdout=subprocess.PIPE, bufsize=W * H * 3 * 4)
+pd = subprocess.Popen(dec, stdout=subprocess.PIPE, bufsize=SW * SH * 3 * 2)
 
 enc = None
 if not still_ks:
@@ -188,14 +197,14 @@ if not still_ks:
     cmd += ["-movflags", "+faststart", "-shortest", a.out]
     enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
 
-fsz = W * H * 3
+fsz = SW * SH * 3
 class Reader:
     """Sequential source-frame access with a one-frame look-ahead (needed to repair the exporter's periodic chroma glitch)."""
     def __init__(self, first): self.idx = first - 1; self.buf = {}
     def _read(self):
         b = pd.stdout.read(fsz)
         if len(b) < fsz: return False
-        self.idx += 1; self.buf[self.idx] = np.frombuffer(b, np.uint8).reshape(H, W, 3)
+        self.idx += 1; self.buf[self.idx] = np.frombuffer(b, np.uint8).reshape(SH, SW, 3)
         for old in [i for i in self.buf if i < self.idx - 3]: del self.buf[old]
         return True
     def get(self, f):
