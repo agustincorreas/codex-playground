@@ -66,8 +66,12 @@ está en su `README.md`. Ahí el tema que suena en el crudo se conserva; la regl
 - **Siempre dos versiones, A y B, y nada más**: la A es para el feed y va primero (se edita, se verifica y se entrega antes de empezar
   la B, así el dueño la aprueba y la sube); la B es para reel de prueba. Nombres distintos en Drive
   ("editado A.mov", "editado B.mov") para que `--replace` no pise una con otra. (La C de Pazzaglia fue una excepción: solo si él la pide.)
-- **Títulos de la A con las tipografías que eligió el dueño** (31/12/2026, reel de @trainwithcharan): `font_title(t, t_out, estilo, principal, segunda)`,
-  arriba de la cabeza. Un estilo por video, alternando entre videos: `"editorial"` (serif alta con mucho contraste + Raleway espaciada), `"firma"`
+- **Títulos de la A: ir intercalando** (pedido del dueño, 31/12/2026: que los videos no sean siempre iguales). Rotar entre los títulos de siempre
+  (`hook_tag`, `hook_swap`, `big_title`, `lockup`, `logo_title`, con las tipografías de los temas) y los nuevos de abajo; ninguno es obligatorio.
+  Antes de elegir, mirar qué título y qué tipografía llevaron las últimas A (`videos/*/plan.py`) y no repetir los de las dos últimas; entre las
+  opciones que quedan, la que mejor vaya con el perfume y el tono del video.
+- **Tipografías nuevas para sumar a esa rotación** (reel de @trainwithcharan que pasó el dueño): `font_title(t, t_out, estilo, principal, segunda)`,
+  arriba de la cabeza. Un estilo por video: `"editorial"` (serif alta con mucho contraste + Raleway espaciada), `"firma"`
   (Syne ancha con una firma manuscrita encima), `"gotica"` (Pirata One en arco + condensada pesada). Son para el **título del video**
   (pedido del dueño): no usarlas para los nombres de los perfumes, salvo algún caso puntual que lo justifique (los nombres van en las fichas
   de siempre). Textos cortos (hasta unos 14 caracteres el principal) y un color que combine con el perfume. Los subtítulos no cambian.
