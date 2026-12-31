@@ -68,8 +68,9 @@ está en su `README.md`. Ahí el tema que suena en el crudo se conserva; la regl
   ("editado A.mov", "editado B.mov") para que `--replace` no pise una con otra. (La C de Pazzaglia fue una excepción: solo si él la pide.)
 - **Títulos de la A con las tipografías que eligió el dueño** (31/12/2026, reel de @trainwithcharan): `font_title(t, t_out, estilo, principal, segunda)`,
   arriba de la cabeza. Un estilo por video, alternando entre videos: `"editorial"` (serif alta con mucho contraste + Raleway espaciada), `"firma"`
-  (Syne ancha con una firma manuscrita encima), `"gotica"` (Pirata One en arco + condensada pesada). Se usan en el título del arranque y en los
-  nombres de perfumes, con textos cortos (hasta unos 14 caracteres el principal) y un color que combine con el perfume. Los subtítulos no cambian.
+  (Syne ancha con una firma manuscrita encima), `"gotica"` (Pirata One en arco + condensada pesada). Son para el **título del video**
+  (pedido del dueño): no usarlas para los nombres de los perfumes, salvo algún caso puntual que lo justifique (los nombres van en las fichas
+  de siempre). Textos cortos (hasta unos 14 caracteres el principal) y un color que combine con el perfume. Los subtítulos no cambian.
   Magari, Bootzy Condensed y Hopeless Romantic son pagas: van Playfair Display angostada, Archivo condensada y Whisper, que son libres.
   Si el dueño compra las originales, reemplazarlas en `font_title`. No van en la B.
 - **La B copia el estilo de edición de Senda Olfativa** (@sendaolfativa; pedido del dueño, 31/12/2026, para los videos que mande desde esa
