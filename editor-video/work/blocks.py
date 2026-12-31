@@ -493,7 +493,7 @@ def font_title(t, t_out, style, main, sub, y=430, color=None, t_sub=None, w=900)
     elif style == "firma":
         c = color or "#FF1A12"
         html = f"""<div {a}><div style="display:inline-block;transform:scale(1.25,1.45)"><span data-fitw="{w}" data-fitmax="230" style="display:inline-block;font:800 120px/1 Syne,sans-serif;text-transform:uppercase;letter-spacing:-.03em;color:{c};{sh}">{main}</span></div></div>
-          <div {b}><span data-fitw="{int(w * .8)}" data-fitmax="190" style="display:inline-block;margin-top:-1.42em;font:400 150px/1 Whisper,cursive;-webkit-text-stroke:1.5px #fff;color:#fff;text-shadow:0 2px 5px rgba(0,0,0,.6)">{sub}</span></div>"""
+          <div {b}><span data-fitw="{int(w * .8)}" data-fitmax="190" style="display:inline-block;margin-top:-1.2em;position:relative;top:-30px;font:400 150px/1 Whisper,cursive;-webkit-text-stroke:1.5px #fff;color:#fff;text-shadow:0 2px 5px rgba(0,0,0,.6)">{sub}</span></div>"""
     else:
         c = color or "#FFD400"; k = f"arc{int(t * 1000)}"; cond = "font-family:Archivo,sans-serif;font-weight:900;font-stretch:62%;letter-spacing:-.045em;word-spacing:.14em;text-transform:uppercase;color:#fff"
         echo = f'<span style="{cond};font-size:26px;line-height:1;opacity:1">{sub}</span>' if len(sub) <= 18 else ""
