@@ -437,3 +437,43 @@ def frame_on(t, x0, y0, s, push=0.0, t_end=None, ease="cut", dur=0.0):
     if dur: ZOOM.append({"t": round(t + dur, 4), "s": s, "ax": ax, "ay": ay, "ease": ease})
     else: ZOOM.append({"t": round(t, 4), "s": s, "ax": ax, "ay": ay, "ease": "cut"})
     if push and t_end: ZOOM.append({"t": round(t_end - 0.0005, 4), "s": s * (1 + push), "ax": ax, "ay": ay, "ease": "linear"})
+
+# ===================================================================================================================== SENDA (version B, trial reel)
+# Editing grammar measured on @sendaolfativa (videos/senda/ESTILO.md): still framings that change with a hard cut, one tag for every perfume, no music.
+SENDA_GRADE = "curves=master='0/0 0.12/0.07 0.30/0.225 0.55/0.50 0.75/0.735 0.90/0.885 1/0.975',colorbalance=rs=.015:bs=.05:bm=.02,huesaturation=saturation=-0.05"
+def senda_tag(t, t_out, img, name, y=1575):
+    """The perfume he names: | NAME | on the left (opens from its centre, then the two bars grow) and the picture (bottle, or box + bottle) on the right."""
+    src = asset(img)
+    if not src: return
+    t_out = out_on_cut(t_out, 0.2); fs = 66 if max(len(x) for x in name.split("<br>")) <= 11 else 52
+    bar = f'<div style="width:9px;height:112px;background:#fff;box-shadow:3px 4px 0 rgba(0,0,0,.7),0 0 16px rgba(0,0,0,.45)" {d(in_=t + 0.42, anim="vwipe", dur=0.22, out=t_out, outanim="blur", outdur=0.2)}></div>'
+    item(t - 0.02, t_out + 0.25, f"""<div class="abs" style="left:150px;top:{y - 60}px;height:120px;width:390px;display:flex;align-items:center;justify-content:space-between">{bar}
+      <div style="font:400 {fs}px/1.02 var(--sans);text-transform:uppercase;text-align:center;color:#fff;text-shadow:3px 4px 0 rgba(0,0,0,.75),0 0 14px rgba(0,0,0,.55),0 0 34px rgba(0,0,0,.45);white-space:nowrap" {d(in_=t + 0.06, anim="cwipe", dur=0.45, out=t_out, outanim="blur", outdur=0.2)}>{name}</div>{bar}</div>
+      <div class="abs" style="left:580px;top:{y - 175}px;width:380px;height:350px;display:flex;align-items:center;justify-content:center" {d(in_=t, anim="fade", dur=0.36, ease="linear", out=t_out, outanim="blur", outdur=0.2)}><img src="{src}" style="max-width:100%;max-height:100%;opacity:1 !important;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))"></div>""")
+    LAYOUT.append(("senda tag", round(t, 2), round(t_out, 2), name)); snd(t, "whoosh_soft", CARD_SND - 1.0, pre=0.12)
+
+def comment_card(t, t_out, user, text, photo=None, y=1235, bottles=()):
+    """The follower's question that the video answers, up while he reads it (no captions meanwhile: HIDE those words or script them in [ ]).
+    Only REAL comments (text, user and picture as they are): never make one up. bottles: pictures of the perfumes the comment names, over the card."""
+    av = f'<img src="{asset(photo)}" style="width:104px;height:104px;border-radius:50%;object-fit:cover;flex:none;opacity:1 !important">' if photo else '<div style="width:104px;height:104px;border-radius:50%;flex:none;background:#3a3d45"></div>'
+    fl = "".join(f'<img src="{asset(b)}" style="height:210px;width:auto;opacity:1 !important" {d(in_=tb, anim="pop", dur=0.25, out=t_out, outanim="fade", outdur=0.2)}>' for b, tb in bottles)
+    if fl: item(t, t_out + 0.25, f'<div class="abs" style="left:140px;top:{y - 205}px;width:800px;display:flex;justify-content:center;gap:26px">{fl}</div>')
+    item(max(0, t), t_out + 0.25, f"""<div class="abs" style="left:140px;top:{y}px;width:800px;box-sizing:border-box;background:rgba(6,7,9,.95);border-radius:30px;padding:26px 30px;display:flex;gap:24px;align-items:center" {d(in_=max(0.0, t), anim="none" if t <= 0.05 else "fade", dur=0.12, out=t_out, outanim="fade", outdur=0.2)}>{av}
+      <div style="font:700 36px/1.28 'Inter Tight',sans-serif;color:#fff"><span style="font-weight:500;color:#aeb3bd">@{user.lstrip('@')}</span> {text}</div></div>""")
+
+def jump_cuts(t0, t1, frames, min_gap=1.2, max_gap=3.4):
+    """Still framings that change with a hard cut, on the real cuts and at the start of phrases, every 1.2-3.4 s. frames: [(x0, y0, zoom), ...] in rotation."""
+    marks = {round(c + 0.0005, 4) for c in CUTS if t0 + .05 < c < t1 - .3}; real = set(marks)
+    for a, b in zip(WORDS, WORDS[1:]):
+        if t0 + .05 < b["s"] < t1 - .5 and (a["sent"] != b["sent"] or a["w"][-1] in ".,;:?!"): marks.add(round(b["s"] - 0.04, 4))
+    ws = [w["s"] - 0.04 for w in WORDS if t0 < w["s"] < t1]; seq = [t0]
+    for m in sorted(marks):
+        while m - seq[-1] > max_gap:                                # nothing to hang the change on: use a word near 2.4 s
+            c = [w for w in ws if seq[-1] + min_gap < w < min(m - min_gap, seq[-1] + max_gap)]
+            if not c: break
+            seq.append(round(min(c, key=lambda w: abs(w - seq[-1] - 2.4)), 4))
+        if m in real or m - seq[-1] >= min_gap:
+            if m in real and len(seq) > 1 and m - seq[-1] < 0.5 and seq[-1] not in real: seq.pop()
+            seq.append(m)
+    for n, t in enumerate(seq): frame_on(t, *frames[n % len(frames)])
+    return seq

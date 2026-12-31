@@ -1,0 +1,8 @@
+/* Tema "senda" (versión B, reel de prueba): estilo de edición de @sendaolfativa medido sobre 14 videos (ver videos/senda/ESTILO.md).
+   Bebas Neue blanca en mayúsculas, sombra dura corta, una línea centrada debajo del mentón; sin color de acento ni recuadros. */
+:root { --white:#fff; --gold:#fff; --gold-cap:#fff; --gold-grad:linear-gradient(#fff,#fff); --ink:#0b0b0c; --sans:'Bebas Neue','Inter Tight',sans-serif; --serif:'Bebas Neue',sans-serif;
+  --cap-left:40px; --cap-width:1000px; --cap-top:1205px; --cap-box:92px; --cap-size:90px; --cap-weight:400; --cap-track:0; --cap-gap:.2em;
+  --cap-shadow:4px 5px 0 rgba(0,0,0,.72),0 0 14px rgba(0,0,0,.45); --em-shadow:var(--cap-shadow);
+  --kicker-size:24px; --glass-bg:rgba(6,7,9,.94); --glass-border:transparent; --radius:30px; --medal:190px; }
+.cap { text-transform:uppercase; }
+.kw-num { text-transform:uppercase; }

@@ -63,24 +63,26 @@ está en su `README.md`. Ahí el tema que suena en el crudo se conserva; la regl
   el nombre encima (`place_panel`; foto de Wikimedia Commons u otro stock libre, anotada en `assets.json`). No va
   como foto chica a un costado. Verificar que el país sea el correcto.
 - **Listas con checks**: un clic por cada ítem que se enciende (ya lo hacen `check_list` y `pros_cons`).
-- **Siempre dos versiones, A y B**: la A es para el feed y va primero (se edita, se verifica y se entrega antes de empezar
+- **Siempre dos versiones, A y B, y nada más**: la A es para el feed y va primero (se edita, se verifica y se entrega antes de empezar
   la B, así el dueño la aprueba y la sube); la B es para reel de prueba. Nombres distintos en Drive
-  ("editado A.mov", "editado B.mov") para que `--replace` no pise una con otra.
-- **La versión de prueba es otra edición, no la A con otro arranque** (pedido del dueño, 30/12/2026: si son casi iguales, el reel
-  de prueba no funciona bien). Cambiar todo esto: arranque y título, **orden de los tramos** (`work/reorder_edl.py`; que las frases
-  sigan teniendo sentido), largo, encuadres (más cerca o más abiertos), color, tema de subtítulos (`--theme boxes`: recuadros;
-  `--theme panel`: mayúsculas y panel de color), forma de mostrar los frascos, sonidos y cierre. Si hay dos versiones de prueba,
-  también distintas entre sí. Ejemplos: `videos/pazzaglia-b` y `videos/pazzaglia-c`. Para revisar el diseño antes de renderizar: `work/still.sh`.
-- **Hook con un blooper**: si en el crudo hay una risa o una equivocación graciosa que se entienda sola, puede abrir la versión de
-  **reel de prueba**: 3 a 4 segundos en **blanco y negro** (`BW = [0, corte]` en plan.py), corto y rematado con una risa
-  (`work/insert_seg.py` agrega un tramo sin palabras al EDL). La versión A del feed **arranca normal**, sin el error (en Pazzaglia el dueño
-  lo hizo sacar). En el cuerpo, las risas, equivocaciones y charla se sacan siempre.
+  ("editado A.mov", "editado B.mov") para que `--replace` no pise una con otra. (La C de Pazzaglia fue una excepción: solo si él la pide.)
+- **La B copia el estilo de edición de Senda Olfativa** (@sendaolfativa; pedido del dueño, 31/12/2026, para los videos que mande desde esa
+  fecha; Pazzaglia queda como está). Leer `editor-video/videos/senda/ESTILO.md` y partir de `videos/senda/plan.py`: `--theme senda`,
+  `SENDA_GRADE`, `CAP_CARD = True`, `jump_cuts`, `senda_tag` por cada perfume que nombra, `comment_card` solo con un comentario real,
+  `BW` para apartes graciosos, `GLITCH` entre el gancho y el video, sin placas ni tarjetas de las nuestras, sin música y sin cierre.
+  Se copia la manera de editar, nunca su nombre, logo, textos ni imágenes.
+- **La B es otra edición, no la A con otro arranque** (si son casi iguales, el reel de prueba no funciona bien): además del estilo,
+  cambiar el arranque y, si las frases siguen teniendo sentido, el **orden de los tramos** (`work/reorder_edl.py`) y el largo.
+  Para revisar el diseño antes de renderizar: `work/still.sh`.
+- **Risas y equivocaciones**: en la A se sacan siempre y el video **arranca normal** (en Pazzaglia el dueño hizo sacar el error). En la B,
+  si hay una graciosa que se entienda sola, puede quedar 2 a 4 segundos en **blanco y negro**, de gancho o en el medio
+  (`work/insert_seg.py` agrega un tramo sin palabras al EDL).
 - **Colaboraciones (varias personas)**: cuando cada uno (también el dueño) empieza a hablar, sale de **atrás de su cabeza** una
   tarjeta chica con foto de perfil, usuario, tilde de verificado y seguidores (`ig_card`; datos mirados en el perfil ese día,
   tilde solo si la cuenta lo tiene). **Zoom a quien habla** (`frame_on`; con crudo 4K, decodificar a 1620x2880 y pasar
   `--set src_scale=1.5` para que el acercamiento quede nítido) y plano entero cuando se habla de todos. Ejemplo completo:
   `videos/pazzaglia/` (`common.py` tiene el cuerpo; `plan.py` es la A; `../pazzaglia-b` es la B que sube Jere, abre con él; `../pazzaglia-c` es la C, reel de
-  prueba de Agus). En una colaboración puede haber una versión de prueba por persona.
+  prueba de Agus).
 
 ## Pasos
 1. **Bajar el crudo** (`https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t`) a `dl/src/raw.mov`.

@@ -27,6 +27,8 @@ P = json.load(open(a.project))
 W, H, FPS = P["w"], P["h"], P["fps"]
 SK = float(P.get("src_scale", 1.0)); SW, SH = int(round(W * SK)), int(round(H * SK))     # source decoded above the output size (4K footage), so punch-ins keep real detail
 BW = P.get("bw")                             # [t0, t1] of the edit in black and white (blooper hook); graphics keep their colour
+BWS = [] if not BW else ([BW] if not isinstance(BW[0], (list, tuple)) else BW)      # one range or several
+GL = [int(round(t * P["fps"])) for t in P.get("glitch") or []]                          # cuts with a digital glitch over them
 segs = P["segments"]
 acc = [0.0]
 for s in segs: acc.append(acc[-1] + (s["out"] - s["in"]))
@@ -136,7 +138,7 @@ def compose(frame, k):
     else:
         if SK != 1.0: frame = cv2.resize(frame, (W, H), interpolation=cv2.INTER_AREA)
         if zoomed: frame = cv2.warpAffine(frame, affine(s, cx, cy), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-    if BW and BW[0] <= k / FPS < BW[1] - 1e-4:
+    if any(a_ <= k / FPS < b_ - 1e-4 for a_, b_ in BWS):
         g = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255.0
         g = np.clip((g - 0.5) * 1.18 + 0.47, 0, 1)                  # a little more contrast: it must read as a deliberate look
         frame = cv2.cvtColor((g * 255 + 0.5).astype(np.uint8), cv2.COLOR_GRAY2BGR)
@@ -166,6 +168,21 @@ def compose(frame, k):
         frame = frame.copy() if not frame.flags.writeable else frame
         frame[y0:y1, x0:x1] = ((reg * (255 - al) + rgb * al + 127) // 255).astype(np.uint8)
     return frame
+
+def glitch(img, j):
+    """Digital glitch over a cut; j = frames from the cut (-3..1): colour blocks first, then torn horizontal bands and split channels."""
+    r = np.random.RandomState(911 + j); out = img.copy(); amp = {-3: .15, -2: .35, -1: .7, 0: 1.0, 1: .45}[j]
+    y = 0
+    while y < H:
+        h = int(r.randint(24, 190)); dx = int(r.uniform(-1, 1) * 150 * amp) if r.rand() < .35 + .5 * amp else 0
+        if dx: out[y:y + h] = np.roll(out[y:y + h], dx, axis=1)
+        y += h
+    s = int(4 + 20 * amp); out[:, :, 2] = np.roll(out[:, :, 2], s, axis=1); out[:, :, 0] = np.roll(out[:, :, 0], -s, axis=1)
+    for _ in range(int(3 + 5 * amp)):
+        x0, y0, w, h = r.randint(0, W - 200), r.randint(0, H - 200), r.randint(120, 520), r.randint(30, 150); c = r.randint(3)
+        b = out[y0:y0 + h, x0:x0 + w].astype(np.int16); b[:, :, c] += int(70 * amp); out[y0:y0 + h, x0:x0 + w] = np.clip(b, 0, 255).astype(np.uint8)
+    if j == 0: out = cv2.resize(cv2.resize(out, (W // 14, H // 14), interpolation=cv2.INTER_AREA), (W, H), interpolation=cv2.INTER_LINEAR) // 2 + out // 2
+    return out
 
 k0 = max(0, int(round(a.t0 * FPS))); k1 = N if a.t1 is None else min(N, int(round(a.t1 * FPS)))
 still_ks = None
@@ -242,6 +259,8 @@ for k in range(k0, k1):
         frame = fixed_frame(need); last_f = need
     if frame is None: raise SystemExit(f"decode ended early at output frame {k} (need src {need}, at {rd.idx})")
     out = compose(frame, k)
+    for g_ in GL:
+        if -3 <= k - g_ <= 1: out = glitch(out, k - g_)
     if still_ks is not None:
         cv2.imwrite(os.path.join(a.stills[0], f"still_{k / FPS:07.2f}.jpg"), out, [cv2.IMWRITE_JPEG_QUALITY, 92])
     else:

@@ -93,6 +93,8 @@
         case 'rise': { const e = E[k.ease || 'outBack'](clamp01(u)); ty = (1 - e) * k.dist; sc = 0.55 + 0.45 * Math.min(1.04, e); op = clamp01(u * 8); break; }   // comes out from behind a head (back layer)
         case 'grow': { sx = E[k.ease || 'inOut'](u); break; }
         case 'wipe': { const e = E[k.ease || 'outQuart'](u); clip = `inset(0 ${((1 - e) * 100).toFixed(2)}% 0 0)`; break; }
+        case 'cwipe': { const e = E[k.ease || 'outCubic'](u); const p = ((1 - e) * 50).toFixed(2); clip = `inset(-10% ${p}% -20% ${p}%)`; op = u > 0 ? 1 : 0; break; }    // opens from its centre (senda perfume tag)
+        case 'vwipe': { const e = E[k.ease || 'outCubic'](u); const p = ((1 - e) * 50).toFixed(2); clip = `inset(${p}% 0 ${p}% 0)`; op = u > 0 ? 1 : 0; break; }
         case 'dash': { const e = E[k.ease || 'inOut'](u); if (k.dash) extra = 'd' + (k.dash[0] * (1 - k.dash[1] * e)).toFixed(2); break; }
         case 'none': default: break;
       }
@@ -108,6 +110,7 @@
         case 'up': { const e = E.inCubic(v); op *= 1 - v; ty -= e * 26; break; }
         case 'sink': { const e = E.inCubic(v); ty += e * k.dist; sc *= 1 - 0.45 * e; op *= v > 0.96 ? 0 : 1; break; }            // goes back behind the head
         case 'shrink': { const e = E.inCubic(v); op *= 1 - e; sc *= 1 - 0.14 * e; break; }
+        case 'blur': op *= 1 - v; blur = Math.max(blur, 16 * v); break;
         case 'fade': default: op *= 1 - E.outCubic(v); break;
       }
     }

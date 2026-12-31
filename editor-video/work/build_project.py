@@ -49,7 +49,9 @@ HFLIP = True      # the source is a mirrored selfie (set HFLIP = False in plan.p
 END_HOLD, END_DIM = 0.45, 0.0     # no closing plate by default: the video ends on his last word (set 1.25 / 0.20 only if a plate is wanted)
 EMPH = set()      # words shown in the accent colour when captions are grouped automatically
 HIDE = {}         # {sentence: "phrase" or ["phrase", ...]}: spoken words covered by a title (no caption)
-BW = None         # [t0, t1] of the edit shown in black and white (blooper used as a hook)
+BW = None         # [t0, t1] (or a list of ranges) of the edit shown in black and white
+GLITCH = []       # cut times that get a digital glitch
+CAP_CARD = False  # True: the whole card lands at once, no animation, and stays until the next one (senda)
 CAP_DY = {}       # {sentence: px}: captions of that sentence move down (+) or up (-) so they never sit on the product, the box or a title
 exec(open(f"{VIDEO}/plan.py").read())
 # the picture holds on a clean frame under the end card, just after the last word has finished
@@ -125,6 +127,10 @@ def build_captions():
             cards.append(c)
         if k != len(ws): raise SystemExit(f"caption script for sentence {s} does not cover all words ({k}/{len(ws)})")
     cards.sort(key=lambda c: c["t0"])
+    if CAP_CARD:
+        for c in cards:
+            for w in c["words"]: w["t"] = c["t0"]; w["instant"] = True
+            c["t1"] = c["last_e"] + 0.9
     for c in cards:                                      # a card whose first word starts right after a hard cut must not show before it
         for cut in CUTS:
             if c["t0"] < cut + 0.004 < c["t0"] + 0.12 and c["last_e"] > cut + 0.05:
@@ -192,7 +198,7 @@ open(f"{OUT}/overlay/index.html", "w").write(page)
 ZOOM.sort(key=lambda z: z["t"])
 proj = {"src": f"{S}/dl/src/raw.mov", "fps": FPS, "w": 1080, "h": 1920, "segments": E["segments"], "duration": round(DUR, 4), "hflip": HFLIP,
         "freeze": {"at": round(FREEZE_AT, 4), "dim": float(OPT.get("end_dim", END_DIM))},
-        "zoom": ZOOM, "grade": OPT.get("grade", GRADE), "sharpen": float(OPT.get("sharpen", 0.25)), "chroma_defect_period": int(OPT.get("chroma_defect_period", 120)), "src_scale": float(OPT.get("src_scale", 1.0)), "bw": BW,
+        "zoom": ZOOM, "grade": OPT.get("grade", GRADE), "sharpen": float(OPT.get("sharpen", 0.25)), "chroma_defect_period": int(OPT.get("chroma_defect_period", 120)), "src_scale": float(OPT.get("src_scale", 1.0)), "bw": BW, "glitch": GLITCH,
         "matte_cache": f"{S}/build/matte_cache",
         "overlay_dir": f"{OUT}/ov_front", "overlay_back_dir": f"{OUT}/ov_back", "audio": f"{OUT}/audio/mix.wav",
         "audio_cfg": {"voice_chain": OPT.get("voice_chain", VOICE), "target_lufs": -14.0, "true_peak": -1.0, "sfx_dir": f"{S}/build/sfx", "end_fade_ms": 130, "pause_duck_soft_db": 4.0,
