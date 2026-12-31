@@ -38,35 +38,38 @@ def lineup(t, rows, y=330, h=300):
           <img src="{asset(img)}" style="height:{h}px;width:auto;opacity:1 !important;filter:drop-shadow(0 12px 20px rgba(0,0,0,.4))"></div>""", layer="back")
         snd(tn, "pop_soft", POP_SND)
 
-def body():
-    """Todo el cuerpo (igual en A y en B salvo el arranque)."""
-    t0 = next_cut(ts(4, "Tenemos") - 0.6) + 0.0005 if ts(4, "Tenemos") > 1 else 0.0
-    # ---- presentación
+def intro(t0):
     who(t0, AGUS, t_end=ts(4, "Lorenzo") - 0.05)
-    ig_card(ts(4, "Tenemos") + 0.02, ts(4, "Lorenzo") - 0.32, "ig/agus.png", "agus.correas", "351 mil", 540, 640, dist=230)
+    card_of("agus", ts(4, "Tenemos") + 0.02, ts(4, "Lorenzo") - 0.32)
     t = ts(4, "Lorenzo") - 0.05; wide(t, ts(5, "y de"))
     logo_title(t + 0.05, ts(5, "y de") - 0.25, "stock/logo_pazzaglia.png", w=330, top=330)
     who(ts(5, "y de"), AGUS, t_end=ts(6, "y") - 0.04)
     c = next_cut(ts(6, "marca")); wide(ts(6, "y") - 0.04, c)
-    # ---- Facu
-    t = c + 0.0005; k = next_cut(t); who(t, FACU, t_end=k)
-    ig_card(ts(19, "Bueno") - 0.05, k - 0.30, "ig/facu.png", "facusierra._", "241 mil", 345, 652, dist=230)
+    return c
+
+def facu(t):
+    k = next_cut(t); who(t, FACU, t_end=k)
+    card_of("facu", ts(19, "Bueno") - 0.05, k - 0.30)
     k2 = next_cut(k + 0.1); who(k + 0.0005, FACU, s=1.62, t_end=k2)
     pick(ts(20, "Sex") - 0.03, k2 - 0.23, "extra/sex-sea.png", "Sex-Sea", "N.º 3")
     k3 = ts(24, "Y") - 0.04; who(k2 + 0.0005, FACU, t_end=k3)
     pick(ts(22, "Ginfusion"), k3 - 0.24, "extra/gin-fusion.png", "Ginfusion", "N.º 2", [("fragrantica/limon.jpg", "Limón", ts(23, "limón")), ("fragrantica/menta.jpg", "Menta", ts(23, "mentita"))])
-    end = next_cut(ts(26, "vida")); t = ts(24, "Tropikalys"); k4 = ts(24, "el más", 0) - 0.04
+    end = next_cut(ts(26, "vida")); t = ts(24, "Tropikalys")
     who(k3, FACU, s=1.62, t_end=t - 0.05); who(t - 0.05, FACU, t_end=end)
     pick(t, end - 0.23, "extra/tropikalys-karma.png", "Tropikalys<br>Karma", "El favorito de Facu")
     for e in SFX:
-        if e["t"] > ts(24, "Tropikalys") - 0.2: e["k100"] -= 1.5      # acá la voz de Facu está más baja
-    # ---- Jere
-    t = end + 0.0005; k = next_cut(t); a = ts(36, "Si") - 0.05; b = ts(37, "Bastante") - 0.05
+        if ts(24, "Tropikalys") - 0.2 < e["t"] < end: e["k100"] -= 1.5      # acá la voz de Facu está más baja
+    return end
+
+def jere(t):
+    k = next_cut(t); a = ts(36, "Si") - 0.05; b = ts(37, "Bastante") - 0.05
     who(t, JERE, t_end=a); who(a, JERE, s=1.62, t_end=b); who(b, JERE, t_end=k)
-    ig_card(t + 0.05, ts(35, "Rhum") - 0.10, "ig/jere.png", "jeremiasperfumado", "184 mil", 740, 652, dist=230)
+    card_of("jere", t + 0.05, ts(35, "Rhum") - 0.10)
     pick(ts(35, "Rhum") + 0.10, b - 0.1, "extra/van-py-rhum.png", "Van Py<br>Rhum", "El favorito de Jere", [("fragrantica/vainilla.jpg", "Vainilla", ts(35, "vainilla"))])
-    # ---- Agus
-    t = k + 0.0005; k = next_cut(t); k2 = next_cut(k + .1); k3 = next_cut(k2 + .1)
+    return k
+
+def agus(t):
+    k = next_cut(t); k2 = next_cut(k + .1); k3 = next_cut(k2 + .1)
     who(t, AGUS, t_end=k); who(k + 0.0005, AGUS, s=1.62, t_end=k2)
     pick(ts(38, "Black"), ts(39, "bajó") - 0.1, "extra/black-sea.png", "Black Sea", "Su top 1 hasta ahora")
     f0 = ts(44, "Tiene") - 0.04; f1 = ts(46, "Eh") - 0.04; m = ts(42, "es") - 0.04
@@ -75,9 +78,20 @@ def body():
     who(f0, FACU, t_end=f1)
     k = next_cut(f1); k2 = next_cut(k + .1)
     who(f1, AGUS, t_end=k); who(k + 0.0005, AGUS, s=1.62, t_end=k2)
-    # ---- cierre
-    wide(k2 + 0.0005, DUR, 0.03)
-    lineup(k2, [("extra/tropikalys-karma.png", "", FACU, ts(55, "díganos")), ("extra/speachless.png", "", AGUS, ts(55, "ustedes")), ("extra/van-py-rhum.png", "", JERE, ts(55, "conocen"))], y=380)
+    return k2
+
+def cierre(t):
+    wide(t + 0.0005, DUR, 0.03)
+    lineup(t, [("extra/tropikalys-karma.png", "", FACU, ts(55, "díganos")), ("extra/speachless.png", "", AGUS, ts(55, "ustedes")), ("extra/van-py-rhum.png", "", JERE, ts(55, "conocen"))], y=380)
+
+CARDS = {"agus": ("ig/agus.png", "agus.correas", "351 mil", 540, 640), "facu": ("ig/facu.png", "facusierra._", "241 mil", 345, 652), "jere": ("ig/jere.png", "jeremiasperfumado", "184 mil", 740, 652)}
+def card_of(k, t, t_out):
+    ig_card(t, t_out, *CARDS[k], dist=230)
+
+def body():
+    """La versión A. Las de prueba (B, C) usan las mismas secciones en otro orden y con sus propios who / pick / lineup / card_of."""
+    c = intro(next_cut(ts(4, "Tenemos") - 0.6) + 0.0005 if ts(4, "Tenemos") > 1 else 0.0)
+    c = facu(c + 0.0005); c = jere(c + 0.0005); c = agus(c + 0.0005); cierre(c)
 
 CAP_BODY = {
  4: "tenemos enfrente | nuestro | toda~ la~ colección | de~ perfumes | [de Lorenzo Pazzaglia]",

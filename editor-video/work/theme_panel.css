@@ -1,0 +1,7 @@
+/* Tema "panel" (versiones de prueba): mayúsculas con contorno en Outfit, sin recuadro; las fichas van en un panel de color arriba. */
+:root { --white:#fff; --gold:#ffe14a; --gold-cap:#ffe14a; --gold-grad:linear-gradient(#ffe14a,#ffe14a); --ink:#0b0b0c; --sans:'Outfit','Inter',sans-serif; --serif:'Outfit',sans-serif;
+  --cap-left:50px; --cap-width:980px; --cap-top:1452px; --cap-box:122px; --cap-size:84px; --cap-weight:900; --cap-track:-0.005em; --cap-gap:0.22em;
+  --cap-shadow:0 5px 0 rgba(0,0,0,.55),0 8px 22px rgba(0,0,0,.5); --em-shadow:0 5px 0 rgba(0,0,0,.6),0 8px 22px rgba(0,0,0,.5);
+  --kicker-size:24px; --glass-bg:rgba(12,12,14,.86); --glass-border:rgba(255,255,255,.25); --radius:40px; --medal:190px; }
+.cap { text-transform:uppercase; -webkit-text-stroke:9px #0d0f14; paint-order:stroke fill; }
+.kw-num { font-weight:900; text-transform:uppercase; -webkit-text-stroke:0; }

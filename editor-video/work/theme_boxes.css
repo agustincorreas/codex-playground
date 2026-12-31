@@ -1,0 +1,9 @@
+/* Tema "boxes" (versiones de prueba): subtítulos en recuadro blanco con texto negro, acento naranja, títulos pesados sin serif. */
+:root { --white:#fff; --gold:#ff6a2b; --gold-cap:#fff; --gold-grad:linear-gradient(#fff,#fff); --ink:#0b0b0c; --sans:'Montserrat','Inter',sans-serif; --serif:'Montserrat',sans-serif;
+  --cap-left:60px; --cap-width:960px; --cap-top:1400px; --cap-box:104px; --cap-size:62px; --cap-weight:800; --cap-track:-0.02em; --cap-gap:0px; --cap-shadow:none; --em-shadow:none;
+  --kicker-size:24px; --glass-bg:rgba(12,12,14,.86); --glass-border:rgba(255,106,43,.6); --radius:14px; --medal:190px; }
+.cap { align-items:stretch; }
+.cap .w { background:#fff; color:#101114; padding:19px 13px 0; height:85px; margin:0 -1px; }
+.cap .w:first-child { border-radius:14px 0 0 14px; padding-left:24px; } .cap .w:last-child { border-radius:0 14px 14px 0; padding-right:24px; } .cap .w:only-child { border-radius:14px; }
+.cap .w.em { background:#ff6a2b; color:#fff; }
+.kw-num { font-weight:900; text-transform:uppercase; } .pill { border-radius:10px; background:#ff6a2b; border:0; }

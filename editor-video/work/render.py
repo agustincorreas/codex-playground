@@ -177,10 +177,12 @@ if a.stills:
 first_src = src_idx[k0]
 grade = P.get("grade") or "null"
 seek_frame = max(0, first_src - FPS)
-dec = ["ffmpeg", "-v", "fatal"] + (["-ss", f"{(seek_frame - 0.5) / FPS:.6f}"] if seek_frame > 0 else []) + ["-i", P["src"], "-an",
+def open_dec(seek_frame):
+    dec = ["ffmpeg", "-v", "fatal"] + (["-ss", f"{(seek_frame - 0.5) / FPS:.6f}"] if seek_frame > 0 else []) + ["-i", P["src"], "-an",
        "-vf", f"scale={SW}:{SH}:in_color_matrix=bt709:in_range=tv:out_range=pc:flags=lanczos,format=gbrp,{'hflip,' if P.get('hflip') else ''}{grade},format=bgr24",
        "-f", "rawvideo", "-pix_fmt", "bgr24", "-vsync", "0", "-"]
-pd = subprocess.Popen(dec, stdout=subprocess.PIPE, bufsize=SW * SH * 3 * 2)
+    return subprocess.Popen(dec, stdout=subprocess.PIPE, bufsize=SW * SH * 3 * 2)
+pd = open_dec(seek_frame)
 
 enc = None
 if not still_ks:
@@ -234,6 +236,8 @@ for k in range(k0, k1):
     if still_ks is not None and k not in still_ks:
         continue
     if need != last_f:
+        if need < rd.idx - 2 or need > rd.idx + 60:                          # segments may come in any order: jump instead of reading through
+            pd.kill(); pd.wait(); sf_ = max(0, need - FPS); pd = open_dec(sf_); rd = Reader(sf_)
         if DEFECT and need % DEFECT == 0 and need > 0: rd.get(need - 1)       # make sure the previous frame is buffered
         frame = fixed_frame(need); last_f = need
     if frame is None: raise SystemExit(f"decode ended early at output frame {k} (need src {need}, at {rd.idx})")
