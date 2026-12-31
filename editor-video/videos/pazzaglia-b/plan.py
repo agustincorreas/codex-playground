@@ -26,7 +26,7 @@ def pick(t, t_out, img, name, kick, notes=(), **_):
     item(t - 0.05, t_out + 0.3, f"""<div class="center" style="top:722px"><div style="display:inline-block;transform:rotate(-3deg)"><div {d(in_=t + 0.06, anim="pop", dur=0.30, out=t_out, outanim="shrink", outdur=0.16)}>
       <div style="display:inline-block;background:#ff6a2b;color:#fff;border-radius:10px 10px 0 0;padding:11px 22px 9px;font:800 28px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em">{kick}</div><br>
       <div style="display:inline-block;background:#101114;color:#fff;border-radius:14px;padding:16px 32px 20px;font:900 {82 if len(one) < 13 else 70}px/1 var(--sans);letter-spacing:-.03em;white-space:nowrap;box-shadow:0 16px 40px rgba(0,0,0,.4)">{one}</div></div></div></div>""")
-    LAYOUT.append(("pick B", round(t, 2), round(t_out, 2), one)); snd(t - 0.04, "whoosh_soft", CARD_SND, pre=0.2); snd(t + 0.1, "stamp", POP_SND - 2.5)
+    LAYOUT.append(("pick B", round(t, 2), round(t_out, 2), one)); snd(t - 0.04, "whoosh_soft", CARD_SND, pre=0.2); snd(t + 0.1, "stamp", POP_SND - 4.0)
 
 def lineup(t, rows, **_):
     names = ["Tropikalys<br>Karma", "Speachless", "Van Py<br>Rhum"]; who_ = ["Facu", "Agus", "Jere"]
