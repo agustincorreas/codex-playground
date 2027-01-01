@@ -59,11 +59,11 @@ def plan():
     a = ts(5, "Imperatore") - 0.04
     bars_name(a, next_cut(a) - 0.02, "Imperatore<br>y Hada", 1640, 84, 560)
     t = ts(11, "inspirado") - 0.04; TAGS.append((t, ts(11, "y este") - 0.1, 0)); senda_tag(t, ts(11, "y este") - 0.1, "extra/feerie.png", "Inspirado en<br>Féerie", y=1640)
-    t = ts(11, "inspirado", 1) - 0.04; TAGS.append((t, te(11, "Tsar") + 1.2, 0)); senda_tag(t, te(11, "Tsar") + 1.2, "extra/tsar.png", "Inspirado en<br>Tsar", y=1640)
+    t = ts(11, "inspirado", 1) - 0.04; TAGS.append((t, te(11, "Tsar") + 1.2, 0)); bars_name(t, te(11, "Tsar") + 1.2, "Inspirado en<br>Tsar", 1640, 84, 560)      # sin foto: taparía el frasco de Hada
     # los dos primeros, con los close-up filmados aparte
     cs = []
     def close_up(f, src, t0, t1): cutaway(f, src, t0, t1, push=0.0); cs.append((t0, t1))
-    t = ts(52, "1") - 0.04; close_up("ins1.mov", 0.0, t, ts(54, "es") - 0.05); bars_name(t, te(52, "Black") + 0.3, "1 Million<br>Black", 400, 112, 620, dark=True)
+    t = ts(52, "1") - 0.04; close_up("ins1.mov", 0.0, t, round(ts(54, "es") - LEAD + 0.034, 3)); bars_name(t, te(52, "Black") + 0.3, "1 Million<br>Black", 400, 112, 620, dark=True)
     close_up("ins1.mov", 20.7, ts(57, "es una") - 0.05, next_cut(ts(57, "perfume")) + 0.002)
     t = ts(59, "Givenchy") - 0.04; c_ = next_cut(t) + 0.002
     close_up("ins2.mov", 2.3, t, t + 1.55); close_up("ins1.mov", 5.8, t + 1.55, c_)
