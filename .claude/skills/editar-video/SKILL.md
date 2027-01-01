@@ -18,6 +18,9 @@ abierta sobre ese repositorio, usar `~/Documents/codex-playground` (clonarlo de 
 si no existe, y hacer `git pull` si existe) y trabajar con `~/Documents/codex-playground/editor-video`. No pedirle al
 dueño que lo haga: resolverlo solo.
 
+## Cata de bebidas (whisky y similares)
+No llevan el estilo de los perfumes: usar el **estilo cata**, descrito en `editor-video/videos/la-alazana/ESTILO.md`.
+
 ## Videos de música (discos, vinilos, canciones)
 No llevan el estilo de los perfumes: usar el **estilo vinilo** de `editor-video/vinilo/` y seguir el criterio del dueño que
 está en su `README.md`. Ahí el tema que suena en el crudo se conserva; la regla «sin música» es para no agregarla.

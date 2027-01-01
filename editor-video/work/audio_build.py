@@ -79,6 +79,7 @@ if W and duck_db > 0:
         lim_b = int(min(total, (w["e"] + 0.60) * SR))
         while b < lim_b and lev[b] > TAIL_THR: b += hop
         keep[a:b] = True
+    for a_, b_ in A.get("keep", []): keep[int(a_ * SR):int(b_ * SR)] = True      # real sounds worth hearing (a cork, a pour): edit-time ranges that are never ducked
     g = np.where(keep, 1.0, 10 ** (-duck_db / 20))
     # a gap that never falls silent (a hum or a held sound running into the next word) only gets a shallow dip: no audible pumping
     ws = sorted(W, key=lambda w: w["s"]); need = int(0.04 * SR)
