@@ -1,0 +1,111 @@
+{
+ "drop": [
+  [
+   45,
+   64,
+   "no está declarado el perfumista"
+  ],
+  [
+   70,
+   121,
+   "ya los probé / esperé / no vi reseñas"
+  ],
+  [
+   122,
+   123,
+   "'vamos primero' repetido"
+  ],
+  [
+   131,
+   165,
+   "60 ml, este va acá, decant, ya lo conozco mejor"
+  ],
+  [
+   201,
+   228,
+   "masculino no agresivo / seductor (repite 'para citas')"
+  ],
+  [
+   267,
+   310,
+   "me da esa vibra / si yo fuese mujer / es lo único"
+  ],
+  [
+   317,
+   321,
+   "'más recientemente, el año pasado' (se corrige)"
+  ],
+  [
+   336,
+   346,
+   "un aceitoso / les voy a decir una cosa"
+  ],
+  [
+   395,
+   467,
+   "atractivo dulce... / me encantan / 1er 'me quedo con el Elixir' / riquísimos, vibra similar / ideales para citas"
+  ],
+  [
+   468,
+   468,
+   "Digo,"
+  ],
+  [
+   504,
+   504,
+   "'una,' (se corrige)"
+  ],
+  [
+   515,
+   520,
+   "tremendas joyas"
+  ],
+  [
+   559,
+   580,
+   "más oscuro y ambarado (repite) / tremendos perfumes / déjenme en comentarios (repite)"
+  ],
+  [
+   593,
+   613,
+   "punto importante / recomendables si te gusta ese estilo"
+  ],
+  [
+   370,
+   375,
+   "un poquito más profundo, más elegante"
+  ]
+ ],
+ "pause": {
+  "sentence": 0.24,
+  "clause": 0.17,
+  "inner": 0.12
+ },
+ "min_removal": 0.24,
+ "tail_share": 0.58,
+ "thr_db": -46.0,
+ "lead_in": 0.1,
+ "lead_out": 0.45,
+ "manual": {
+  "316": {
+   "out": 154.9,
+   "in": 156.8667
+  },
+  "329": {
+   "out": 158.95,
+   "in": 175.5333
+  },
+  "394": {
+   "out": 221.0667,
+   "in": 253.0333
+  },
+  "558": {
+   "out": 286.6,
+   "in": 292.8333
+  },
+  "592": {
+   "out": 297.5333,
+   "in": 303.0667
+  }
+ }
+}

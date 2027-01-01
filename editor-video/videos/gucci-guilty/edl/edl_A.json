@@ -1,0 +1,3776 @@
+{
+ "junctions": [
+  {
+   "wi": 22,
+   "after": "Guilty,",
+   "before": "Elixir",
+   "kind": "clause",
+   "q0": 7.807,
+   "q1": 7.913,
+   "silence": 0.105
+  },
+  {
+   "wi": 29,
+   "after": "Parfum.",
+   "before": "Este",
+   "kind": "sentence",
+   "q0": 10.062,
+   "q1": 10.582,
+   "silence": 0.52
+  },
+  {
+   "wi": 34,
+   "after": "2023,",
+   "before": "hecho",
+   "kind": "clause",
+   "q0": 12.388,
+   "q1": 12.487,
+   "silence": 0.1
+  },
+  {
+   "wi": 174,
+   "after": "encanta.",
+   "before": "Tiene",
+   "kind": "sentence",
+   "q0": 91.358,
+   "q1": 94.353,
+   "silence": 2.995
+  },
+  {
+   "wi": 177,
+   "after": "combinación",
+   "before": "fresca,",
+   "kind": "inner",
+   "q0": 95.393,
+   "q1": 96.058,
+   "silence": 0.665
+  },
+  {
+   "wi": 178,
+   "after": "fresca,",
+   "before": "con",
+   "kind": "clause",
+   "q0": 96.718,
+   "q1": 96.907,
+   "silence": 0.19
+  },
+  {
+   "wi": 184,
+   "after": "blancas,",
+   "before": "iris,",
+   "kind": "clause",
+   "q0": 98.938,
+   "q1": 99.403,
+   "silence": 0.465
+  },
+  {
+   "wi": 191,
+   "after": "floral",
+   "before": "atalcado,",
+   "kind": "inner",
+   "q0": 101.273,
+   "q1": 101.297,
+   "silence": 0.025
+  },
+  {
+   "wi": 192,
+   "after": "atalcado,",
+   "before": "elegante,",
+   "kind": "clause",
+   "q0": 102.133,
+   "q1": 102.213,
+   "silence": 0.08
+  },
+  {
+   "wi": 194,
+   "after": "limpio,",
+   "before": "y",
+   "kind": "clause",
+   "q0": 103.533,
+   "q1": 104.318,
+   "silence": 0.785
+  },
+  {
+   "wi": 197,
+   "after": "base",
+   "before": "dulcecita,",
+   "kind": "inner",
+   "q0": 105.083,
+   "q1": 105.588,
+   "silence": 0.505
+  },
+  {
+   "wi": 199,
+   "after": "avainillada,",
+   "before": "ambarada.",
+   "kind": "clause",
+   "q0": 107.288,
+   "q1": 108.663,
+   "silence": 1.375
+  },
+  {
+   "wi": 230,
+   "after": "es,",
+   "before": "para",
+   "kind": "clause",
+   "q0": 122.638,
+   "q1": 122.743,
+   "silence": 0.105
+  },
+  {
+   "wi": 232,
+   "after": "mí,",
+   "before": "el",
+   "kind": "clause",
+   "q0": 123.023,
+   "q1": 123.268,
+   "silence": 0.245
+  },
+  {
+   "wi": 233,
+   "after": "el",
+   "before": "perfume",
+   "kind": "inner",
+   "q0": 123.573,
+   "q1": 123.788,
+   "silence": 0.215
+  },
+  {
+   "wi": 238,
+   "after": "citas.",
+   "before": "Porque",
+   "kind": "sentence",
+   "q0": 125.273,
+   "q1": 127.613,
+   "silence": 2.34
+  },
+  {
+   "wi": 239,
+   "after": "Porque",
+   "before": "declara",
+   "kind": "inner",
+   "q0": 128.072,
+   "q1": 128.947,
+   "silence": 0.875
+  },
+  {
+   "wi": 254,
+   "after": "che,",
+   "before": "cómo",
+   "kind": "clause",
+   "q0": 133.532,
+   "q1": 134.222,
+   "silence": 0.69
+  },
+  {
+   "wi": 256,
+   "after": "huele",
+   "before": "este",
+   "kind": "inner",
+   "q0": 134.653,
+   "q1": 134.722,
+   "silence": 0.07
+  },
+  {
+   "wi": 259,
+   "after": "Yo",
+   "before": "tengo",
+   "kind": "inner",
+   "q0": 135.403,
+   "q1": 135.852,
+   "silence": 0.45
+  },
+  {
+   "wi": 349,
+   "after": "Absolu,",
+   "before": "es",
+   "kind": "clause",
+   "q0": 203.803,
+   "q1": 204.147,
+   "silence": 0.345
+  },
+  {
+   "wi": 352,
+   "after": "Elixir,",
+   "before": "pero",
+   "kind": "clause",
+   "q0": 204.942,
+   "q1": 205.697,
+   "silence": 0.755
+  },
+  {
+   "wi": 356,
+   "after": "agregado",
+   "before": "de",
+   "kind": "inner",
+   "q0": 206.618,
+   "q1": 207.352,
+   "silence": 0.735
+  },
+  {
+   "wi": 358,
+   "after": "ron",
+   "before": "y",
+   "kind": "inner",
+   "q0": 208.002,
+   "q1": 208.362,
+   "silence": 0.36
+  },
+  {
+   "wi": 384,
+   "after": "mucho,",
+   "before": "sino",
+   "kind": "clause",
+   "q0": 218.472,
+   "q1": 218.683,
+   "silence": 0.21
+  },
+  {
+   "wi": 470,
+   "after": "usar",
+   "before": "un",
+   "kind": "inner",
+   "q0": 253.727,
+   "q1": 253.852,
+   "silence": 0.125
+  },
+  {
+   "wi": 476,
+   "after": "Wanted",
+   "before": "o",
+   "kind": "inner",
+   "q0": 255.692,
+   "q1": 255.952,
+   "silence": 0.26
+  },
+  {
+   "wi": 477,
+   "after": "o",
+   "before": "un",
+   "kind": "inner",
+   "q0": 256.462,
+   "q1": 256.577,
+   "silence": 0.115
+  },
+  {
+   "wi": 481,
+   "after": "You",
+   "before": "para",
+   "kind": "inner",
+   "q0": 257.812,
+   "q1": 258.433,
+   "silence": 0.62
+  },
+  {
+   "wi": 500,
+   "after": "perfumes,",
+   "before": "si",
+   "kind": "clause",
+   "q0": 263.178,
+   "q1": 263.618,
+   "silence": 0.44
+  },
+  {
+   "wi": 502,
+   "after": "querés",
+   "before": "proyectar",
+   "kind": "inner",
+   "q0": 264.103,
+   "q1": 265.303,
+   "silence": 1.2
+  },
+  {
+   "wi": 531,
+   "after": "Absolu,",
+   "before": "pero",
+   "kind": "clause",
+   "q0": 275.967,
+   "q1": 276.452,
+   "silence": 0.485
+  },
+  {
+   "wi": 532,
+   "after": "pero",
+   "before": "están",
+   "kind": "inner",
+   "q0": 277.243,
+   "q1": 277.548,
+   "silence": 0.305
+  },
+  {
+   "wi": 534,
+   "after": "impresionantes",
+   "before": "ambos.",
+   "kind": "inner",
+   "q0": 278.442,
+   "q1": 278.707,
+   "silence": 0.265
+  },
+  {
+   "wi": 535,
+   "after": "ambos.",
+   "before": "Este",
+   "kind": "sentence",
+   "q0": 279.098,
+   "q1": 280.623,
+   "silence": 1.525
+  },
+  {
+   "wi": 536,
+   "after": "Este",
+   "before": "me",
+   "kind": "inner",
+   "q0": 281.108,
+   "q1": 281.222,
+   "silence": 0.115
+  },
+  {
+   "wi": 548,
+   "after": "Amouage,",
+   "before": "que",
+   "kind": "clause",
+   "q0": 283.587,
+   "q1": 284.043,
+   "silence": 0.455
+  },
+  {
+   "wi": 585,
+   "after": "que",
+   "before": "están",
+   "kind": "inner",
+   "q0": 293.848,
+   "q1": 293.957,
+   "silence": 0.11
+  },
+  {
+   "wi": 586,
+   "after": "están",
+   "before": "bastante",
+   "kind": "inner",
+   "q0": 294.178,
+   "q1": 294.517,
+   "silence": 0.34
+  },
+  {
+   "wi": 588,
+   "after": "infravalorados.",
+   "before": "También",
+   "kind": "sentence",
+   "q0": 295.848,
+   "q1": 296.252,
+   "silence": 0.405
+  }
+ ],
+ "segments": [
+  {
+   "in": 0.8,
+   "out": 10.2
+  },
+  {
+   "in": 10.4667,
+   "out": 15.6667
+  },
+  {
+   "in": 20.5667,
+   "out": 21.6
+  },
+  {
+   "in": 42.6,
+   "out": 44.4333
+  },
+  {
+   "in": 89.7333,
+   "out": 91.5
+  },
+  {
+   "in": 94.2667,
+   "out": 95.4667
+  },
+  {
+   "in": 96.0,
+   "out": 99.0333
+  },
+  {
+   "in": 99.3333,
+   "out": 103.6333
+  },
+  {
+   "in": 104.2333,
+   "out": 105.1667
+  },
+  {
+   "in": 105.5333,
+   "out": 107.4
+  },
+  {
+   "in": 108.6,
+   "out": 109.5667
+  },
+  {
+   "in": 122.2333,
+   "out": 125.4
+  },
+  {
+   "in": 127.5,
+   "out": 128.1333
+  },
+  {
+   "in": 128.9,
+   "out": 133.6333
+  },
+  {
+   "in": 134.1667,
+   "out": 135.4667
+  },
+  {
+   "in": 135.8,
+   "out": 137.5667
+  },
+  {
+   "in": 153.4667,
+   "out": 154.9
+  },
+  {
+   "in": 156.8667,
+   "out": 158.9333
+  },
+  {
+   "in": 175.5333,
+   "out": 177.0667
+  },
+  {
+   "in": 202.8333,
+   "out": 205.0333
+  },
+  {
+   "in": 205.6333,
+   "out": 206.7
+  },
+  {
+   "in": 207.3,
+   "out": 212.3
+  },
+  {
+   "in": 216.1667,
+   "out": 221.0667
+  },
+  {
+   "in": 253.0333,
+   "out": 257.8667
+  },
+  {
+   "in": 258.3667,
+   "out": 263.2667
+  },
+  {
+   "in": 263.5333,
+   "out": 264.1667
+  },
+  {
+   "in": 265.2667,
+   "out": 266.0667
+  },
+  {
+   "in": 268.4667,
+   "out": 271.4333
+  },
+  {
+   "in": 273.3667,
+   "out": 276.0667
+  },
+  {
+   "in": 276.3667,
+   "out": 279.2333
+  },
+  {
+   "in": 280.5333,
+   "out": 283.7
+  },
+  {
+   "in": 283.9667,
+   "out": 286.6
+  },
+  {
+   "in": 292.8333,
+   "out": 297.5333
+  },
+  {
+   "in": 303.0667,
+   "out": 305.7667
+  }
+ ],
+ "duration": 94.233,
+ "cuts": [
+  {
+   "type": "pause",
+   "kind": "sentence",
+   "silence": 0.52,
+   "kept": 0.24,
+   "after": "Parfum.",
+   "before": "Este",
+   "wi": 29,
+   "wj": 30,
+   "cut_out": 10.2,
+   "cut_in": 10.467,
+   "removed": 0.267,
+   "out_time": 9.4
+  },
+  {
+   "type": "content",
+   "kind": "sentence",
+   "kept": 0.24,
+   "sil_a": 0.41,
+   "sil_b": 0.55,
+   "after": "2025.",
+   "before": "Voy",
+   "dropped": "No está declarado el perfumista, si alguno sabe quién es el perfumista de este, me lo pone en los comentarios.",
+   "wi": 44,
+   "wj": 65,
+   "cut_out": 15.667,
+   "cut_in": 20.567,
+   "removed": 4.9,
+   "out_time": 14.6
+  },
+  {
+   "type": "content",
+   "kind": "sentence",
+   "kept": 0.24,
+   "sil_a": 0.83,
+   "sil_b": 0.24,
+   "after": "dos.",
+   "before": "vamos",
+   "dropped": "Ya los probé una vez brevemente en el free shop, y los dos me gustaron. Esperé hasta este momento para poder abrirlos a los dos juntos, hacer la comparativa y contarles de qué se trata en mi opinión, ya que no he visto muchas reseñas ni muchas opiniones de estos dos perfumes. Vamos primero,",
+   "wi": 69,
+   "wj": 124,
+   "cut_out": 21.6,
+   "cut_in": 42.6,
+   "removed": 21.0,
+   "out_time": 15.633
+  },
+  {
+   "type": "content",
+   "kind": "sentence",
+   "kept": 0.24,
+   "sil_a": 20.115,
+   "sil_b": 0.79,
+   "after": "Elixir.",
+   "before": "Y",
+   "dropped": "Estos son 60 mililitros, no sé si es la única presentación que traen. Este va acá. Este lo conozco bien porque lo tuve en un decant, en realidad. Este ya lo conozco un poco mejor.",
+   "wi": 130,
+   "wj": 166,
+   "cut_out": 44.433,
+   "cut_in": 89.733,
+   "removed": 45.3,
+   "out_time": 17.467
+  },
+  {
+   "type": "pause",
+   "kind": "sentence",
+   "silence": 2.995,
+   "kept": 0.24,
+   "after": "encanta.",
+   "before": "Tiene",
+   "wi": 174,
+   "wj": 175,
+   "cut_out": 91.5,
+   "cut_in": 94.267,
+   "removed": 2.767,
+   "out_time": 19.233
+  },
+  {
+   "type": "pause",
+   "kind": "inner",
+   "silence": 0.665,
+   "kept": 0.12,
+   "after": "combinación",
+   "before": "fresca,",
+   "wi": 177,
+   "wj": 178,
+   "cut_out": 95.467,
+   "cut_in": 96.0,
+   "removed": 0.533,
+   "out_time": 20.433
+  },
+  {
+   "type": "pause",
+   "kind": "clause",
+   "silence": 0.465,
+   "kept": 0.17,
+   "after": "blancas,",
+   "before": "iris,",
+   "wi": 184,
+   "wj": 185,
+   "cut_out": 99.033,
+   "cut_in": 99.333,
+   "removed": 0.3,
+   "out_time": 23.467
+  },
+  {
+   "type": "pause",
+   "kind": "clause",
+   "silence": 0.785,
+   "kept": 0.17,
+   "after": "limpio,",
+   "before": "y",
+   "wi": 194,
+   "wj": 195,
+   "cut_out": 103.633,
+   "cut_in": 104.233,
+   "removed": 0.6,
+   "out_time": 27.767
+  },
+  {
+   "type": "pause",
+   "kind": "inner",
+   "silence": 0.505,
+   "kept": 0.12,
+   "after": "base",
+   "before": "dulcecita,",
+   "wi": 197,
+   "wj": 198,
+   "cut_out": 105.167,
+   "cut_in": 105.533,
+   "removed": 0.367,
+   "out_time": 28.7
+  },
+  {
+   "type": "pause",
+   "kind": "clause",
+   "silence": 1.375,
+   "kept": 0.17,
+   "after": "avainillada,",
+   "before": "ambarada.",
+   "wi": 199,
+   "wj": 200,
+   "cut_out": 107.4,
+   "cut_in": 108.6,
+   "removed": 1.2,
+   "out_time": 30.567
+  },
+  {
+   "type": "content",
+   "kind": "sentence",
+   "kept": 0.24,
+   "sil_a": 0.535,
+   "sil_b": 0.455,
+   "after": "ambarada.",
+   "before": "Este",
+   "dropped": "Es un perfume masculino, pero es una masculinidad atractiva y elegante, no muy agresiva, no muy ruda. Es un perfume seductor que lo recomendaría muchísimo, muchísimo para citas.",
+   "wi": 200,
+   "wj": 229,
+   "cut_out": 109.567,
+   "cut_in": 122.233,
+   "removed": 12.667,
+   "out_time": 31.533
+  },
+  {
+   "type": "pause",
+   "kind": "sentence",
+   "silence": 2.34,
+   "kept": 0.24,
+   "after": "citas.",
+   "before": "Porque",
+   "wi": 238,
+   "wj": 239,
+   "cut_out": 125.4,
+   "cut_in": 127.5,
+   "removed": 2.1,
+   "out_time": 34.7
+  },
+  {
+   "type": "pause",
+   "kind": "inner",
+   "silence": 0.875,
+   "kept": 0.12,
+   "after": "Porque",
+   "before": "declara",
+   "wi": 239,
+   "wj": 240,
+   "cut_out": 128.133,
+   "cut_in": 128.9,
+   "removed": 0.767,
+   "out_time": 35.333
+  },
+  {
+   "type": "pause",
+   "kind": "clause",
+   "silence": 0.69,
+   "kept": 0.17,
+   "after": "che,",
+   "before": "cómo",
+   "wi": 254,
+   "wj": 255,
+   "cut_out": 133.633,
+   "cut_in": 134.167,
+   "removed": 0.533,
+   "out_time": 40.067
+  },
+  {
+   "type": "pause",
+   "kind": "inner",
+   "silence": 0.45,
+   "kept": 0.12,
+   "after": "Yo",
+   "before": "tengo",
+   "wi": 259,
+   "wj": 260,
+   "cut_out": 135.467,
+   "cut_in": 135.8,
+   "removed": 0.333,
+   "out_time": 41.367
+  },
+  {
+   "type": "content",
+   "kind": "sentence",
+   "kept": 0.24,
+   "sil_a": 0.45,
+   "sil_b": 4.67,
+   "after": "cerca.",
+   "before": "Ahora",
+   "dropped": "Es como que, te juro que me da esa vibra. Si yo fuese mujer y saliera con un hombre que usa este perfume, me gustaría acercarme a su cuello para olerlo mejor. Eso es lo único que les voy a decir de este perfume.",
+   "wi": 266,
+   "wj": 311,
+   "cut_out": 137.567,
+   "cut_in": 153.467,
+   "removed": 15.9,
+   "out_time": 43.133
+  },
+  {
+   "type": "content",
+   "kind": "inner",
+   "kept": 0.0,
+   "manual": true,
+   "after": "salió",
+   "before": "bueno,",
+   "dropped": "más recientemente, el año pasado,",
+   "wi": 316,
+   "wj": 322,
+   "cut_out": 154.9,
+   "cut_in": 156.867,
+   "removed": 1.967,
+   "out_time": 44.567
+  },
+  {
+   "type": "pause",
+   "kind": "sentence",
+   "silence": 16.71,
+   "kept": 0.24,
+   "manual": true,
+   "after": "Parfum.",
+   "before": "Wow,",
+   "wi": 329,
+   "wj": 330,
+   "cut_out": 158.933,
+   "cut_in": 175.533,
+   "removed": 16.6,
+   "out_time": 46.633
+  },
+  {
+   "type": "content",
+   "kind": "sentence",
+   "kept": 0.24,
+   "sil_a": 8.075,
+   "sil_b": 0.38,
+   "after": "esto.",
+   "before": "Este,",
+   "dropped": "Un aceitoso, eh? Bueno, miren, les voy a decir una cosa.",
+   "wi": 335,
+   "wj": 347,
+   "cut_out": 177.067,
+   "cut_in": 202.833,
+   "removed": 25.767,
+   "out_time": 48.167
+  },
+  {
+   "type": "pause",
+   "kind": "clause",
+   "silence": 0.755,
+   "kept": 0.17,
+   "after": "Elixir,",
+   "before": "pero",
+   "wi": 352,
+   "wj": 353,
+   "cut_out": 205.033,
+   "cut_in": 205.633,
+   "removed": 0.6,
+   "out_time": 50.367
+  },
+  {
+   "type": "pause",
+   "kind": "inner",
+   "silence": 0.735,
+   "kept": 0.12,
+   "after": "agregado",
+   "before": "de",
+   "wi": 356,
+   "wj": 357,
+   "cut_out": 206.7,
+   "cut_in": 207.3,
+   "removed": 0.6,
+   "out_time": 51.433
+  },
+  {
+   "type": "content",
+   "kind": "clause",
+   "kept": 0.17,
+   "sil_a": 0.465,
+   "sil_b": 1.705,
+   "after": "ambarado,",
+   "before": "Ninguno",
+   "dropped": "un poquito más profundo, más elegante.",
+   "wi": 369,
+   "wj": 376,
+   "cut_out": 212.3,
+   "cut_in": 216.167,
+   "removed": 3.867,
+   "out_time": 56.433
+  },
+  {
+   "type": "content",
+   "kind": "clause",
+   "kept": 0.0,
+   "manual": true,
+   "after": "piel,",
+   "before": "podés",
+   "dropped": "atractivo, dulce, rico y elegante. Me encantan. Honestamente, creo que me quedo más con el Elixir que con el Absolu. Los dos son riquísimos, los dos comparten una vibra, una identidad y un perfil aromático muy similar, muy de elegancia, dulce, atractiva, sin ser empalagosos, sin ser muy chillones. Y manteniendo una cierta sutileza sofisticada que los hacen ideales para citas o para situaciones más elegantes, más de una reunión, de una cena. Digo,",
+   "wi": 394,
+   "wj": 469,
+   "cut_out": 221.067,
+   "cut_in": 253.033,
+   "removed": 31.967,
+   "out_time": 61.333
+  },
+  {
+   "type": "pause",
+   "kind": "inner",
+   "silence": 0.62,
+   "kept": 0.12,
+   "after": "You",
+   "before": "para",
+   "wi": 481,
+   "wj": 482,
+   "cut_out": 257.867,
+   "cut_in": 258.367,
+   "removed": 0.5,
+   "out_time": 66.167
+  },
+  {
+   "type": "pause",
+   "kind": "clause",
+   "silence": 0.44,
+   "kept": 0.17,
+   "after": "perfumes,",
+   "before": "si",
+   "wi": 500,
+   "wj": 501,
+   "cut_out": 263.267,
+   "cut_in": 263.533,
+   "removed": 0.267,
+   "out_time": 71.067
+  },
+  {
+   "type": "pause",
+   "kind": "inner",
+   "silence": 1.2,
+   "kept": 0.12,
+   "after": "querés",
+   "before": "proyectar",
+   "wi": 502,
+   "wj": 503,
+   "cut_out": 264.167,
+   "cut_in": 265.267,
+   "removed": 1.1,
+   "out_time": 71.7
+  },
+  {
+   "type": "content",
+   "kind": "inner",
+   "kept": 0.12,
+   "sil_a": 0.35,
+   "sil_b": 1.08,
+   "after": "proyectar",
+   "before": "un",
+   "dropped": "una,",
+   "wi": 503,
+   "wj": 505,
+   "cut_out": 266.067,
+   "cut_in": 268.467,
+   "removed": 2.4,
+   "out_time": 72.5
+  },
+  {
+   "type": "content",
+   "kind": "sentence",
+   "kept": 0.217,
+   "sil_a": 0.145,
+   "sil_b": 0.565,
+   "after": "sofisticado.",
+   "before": "Honestamente,",
+   "dropped": "Me parecen tremendas joyas los dos.",
+   "wi": 514,
+   "wj": 521,
+   "cut_out": 271.433,
+   "cut_in": 273.367,
+   "removed": 1.933,
+   "out_time": 75.467
+  },
+  {
+   "type": "pause",
+   "kind": "clause",
+   "silence": 0.485,
+   "kept": 0.17,
+   "after": "Absolu,",
+   "before": "pero",
+   "wi": 531,
+   "wj": 532,
+   "cut_out": 276.067,
+   "cut_in": 276.367,
+   "removed": 0.3,
+   "out_time": 78.167
+  },
+  {
+   "type": "pause",
+   "kind": "sentence",
+   "silence": 1.525,
+   "kept": 0.24,
+   "after": "ambos.",
+   "before": "Este",
+   "wi": 535,
+   "wj": 536,
+   "cut_out": 279.233,
+   "cut_in": 280.533,
+   "removed": 1.3,
+   "out_time": 81.033
+  },
+  {
+   "type": "pause",
+   "kind": "clause",
+   "silence": 0.455,
+   "kept": 0.17,
+   "after": "Amouage,",
+   "before": "que",
+   "wi": 548,
+   "wj": 549,
+   "cut_out": 283.7,
+   "cut_in": 283.967,
+   "removed": 0.267,
+   "out_time": 84.2
+  },
+  {
+   "type": "content",
+   "kind": "sentence",
+   "kept": 0.0,
+   "manual": true,
+   "after": "cabeza.",
+   "before": "Creo",
+   "dropped": "Y este es un poquito más oscuro y ambarado. Tremendos perfumes. Déjenme en los comentarios si ya los conocen, si los tuvieron.",
+   "wi": 558,
+   "wj": 581,
+   "cut_out": 286.6,
+   "cut_in": 292.833,
+   "removed": 6.233,
+   "out_time": 86.833
+  },
+  {
+   "type": "content",
+   "kind": "clause",
+   "kept": 0.0,
+   "manual": true,
+   "after": "caros,",
+   "before": "Pruébenlos",
+   "dropped": "eso es un punto importante a tener en cuenta, pero creo que son recomendables si te gusta ese estilo de perfumes.",
+   "wi": 592,
+   "wj": 614,
+   "cut_out": 297.533,
+   "cut_in": 303.067,
+   "removed": 5.533,
+   "out_time": 91.533
+  }
+ ],
+ "words": [
+  {
+   "i": 0,
+   "w": "Se",
+   "sent": 0,
+   "src_s": 0.981,
+   "src_e": 1.041,
+   "s": 0.181,
+   "e": 0.241
+  },
+  {
+   "i": 1,
+   "w": "habla",
+   "sent": 0,
+   "src_s": 1.041,
+   "src_e": 1.221,
+   "s": 0.241,
+   "e": 0.421
+  },
+  {
+   "i": 2,
+   "w": "muy",
+   "sent": 0,
+   "src_s": 1.261,
+   "src_e": 1.381,
+   "s": 0.461,
+   "e": 0.581
+  },
+  {
+   "i": 3,
+   "w": "poco",
+   "sent": 0,
+   "src_s": 1.441,
+   "src_e": 1.641,
+   "s": 0.641,
+   "e": 0.841
+  },
+  {
+   "i": 4,
+   "w": "de",
+   "sent": 0,
+   "src_s": 1.661,
+   "src_e": 1.721,
+   "s": 0.861,
+   "e": 0.921
+  },
+  {
+   "i": 5,
+   "w": "estos",
+   "sent": 0,
+   "src_s": 1.741,
+   "src_e": 1.881,
+   "s": 0.941,
+   "e": 1.081
+  },
+  {
+   "i": 6,
+   "w": "dos",
+   "sent": 0,
+   "src_s": 1.881,
+   "src_e": 2.001,
+   "s": 1.081,
+   "e": 1.201
+  },
+  {
+   "i": 7,
+   "w": "perfumes",
+   "sent": 0,
+   "src_s": 2.041,
+   "src_e": 2.482,
+   "s": 1.241,
+   "e": 1.682
+  },
+  {
+   "i": 8,
+   "w": "y",
+   "sent": 0,
+   "src_s": 2.542,
+   "src_e": 2.562,
+   "s": 1.742,
+   "e": 1.762
+  },
+  {
+   "i": 9,
+   "w": "van",
+   "sent": 0,
+   "src_s": 2.582,
+   "src_e": 2.682,
+   "s": 1.782,
+   "e": 1.882
+  },
+  {
+   "i": 10,
+   "w": "a",
+   "sent": 0,
+   "src_s": 2.742,
+   "src_e": 2.762,
+   "s": 1.942,
+   "e": 1.962
+  },
+  {
+   "i": 11,
+   "w": "ser",
+   "sent": 0,
+   "src_s": 2.802,
+   "src_e": 2.942,
+   "s": 2.002,
+   "e": 2.142
+  },
+  {
+   "i": 12,
+   "w": "mis",
+   "sent": 0,
+   "src_s": 3.022,
+   "src_e": 3.122,
+   "s": 2.222,
+   "e": 2.322
+  },
+  {
+   "i": 13,
+   "w": "primeros",
+   "sent": 0,
+   "src_s": 3.182,
+   "src_e": 3.543,
+   "s": 2.382,
+   "e": 2.743
+  },
+  {
+   "i": 14,
+   "w": "dos",
+   "sent": 0,
+   "src_s": 3.563,
+   "src_e": 3.683,
+   "s": 2.763,
+   "e": 2.883
+  },
+  {
+   "i": 15,
+   "w": "unboxings",
+   "sent": 0,
+   "src_s": 3.743,
+   "src_e": 4.263,
+   "s": 2.943,
+   "e": 3.463
+  },
+  {
+   "i": 16,
+   "w": "del",
+   "sent": 0,
+   "src_s": 4.303,
+   "src_e": 4.423,
+   "s": 3.503,
+   "e": 3.623
+  },
+  {
+   "i": 17,
+   "w": "2027.",
+   "sent": 0,
+   "src_s": 4.443,
+   "src_e": 5.944,
+   "s": 3.643,
+   "e": 5.144
+  },
+  {
+   "i": 18,
+   "w": "Estoy",
+   "sent": 1,
+   "src_s": 5.964,
+   "src_e": 6.124,
+   "s": 5.164,
+   "e": 5.324
+  },
+  {
+   "i": 19,
+   "w": "hablando",
+   "sent": 1,
+   "src_s": 6.124,
+   "src_e": 6.425,
+   "s": 5.324,
+   "e": 5.625
+  },
+  {
+   "i": 20,
+   "w": "de",
+   "sent": 1,
+   "src_s": 6.465,
+   "src_e": 6.545,
+   "s": 5.665,
+   "e": 5.745
+  },
+  {
+   "i": 21,
+   "w": "Gucci",
+   "sent": 1,
+   "src_s": 6.645,
+   "src_e": 6.985,
+   "s": 5.845,
+   "e": 6.185
+  },
+  {
+   "i": 22,
+   "w": "Guilty,",
+   "sent": 1,
+   "src_s": 7.245,
+   "src_e": 7.646,
+   "s": 6.445,
+   "e": 6.846
+  },
+  {
+   "i": 23,
+   "w": "Elixir",
+   "sent": 1,
+   "src_s": 7.946,
+   "src_e": 8.386,
+   "s": 7.146,
+   "e": 7.586
+  },
+  {
+   "i": 24,
+   "w": "de",
+   "sent": 1,
+   "src_s": 8.426,
+   "src_e": 8.486,
+   "s": 7.626,
+   "e": 7.686
+  },
+  {
+   "i": 25,
+   "w": "Parfum",
+   "sent": 1,
+   "src_s": 8.506,
+   "src_e": 8.886,
+   "s": 7.706,
+   "e": 8.086
+  },
+  {
+   "i": 26,
+   "w": "y",
+   "sent": 1,
+   "src_s": 9.007,
+   "src_e": 9.027,
+   "s": 8.207,
+   "e": 8.227
+  },
+  {
+   "i": 27,
+   "w": "Absolu",
+   "sent": 1,
+   "src_s": 9.107,
+   "src_e": 9.467,
+   "s": 8.307,
+   "e": 8.667
+  },
+  {
+   "i": 28,
+   "w": "de",
+   "sent": 1,
+   "src_s": 9.547,
+   "src_e": 9.587,
+   "s": 8.747,
+   "e": 8.787
+  },
+  {
+   "i": 29,
+   "w": "Parfum.",
+   "sent": 1,
+   "src_s": 9.627,
+   "src_e": 10.007,
+   "s": 8.827,
+   "e": 9.207
+  },
+  {
+   "i": 30,
+   "w": "Este",
+   "sent": 2,
+   "src_s": 10.608,
+   "src_e": 10.748,
+   "s": 9.541,
+   "e": 9.681
+  },
+  {
+   "i": 31,
+   "w": "es",
+   "sent": 2,
+   "src_s": 10.768,
+   "src_e": 10.808,
+   "s": 9.701,
+   "e": 9.741
+  },
+  {
+   "i": 32,
+   "w": "del",
+   "sent": 2,
+   "src_s": 10.808,
+   "src_e": 10.888,
+   "s": 9.741,
+   "e": 9.821
+  },
+  {
+   "i": 33,
+   "w": "año",
+   "sent": 2,
+   "src_s": 10.928,
+   "src_e": 11.048,
+   "s": 9.861,
+   "e": 9.981
+  },
+  {
+   "i": 34,
+   "w": "2023,",
+   "sent": 2,
+   "src_s": 11.068,
+   "src_e": 12.329,
+   "s": 10.001,
+   "e": 11.262
+  },
+  {
+   "i": 35,
+   "w": "hecho",
+   "sent": 2,
+   "src_s": 12.509,
+   "src_e": 12.729,
+   "s": 11.442,
+   "e": 11.662
+  },
+  {
+   "i": 36,
+   "w": "por",
+   "sent": 2,
+   "src_s": 12.789,
+   "src_e": 12.949,
+   "s": 11.722,
+   "e": 11.882
+  },
+  {
+   "i": 37,
+   "w": "Quentin",
+   "sent": 2,
+   "src_s": 13.05,
+   "src_e": 13.37,
+   "s": 11.983,
+   "e": 12.303
+  },
+  {
+   "i": 38,
+   "w": "Bisch,",
+   "sent": 2,
+   "src_s": 13.41,
+   "src_e": 13.61,
+   "s": 12.343,
+   "e": 12.543
+  },
+  {
+   "i": 39,
+   "w": "y",
+   "sent": 2,
+   "src_s": 13.67,
+   "src_e": 13.69,
+   "s": 12.603,
+   "e": 12.623
+  },
+  {
+   "i": 40,
+   "w": "este",
+   "sent": 2,
+   "src_s": 13.73,
+   "src_e": 13.87,
+   "s": 12.663,
+   "e": 12.803
+  },
+  {
+   "i": 41,
+   "w": "es",
+   "sent": 2,
+   "src_s": 13.91,
+   "src_e": 13.95,
+   "s": 12.843,
+   "e": 12.883
+  },
+  {
+   "i": 42,
+   "w": "del",
+   "sent": 2,
+   "src_s": 13.95,
+   "src_e": 14.05,
+   "s": 12.883,
+   "e": 12.983
+  },
+  {
+   "i": 43,
+   "w": "año",
+   "sent": 2,
+   "src_s": 14.11,
+   "src_e": 14.25,
+   "s": 13.043,
+   "e": 13.183
+  },
+  {
+   "i": 44,
+   "w": "2025.",
+   "sent": 2,
+   "src_s": 14.27,
+   "src_e": 15.351,
+   "s": 13.203,
+   "e": 14.284
+  },
+  {
+   "i": 65,
+   "w": "Voy",
+   "sent": 4,
+   "src_s": 20.655,
+   "src_e": 20.755,
+   "s": 14.688,
+   "e": 14.788
+  },
+  {
+   "i": 66,
+   "w": "a",
+   "sent": 4,
+   "src_s": 20.755,
+   "src_e": 20.775,
+   "s": 14.788,
+   "e": 14.808
+  },
+  {
+   "i": 67,
+   "w": "abrir",
+   "sent": 4,
+   "src_s": 20.795,
+   "src_e": 20.955,
+   "s": 14.828,
+   "e": 14.988
+  },
+  {
+   "i": 68,
+   "w": "los",
+   "sent": 4,
+   "src_s": 21.015,
+   "src_e": 21.115,
+   "s": 15.048,
+   "e": 15.148
+  },
+  {
+   "i": 69,
+   "w": "dos.",
+   "sent": 4,
+   "src_s": 21.155,
+   "src_e": 21.396,
+   "s": 15.188,
+   "e": 15.429
+  },
+  {
+   "i": 124,
+   "w": "vamos",
+   "sent": 7,
+   "src_s": 42.731,
+   "src_e": 42.891,
+   "s": 15.764,
+   "e": 15.924
+  },
+  {
+   "i": 125,
+   "w": "primero",
+   "sent": 7,
+   "src_s": 42.931,
+   "src_e": 43.212,
+   "s": 15.964,
+   "e": 16.245
+  },
+  {
+   "i": 126,
+   "w": "con",
+   "sent": 7,
+   "src_s": 43.232,
+   "src_e": 43.352,
+   "s": 16.265,
+   "e": 16.385
+  },
+  {
+   "i": 127,
+   "w": "este,",
+   "sent": 7,
+   "src_s": 43.372,
+   "src_e": 43.532,
+   "s": 16.405,
+   "e": 16.565
+  },
+  {
+   "i": 128,
+   "w": "con",
+   "sent": 7,
+   "src_s": 43.572,
+   "src_e": 43.672,
+   "s": 16.605,
+   "e": 16.705
+  },
+  {
+   "i": 129,
+   "w": "el",
+   "sent": 7,
+   "src_s": 43.712,
+   "src_e": 43.772,
+   "s": 16.745,
+   "e": 16.805
+  },
+  {
+   "i": 130,
+   "w": "Elixir.",
+   "sent": 7,
+   "src_s": 43.792,
+   "src_e": 44.212,
+   "s": 16.825,
+   "e": 17.245
+  },
+  {
+   "i": 166,
+   "w": "Y",
+   "sent": 12,
+   "src_s": 89.866,
+   "src_e": 89.886,
+   "s": 17.599,
+   "e": 17.619
+  },
+  {
+   "i": 167,
+   "w": "la",
+   "sent": 12,
+   "src_s": 89.926,
+   "src_e": 89.966,
+   "s": 17.659,
+   "e": 17.699
+  },
+  {
+   "i": 168,
+   "w": "verdad",
+   "sent": 12,
+   "src_s": 89.966,
+   "src_e": 90.086,
+   "s": 17.699,
+   "e": 17.819
+  },
+  {
+   "i": 169,
+   "w": "es",
+   "sent": 12,
+   "src_s": 90.086,
+   "src_e": 90.146,
+   "s": 17.819,
+   "e": 17.879
+  },
+  {
+   "i": 170,
+   "w": "un",
+   "sent": 12,
+   "src_s": 90.166,
+   "src_e": 90.226,
+   "s": 17.899,
+   "e": 17.959
+  },
+  {
+   "i": 171,
+   "w": "perfume",
+   "sent": 12,
+   "src_s": 90.226,
+   "src_e": 90.506,
+   "s": 17.959,
+   "e": 18.239
+  },
+  {
+   "i": 172,
+   "w": "que",
+   "sent": 12,
+   "src_s": 90.526,
+   "src_e": 90.586,
+   "s": 18.259,
+   "e": 18.319
+  },
+  {
+   "i": 173,
+   "w": "me",
+   "sent": 12,
+   "src_s": 90.606,
+   "src_e": 90.646,
+   "s": 18.339,
+   "e": 18.379
+  },
+  {
+   "i": 174,
+   "w": "encanta.",
+   "sent": 12,
+   "src_s": 90.706,
+   "src_e": 91.187,
+   "s": 18.439,
+   "e": 18.92
+  },
+  {
+   "i": 175,
+   "w": "Tiene",
+   "sent": 13,
+   "src_s": 94.349,
+   "src_e": 94.469,
+   "s": 19.316,
+   "e": 19.436
+  },
+  {
+   "i": 176,
+   "w": "una",
+   "sent": 13,
+   "src_s": 94.489,
+   "src_e": 94.569,
+   "s": 19.456,
+   "e": 19.536
+  },
+  {
+   "i": 177,
+   "w": "combinación",
+   "sent": 13,
+   "src_s": 94.629,
+   "src_e": 95.23,
+   "s": 19.596,
+   "e": 20.197
+  },
+  {
+   "i": 178,
+   "w": "fresca,",
+   "sent": 13,
+   "src_s": 96.07,
+   "src_e": 96.511,
+   "s": 20.503,
+   "e": 20.944
+  },
+  {
+   "i": 179,
+   "w": "con",
+   "sent": 13,
+   "src_s": 96.911,
+   "src_e": 97.051,
+   "s": 21.344,
+   "e": 21.484
+  },
+  {
+   "i": 180,
+   "w": "mucha",
+   "sent": 13,
+   "src_s": 97.211,
+   "src_e": 97.531,
+   "s": 21.644,
+   "e": 21.964
+  },
+  {
+   "i": 181,
+   "w": "carga",
+   "sent": 13,
+   "src_s": 97.571,
+   "src_e": 97.792,
+   "s": 22.004,
+   "e": 22.225
+  },
+  {
+   "i": 182,
+   "w": "de",
+   "sent": 13,
+   "src_s": 97.812,
+   "src_e": 97.852,
+   "s": 22.245,
+   "e": 22.285
+  },
+  {
+   "i": 183,
+   "w": "flores",
+   "sent": 13,
+   "src_s": 97.872,
+   "src_e": 98.152,
+   "s": 22.305,
+   "e": 22.585
+  },
+  {
+   "i": 184,
+   "w": "blancas,",
+   "sent": 13,
+   "src_s": 98.172,
+   "src_e": 98.832,
+   "s": 22.605,
+   "e": 23.265
+  },
+  {
+   "i": 185,
+   "w": "iris,",
+   "sent": 13,
+   "src_s": 99.473,
+   "src_e": 99.833,
+   "s": 23.606,
+   "e": 23.966
+  },
+  {
+   "i": 186,
+   "w": "que",
+   "sent": 13,
+   "src_s": 99.933,
+   "src_e": 100.013,
+   "s": 24.066,
+   "e": 24.146
+  },
+  {
+   "i": 187,
+   "w": "le",
+   "sent": 13,
+   "src_s": 100.033,
+   "src_e": 100.093,
+   "s": 24.166,
+   "e": 24.226
+  },
+  {
+   "i": 188,
+   "w": "da",
+   "sent": 13,
+   "src_s": 100.113,
+   "src_e": 100.153,
+   "s": 24.246,
+   "e": 24.286
+  },
+  {
+   "i": 189,
+   "w": "un",
+   "sent": 13,
+   "src_s": 100.173,
+   "src_e": 100.233,
+   "s": 24.306,
+   "e": 24.366
+  },
+  {
+   "i": 190,
+   "w": "toque",
+   "sent": 13,
+   "src_s": 100.253,
+   "src_e": 100.473,
+   "s": 24.386,
+   "e": 24.606
+  },
+  {
+   "i": 191,
+   "w": "floral",
+   "sent": 13,
+   "src_s": 100.574,
+   "src_e": 101.034,
+   "s": 24.707,
+   "e": 25.167
+  },
+  {
+   "i": 192,
+   "w": "atalcado,",
+   "sent": 13,
+   "src_s": 101.234,
+   "src_e": 101.975,
+   "s": 25.367,
+   "e": 26.108
+  },
+  {
+   "i": 193,
+   "w": "elegante,",
+   "sent": 13,
+   "src_s": 102.255,
+   "src_e": 102.795,
+   "s": 26.388,
+   "e": 26.928
+  },
+  {
+   "i": 194,
+   "w": "limpio,",
+   "sent": 13,
+   "src_s": 102.915,
+   "src_e": 103.396,
+   "s": 27.048,
+   "e": 27.529
+  },
+  {
+   "i": 195,
+   "w": "y",
+   "sent": 13,
+   "src_s": 104.336,
+   "src_e": 104.356,
+   "s": 27.869,
+   "e": 27.889
+  },
+  {
+   "i": 196,
+   "w": "una",
+   "sent": 13,
+   "src_s": 104.396,
+   "src_e": 104.516,
+   "s": 27.929,
+   "e": 28.049
+  },
+  {
+   "i": 197,
+   "w": "base",
+   "sent": 13,
+   "src_s": 104.576,
+   "src_e": 104.897,
+   "s": 28.109,
+   "e": 28.43
+  },
+  {
+   "i": 198,
+   "w": "dulcecita,",
+   "sent": 13,
+   "src_s": 105.597,
+   "src_e": 106.238,
+   "s": 28.764,
+   "e": 29.405
+  },
+  {
+   "i": 199,
+   "w": "avainillada,",
+   "sent": 13,
+   "src_s": 106.318,
+   "src_e": 107.138,
+   "s": 29.485,
+   "e": 30.305
+  },
+  {
+   "i": 200,
+   "w": "ambarada.",
+   "sent": 13,
+   "src_s": 108.72,
+   "src_e": 109.36,
+   "s": 30.687,
+   "e": 31.327
+  },
+  {
+   "i": 229,
+   "w": "Este",
+   "sent": 16,
+   "src_s": 122.349,
+   "src_e": 122.49,
+   "s": 31.649,
+   "e": 31.79
+  },
+  {
+   "i": 230,
+   "w": "es,",
+   "sent": 16,
+   "src_s": 122.53,
+   "src_e": 122.63,
+   "s": 31.83,
+   "e": 31.93
+  },
+  {
+   "i": 231,
+   "w": "para",
+   "sent": 16,
+   "src_s": 122.73,
+   "src_e": 122.87,
+   "s": 32.03,
+   "e": 32.17
+  },
+  {
+   "i": 232,
+   "w": "mí,",
+   "sent": 16,
+   "src_s": 122.89,
+   "src_e": 122.97,
+   "s": 32.19,
+   "e": 32.27
+  },
+  {
+   "i": 233,
+   "w": "el",
+   "sent": 16,
+   "src_s": 123.31,
+   "src_e": 123.45,
+   "s": 32.61,
+   "e": 32.75
+  },
+  {
+   "i": 234,
+   "w": "perfume",
+   "sent": 16,
+   "src_s": 123.771,
+   "src_e": 124.091,
+   "s": 33.071,
+   "e": 33.391
+  },
+  {
+   "i": 235,
+   "w": "de",
+   "sent": 16,
+   "src_s": 124.131,
+   "src_e": 124.191,
+   "s": 33.431,
+   "e": 33.491
+  },
+  {
+   "i": 236,
+   "w": "Gucci",
+   "sent": 16,
+   "src_s": 124.251,
+   "src_e": 124.551,
+   "s": 33.551,
+   "e": 33.851
+  },
+  {
+   "i": 237,
+   "w": "para",
+   "sent": 16,
+   "src_s": 124.631,
+   "src_e": 124.791,
+   "s": 33.931,
+   "e": 34.091
+  },
+  {
+   "i": 238,
+   "w": "citas.",
+   "sent": 16,
+   "src_s": 124.851,
+   "src_e": 125.252,
+   "s": 34.151,
+   "e": 34.552
+  },
+  {
+   "i": 239,
+   "w": "Porque",
+   "sent": 17,
+   "src_s": 127.593,
+   "src_e": 127.894,
+   "s": 34.793,
+   "e": 35.094
+  },
+  {
+   "i": 240,
+   "w": "declara",
+   "sent": 17,
+   "src_s": 129.014,
+   "src_e": 129.395,
+   "s": 35.447,
+   "e": 35.828
+  },
+  {
+   "i": 241,
+   "w": "una",
+   "sent": 17,
+   "src_s": 129.595,
+   "src_e": 129.695,
+   "s": 36.028,
+   "e": 36.128
+  },
+  {
+   "i": 242,
+   "w": "elegancia",
+   "sent": 17,
+   "src_s": 129.735,
+   "src_e": 130.335,
+   "s": 36.168,
+   "e": 36.768
+  },
+  {
+   "i": 243,
+   "w": "masculina",
+   "sent": 17,
+   "src_s": 130.415,
+   "src_e": 130.896,
+   "s": 36.848,
+   "e": 37.329
+  },
+  {
+   "i": 244,
+   "w": "y",
+   "sent": 17,
+   "src_s": 130.956,
+   "src_e": 130.976,
+   "s": 37.389,
+   "e": 37.409
+  },
+  {
+   "i": 245,
+   "w": "atractiva,",
+   "sent": 17,
+   "src_s": 131.036,
+   "src_e": 131.516,
+   "s": 37.469,
+   "e": 37.949
+  },
+  {
+   "i": 246,
+   "w": "pero",
+   "sent": 17,
+   "src_s": 131.616,
+   "src_e": 131.756,
+   "s": 38.049,
+   "e": 38.189
+  },
+  {
+   "i": 247,
+   "w": "que",
+   "sent": 17,
+   "src_s": 131.816,
+   "src_e": 131.896,
+   "s": 38.249,
+   "e": 38.329
+  },
+  {
+   "i": 248,
+   "w": "te",
+   "sent": 17,
+   "src_s": 131.956,
+   "src_e": 132.017,
+   "s": 38.389,
+   "e": 38.45
+  },
+  {
+   "i": 249,
+   "w": "invita",
+   "sent": 17,
+   "src_s": 132.057,
+   "src_e": 132.397,
+   "s": 38.49,
+   "e": 38.83
+  },
+  {
+   "i": 250,
+   "w": "a",
+   "sent": 17,
+   "src_s": 132.437,
+   "src_e": 132.457,
+   "s": 38.87,
+   "e": 38.89
+  },
+  {
+   "i": 251,
+   "w": "acercarte.",
+   "sent": 17,
+   "src_s": 132.477,
+   "src_e": 133.057,
+   "s": 38.91,
+   "e": 39.49
+  },
+  {
+   "i": 252,
+   "w": "A",
+   "sent": 18,
+   "src_s": 133.117,
+   "src_e": 133.137,
+   "s": 39.55,
+   "e": 39.57
+  },
+  {
+   "i": 253,
+   "w": "decir,",
+   "sent": 18,
+   "src_s": 133.137,
+   "src_e": 133.338,
+   "s": 39.57,
+   "e": 39.771
+  },
+  {
+   "i": 254,
+   "w": "che,",
+   "sent": 18,
+   "src_s": 133.398,
+   "src_e": 133.498,
+   "s": 39.831,
+   "e": 39.931
+  },
+  {
+   "i": 255,
+   "w": "cómo",
+   "sent": 18,
+   "src_s": 134.218,
+   "src_e": 134.398,
+   "s": 40.118,
+   "e": 40.298
+  },
+  {
+   "i": 256,
+   "w": "huele",
+   "sent": 18,
+   "src_s": 134.438,
+   "src_e": 134.638,
+   "s": 40.338,
+   "e": 40.538
+  },
+  {
+   "i": 257,
+   "w": "este",
+   "sent": 18,
+   "src_s": 134.658,
+   "src_e": 134.799,
+   "s": 40.558,
+   "e": 40.699
+  },
+  {
+   "i": 258,
+   "w": "pibe?",
+   "sent": 18,
+   "src_s": 134.879,
+   "src_e": 135.139,
+   "s": 40.779,
+   "e": 41.039
+  },
+  {
+   "i": 259,
+   "w": "Yo",
+   "sent": 19,
+   "src_s": 135.219,
+   "src_e": 135.319,
+   "s": 41.119,
+   "e": 41.219
+  },
+  {
+   "i": 260,
+   "w": "tengo",
+   "sent": 19,
+   "src_s": 135.839,
+   "src_e": 136.039,
+   "s": 41.406,
+   "e": 41.606
+  },
+  {
+   "i": 261,
+   "w": "ganas",
+   "sent": 19,
+   "src_s": 136.08,
+   "src_e": 136.28,
+   "s": 41.647,
+   "e": 41.847
+  },
+  {
+   "i": 262,
+   "w": "de",
+   "sent": 19,
+   "src_s": 136.3,
+   "src_e": 136.34,
+   "s": 41.867,
+   "e": 41.907
+  },
+  {
+   "i": 263,
+   "w": "olerlo",
+   "sent": 19,
+   "src_s": 136.38,
+   "src_e": 136.66,
+   "s": 41.947,
+   "e": 42.227
+  },
+  {
+   "i": 264,
+   "w": "más",
+   "sent": 19,
+   "src_s": 136.7,
+   "src_e": 136.82,
+   "s": 42.267,
+   "e": 42.387
+  },
+  {
+   "i": 265,
+   "w": "de",
+   "sent": 19,
+   "src_s": 136.82,
+   "src_e": 136.88,
+   "s": 42.387,
+   "e": 42.447
+  },
+  {
+   "i": 266,
+   "w": "cerca.",
+   "sent": 19,
+   "src_s": 137.0,
+   "src_e": 137.4,
+   "s": 42.567,
+   "e": 42.967
+  },
+  {
+   "i": 311,
+   "w": "Ahora",
+   "sent": 23,
+   "src_s": 153.592,
+   "src_e": 153.752,
+   "s": 43.259,
+   "e": 43.419
+  },
+  {
+   "i": 312,
+   "w": "vamos",
+   "sent": 23,
+   "src_s": 153.772,
+   "src_e": 153.973,
+   "s": 43.439,
+   "e": 43.64
+  },
+  {
+   "i": 313,
+   "w": "con",
+   "sent": 23,
+   "src_s": 153.993,
+   "src_e": 154.133,
+   "s": 43.66,
+   "e": 43.8
+  },
+  {
+   "i": 314,
+   "w": "el",
+   "sent": 23,
+   "src_s": 154.153,
+   "src_e": 154.253,
+   "s": 43.82,
+   "e": 43.92
+  },
+  {
+   "i": 315,
+   "w": "que",
+   "sent": 23,
+   "src_s": 154.333,
+   "src_e": 154.413,
+   "s": 44.0,
+   "e": 44.08
+  },
+  {
+   "i": 316,
+   "w": "salió",
+   "sent": 23,
+   "src_s": 154.453,
+   "src_e": 154.713,
+   "s": 44.12,
+   "e": 44.38
+  },
+  {
+   "i": 322,
+   "w": "bueno,",
+   "sent": 23,
+   "src_s": 156.935,
+   "src_e": 157.135,
+   "s": 44.635,
+   "e": 44.835
+  },
+  {
+   "i": 323,
+   "w": "el",
+   "sent": 23,
+   "src_s": 157.155,
+   "src_e": 157.255,
+   "s": 44.855,
+   "e": 44.955
+  },
+  {
+   "i": 324,
+   "w": "anteaño",
+   "sent": 23,
+   "src_s": 157.275,
+   "src_e": 157.635,
+   "s": 44.975,
+   "e": 45.335
+  },
+  {
+   "i": 325,
+   "w": "pasado,",
+   "sent": 23,
+   "src_s": 157.675,
+   "src_e": 158.036,
+   "s": 45.375,
+   "e": 45.736
+  },
+  {
+   "i": 326,
+   "w": "el",
+   "sent": 23,
+   "src_s": 158.076,
+   "src_e": 158.136,
+   "s": 45.776,
+   "e": 45.836
+  },
+  {
+   "i": 327,
+   "w": "Absolu",
+   "sent": 23,
+   "src_s": 158.176,
+   "src_e": 158.416,
+   "s": 45.876,
+   "e": 46.116
+  },
+  {
+   "i": 328,
+   "w": "de",
+   "sent": 23,
+   "src_s": 158.476,
+   "src_e": 158.516,
+   "s": 46.176,
+   "e": 46.216
+  },
+  {
+   "i": 329,
+   "w": "Parfum.",
+   "sent": 23,
+   "src_s": 158.536,
+   "src_e": 158.876,
+   "s": 46.236,
+   "e": 46.576
+  },
+  {
+   "i": 330,
+   "w": "Wow,",
+   "sent": 24,
+   "src_s": 175.58,
+   "src_e": 175.608,
+   "s": 46.68,
+   "e": 46.708
+  },
+  {
+   "i": 331,
+   "w": "mirá",
+   "sent": 24,
+   "src_s": 176.009,
+   "src_e": 176.169,
+   "s": 47.109,
+   "e": 47.269
+  },
+  {
+   "i": 332,
+   "w": "lo",
+   "sent": 24,
+   "src_s": 176.189,
+   "src_e": 176.249,
+   "s": 47.289,
+   "e": 47.349
+  },
+  {
+   "i": 333,
+   "w": "que",
+   "sent": 24,
+   "src_s": 176.289,
+   "src_e": 176.369,
+   "s": 47.389,
+   "e": 47.469
+  },
+  {
+   "i": 334,
+   "w": "es",
+   "sent": 24,
+   "src_s": 176.389,
+   "src_e": 176.429,
+   "s": 47.489,
+   "e": 47.529
+  },
+  {
+   "i": 335,
+   "w": "esto.",
+   "sent": 24,
+   "src_s": 176.549,
+   "src_e": 176.829,
+   "s": 47.649,
+   "e": 47.929
+  },
+  {
+   "i": 347,
+   "w": "Este,",
+   "sent": 27,
+   "src_s": 203.008,
+   "src_e": 203.209,
+   "s": 48.341,
+   "e": 48.542
+  },
+  {
+   "i": 348,
+   "w": "el",
+   "sent": 27,
+   "src_s": 203.229,
+   "src_e": 203.309,
+   "s": 48.562,
+   "e": 48.642
+  },
+  {
+   "i": 349,
+   "w": "Absolu,",
+   "sent": 27,
+   "src_s": 203.349,
+   "src_e": 203.689,
+   "s": 48.682,
+   "e": 49.022
+  },
+  {
+   "i": 350,
+   "w": "es",
+   "sent": 27,
+   "src_s": 204.189,
+   "src_e": 204.289,
+   "s": 49.522,
+   "e": 49.622
+  },
+  {
+   "i": 351,
+   "w": "el",
+   "sent": 27,
+   "src_s": 204.329,
+   "src_e": 204.409,
+   "s": 49.662,
+   "e": 49.742
+  },
+  {
+   "i": 352,
+   "w": "Elixir,",
+   "sent": 27,
+   "src_s": 204.45,
+   "src_e": 204.89,
+   "s": 49.783,
+   "e": 50.223
+  },
+  {
+   "i": 353,
+   "w": "pero",
+   "sent": 27,
+   "src_s": 205.69,
+   "src_e": 205.831,
+   "s": 50.423,
+   "e": 50.564
+  },
+  {
+   "i": 354,
+   "w": "con",
+   "sent": 27,
+   "src_s": 205.851,
+   "src_e": 205.951,
+   "s": 50.584,
+   "e": 50.684
+  },
+  {
+   "i": 355,
+   "w": "un",
+   "sent": 27,
+   "src_s": 205.971,
+   "src_e": 206.031,
+   "s": 50.704,
+   "e": 50.764
+  },
+  {
+   "i": 356,
+   "w": "agregado",
+   "sent": 27,
+   "src_s": 206.051,
+   "src_e": 206.511,
+   "s": 50.784,
+   "e": 51.244
+  },
+  {
+   "i": 357,
+   "w": "de",
+   "sent": 27,
+   "src_s": 207.452,
+   "src_e": 207.532,
+   "s": 51.585,
+   "e": 51.665
+  },
+  {
+   "i": 358,
+   "w": "ron",
+   "sent": 27,
+   "src_s": 207.652,
+   "src_e": 207.872,
+   "s": 51.785,
+   "e": 52.005
+  },
+  {
+   "i": 359,
+   "w": "y",
+   "sent": 27,
+   "src_s": 208.472,
+   "src_e": 208.492,
+   "s": 52.605,
+   "e": 52.625
+  },
+  {
+   "i": 360,
+   "w": "un",
+   "sent": 27,
+   "src_s": 208.793,
+   "src_e": 208.893,
+   "s": 52.926,
+   "e": 53.026
+  },
+  {
+   "i": 361,
+   "w": "puntito",
+   "sent": 27,
+   "src_s": 209.053,
+   "src_e": 209.413,
+   "s": 53.186,
+   "e": 53.546
+  },
+  {
+   "i": 362,
+   "w": "de",
+   "sent": 27,
+   "src_s": 209.413,
+   "src_e": 209.473,
+   "s": 53.546,
+   "e": 53.606
+  },
+  {
+   "i": 363,
+   "w": "almendras.",
+   "sent": 27,
+   "src_s": 209.473,
+   "src_e": 210.134,
+   "s": 53.606,
+   "e": 54.267
+  },
+  {
+   "i": 364,
+   "w": "Más",
+   "sent": 28,
+   "src_s": 210.174,
+   "src_e": 210.314,
+   "s": 54.307,
+   "e": 54.447
+  },
+  {
+   "i": 365,
+   "w": "oscuro,",
+   "sent": 28,
+   "src_s": 210.354,
+   "src_e": 210.714,
+   "s": 54.487,
+   "e": 54.847
+  },
+  {
+   "i": 366,
+   "w": "más",
+   "sent": 28,
+   "src_s": 210.754,
+   "src_e": 210.874,
+   "s": 54.887,
+   "e": 55.007
+  },
+  {
+   "i": 367,
+   "w": "dulce,",
+   "sent": 28,
+   "src_s": 210.934,
+   "src_e": 211.335,
+   "s": 55.067,
+   "e": 55.468
+  },
+  {
+   "i": 368,
+   "w": "más",
+   "sent": 28,
+   "src_s": 211.395,
+   "src_e": 211.535,
+   "s": 55.528,
+   "e": 55.668
+  },
+  {
+   "i": 369,
+   "w": "ambarado,",
+   "sent": 28,
+   "src_s": 211.575,
+   "src_e": 212.095,
+   "s": 55.708,
+   "e": 56.228
+  },
+  {
+   "i": 376,
+   "w": "Ninguno",
+   "sent": 29,
+   "src_s": 216.318,
+   "src_e": 216.618,
+   "s": 56.585,
+   "e": 56.885
+  },
+  {
+   "i": 377,
+   "w": "de",
+   "sent": 29,
+   "src_s": 216.638,
+   "src_e": 216.698,
+   "s": 56.905,
+   "e": 56.965
+  },
+  {
+   "i": 378,
+   "w": "los",
+   "sent": 29,
+   "src_s": 216.718,
+   "src_e": 216.799,
+   "s": 56.985,
+   "e": 57.066
+  },
+  {
+   "i": 379,
+   "w": "dos",
+   "sent": 29,
+   "src_s": 216.819,
+   "src_e": 216.899,
+   "s": 57.086,
+   "e": 57.166
+  },
+  {
+   "i": 380,
+   "w": "son",
+   "sent": 29,
+   "src_s": 216.939,
+   "src_e": 217.019,
+   "s": 57.206,
+   "e": 57.286
+  },
+  {
+   "i": 381,
+   "w": "perfumes",
+   "sent": 29,
+   "src_s": 217.039,
+   "src_e": 217.379,
+   "s": 57.306,
+   "e": 57.646
+  },
+  {
+   "i": 382,
+   "w": "que",
+   "sent": 29,
+   "src_s": 217.399,
+   "src_e": 217.479,
+   "s": 57.666,
+   "e": 57.746
+  },
+  {
+   "i": 383,
+   "w": "proyectan",
+   "sent": 29,
+   "src_s": 217.499,
+   "src_e": 217.899,
+   "s": 57.766,
+   "e": 58.166
+  },
+  {
+   "i": 384,
+   "w": "mucho,",
+   "sent": 29,
+   "src_s": 217.979,
+   "src_e": 218.34,
+   "s": 58.246,
+   "e": 58.607
+  },
+  {
+   "i": 385,
+   "w": "sino",
+   "sent": 29,
+   "src_s": 218.72,
+   "src_e": 218.88,
+   "s": 58.987,
+   "e": 59.147
+  },
+  {
+   "i": 386,
+   "w": "que",
+   "sent": 29,
+   "src_s": 218.92,
+   "src_e": 218.98,
+   "s": 59.187,
+   "e": 59.247
+  },
+  {
+   "i": 387,
+   "w": "son",
+   "sent": 29,
+   "src_s": 219.02,
+   "src_e": 219.12,
+   "s": 59.287,
+   "e": 59.387
+  },
+  {
+   "i": 388,
+   "w": "más",
+   "sent": 29,
+   "src_s": 219.14,
+   "src_e": 219.24,
+   "s": 59.407,
+   "e": 59.507
+  },
+  {
+   "i": 389,
+   "w": "de",
+   "sent": 29,
+   "src_s": 219.26,
+   "src_e": 219.32,
+   "s": 59.527,
+   "e": 59.587
+  },
+  {
+   "i": 390,
+   "w": "cercanía,",
+   "sent": 29,
+   "src_s": 219.36,
+   "src_e": 219.881,
+   "s": 59.627,
+   "e": 60.148
+  },
+  {
+   "i": 391,
+   "w": "más",
+   "sent": 29,
+   "src_s": 219.941,
+   "src_e": 220.081,
+   "s": 60.208,
+   "e": 60.348
+  },
+  {
+   "i": 392,
+   "w": "tipo",
+   "sent": 29,
+   "src_s": 220.121,
+   "src_e": 220.301,
+   "s": 60.388,
+   "e": 60.568
+  },
+  {
+   "i": 393,
+   "w": "segunda",
+   "sent": 29,
+   "src_s": 220.381,
+   "src_e": 220.741,
+   "s": 60.648,
+   "e": 61.008
+  },
+  {
+   "i": 394,
+   "w": "piel,",
+   "sent": 29,
+   "src_s": 220.801,
+   "src_e": 220.982,
+   "s": 61.068,
+   "e": 61.249
+  },
+  {
+   "i": 469,
+   "w": "podés",
+   "sent": 34,
+   "src_s": 253.105,
+   "src_e": 253.325,
+   "s": 61.405,
+   "e": 61.625
+  },
+  {
+   "i": 470,
+   "w": "usar",
+   "sent": 34,
+   "src_s": 253.385,
+   "src_e": 253.686,
+   "s": 61.685,
+   "e": 61.986
+  },
+  {
+   "i": 471,
+   "w": "un",
+   "sent": 34,
+   "src_s": 253.926,
+   "src_e": 254.066,
+   "s": 62.226,
+   "e": 62.366
+  },
+  {
+   "i": 472,
+   "w": "One",
+   "sent": 34,
+   "src_s": 254.366,
+   "src_e": 254.506,
+   "s": 62.666,
+   "e": 62.806
+  },
+  {
+   "i": 473,
+   "w": "Million,",
+   "sent": 34,
+   "src_s": 254.546,
+   "src_e": 254.886,
+   "s": 62.846,
+   "e": 63.186
+  },
+  {
+   "i": 474,
+   "w": "un",
+   "sent": 34,
+   "src_s": 254.926,
+   "src_e": 254.986,
+   "s": 63.226,
+   "e": 63.286
+  },
+  {
+   "i": 475,
+   "w": "Most",
+   "sent": 34,
+   "src_s": 255.047,
+   "src_e": 255.287,
+   "s": 63.347,
+   "e": 63.587
+  },
+  {
+   "i": 476,
+   "w": "Wanted",
+   "sent": 34,
+   "src_s": 255.327,
+   "src_e": 255.727,
+   "s": 63.627,
+   "e": 64.027
+  },
+  {
+   "i": 477,
+   "w": "o",
+   "sent": 34,
+   "src_s": 256.047,
+   "src_e": 256.067,
+   "s": 64.347,
+   "e": 64.367
+  },
+  {
+   "i": 478,
+   "w": "un",
+   "sent": 34,
+   "src_s": 256.648,
+   "src_e": 256.788,
+   "s": 64.948,
+   "e": 65.088
+  },
+  {
+   "i": 479,
+   "w": "Stronger",
+   "sent": 34,
+   "src_s": 256.908,
+   "src_e": 257.268,
+   "s": 65.208,
+   "e": 65.568
+  },
+  {
+   "i": 480,
+   "w": "With",
+   "sent": 34,
+   "src_s": 257.328,
+   "src_e": 257.488,
+   "s": 65.628,
+   "e": 65.788
+  },
+  {
+   "i": 481,
+   "w": "You",
+   "sent": 34,
+   "src_s": 257.528,
+   "src_e": 257.628,
+   "s": 65.828,
+   "e": 65.928
+  },
+  {
+   "i": 482,
+   "w": "para",
+   "sent": 34,
+   "src_s": 258.429,
+   "src_e": 258.609,
+   "s": 66.229,
+   "e": 66.409
+  },
+  {
+   "i": 483,
+   "w": "el",
+   "sent": 34,
+   "src_s": 258.669,
+   "src_e": 258.729,
+   "s": 66.469,
+   "e": 66.529
+  },
+  {
+   "i": 484,
+   "w": "boliche",
+   "sent": 34,
+   "src_s": 258.769,
+   "src_e": 259.23,
+   "s": 66.569,
+   "e": 67.03
+  },
+  {
+   "i": 485,
+   "w": "o",
+   "sent": 34,
+   "src_s": 259.31,
+   "src_e": 259.33,
+   "s": 67.11,
+   "e": 67.13
+  },
+  {
+   "i": 486,
+   "w": "para",
+   "sent": 34,
+   "src_s": 259.37,
+   "src_e": 259.47,
+   "s": 67.17,
+   "e": 67.27
+  },
+  {
+   "i": 487,
+   "w": "llamar",
+   "sent": 34,
+   "src_s": 259.49,
+   "src_e": 259.69,
+   "s": 67.29,
+   "e": 67.49
+  },
+  {
+   "i": 488,
+   "w": "la",
+   "sent": 34,
+   "src_s": 259.69,
+   "src_e": 259.75,
+   "s": 67.49,
+   "e": 67.55
+  },
+  {
+   "i": 489,
+   "w": "atención,",
+   "sent": 34,
+   "src_s": 259.77,
+   "src_e": 260.19,
+   "s": 67.57,
+   "e": 67.99
+  },
+  {
+   "i": 490,
+   "w": "y",
+   "sent": 34,
+   "src_s": 260.41,
+   "src_e": 260.43,
+   "s": 68.21,
+   "e": 68.23
+  },
+  {
+   "i": 491,
+   "w": "esto",
+   "sent": 34,
+   "src_s": 260.611,
+   "src_e": 260.931,
+   "s": 68.411,
+   "e": 68.731
+  },
+  {
+   "i": 492,
+   "w": "es",
+   "sent": 34,
+   "src_s": 261.151,
+   "src_e": 261.231,
+   "s": 68.951,
+   "e": 69.031
+  },
+  {
+   "i": 493,
+   "w": "lo",
+   "sent": 34,
+   "src_s": 261.251,
+   "src_e": 261.311,
+   "s": 69.051,
+   "e": 69.111
+  },
+  {
+   "i": 494,
+   "w": "que",
+   "sent": 34,
+   "src_s": 261.351,
+   "src_e": 261.411,
+   "s": 69.151,
+   "e": 69.211
+  },
+  {
+   "i": 495,
+   "w": "usaría",
+   "sent": 34,
+   "src_s": 261.431,
+   "src_e": 261.691,
+   "s": 69.231,
+   "e": 69.491
+  },
+  {
+   "i": 496,
+   "w": "como",
+   "sent": 34,
+   "src_s": 261.711,
+   "src_e": 261.851,
+   "s": 69.511,
+   "e": 69.651
+  },
+  {
+   "i": 497,
+   "w": "alternativas",
+   "sent": 34,
+   "src_s": 261.871,
+   "src_e": 262.452,
+   "s": 69.671,
+   "e": 70.252
+  },
+  {
+   "i": 498,
+   "w": "a",
+   "sent": 34,
+   "src_s": 262.492,
+   "src_e": 262.512,
+   "s": 70.292,
+   "e": 70.312
+  },
+  {
+   "i": 499,
+   "w": "esos",
+   "sent": 34,
+   "src_s": 262.532,
+   "src_e": 262.692,
+   "s": 70.332,
+   "e": 70.492
+  },
+  {
+   "i": 500,
+   "w": "perfumes,",
+   "sent": 34,
+   "src_s": 262.712,
+   "src_e": 263.192,
+   "s": 70.512,
+   "e": 70.992
+  },
+  {
+   "i": 501,
+   "w": "si",
+   "sent": 34,
+   "src_s": 263.653,
+   "src_e": 263.733,
+   "s": 71.187,
+   "e": 71.267
+  },
+  {
+   "i": 502,
+   "w": "querés",
+   "sent": 34,
+   "src_s": 263.793,
+   "src_e": 264.113,
+   "s": 71.327,
+   "e": 71.647
+  },
+  {
+   "i": 503,
+   "w": "proyectar",
+   "sent": 34,
+   "src_s": 265.314,
+   "src_e": 265.934,
+   "s": 71.748,
+   "e": 72.368
+  },
+  {
+   "i": 505,
+   "w": "un",
+   "sent": 34,
+   "src_s": 268.556,
+   "src_e": 268.656,
+   "s": 72.589,
+   "e": 72.69
+  },
+  {
+   "i": 506,
+   "w": "aroma",
+   "sent": 34,
+   "src_s": 268.676,
+   "src_e": 268.957,
+   "s": 72.709,
+   "e": 72.99
+  },
+  {
+   "i": 507,
+   "w": "elegante,",
+   "sent": 34,
+   "src_s": 269.197,
+   "src_e": 269.777,
+   "s": 73.231,
+   "e": 73.81
+  },
+  {
+   "i": 508,
+   "w": "pero",
+   "sent": 34,
+   "src_s": 269.877,
+   "src_e": 270.017,
+   "s": 73.911,
+   "e": 74.05
+  },
+  {
+   "i": 509,
+   "w": "a",
+   "sent": 34,
+   "src_s": 270.017,
+   "src_e": 270.037,
+   "s": 74.05,
+   "e": 74.07
+  },
+  {
+   "i": 510,
+   "w": "la",
+   "sent": 34,
+   "src_s": 270.037,
+   "src_e": 270.098,
+   "s": 74.07,
+   "e": 74.132
+  },
+  {
+   "i": 511,
+   "w": "vez",
+   "sent": 34,
+   "src_s": 270.118,
+   "src_e": 270.258,
+   "s": 74.151,
+   "e": 74.291
+  },
+  {
+   "i": 512,
+   "w": "sutil",
+   "sent": 34,
+   "src_s": 270.258,
+   "src_e": 270.558,
+   "s": 74.291,
+   "e": 74.591
+  },
+  {
+   "i": 513,
+   "w": "y",
+   "sent": 34,
+   "src_s": 270.598,
+   "src_e": 270.618,
+   "s": 74.632,
+   "e": 74.651
+  },
+  {
+   "i": 514,
+   "w": "sofisticado.",
+   "sent": 34,
+   "src_s": 270.658,
+   "src_e": 271.258,
+   "s": 74.692,
+   "e": 75.291
+  },
+  {
+   "i": 521,
+   "w": "Honestamente,",
+   "sent": 36,
+   "src_s": 273.48,
+   "src_e": 273.96,
+   "s": 75.58,
+   "e": 76.06
+  },
+  {
+   "i": 522,
+   "w": "me",
+   "sent": 36,
+   "src_s": 274.0,
+   "src_e": 274.06,
+   "s": 76.1,
+   "e": 76.16
+  },
+  {
+   "i": 523,
+   "w": "quedo",
+   "sent": 36,
+   "src_s": 274.1,
+   "src_e": 274.261,
+   "s": 76.2,
+   "e": 76.361
+  },
+  {
+   "i": 524,
+   "w": "más",
+   "sent": 36,
+   "src_s": 274.301,
+   "src_e": 274.421,
+   "s": 76.401,
+   "e": 76.521
+  },
+  {
+   "i": 525,
+   "w": "con",
+   "sent": 36,
+   "src_s": 274.441,
+   "src_e": 274.561,
+   "s": 76.541,
+   "e": 76.661
+  },
+  {
+   "i": 526,
+   "w": "el",
+   "sent": 36,
+   "src_s": 274.601,
+   "src_e": 274.681,
+   "s": 76.701,
+   "e": 76.781
+  },
+  {
+   "i": 527,
+   "w": "Elixir",
+   "sent": 36,
+   "src_s": 274.741,
+   "src_e": 275.081,
+   "s": 76.841,
+   "e": 77.181
+  },
+  {
+   "i": 528,
+   "w": "que",
+   "sent": 36,
+   "src_s": 275.121,
+   "src_e": 275.201,
+   "s": 77.221,
+   "e": 77.301
+  },
+  {
+   "i": 529,
+   "w": "con",
+   "sent": 36,
+   "src_s": 275.221,
+   "src_e": 275.301,
+   "s": 77.321,
+   "e": 77.401
+  },
+  {
+   "i": 530,
+   "w": "el",
+   "sent": 36,
+   "src_s": 275.321,
+   "src_e": 275.401,
+   "s": 77.421,
+   "e": 77.501
+  },
+  {
+   "i": 531,
+   "w": "Absolu,",
+   "sent": 36,
+   "src_s": 275.441,
+   "src_e": 275.822,
+   "s": 77.541,
+   "e": 77.922
+  },
+  {
+   "i": 532,
+   "w": "pero",
+   "sent": 36,
+   "src_s": 276.462,
+   "src_e": 276.662,
+   "s": 78.262,
+   "e": 78.462
+  },
+  {
+   "i": 533,
+   "w": "están",
+   "sent": 36,
+   "src_s": 277.483,
+   "src_e": 277.663,
+   "s": 79.283,
+   "e": 79.463
+  },
+  {
+   "i": 534,
+   "w": "impresionantes",
+   "sent": 36,
+   "src_s": 277.703,
+   "src_e": 278.444,
+   "s": 79.503,
+   "e": 80.244
+  },
+  {
+   "i": 535,
+   "w": "ambos.",
+   "sent": 36,
+   "src_s": 278.764,
+   "src_e": 279.084,
+   "s": 80.564,
+   "e": 80.884
+  },
+  {
+   "i": 536,
+   "w": "Este",
+   "sent": 37,
+   "src_s": 280.685,
+   "src_e": 280.945,
+   "s": 81.185,
+   "e": 81.445
+  },
+  {
+   "i": 537,
+   "w": "me",
+   "sent": 37,
+   "src_s": 281.446,
+   "src_e": 281.526,
+   "s": 81.946,
+   "e": 82.026
+  },
+  {
+   "i": 538,
+   "w": "recuerda",
+   "sent": 37,
+   "src_s": 281.606,
+   "src_e": 281.866,
+   "s": 82.106,
+   "e": 82.366
+  },
+  {
+   "i": 539,
+   "w": "un",
+   "sent": 37,
+   "src_s": 281.906,
+   "src_e": 281.946,
+   "s": 82.406,
+   "e": 82.446
+  },
+  {
+   "i": 540,
+   "w": "poco",
+   "sent": 37,
+   "src_s": 281.966,
+   "src_e": 282.146,
+   "s": 82.466,
+   "e": 82.646
+  },
+  {
+   "i": 541,
+   "w": "más",
+   "sent": 37,
+   "src_s": 282.186,
+   "src_e": 282.286,
+   "s": 82.686,
+   "e": 82.786
+  },
+  {
+   "i": 542,
+   "w": "a",
+   "sent": 37,
+   "src_s": 282.346,
+   "src_e": 282.366,
+   "s": 82.846,
+   "e": 82.866
+  },
+  {
+   "i": 543,
+   "w": "lo",
+   "sent": 37,
+   "src_s": 282.386,
+   "src_e": 282.447,
+   "s": 82.886,
+   "e": 82.947
+  },
+  {
+   "i": 544,
+   "w": "que",
+   "sent": 37,
+   "src_s": 282.467,
+   "src_e": 282.527,
+   "s": 82.967,
+   "e": 83.027
+  },
+  {
+   "i": 545,
+   "w": "es",
+   "sent": 37,
+   "src_s": 282.547,
+   "src_e": 282.587,
+   "s": 83.047,
+   "e": 83.087
+  },
+  {
+   "i": 546,
+   "w": "Reflection",
+   "sent": 37,
+   "src_s": 282.647,
+   "src_e": 283.087,
+   "s": 83.147,
+   "e": 83.587
+  },
+  {
+   "i": 547,
+   "w": "de",
+   "sent": 37,
+   "src_s": 283.107,
+   "src_e": 283.147,
+   "s": 83.607,
+   "e": 83.647
+  },
+  {
+   "i": 548,
+   "w": "Amouage,",
+   "sent": 37,
+   "src_s": 283.187,
+   "src_e": 283.587,
+   "s": 83.687,
+   "e": 84.087
+  },
+  {
+   "i": 549,
+   "w": "que",
+   "sent": 37,
+   "src_s": 284.028,
+   "src_e": 284.088,
+   "s": 84.261,
+   "e": 84.321
+  },
+  {
+   "i": 550,
+   "w": "es",
+   "sent": 37,
+   "src_s": 284.128,
+   "src_e": 284.168,
+   "s": 84.361,
+   "e": 84.401
+  },
+  {
+   "i": 551,
+   "w": "un",
+   "sent": 37,
+   "src_s": 284.188,
+   "src_e": 284.248,
+   "s": 84.421,
+   "e": 84.481
+  },
+  {
+   "i": 552,
+   "w": "perfume",
+   "sent": 37,
+   "src_s": 284.248,
+   "src_e": 284.548,
+   "s": 84.481,
+   "e": 84.781
+  },
+  {
+   "i": 553,
+   "w": "masculino",
+   "sent": 37,
+   "src_s": 284.608,
+   "src_e": 285.028,
+   "s": 84.841,
+   "e": 85.261
+  },
+  {
+   "i": 554,
+   "w": "que",
+   "sent": 37,
+   "src_s": 285.068,
+   "src_e": 285.129,
+   "s": 85.301,
+   "e": 85.362
+  },
+  {
+   "i": 555,
+   "w": "me",
+   "sent": 37,
+   "src_s": 285.569,
+   "src_e": 285.649,
+   "s": 85.802,
+   "e": 85.882
+  },
+  {
+   "i": 556,
+   "w": "vuela",
+   "sent": 37,
+   "src_s": 285.709,
+   "src_e": 285.909,
+   "s": 85.942,
+   "e": 86.142
+  },
+  {
+   "i": 557,
+   "w": "la",
+   "sent": 37,
+   "src_s": 285.969,
+   "src_e": 286.029,
+   "s": 86.202,
+   "e": 86.262
+  },
+  {
+   "i": 558,
+   "w": "cabeza.",
+   "sent": 37,
+   "src_s": 286.049,
+   "src_e": 286.449,
+   "s": 86.282,
+   "e": 86.682
+  },
+  {
+   "i": 581,
+   "w": "Creo",
+   "sent": 41,
+   "src_s": 292.874,
+   "src_e": 293.034,
+   "s": 86.874,
+   "e": 87.034
+  },
+  {
+   "i": 582,
+   "w": "que",
+   "sent": 41,
+   "src_s": 293.054,
+   "src_e": 293.134,
+   "s": 87.054,
+   "e": 87.134
+  },
+  {
+   "i": 583,
+   "w": "son",
+   "sent": 41,
+   "src_s": 293.194,
+   "src_e": 293.335,
+   "s": 87.194,
+   "e": 87.335
+  },
+  {
+   "i": 584,
+   "w": "perfumes",
+   "sent": 41,
+   "src_s": 293.395,
+   "src_e": 293.755,
+   "s": 87.395,
+   "e": 87.755
+  },
+  {
+   "i": 585,
+   "w": "que",
+   "sent": 41,
+   "src_s": 293.775,
+   "src_e": 293.835,
+   "s": 87.775,
+   "e": 87.835
+  },
+  {
+   "i": 586,
+   "w": "están",
+   "sent": 41,
+   "src_s": 293.895,
+   "src_e": 294.135,
+   "s": 87.895,
+   "e": 88.135
+  },
+  {
+   "i": 587,
+   "w": "bastante",
+   "sent": 41,
+   "src_s": 294.555,
+   "src_e": 295.016,
+   "s": 88.555,
+   "e": 89.016
+  },
+  {
+   "i": 588,
+   "w": "infravalorados.",
+   "sent": 41,
+   "src_s": 295.036,
+   "src_e": 295.836,
+   "s": 89.036,
+   "e": 89.836
+  },
+  {
+   "i": 589,
+   "w": "También",
+   "sent": 42,
+   "src_s": 296.277,
+   "src_e": 296.537,
+   "s": 90.277,
+   "e": 90.537
+  },
+  {
+   "i": 590,
+   "w": "son",
+   "sent": 42,
+   "src_s": 296.577,
+   "src_e": 296.677,
+   "s": 90.577,
+   "e": 90.677
+  },
+  {
+   "i": 591,
+   "w": "bastante",
+   "sent": 42,
+   "src_s": 296.697,
+   "src_e": 297.057,
+   "s": 90.697,
+   "e": 91.057
+  },
+  {
+   "i": 592,
+   "w": "caros,",
+   "sent": 42,
+   "src_s": 297.117,
+   "src_e": 297.498,
+   "s": 91.117,
+   "e": 91.498
+  },
+  {
+   "i": 614,
+   "w": "Pruébenlos",
+   "sent": 43,
+   "src_s": 303.142,
+   "src_e": 303.582,
+   "s": 91.609,
+   "e": 92.049
+  },
+  {
+   "i": 615,
+   "w": "antes",
+   "sent": 43,
+   "src_s": 303.642,
+   "src_e": 303.962,
+   "s": 92.109,
+   "e": 92.429
+  },
+  {
+   "i": 616,
+   "w": "y",
+   "sent": 43,
+   "src_s": 304.042,
+   "src_e": 304.062,
+   "s": 92.509,
+   "e": 92.529
+  },
+  {
+   "i": 617,
+   "w": "díganme",
+   "sent": 43,
+   "src_s": 304.082,
+   "src_e": 304.283,
+   "s": 92.549,
+   "e": 92.75
+  },
+  {
+   "i": 618,
+   "w": "en",
+   "sent": 43,
+   "src_s": 304.303,
+   "src_e": 304.363,
+   "s": 92.77,
+   "e": 92.83
+  },
+  {
+   "i": 619,
+   "w": "los",
+   "sent": 43,
+   "src_s": 304.363,
+   "src_e": 304.443,
+   "s": 92.83,
+   "e": 92.91
+  },
+  {
+   "i": 620,
+   "w": "comentarios",
+   "sent": 43,
+   "src_s": 304.463,
+   "src_e": 304.843,
+   "s": 92.93,
+   "e": 93.31
+  },
+  {
+   "i": 621,
+   "w": "qué",
+   "sent": 43,
+   "src_s": 304.843,
+   "src_e": 304.903,
+   "s": 93.31,
+   "e": 93.37
+  },
+  {
+   "i": 622,
+   "w": "les",
+   "sent": 43,
+   "src_s": 304.943,
+   "src_e": 305.023,
+   "s": 93.41,
+   "e": 93.49
+  },
+  {
+   "i": 623,
+   "w": "parece.",
+   "sent": 43,
+   "src_s": 305.043,
+   "src_e": 305.343,
+   "s": 93.51,
+   "e": 93.81
+  }
+ ],
+ "config": {
+  "drop": [
+   [
+    45,
+    64,
+    "no está declarado el perfumista"
+   ],
+   [
+    70,
+    121,
+    "ya los probé / esperé / no vi reseñas"
+   ],
+   [
+    122,
+    123,
+    "'vamos primero' repetido"
+   ],
+   [
+    131,
+    165,
+    "60 ml, este va acá, decant, ya lo conozco mejor"
+   ],
+   [
+    201,
+    228,
+    "masculino no agresivo / seductor (repite 'para citas')"
+   ],
+   [
+    267,
+    310,
+    "me da esa vibra / si yo fuese mujer / es lo único"
+   ],
+   [
+    317,
+    321,
+    "'más recientemente, el año pasado' (se corrige)"
+   ],
+   [
+    336,
+    346,
+    "un aceitoso / les voy a decir una cosa"
+   ],
+   [
+    395,
+    467,
+    "atractivo dulce... / me encantan / 1er 'me quedo con el Elixir' / riquísimos, vibra similar / ideales para citas"
+   ],
+   [
+    468,
+    468,
+    "Digo,"
+   ],
+   [
+    504,
+    504,
+    "'una,' (se corrige)"
+   ],
+   [
+    515,
+    520,
+    "tremendas joyas"
+   ],
+   [
+    559,
+    580,
+    "más oscuro y ambarado (repite) / tremendos perfumes / déjenme en comentarios (repite)"
+   ],
+   [
+    593,
+    613,
+    "punto importante / recomendables si te gusta ese estilo"
+   ],
+   [
+    370,
+    375,
+    "un poquito más profundo, más elegante"
+   ]
+  ],
+  "pause": {
+   "sentence": 0.24,
+   "clause": 0.17,
+   "inner": 0.12
+  },
+  "min_removal": 0.24,
+  "tail_share": 0.58,
+  "thr_db": -46.0,
+  "lead_in": 0.1,
+  "lead_out": 0.45,
+  "manual": {
+   "316": {
+    "out": 154.9,
+    "in": 156.8667
+   },
+   "329": {
+    "out": 158.95,
+    "in": 175.5333
+   },
+   "394": {
+    "out": 221.0667,
+    "in": 253.0333
+   },
+   "558": {
+    "out": 286.6,
+    "in": 292.8333
+   },
+   "592": {
+    "out": 297.5333,
+    "in": 303.0667
+   }
+  }
+ }
+}

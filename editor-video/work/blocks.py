@@ -502,10 +502,11 @@ def jump_cuts(t0, t1, frames, min_gap=1.2, max_gap=3.4):
 
 # ===================================================================================================================== TITLE PAIRINGS (version A)
 # Three pairings the owner chose from a reel (31/12/2026). Magari, Bootzy Condensed and Hopeless Romantic are paid fonts: free look-alikes stand in for them.
-def font_title(t, t_out, style, main, sub, y=430, color=None, t_sub=None, w=900, h=380, glow=False):
+def font_title(t, t_out, style, main, sub, y=430, color=None, t_sub=None, w=900, h=380, glow=False, sub_dy=0):
     """Short title over the head, main word(s) + second line. style: "editorial" (tall high-contrast serif + spaced Raleway), "firma" (extra wide Syne with a
     signature written over it), "gotica" (arched blackletter + heavy condensed line, small echoes at the sides). One style per video; color matches the perfume.
-    h: tallest letter size (editorial). glow: soft dark halo behind it, for titles that sit on a light shirt instead of over the head."""
+    h: tallest letter size (editorial). glow: soft dark halo behind it, for titles that sit on a light shirt instead of over the head.
+    sub_dy (firma): px the signature goes down; with a one-line title in two words it covers the letters at 0, ~95 leaves it crossing only their feet."""
     t_sub = t + 0.18 if t_sub is None else t_sub; t_out = out_on_cut(t_out, 0.15); n = len(main)
     sh = "text-shadow:0 3px 5px rgba(0,0,0,.35),0 0 30px rgba(0,0,0,.35)"
     a = d(in_=t, anim="fade", dur=0.08, out=t_out, outanim="fade", outdur=0.12); b = d(in_=t_sub, anim="fade", dur=0.12, out=t_out, outanim="fade", outdur=0.12)
@@ -516,7 +517,7 @@ def font_title(t, t_out, style, main, sub, y=430, color=None, t_sub=None, w=900,
     elif style == "firma":
         c = color or "#FF1A12"
         html = f"""<div {a}><div style="display:inline-block;transform:scale(1.25,1.45)"><span data-fitw="{w}" data-fitmax="230" style="display:inline-block;font:800 120px/1 Syne,sans-serif;text-transform:uppercase;letter-spacing:-.03em;color:{c};{sh}">{main}</span></div></div>
-          <div {b}><span data-fitw="{int(w * .8)}" data-fitmax="190" style="display:inline-block;margin-top:-1.2em;position:relative;top:-30px;font:400 150px/1 Whisper,cursive;-webkit-text-stroke:1.5px #fff;color:#fff;text-shadow:0 2px 5px rgba(0,0,0,.6)">{sub}</span></div>"""
+          <div {b}><span data-fitw="{int(w * .8)}" data-fitmax="190" style="display:inline-block;margin-top:-1.2em;position:relative;top:{sub_dy - 30}px;font:400 150px/1 Whisper,cursive;-webkit-text-stroke:1.5px #fff;color:#fff;text-shadow:0 2px 5px rgba(0,0,0,.6)">{sub}</span></div>"""
     else:
         c = color or "#FFD400"; k = f"arc{int(t * 1000)}"; cond = "font-family:Archivo,sans-serif;font-weight:900;font-stretch:62%;letter-spacing:-.045em;word-spacing:.14em;text-transform:uppercase;color:#fff"
         echo = f'<span style="{cond};font-size:26px;line-height:1;opacity:1">{sub}</span>' if len(sub) <= 18 else ""
