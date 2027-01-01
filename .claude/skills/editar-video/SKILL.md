@@ -18,6 +18,9 @@ abierta sobre ese repositorio, usar `~/Documents/codex-playground` (clonarlo de 
 si no existe, y hacer `git pull` si existe) y trabajar con `~/Documents/codex-playground/editor-video`. No pedirle al
 dueño que lo haga: resolverlo solo.
 
+## Cata de bebidas (whisky y similares)
+No llevan el estilo de los perfumes: usar el **estilo cata**, descrito en `editor-video/videos/la-alazana/ESTILO.md`.
+
 ## Videos de música (discos, vinilos, canciones)
 No llevan el estilo de los perfumes: usar el **estilo vinilo** de `editor-video/vinilo/` y seguir el criterio del dueño que
 está en su `README.md`. Ahí el tema que suena en el crudo se conserva; la regla «sin música» es para no agregarla.
@@ -136,7 +139,7 @@ está en su `README.md`. Ahí el tema que suena en el crudo se conserva; la regl
    - **títulos y subtítulos nunca se pisan, y nada tapa el producto**: un título/lockup no comparte zona con un
      subtítulo (se oculta la frase con `HIDE` mientras dura el título y el título sale ≥0,3 s antes del subtítulo
      siguiente). Ningún subtítulo ni título cae sobre la caja o el frasco que se está mostrando: se corren los
-     subtítulos de esa oración con `CAP_DY = {oración: px}` en `plan.py` (+ baja, − sube) y, si la caja llena el
+     subtítulos de esa oración con `CAP_DY = {oración o "texto de la tarjeta": px}` en `plan.py` (+ baja, − sube) y, si la caja llena el
      cuadro, no va texto encima (el nombre entra cuando baja, en zona libre; `lockup(..., scale=)` para achicarlo).
      Se verifica con `preview.py` en cada momento en que hay un objeto en mano o sobre la mesa.
    - **margen de seguridad**: Instagram se come una franja de cada borde al publicar. Ninguna tarjeta, foto o
