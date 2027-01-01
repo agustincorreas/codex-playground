@@ -181,6 +181,8 @@ está en su `README.md`. Ahí el tema que suena en el crudo se conserva; la regl
       18:00; cada video nuevo que se edite y él pida programar va al **mediodía (12:00, hora de Buenos Aires)** del
       primer día libre a esa hora, uno por día, hasta fin de año. Mirar antes el calendario (`getScheduledPosts`) para
       no pisar otra publicación de las 12:00. Pasado el 31/12/2026 esta indicación vence: volver a preguntarle.
+    - **La Alazana (1/1/2027)**: pidió que no salga al mediodía de un día que ya tenga un video programado para la tarde, y que
+      el reel de prueba (B) salga el mismo día y a la misma hora que la A. Lo dijo para ese video: en los siguientes, preguntarle.
     - **Primero el OK del dueño al video editado** (regla clave, 4/12/2026): aunque haya pedido programarlo en el
       mismo mensaje, entregar el editado, esperar a que lo vea y lo apruebe, y recién ahí programarlo. Si hay
       apuro, dejarlo como **borrador** (`draft: true`) y avisarle; nunca programado para salir solo sin su OK.
