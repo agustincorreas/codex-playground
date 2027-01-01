@@ -1,6 +1,6 @@
 # Estilo «cata» (bebidas): La Alazana 10 años
 
-Pedido del dueño (1/1/2027): una cata de whisky con una edición distinta a la de perfumes. Pendiente de su aprobación.
+Pedido del dueño (1/1/2027): una cata de whisky con una edición distinta a la de perfumes. Aprobada por él el mismo día («Me gusta»). La versión B (estilo senda) está en `../la-alazana-b/`; la botella de su ficha se recortó del crudo (segundo 184) con `work/cutout.py`.
 
 - **Identidad:** sale de la etiqueta. Fraunces (serif) + Raleway espaciada, crema, tinta marrón y cobre como único acento.
 - **Subtítulos:** frases enteras en cintas negras a la izquierda, nunca de a una palabra; las notas, en cobre y cursiva.

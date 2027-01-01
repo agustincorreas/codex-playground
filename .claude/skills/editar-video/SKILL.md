@@ -135,7 +135,7 @@ está en su `README.md`. Ahí el tema que suena en el crudo se conserva; la regl
    - **títulos y subtítulos nunca se pisan, y nada tapa el producto**: un título/lockup no comparte zona con un
      subtítulo (se oculta la frase con `HIDE` mientras dura el título y el título sale ≥0,3 s antes del subtítulo
      siguiente). Ningún subtítulo ni título cae sobre la caja o el frasco que se está mostrando: se corren los
-     subtítulos de esa oración con `CAP_DY = {oración: px}` en `plan.py` (+ baja, − sube) y, si la caja llena el
+     subtítulos de esa oración con `CAP_DY = {oración o "texto de la tarjeta": px}` en `plan.py` (+ baja, − sube) y, si la caja llena el
      cuadro, no va texto encima (el nombre entra cuando baja, en zona libre; `lockup(..., scale=)` para achicarlo).
      Se verifica con `preview.py` en cada momento en que hay un objeto en mano o sobre la mesa.
    - **margen de seguridad**: Instagram se come una franja de cada borde al publicar. Ninguna tarjeta, foto o
