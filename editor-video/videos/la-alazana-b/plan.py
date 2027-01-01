@@ -1,6 +1,7 @@
 # La Alazana 10 años, versión B (reel de prueba): estilo senda. Abre con el veredicto, después el nombre y la cata. --theme senda
 HFLIP = False; END_WORD = None; END_HOLD = 0.0; CAP_CARD = True; EMPH = set(); HIDE = {1: "La Alazana, Patagonia Single Malt, 10 años"}     # lo lee de la caja, que está en primer plano: el subtítulo la taparía
-CAPTIONS = {18: "Esto~ es~ espectacular"}
+CAPTIONS = {18: "Esto~ es~ espectacular",
+            19: "O sea | de~ verdad | que~ si~ no | me~ dicen | que~ se~ hizo | en~ la~ Patagonia | pasa como | un~ scotch | como~ un~ single | malt scotch"}
 CAP_DY = {2: 75, 16: 320, 17: 320, "especias": 320, "maderas": 320, "y madera": 320}      # debajo del vaso que tiene en la mano
 ST = {}; _a = 0.0                      # 2 ms antes del corte: el encuadre cambia en el mismo cuadro que la imagen
 for _s in E["segments"]: ST[_s["name"]] = (round(_a - .002, 4), round(_a + _s["out"] - _s["in"] - .002, 4)); _a += _s["out"] - _s["in"]
@@ -13,7 +14,7 @@ def fr(x, eye, s, head=600):
 def plan():
     def grupo(a, b, F): jump_cuts(ST[a][0], ST[b][1], F)
     at = lambda n, *f: frame_on(ST[n][0], *f)
-    at("espect", 250, 250, 1.6); grupo("verdad", "verdad", [fr(560, 530, 1.9, 540)]); at("pata", 190, 230, 1.45); at("scotch", *fr(560, 540, 1.9)); at("malt", *fr(530, 500, 1.5))
+    at("espect", 250, 250, 1.6); grupo("verdad", "verdad", [fr(560, 530, 1.9, 540)]); frame_on(ts(19, "me") - .05, 190, 230, 1.42); at("pata", 180, 300, 1.55); at("scotch", *fr(560, 540, 1.9)); at("malt", *fr(530, 500, 1.5))
     at("nombre", 0, 0, 1.0); frame_on(ts(1, "10") - .04, 200, 400, 1.25)
     grupo("nunca", "pocas", [fr(560, 400, 2.2, 550), fr(540, 400, 2.0, 550)])
     at("como", *fr(480, 480, 1.5)); at("m1", 589, 360, 2.2); at("m2", 400, 250, 1.5); at("m4", 511, 400, 1.9); at("pop", 280, 60, 1.35); at("servir", 230, 1047, 2.2)
