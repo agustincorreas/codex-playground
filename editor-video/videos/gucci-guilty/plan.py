@@ -35,7 +35,7 @@ def plan():
     def ref(img, t, x=740, h=285, dur=1.2): behind("extra/" + img + ".png", t, t + dur, x=x, y=288, h=h)   # en el cielo, a la derecha: una pasada de lado a lado taparía el Absolu que tiene en la mano
     # ---- gancho
     zkey(0.0, 1.10, ax=C); zkey(0.45, 1.0, "out", ax=C)
-    font_title(0.0, ts(0, "mis") - 0.22, "firma", "Gucci Guilty", "Elixir o Absolu?", y=1000, sub_dy=100, color="#E9E02E", t_sub=0.0, glow=True)
+    font_title(0.0, ts(0, "mis") - 0.22, "firma", "Gucci Guilty", "Elixir o Absolu?", y=1000, sub_css="font:800 92px/1 'Inter Tight',sans-serif;letter-spacing:-.02em", color="#E9E02E", t_sub=0.0, glow=True)
     gesture(ts(0, "unboxings") - 0.05, 1.07, until_cut=True, ax=C)
     nm(ts(1, "Elixir") - 0.05, ts(1, "y Absolu") - 0.16, "Gucci Guilty", "ELIXIR DE PARFUM", top=1330, size=96)
     nm(ts(1, "Absolu") - 0.05, next_cut(ts(1, "Absolu")) - 0.19, "Gucci Guilty", "ABSOLU DE PARFUM", top=1330, size=96)

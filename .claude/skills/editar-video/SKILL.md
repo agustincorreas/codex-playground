@@ -79,7 +79,7 @@ está en su `README.md`. Ahí el tema que suena en el crudo se conserva; la regl
   opciones que quedan, la que mejor vaya con el perfume y el tono del video.
 - **Tipografías nuevas para sumar a esa rotación** (reel de @trainwithcharan que pasó el dueño): `font_title(t, t_out, estilo, principal, segunda)`,
   arriba de la cabeza. Un estilo por video: `"editorial"` (serif alta con mucho contraste + Raleway espaciada), `"firma"`
-  (Syne ancha con una firma manuscrita encima), `"gotica"` (Pirata One en arco + condensada pesada). Son para el **título del video**
+  (Syne ancha; la segunda línea **no va manuscrita**: al dueño no le gustó esa letra en Gucci Guilty, 1/1/2027; pasar `sub_css` con la letra de los subtítulos, como en `videos/gucci-guilty/plan.py`), `"gotica"` (Pirata One en arco + condensada pesada). Son para el **título del video**
   (pedido del dueño): no usarlas para los nombres de los perfumes, salvo algún caso puntual que lo justifique (los nombres van en las fichas
   de siempre). Textos cortos (hasta unos 14 caracteres el principal) y un color que combine con el perfume. Los subtítulos no cambian.
   Magari, Bootzy Condensed y Hopeless Romantic son pagas: van Playfair Display angostada, Archivo condensada y Whisper, que son libres.
