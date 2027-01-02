@@ -186,6 +186,9 @@ está en su `README.md`. Ahí el tema que suena en el crudo se conserva; la regl
     - **Primero el OK del dueño al video editado** (regla clave, 4/12/2026): aunque haya pedido programarlo en el
       mismo mensaje, entregar el editado, esperar a que lo vea y lo apruebe, y recién ahí programarlo. Si hay
       apuro, dejarlo como **borrador** (`draft: true`) y avisarle; nunca programado para salir solo sin su OK.
+    - **Versión B en TikTok** (regla del dueño, 2/1/2027): nunca a la misma hora que la A. Sale al día siguiente o más tarde, y en
+      un horario distinto al de la A: va en una publicación aparte, solo de TikTok. El reel de prueba de Instagram no cambia con
+      esta regla. El día y la hora exactos los confirma él.
     - Redes por defecto: Instagram (Reel), TikTok y Facebook (Reel). Si las pide, también historias de Instagram o
       Facebook (`type: STORY`, van sin texto).
     - Texto: un título en línea con el tema del video, en forma de hipótesis o planteo ("Un perfume seductor no tiene
